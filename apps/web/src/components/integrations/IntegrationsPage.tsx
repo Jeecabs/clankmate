@@ -632,7 +632,7 @@ function Overview({
   readonly heading: string | undefined;
   readonly onOpen: (ref: string) => void;
 }) {
-  const { run, allowed } = useIntegrationAction(environmentId, summary.id);
+  const { ask, form, allowed } = useIntegrationAction(environmentId, summary.id);
   const customs = summary.views.filter((view) => view.layout === "custom");
   const buttons = placeIntegrationActions(summary.actions).pageButtons.filter(allowed);
   return (
@@ -648,10 +648,11 @@ function Overview({
             ) : null}
           </div>
           {buttons.map((action) => (
-            <Button key={action.id} size="sm" variant="outline" onClick={() => void run(action)}>
+            <Button key={action.id} size="sm" variant="outline" onClick={() => void ask(action)}>
               {action.title}
             </Button>
           ))}
+          {form}
         </div>
         {summary.inbox.length > 0 ? (
           <Inbox environmentId={environmentId} summary={summary} onOpen={onOpen} />

@@ -1,5 +1,6 @@
 import type {
   IntegrationAction,
+  IntegrationActionField,
   IntegrationItem,
   IntegrationSummary,
   IntegrationTimelineEntry,
@@ -103,13 +104,17 @@ export interface IntegrationActionPlaces {
 /** Sorts an integration's actions into where each one shows. */
 export function placeIntegrationActions(
   actions: ReadonlyArray<IntegrationAction>,
+  /** The item-level actions the open item says apply to it; absent means all of them. */
+  applicable?: ReadonlyArray<string>,
 ): IntegrationActionPlaces {
   const of = (kind: IntegrationAction["kind"]) => actions.filter((action) => action.kind === kind);
+  const applies = (action: IntegrationAction) =>
+    applicable === undefined || applicable.includes(action.id);
   const buttons = of("button");
   return {
-    reply: of("reply")[0],
-    starters: of("starter"),
-    itemButtons: buttons.filter((action) => action.onItem === true),
+    reply: of("reply").find(applies),
+    starters: of("starter").filter(applies),
+    itemButtons: buttons.filter((action) => action.onItem === true && applies(action)),
     pageButtons: buttons.filter((action) => action.onItem !== true),
     setup: of("setup")[0],
     remove: of("remove")[0],
@@ -124,5 +129,27 @@ export function hasIntegrationSetup(summary: IntegrationSummary): boolean {
   return (
     summary.steps.length > 0 ||
     summary.actions.some((action) => action.kind === "setup" || action.kind === "remove")
+  );
+}
+
+/** What an action's form starts with: a choice on its first option, a text field empty. */
+export function initialIntegrationValues(
+  fields: ReadonlyArray<IntegrationActionField>,
+): Record<string, string> {
+  return Object.fromEntries(
+    fields.map((field) => [
+      field.name,
+      field.type === "choice" ? (field.options?.[0]?.value ?? "") : "",
+    ]),
+  );
+}
+
+/** Whether every required field has an answer, so the action can be sent. */
+export function integrationValuesReady(
+  fields: ReadonlyArray<IntegrationActionField>,
+  values: Readonly<Record<string, string>>,
+): boolean {
+  return fields.every(
+    (field) => field.required !== true || (values[field.name] ?? "").trim().length > 0,
   );
 }

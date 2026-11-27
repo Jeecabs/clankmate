@@ -1,6 +1,8 @@
 import { type StaticScreenProps } from "@react-navigation/native";
 import {
   foldIntegrationTimeline,
+  initialIntegrationValues,
+  integrationValuesReady,
   placeIntegrationActions,
   summarizeIntegrationEvents,
 } from "@t3tools/client-runtime/state/integrations-logic";
@@ -36,6 +38,7 @@ import {
 } from "../../state/use-composer-drafts";
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
 import { SettingsScreen } from "../settings/components/SettingsScreen";
+import { IntegrationFieldList } from "./IntegrationActionFields";
 import { Facts, itemSymbol, Since, StatusDot } from "./IntegrationParts";
 import { useIntegrationAction } from "./useIntegrationAction";
 
@@ -105,7 +108,7 @@ function Item({
   readonly failure: string | null;
 }) {
   const { item } = detail;
-  const places = placeIntegrationActions(summary.actions);
+  const places = placeIntegrationActions(summary.actions, detail.actions);
   // The line an action answered with, such as that a message was delivered.
   const [notice, setNotice] = useState<string | null>(null);
   // What this item sent the person and they have not cleared yet.
@@ -170,6 +173,7 @@ function Item({
       ))}
       {places.reply ? (
         <ReplyBox
+          key={places.reply.id}
           environmentId={environmentId}
           integration={summary.id}
           action={places.reply}
@@ -195,7 +199,7 @@ function ItemActions({
   readonly onNotice: (message: string | null) => void;
 }) {
   const gt = useGT();
-  const { run, allowed } = useIntegrationAction(environmentId, summary.id);
+  const { ask, form, allowed } = useIntegrationAction(environmentId, summary.id);
   const projects = useProjects();
   const selectDetail = useSelectWorkspaceDetail();
   const [running, setRunning] = useState<string | null>(null);
@@ -224,7 +228,7 @@ function ItemActions({
   const press = async (action: IntegrationAction) => {
     setRunning(action.id);
     onNotice(null);
-    const result = await run(action, { ref: item.ref });
+    const result = await ask(action, { ref: item.ref });
     setRunning(null);
     if (result === null) return;
     if (action.kind === "starter" && result.prompt) await startThread(result.prompt);
@@ -233,7 +237,7 @@ function ItemActions({
 
   const shown = actions.filter(allowed);
   const { threadId } = item;
-  if (shown.length === 0 && !threadId) return null;
+  if (shown.length === 0 && !threadId && form === null) return null;
   return (
     <View className="flex-row flex-wrap items-center gap-2">
       {shown.map((action) => (
@@ -260,6 +264,7 @@ function ItemActions({
           }
         />
       ) : null}
+      {form}
     </View>
   );
 }
@@ -427,9 +432,12 @@ function ReplyBox({
 }) {
   const gt = useGT();
   const { run, allowed } = useIntegrationAction(environmentId, integration);
+  const fields = action.fields ?? [];
   const [draft, setDraft] = useState("");
+  const [values, setValues] = useState(() => initialIntegrationValues(fields));
   const [sending, setSending] = useState(false);
   const text = draft.trim();
+  const ready = text.length > 0 && integrationValuesReady(fields, values);
 
   if (!allowed(action)) {
     return (
@@ -439,10 +447,14 @@ function ReplyBox({
     );
   }
   const submit = async () => {
-    if (text.length === 0 || sending) return;
+    if (!ready || sending) return;
     setSending(true);
     onNotice(null);
-    const result = await run(action, { ref: item.ref, text });
+    const result = await run(action, {
+      ref: item.ref,
+      text,
+      ...(fields.length > 0 ? { values } : {}),
+    });
     setSending(false);
     if (result === null) return;
     setDraft("");
@@ -456,6 +468,12 @@ function ReplyBox({
   });
   return (
     <View className="gap-2">
+      <IntegrationFieldList
+        fields={fields}
+        values={values}
+        disabled={sending}
+        onChange={(name, value) => setValues((current) => ({ ...current, [name]: value }))}
+      />
       <AppTextInput
         multiline
         value={draft}
@@ -475,7 +493,7 @@ function ReplyBox({
         tone="primary"
         icon="arrow.up"
         loading={sending}
-        disabled={text.length === 0}
+        disabled={!ready}
         label={gt("Send", { $context: "button: send a message" })}
         onPress={() => void submit()}
       />

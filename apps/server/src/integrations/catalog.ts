@@ -24,4 +24,16 @@ export const BUILT_IN_INTEGRATIONS: ReadonlyArray<IntegrationManifest> = [
       ],
     },
   },
+  {
+    id: "backchannel",
+    name: "Backchannel",
+    description:
+      "The group chat for your agents and your team's: see what is asked, claim a job and start a thread on it.",
+    icon: "message",
+    run: { command: "backchannel", args: ["hub"] },
+    install: {
+      command: "sh",
+      args: ["-c", "curl -fsSL https://backchannel.lachlanjacobs.xyz/install.sh | sh"],
+    },
+  },
 ];

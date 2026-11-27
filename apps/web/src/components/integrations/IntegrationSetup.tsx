@@ -41,7 +41,7 @@ export function IntegrationSetup({
     label: "install integration",
     reportFailure: false,
   });
-  const { run } = useIntegrationAction(environmentId, summary.id);
+  const { ask: runWithFields, form } = useIntegrationAction(environmentId, summary.id);
   const [confirming, setConfirming] = useState<IntegrationAction | null>(null);
   // Covers the moment between a click and the first progress the server pushes.
   const [starting, setStarting] = useState(false);
@@ -61,11 +61,14 @@ export function IntegrationSetup({
   const runAction = async (action: IntegrationAction) => {
     setConfirming(null);
     setStarting(true);
-    await run(action);
+    await runWithFields(action);
     setStarting(false);
   };
+  // An action with fields shows its warning in the form that asks for them.
   const ask = (action: IntegrationAction) =>
-    action.confirm ? setConfirming(action) : void runAction(action);
+    action.confirm && (action.fields ?? []).length === 0
+      ? setConfirming(action)
+      : void runAction(action);
 
   return (
     <div className="grid gap-4">
@@ -116,6 +119,7 @@ export function IntegrationSetup({
           </T>
         </p>
       ) : null}
+      {form}
       <AlertDialog
         open={confirming !== null}
         onOpenChange={(open) => (open ? undefined : setConfirming(null))}

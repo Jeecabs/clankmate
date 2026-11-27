@@ -1,4 +1,5 @@
 import {
+  IntegrationActionField,
   IntegrationActionKind,
   IntegrationActionResult,
   IntegrationItem,
@@ -47,6 +48,7 @@ const IntegrationListTool = Tool.make("t3_integration_list", {
             title: Schema.String,
             kind: IntegrationActionKind,
             hint: Schema.optionalKey(Schema.String),
+            fields: Schema.optionalKey(Schema.Array(IntegrationActionField)),
           }),
         ),
       }),
@@ -89,7 +91,7 @@ const IntegrationItemTool = Tool.make("t3_integration_item", {
 const IntegrationRunTool = Tool.make("t3_integration_run", {
   ...shared,
   description:
-    "Run an action from `t3_integration_list`. `ref` names the item it acts on and `text` is what a `reply` says. Setting up or removing an integration is for a person.",
+    "Run an action from `t3_integration_list`. `ref` names the item it acts on, `text` is what a `reply` says, and `values` answers the action's `fields` by name. An item's `actions` lists the ones that apply to it. Setting up or removing an integration is for a person.",
   parameters: IntegrationRunInput,
   success: IntegrationActionResult,
 })

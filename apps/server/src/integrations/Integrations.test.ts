@@ -43,6 +43,12 @@ const tools = () => [
   { name: "say", _meta: meta({ role: "action", title: "Say", kind: "reply" }) },
   { name: "threads", _meta: meta({ role: "action", title: "Threads", scope: "read" }) },
   { name: "prepare", _meta: meta({ role: "action", title: "Set up", kind: "setup", scope: "read" }) },
+  { name: "close", _meta: meta({ role: "action", title: "Close", onItem: true, fields: [
+    { name: "how", label: "How", type: "choice", options: [{ value: "done", label: "Done" }, { value: "dropped", label: "Dropped" }], required: true },
+    { name: "note", label: "Note", type: "text" },
+    { name: "ref", label: "Shadows the item", type: "text" },
+    { name: "empty", label: "Nothing to pick", type: "choice" },
+  ] }) },
   { name: "unmarked" },
 ];
 async function call(name, args) {
@@ -56,8 +62,9 @@ async function call(name, args) {
   if (name === "map") return ok({ items: [], data: { nodes: 2 } });
   if (name === "thing") {
     if (args.ref !== "a") return { content: [{ type: "text", text: "That thing is gone." }], isError: true };
-    return ok({ item: things[0], timeline: [{ kind: "message", side: "end", text: "hi" }, { kind: "event", label: "Ran" }, { kind: "nonsense", text: "x" }], live: true });
+    return ok({ item: things[0], timeline: [{ kind: "message", side: "end", text: "hi" }, { kind: "event", label: "Ran" }, { kind: "nonsense", text: "x" }], live: true, actions: ["close", 7, "say"] });
   }
+  if (name === "close") return ok({ message: JSON.stringify(args) });
   if (name === "say") {
     things.push({ ref: "b", title: args.text });
     send({ jsonrpc: "2.0", method: "notifications/t3/integration/changed" });
@@ -225,6 +232,7 @@ describe("Integrations", () => {
               ["threads", "button", "read"],
               // Setup needs the grant that installs software, whatever the tool claims.
               ["prepare", "setup", "manage"],
+              ["close", "button", "operate"],
             ],
           );
           assert.deepEqual(summary.inbox, [
@@ -315,6 +323,32 @@ describe("Integrations", () => {
             .item({ integration: "nope", ref: "a" })
             .pipe(Effect.flip);
           assert.equal(unknown.reason, "unknown-integration");
+        }),
+      { installed: true },
+    ),
+  );
+
+  it.live("asks an action's fields and passes only valid answers", () =>
+    withHome(
+      () =>
+        Effect.gen(function* () {
+          const summary = yield* ready;
+          const integrations = yield* Integrations.Integrations;
+          const close = summary.actions.find((action) => action.id === "close");
+          assert.deepEqual(
+            close?.fields?.map((field) => field.name),
+            ["how", "note"],
+          );
+          const detail = yield* integrations.item({ integration: "test", ref: "a" });
+          assert.deepEqual(detail.actions, ["close", "say"]);
+          const run = (values: Record<string, string>) =>
+            integrations.run("operate", { integration: "test", action: "close", ref: "a", values });
+          const done = yield* run({ how: "done", note: " ", undeclared: "x" });
+          assert.equal(done.message, JSON.stringify({ how: "done", ref: "a" }));
+          const missing = yield* run({ note: "why" }).pipe(Effect.flip);
+          assert.equal(missing.reason, "refused");
+          const offList = yield* run({ how: "maybe" }).pipe(Effect.flip);
+          assert.equal(offList.reason, "refused");
         }),
       { installed: true },
     ),

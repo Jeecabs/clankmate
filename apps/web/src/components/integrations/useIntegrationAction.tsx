@@ -8,10 +8,24 @@ import {
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
+import { useState } from "react";
 
 import { integrationEnvironment } from "../../state/integrations";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { toastManager } from "../ui/toast";
+import { IntegrationActionDialog, type IntegrationValues } from "./IntegrationActionFields";
+
+interface ActionInput {
+  readonly ref?: string;
+  readonly text?: string;
+  readonly values?: IntegrationValues;
+}
+
+interface Asking {
+  readonly action: IntegrationAction;
+  readonly input: ActionInput;
+  readonly settle: (result: IntegrationActionResult | null) => void;
+}
 
 const isIntegrationError = Schema.is(IntegrationError);
 
@@ -34,7 +48,7 @@ export function useIntegrationAction(environmentId: EnvironmentId, integration: 
 
   const run = async (
     action: IntegrationAction,
-    input: { readonly ref?: string; readonly text?: string } = {},
+    input: ActionInput = {},
   ): Promise<IntegrationActionResult | null> => {
     const command =
       action.scope === "read" ? runRead : action.scope === "operate" ? runOperate : runManage;
@@ -67,5 +81,32 @@ export function useIntegrationAction(environmentId: EnvironmentId, integration: 
     return result.value;
   };
 
-  return { run, allowed };
+  const [asking, setAsking] = useState<Asking | null>(null);
+
+  /** Runs an action, first asking the person for whatever its fields want. */
+  const ask = (
+    action: IntegrationAction,
+    input: ActionInput = {},
+  ): Promise<IntegrationActionResult | null> =>
+    (action.fields ?? []).length === 0
+      ? run(action, input)
+      : new Promise((settle) => setAsking({ action, input, settle }));
+
+  /** The form `ask` opens. Render it once wherever `ask` is used. */
+  const form = (
+    <IntegrationActionDialog
+      action={asking?.action ?? null}
+      onCancel={() => {
+        asking?.settle(null);
+        setAsking(null);
+      }}
+      onSubmit={(values) => {
+        if (asking === null) return;
+        setAsking(null);
+        void run(asking.action, { ...asking.input, values }).then(asking.settle);
+      }}
+    />
+  );
+
+  return { run, ask, form, allowed };
 }

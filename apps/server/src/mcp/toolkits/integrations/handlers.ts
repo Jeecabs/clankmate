@@ -37,11 +37,12 @@ export const layer = McpToolAccess.toLayer(IntegrationsToolkit, {
             .map(({ id, title, inbox }) => ({ id, title, inbox })),
           actions: integration.actions
             .filter((action) => action.scope !== "manage")
-            .map(({ id, title, kind, hint }) => ({
+            .map(({ id, title, kind, hint, fields }) => ({
               id,
               title,
               kind,
               ...(hint === undefined ? {} : { hint }),
+              ...(fields === undefined ? {} : { fields }),
             })),
         })),
       };

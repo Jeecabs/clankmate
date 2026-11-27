@@ -128,7 +128,7 @@ function ReadyIntegration({
 }) {
   const gt = useGT();
   const navigation = useNavigation();
-  const { run, allowed } = useIntegrationAction(environmentId, summary.id);
+  const { ask, form, allowed } = useIntegrationAction(environmentId, summary.id);
   // The line an action answered with, such as how many messages it cleared.
   const [notice, setNotice] = useState<string | null>(null);
   const places = placeIntegrationActions(summary.actions);
@@ -136,7 +136,7 @@ function ReadyIntegration({
   const customs = summary.views.filter((view) => view.layout === "custom");
   const buttons = places.pageButtons.filter(allowed);
   const press = async (action: IntegrationAction) => {
-    const result = await run(action);
+    const result = await ask(action);
     if (result?.message) setNotice(result.message);
   };
   const open = (ref: string) =>
@@ -174,6 +174,7 @@ function ReadyIntegration({
           ))}
         </View>
       ) : null}
+      {form}
       {summary.inbox.length > 0 ? (
         <Inbox summary={summary} places={places} allowed={allowed} onRun={press} onOpen={open} />
       ) : null}
