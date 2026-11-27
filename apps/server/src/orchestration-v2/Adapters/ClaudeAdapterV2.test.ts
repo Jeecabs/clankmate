@@ -18227,6 +18227,55 @@ describe("ClaudeAdapterV2 background wake turns", () => {
     ),
   );
 
+  it.effect("names the sender when an intercom message opens the wake turn", () =>
+    Effect.gen(function* () {
+      const harness = yield* makeWakeHarness;
+      const now = yield* DateTime.now;
+
+      yield* harness.runtime.startTurn(
+        makeClaudeTestTurnInput({
+          threadId: harness.threadId,
+          providerThread: harness.providerThread,
+          now,
+          attemptId: RunAttemptId.make("attempt-claude-wake-intercom-1"),
+          text: "Say hello.",
+          attachments: [],
+        }),
+      );
+      yield* Queue.offer(harness.sdkMessages, turnOneResult);
+      yield* harness.awaitTerminal(1);
+
+      yield* harness.offerAndWait(
+        claudeSdkFrame({
+          type: "system",
+          subtype: "ui_toast",
+          plugin: "agent-intercom",
+          text: "intercom: message from claude-web",
+          timeout_ms: 4000,
+          uuid: "00000000-0000-4000-8000-000000000191",
+          session_id: WAKE_NATIVE_SESSION,
+        }),
+      );
+      assert.lengthOf(harness.continuationRequests, 0);
+      yield* harness.offerAndWait(wakeTurnInit);
+      assert.lengthOf(harness.continuationRequests, 1);
+      assert.deepEqual(harness.continuationRequests[0]?.notification, {
+        source: { kind: "background_task" },
+        outcome: "updated",
+        summary: "Intercom message from claude-web",
+      });
+    }).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          IdAllocator.layer,
+          McpProviderSessions.layer,
+          NodeServices.layer,
+          NodeCrypto.layer,
+        ),
+      ),
+    ),
+  );
+
   it.effect("starts the wake run when Claude opens the wake turn, before its output", () =>
     Effect.gen(function* () {
       const harness = yield* makeWakeHarness;

@@ -13,6 +13,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
+import * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 import {
@@ -35,6 +36,7 @@ import { CommandResolutionCache, resolveCommandPath } from "@t3tools/shared/shel
 
 import * as ProcessRunner from "../processRunner.ts";
 import * as Broker from "./broker.ts";
+import { carriesIntercomName, intercomNameForTitle } from "./naming.ts";
 
 export class Intercom extends Context.Service<
   Intercom,
@@ -141,6 +143,9 @@ const POLL_INTERVAL = "2 seconds";
 const ACTIVITY_WINDOW_MS = 6 * 60 * 60_000;
 const ACTIVITY_LIMIT = 60;
 const TRANSCRIPT_LINES = 40;
+const NAMING_INTERVAL = "15 seconds";
+// A session can join the broker moments before its thread's projection names it.
+const THREAD_LOOKUP_ATTEMPTS = 4;
 
 function codexPluginEnabled(config: string): boolean {
   const start = config.indexOf(`[plugins."${PLUGIN}"]`);
@@ -373,6 +378,82 @@ const make = Effect.gen(function* () {
           Effect.orElseSucceed(() => undefined),
         ),
     });
+
+  const threadTitles = (threadIds: ReadonlyArray<ThreadId>) =>
+    Option.match(sql, {
+      onNone: () => Effect.succeed(new Map<string, string>()),
+      onSome: (client) =>
+        client<{ readonly thread_id: string; readonly title: string }>`
+          SELECT thread_id, title
+          FROM orchestration_v2_projection_threads
+          WHERE ${client.in("thread_id", threadIds)} AND deleted_at IS NULL
+        `.pipe(
+          Effect.map((rows) => new Map(rows.map((row) => [row.thread_id, row.title]))),
+          Effect.orElseSucceed(() => new Map<string, string>()),
+        ),
+    });
+
+  const sessionThreads = yield* Ref.make(
+    new Map<string, { readonly threadId: ThreadId | undefined; readonly attempts: number }>(),
+  );
+  const namedFor = yield* Ref.make(new Map<string, string>());
+
+  /**
+   * Names each live session the app runs after its thread's title, so other agents see what it is
+   * for instead of `claude-<folder>`. A title is applied once: a session that later renames itself
+   * keeps that name until the thread's title changes again.
+   */
+  const nameThreadSessions = Effect.fn("Intercom.nameThreadSessions")(function* () {
+    if (Option.isNone(sql)) return;
+    const reply = yield* broker("GET", "/sessions").pipe(Effect.option);
+    if (Option.isNone(reply)) return;
+    const live = Broker.list(Broker.record(reply.value).sessions).flatMap((entry) => {
+      const session = Broker.session(entry, home);
+      return session && session.status !== "offline" ? [session] : [];
+    });
+    const known = new Map(yield* Ref.get(sessionThreads));
+    for (const id of known.keys()) {
+      if (!live.some((session) => session.id === id)) known.delete(id);
+    }
+    for (const session of live) {
+      const seen = known.get(session.id);
+      if (seen?.threadId !== undefined || (seen?.attempts ?? 0) >= THREAD_LOOKUP_ATTEMPTS) continue;
+      known.set(session.id, {
+        threadId: yield* threadOf(session.id),
+        attempts: (seen?.attempts ?? 0) + 1,
+      });
+    }
+    yield* Ref.set(sessionThreads, known);
+    const threadIds = [...known.values()].flatMap((entry) => entry.threadId ?? []);
+    if (threadIds.length === 0) return;
+    const titles = yield* threadTitles(threadIds);
+    const applied = new Map(yield* Ref.get(namedFor));
+    for (const id of applied.keys()) {
+      if (!known.has(id)) applied.delete(id);
+    }
+    for (const session of live) {
+      const threadId = known.get(session.id)?.threadId;
+      const title = threadId === undefined ? undefined : titles.get(threadId);
+      if (title === undefined || applied.get(session.id) === title) continue;
+      const name = intercomNameForTitle(title);
+      if (name === undefined) continue;
+      if (!carriesIntercomName(session.name, name)) {
+        const renamed = yield* broker("POST", "/sessions", { id: session.id, name }).pipe(
+          Effect.option,
+        );
+        if (Option.isNone(renamed)) continue;
+        yield* poke;
+      }
+      applied.set(session.id, title);
+    }
+    yield* Ref.set(namedFor, applied);
+  });
+
+  yield* nameThreadSessions().pipe(
+    Effect.ignore,
+    Effect.repeat(Schedule.spaced(NAMING_INTERVAL)),
+    Effect.forkScoped,
+  );
 
   const getSession = Effect.fn("Intercom.getSession")(function* (input: IntercomSessionInput) {
     const reply = Broker.record(

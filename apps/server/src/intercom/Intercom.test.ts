@@ -6,9 +6,11 @@ import * as NodePath from "node:path";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
+import * as SqlClient from "effect/sql/SqlClient";
 
 import * as ProcessRunner from "../processRunner.ts";
 import * as Intercom from "./Intercom.ts";
@@ -22,6 +24,7 @@ interface Sent {
 /** Answers the routes the app uses the way agent-intercom's broker does. */
 function startBroker(socket: string, home: string) {
   const sent: Sent[] = [];
+  const rename = Promise.withResolvers<{ readonly id: string; readonly name: string }>();
   const inbox = [
     {
       id: "m_1",
@@ -67,7 +70,11 @@ function startBroker(socket: string, home: string) {
         });
       }
       if (route.startsWith("GET /sessions/")) return reply(404, { error: "no session matches" });
-      if (route === "POST /sessions") return reply(200, { session: JSON.parse(raw) });
+      if (route === "POST /sessions") {
+        const update = JSON.parse(raw);
+        if (typeof update.name === "string") rename.resolve(update);
+        return reply(200, { session: update });
+      }
       if (route === "POST /messages") {
         sent.push(JSON.parse(raw));
         return reply(200, { message: { id: "m_2" }, recipient: sessions[0] });
@@ -81,8 +88,15 @@ function startBroker(socket: string, home: string) {
       return reply(404, { error: `no route ${route}` });
     });
   });
-  return new Promise<{ readonly sent: Sent[]; readonly close: () => void }>((resolve) => {
-    server.listen(socket, () => resolve({ sent, close: () => server.close() }));
+  return new Promise<{
+    readonly sent: Sent[];
+    /** The first rename the broker is asked for. */
+    readonly renamed: Promise<{ readonly id: string; readonly name: string }>;
+    readonly close: () => void;
+  }>((resolve) => {
+    server.listen(socket, () =>
+      resolve({ sent, renamed: rename.promise, close: () => server.close() }),
+    );
   });
 }
 
@@ -91,12 +105,30 @@ function writeExecutable(file: string): void {
   NodeFS.writeFileSync(file, "#!/bin/sh\n", { mode: 0o755 });
 }
 
+/** A database holding one thread, run by the provider session the stand-in broker calls `s1`. */
+const threadDatabase = (title: string) =>
+  Layer.effectDiscard(
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      yield* sql`CREATE TABLE orchestration_v2_projection_threads (thread_id TEXT PRIMARY KEY, title TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT)`;
+      yield* sql`CREATE TABLE orchestration_v2_projection_provider_threads (provider_thread_id TEXT PRIMARY KEY, thread_id TEXT, payload_json TEXT NOT NULL)`;
+      yield* sql`INSERT INTO orchestration_v2_projection_threads VALUES ('thread-1', ${title}, '2026-01-01', NULL)`;
+      yield* sql`INSERT INTO orchestration_v2_projection_provider_threads VALUES ('provider-thread-1', 'thread-1', ${JSON.stringify({ nativeThreadRef: { nativeId: "s1" } })})`;
+    }),
+  ).pipe(Layer.provideMerge(NodeSqliteClient.layer({ filename: ":memory:" })));
+
 const withHome = <A, E>(
   run: (context: {
     readonly home: string;
     readonly commands: string[];
+    readonly renamed: Promise<{ readonly id: string; readonly name: string }>;
   }) => Effect.Effect<A, E, Intercom.Intercom>,
-  options: { readonly broker: boolean; readonly offline?: boolean },
+  options: {
+    readonly broker: boolean;
+    readonly offline?: boolean;
+    /** Runs the app's thread database beside the broker, with one thread of this title. */
+    readonly threadTitle?: string;
+  },
 ) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -104,12 +136,14 @@ const withHome = <A, E>(
     const bin = NodePath.join(home, "bin");
     NodeFS.mkdirSync(NodePath.join(home, ".ai"), { recursive: true });
     writeExecutable(NodePath.join(bin, "claude"));
+    let renamed = new Promise<{ readonly id: string; readonly name: string }>(() => {});
     if (options.broker) {
       writeExecutable(NodePath.join(bin, "agent-intercom"));
-      yield* Effect.acquireRelease(
+      const broker = yield* Effect.acquireRelease(
         Effect.promise(() => startBroker(NodePath.join(home, ".ai", "broker.sock"), home)),
-        (broker) => Effect.sync(broker.close),
+        (started) => Effect.sync(started.close),
       );
+      renamed = broker.renamed;
     }
     const commands: string[] = [];
     // Stands in for npm and the claude CLI: HTTPS to GitHub fails, as on a machine with only SSH.
@@ -152,8 +186,15 @@ const withHome = <A, E>(
           } as ProcessRunner.ProcessRunOutput;
         }),
     });
-    return yield* run({ home, commands }).pipe(
-      Effect.provide(Intercom.layer.pipe(Layer.provide(runner))),
+    return yield* run({ home, commands, renamed }).pipe(
+      Effect.provide(
+        Intercom.layer.pipe(
+          Layer.provide(runner),
+          Layer.provide(
+            options.threadTitle === undefined ? Layer.empty : threadDatabase(options.threadTitle),
+          ),
+        ),
+      ),
       Effect.provideService(HostProcess.HomeDirectory, home),
       Effect.provideService(HostProcess.Environment, {
         PATH: bin,
@@ -192,6 +233,21 @@ describe("Intercom", () => {
           assert.deepEqual((yield* intercom.snapshot({})).inbox, []);
         }),
       { broker: true },
+    ),
+  );
+
+  it.effect("names a thread's session after the thread's title", () =>
+    withHome(
+      ({ renamed }) =>
+        Effect.gen(function* () {
+          assert.deepEqual(yield* Effect.promise(() => renamed), {
+            id: "s1",
+            name: "fix-the-login-bug",
+          });
+          const detail = yield* (yield* Intercom.Intercom).getSession({ session: "claude-api" });
+          assert.equal(detail.threadId, "thread-1");
+        }),
+      { broker: true, threadTitle: "Fix the login bug" },
     ),
   );
 

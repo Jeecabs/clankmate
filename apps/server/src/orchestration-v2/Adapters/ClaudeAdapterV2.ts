@@ -108,6 +108,7 @@ import {
   type OrchestrationV2ProviderCapabilities,
   type OrchestrationV2ProviderFailure,
   OrchestrationV2ProviderGoal,
+  type OrchestrationV2Notification,
   type OrchestrationV2PlanArtifact,
   type OrchestrationV2PlanStep,
   type OrchestrationV2PendingBackgroundTask,
@@ -5233,6 +5234,20 @@ function claudeEchoedPromptUuids(message: SDKMessage): ReadonlyArray<string> {
   return typeof uuid === "string" ? [uuid] : [];
 }
 
+// agent-intercom announces an arriving message with this toast just before it starts the turn; the
+// turn itself reaches the SDK stream without the message or its sender.
+const CLAUDE_INTERCOM_TOAST = /^intercom: message from (.+)$/;
+const CLAUDE_INTERCOM_TOAST_WAKE_WINDOW_MS = 15_000;
+
+function claudeIntercomToastSenders(message: SDKMessage): string | null {
+  // Read loosely: the SDK's types do not list the frames plugins emit.
+  if (Reflect.get(message, "type") !== "system") return null;
+  if (Reflect.get(message, "subtype") !== "ui_toast") return null;
+  if (Reflect.get(message, "plugin") !== "agent-intercom") return null;
+  const text: unknown = Reflect.get(message, "text");
+  return typeof text === "string" ? (CLAUDE_INTERCOM_TOAST.exec(text.trim())?.[1] ?? null) : null;
+}
+
 function claudePromptLifecycle(
   message: SDKMessage,
 ): { readonly uuid: string; readonly state: string } | null {
@@ -6684,6 +6699,9 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
         );
         // A gateway's relative reset counts from the result's arrival, not its replay.
         const bufferedResultArrivals = new WeakMap<SDKMessage, DateTime.Utc>();
+        const intercomToasts = yield* Ref.make(
+          new Map<string, { readonly senders: string; readonly at: number }>(),
+        );
         const wakeBuffers = yield* Ref.make(
           new Map<
             string,
@@ -11073,11 +11091,30 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
             return;
           }
           const reports = yield* takeWakeReports(nativeThreadId);
-          const notification = backgroundWorkNotification(
+          const reported = backgroundWorkNotification(
             monitorEvent
               ? [{ kind: "monitor", outcome: "updated" }]
               : [...(reports?.values() ?? [])].map((entry) => entry.report),
           );
+          const intercomToast = yield* Ref.modify(intercomToasts, (current) => {
+            const toast = current.get(nativeThreadId);
+            if (toast === undefined) return [undefined, current] as const;
+            const updated = new Map(current);
+            updated.delete(nativeThreadId);
+            return [toast, updated] as const;
+          });
+          // Finished background work outranks the toast: that wake is about the work.
+          const notification: OrchestrationV2Notification | null =
+            reported === null &&
+            intercomToast !== undefined &&
+            DateTime.toEpochMillis(yield* DateTime.now) - intercomToast.at <=
+              CLAUDE_INTERCOM_TOAST_WAKE_WINDOW_MS
+              ? {
+                  source: { kind: "background_task" },
+                  outcome: "updated",
+                  summary: `Intercom message from ${intercomToast.senders}`,
+                }
+              : reported;
           yield* Effect.logInfo("orchestration-v2.claude-wake-turn-detected", {
             providerSessionId: input.providerSessionId,
             threadId: route.threadId,
@@ -11551,6 +11588,13 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
           // Track before routing: idle-wake Monitors report tasks before replaying their tool calls.
           yield* trackClaudeMonitorCalls(message);
           yield* trackClaudeScheduledWakeup(liveQuery.nativeThreadId, message);
+          const intercomSenders = claudeIntercomToastSenders(message);
+          if (intercomSenders !== null) {
+            const at = DateTime.toEpochMillis(yield* DateTime.now);
+            yield* Ref.update(intercomToasts, (current) =>
+              new Map(current).set(liveQuery.nativeThreadId, { senders: intercomSenders, at }),
+            );
+          }
           // Update before routing because the idle wake gate reads this.
           if (
             message.type === "system" &&
