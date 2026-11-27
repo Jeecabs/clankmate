@@ -99,6 +99,7 @@ export const make = Effect.gen(function* () {
       applicationName: environment.displayName,
       applicationVersion: environment.appVersion,
       version: Option.getOrElse(commitHash, () => "unknown"),
+      credits: "Unofficial fork of T3 Code. Not affiliated with or endorsed by T3 Tools, Inc.",
     });
 
     if (environment.platform === "win32") {
