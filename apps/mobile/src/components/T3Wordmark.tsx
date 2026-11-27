@@ -1,3 +1,9 @@
+import {
+  CLANKMATE_MARK_PATH,
+  CLANKMATE_WORDMARK_GLYPHS,
+  CLANKMATE_WORDMARK_HEIGHT,
+  CLANKMATE_WORDMARK_WIDTH,
+} from "@t3tools/shared/clankmate-brand";
 import type { ColorValue } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { withUniwind } from "uniwind";
@@ -5,47 +11,44 @@ import { withUniwind } from "uniwind";
 const ThemedPath = withUniwind(Path);
 const PRODUCT_NAME = "Clankmate";
 
-const STROKES = [
-  {
-    d: "M384 352H640A132 132 0 0 1 772 484V640A132 132 0 0 1 640 772H384A132 132 0 0 1 252 640V484A132 132 0 0 1 384 352Z",
-    width: 60,
-  },
-  { d: "M512 352V262", width: 56 },
-  { d: "M436 652Q512 698 588 652", width: 44 },
-] as const;
-
-export function T3Wordmark(props: {
+type WordmarkProps = {
   readonly height: number;
   readonly color?: ColorValue;
   readonly colorClassName?: string;
-}) {
-  const aspectRatio = 600 / 652;
+};
+
+export function T3Wordmark({ height, color, colorClassName }: WordmarkProps) {
+  return (
+    <Svg accessibilityLabel={PRODUCT_NAME} height={height} width={height} viewBox="0 0 32 32">
+      <ThemedPath
+        d={CLANKMATE_MARK_PATH}
+        color={color}
+        colorClassName={colorClassName}
+        fill="currentColor"
+      />
+    </Svg>
+  );
+}
+
+export function ClankmateWordmark({ height, color, colorClassName }: WordmarkProps) {
   return (
     <Svg
       accessibilityLabel={PRODUCT_NAME}
-      height={props.height}
-      width={props.height * aspectRatio}
-      viewBox="212 160 600 652"
+      height={height}
+      width={(height * CLANKMATE_WORDMARK_WIDTH) / CLANKMATE_WORDMARK_HEIGHT}
+      viewBox={`0 0 ${CLANKMATE_WORDMARK_WIDTH} ${CLANKMATE_WORDMARK_HEIGHT}`}
     >
-      {STROKES.map((stroke) => (
+      {CLANKMATE_WORDMARK_GLYPHS.map(({ x, path }) => (
         <ThemedPath
-          key={stroke.d}
-          d={stroke.d}
-          color={props.color}
-          colorClassName={props.colorClassName}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={stroke.width}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          key={x}
+          transform={`translate(${x} 0)`}
+          d={path}
+          color={color}
+          colorClassName={colorClassName}
+          fill="currentColor"
+          fillRule="evenodd"
         />
       ))}
-      <ThemedPath
-        d="M460 222a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM368 540a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM552 540a52 52 0 1 0 104 0a52 52 0 1 0-104 0Z"
-        color={props.color}
-        colorClassName={props.colorClassName}
-        fill="currentColor"
-      />
     </Svg>
   );
 }

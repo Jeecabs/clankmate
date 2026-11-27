@@ -1,16 +1,15 @@
 import * as NodeFS from "node:fs";
 
 import {
-  createMobileThemeVariables,
+  DEFAULT_MOBILE_THEME_ID,
+  getMobileThemeVariables,
   type MobileThemeVariable,
   type MobileThemeAppearance,
   type MobileThemeVariables,
 } from "./mobileTheme";
 
-import { T3_CHAT_THEME } from "@t3tools/shared/themePalettes";
-
 const MOBILE_THEME_VARIABLE_NAMES = Object.keys(
-  createMobileThemeVariables(T3_CHAT_THEME.colors, "light"),
+  getMobileThemeVariables(DEFAULT_MOBILE_THEME_ID, "light"),
 ) as ReadonlyArray<MobileThemeVariable>;
 
 export function readDefaultMobileThemeVariables(

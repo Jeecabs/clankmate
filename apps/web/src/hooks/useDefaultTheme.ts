@@ -1,3 +1,4 @@
+import { getRetiredThemeAppearance } from "@t3tools/shared/themePalettes";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { localEnvironmentIdAtom } from "../state/primaryEnvironment";
 import { themeServerSettingsAtom } from "../state/server";
@@ -27,7 +28,7 @@ export function defaultThemeToApply(input: {
   // The setting and the palette it names arrive independently, so an id that
   // does not resolve yet is not a failure -- adoption re-checks when the
   // published set changes.
-  if (!input.resolves) return null;
+  if (!input.resolves && getRetiredThemeAppearance(input.defaultTheme) === undefined) return null;
   return generation;
 }
 

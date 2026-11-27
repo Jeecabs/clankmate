@@ -10,7 +10,11 @@ import {
   environmentThemeFileHasColors,
 } from "@t3tools/contracts";
 import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schemaJson";
-import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@t3tools/shared/themePalettes";
+import {
+  BUILT_IN_THEME_IDS,
+  getRetiredThemeAppearance,
+  UNPUBLISHABLE_THEME_IDS,
+} from "@t3tools/shared/themePalettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -142,6 +146,9 @@ export class ThemeIdUnknownError extends Schema.TaggedError<ThemeIdUnknownError>
   { themeId: Schema.String, known: Schema.Array(Schema.String) },
 ) {
   override get message(): string {
+    if (getRetiredThemeAppearance(this.themeId) !== undefined) {
+      return `The "${this.themeId}" theme has been retired. Available: ${this.known.join(", ")}.`;
+    }
     return `No theme named "${this.themeId}". Available: ${this.known.join(", ")}. Publish one by passing a theme file instead of an id.`;
   }
 }
@@ -549,7 +556,9 @@ const themeShowCommand = Command.make("show", { baseDir: baseDirFlag }).pipe(
       yield* Console.log(
         defaultTheme === null
           ? "Environment theme: not set.\n"
-          : `Environment theme: "${defaultTheme}".\n`,
+          : getRetiredThemeAppearance(defaultTheme) !== undefined
+            ? "Environment theme: standard.\n"
+            : `Environment theme: "${defaultTheme}".\n`,
       );
       yield* Console.log(
         published.length === 0

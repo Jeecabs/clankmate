@@ -31,6 +31,13 @@ describe("default theme adoption", () => {
     expect(defaultThemeToApply({ ...BASE, defaultTheme: "", defaultThemeSetAt: "" })).toBe(null);
     expect(defaultThemeToApply({ ...BASE, defaultTheme: "" })).not.toBe(null);
   });
+
+  it.each(["t3-chat", "t3-chat-dark"])("adopts the retired environment selection %s once", (id) => {
+    const stored = { ...BASE, defaultTheme: id, resolves: false };
+    const generation = defaultThemeGeneration(id, stored.defaultThemeSetAt);
+    expect(defaultThemeToApply(stored)).toBe(generation);
+    expect(defaultThemeToApply({ ...stored, appliedGeneration: generation })).toBe(null);
+  });
 });
 
 it("lets a theme set its own mode only when no mode was set with it or after it", () => {

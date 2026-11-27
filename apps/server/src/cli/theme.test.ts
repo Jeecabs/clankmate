@@ -64,6 +64,20 @@ const writeSettings = (baseDir: string, settings: Record<string, unknown>) => {
 };
 
 describe("t3 theme", () => {
+  it.effect.each(["t3-chat", "t3-chat-dark"])("rejects selecting the retired %s theme", (themeId) =>
+    Effect.gen(function* () {
+      const baseDir = makeBaseDir();
+      writeSettings(baseDir, { defaultTheme: themeId });
+      const failure = yield* runCli(["theme", "set", themeId, "--base-dir", baseDir]).pipe(
+        Effect.flip,
+      );
+
+      assert.include(String(failure), "has been retired");
+      assert.include(String(failure), "grove");
+      assert.equal(readSettings(baseDir).defaultTheme, themeId);
+    }),
+  );
+
   it.effect("preserves settings it does not recognise", () =>
     Effect.gen(function* () {
       const baseDir = makeBaseDir();

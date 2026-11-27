@@ -40,6 +40,8 @@ describe("environment themes", () => {
       { ...NIGHTFALL_THEME, id: "t3-iris", name: "Impostor Iris" },
       { ...NIGHTFALL_THEME, id: "ocean", name: "Impostor Ocean" },
       { ...NIGHTFALL_THEME, id: "dark", name: "Impostor Dark" },
+      { ...NIGHTFALL_THEME, id: "t3-chat" },
+      { ...NIGHTFALL_THEME, id: "t3-chat-dark" },
     ]);
 
     expect(definitions.map((definition) => definition.id)).toEqual(["nightfall"]);

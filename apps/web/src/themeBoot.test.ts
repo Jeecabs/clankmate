@@ -1,27 +1,29 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
+import {
+  BUILT_IN_THEMES,
+  GROVE_THEME,
+  T3_CODE_DARK_THEME_COLORS,
+  T3_CODE_LIGHT_THEME_COLORS,
+} from "@t3tools/shared/themePalettes";
 import indexHtml from "../index.html?raw";
+import { readAppearanceModePreference, readThemePreference } from "./hooks/useTheme";
 import {
   CUSTOM_THEMES_STORAGE_KEY,
   ENVIRONMENT_THEMES_STORAGE_KEY,
-  getDefaultThemeColors,
   getThemeColorsForMode,
   invalidateCustomThemes,
-  isKnownThemePreference,
+  parseThemeHalves,
   publishedThemeDefinitions,
   resolveThemeAppearance,
-  T3_CHAT_THEME,
-  EMBER_THEME,
-  GROVE_THEME,
-  IRIS_THEME,
-  OCEAN_THEME,
   THEME_APPEARANCE_MODE_STORAGE_KEY,
   THEME_FOLLOW_SYSTEM_STORAGE_KEY,
+  THEME_HALVES_STORAGE_KEY,
   toCanonicalThemeColor,
 } from "./themePalette";
 
 const THEME_STORAGE_KEY = "t3code:theme";
-const DEFAULT_DARK_CHROME = getDefaultThemeColors("dark").chrome;
+const DEFAULT_DARK_CHROME = T3_CODE_DARK_THEME_COLORS.chrome;
 
 const bootScript = (() => {
   const match = indexHtml.match(/<script>([\s\S]*?)<\/script>/);
@@ -101,32 +103,22 @@ function runBootScript(options: {
   };
 }
 
-function runtimeResolvedAppearance(
-  storage: Record<string, string>,
-  prefersDark: boolean,
-): "light" | "dark" {
+function readRuntimePreference(storage: Record<string, string>, prefersDark: boolean) {
   vi.stubGlobal("window", {
     localStorage: { getItem: (key: string) => storage[key] ?? null },
     matchMedia: () => ({ matches: prefersDark }),
   });
   invalidateCustomThemes();
   try {
-    const raw = storage[THEME_STORAGE_KEY] ?? null;
-    const theme = raw !== null && isKnownThemePreference(raw) ? raw : "system";
-    const followRaw = storage[THEME_FOLLOW_SYSTEM_STORAGE_KEY] ?? null;
-    const appearanceRaw = storage[THEME_APPEARANCE_MODE_STORAGE_KEY] ?? null;
-    const appearanceMode =
-      appearanceRaw === "light" || appearanceRaw === "dark" || appearanceRaw === "system"
-        ? appearanceRaw
-        : followRaw === "true"
-          ? "system"
-          : followRaw === "false"
-            ? null
-            : theme === "system"
-              ? "system"
-              : null;
+    const theme = readThemePreference();
+    const appearanceMode = readAppearanceModePreference(theme);
     const followSystem = appearanceMode === "system";
-    return resolveThemeAppearance(theme, prefersDark, followSystem, appearanceMode ?? undefined);
+    const halves = parseThemeHalves(storage[THEME_HALVES_STORAGE_KEY] ?? null);
+    return {
+      theme,
+      halves,
+      appearance: resolveThemeAppearance(theme, prefersDark, followSystem, appearanceMode, halves),
+    };
   } finally {
     vi.unstubAllGlobals();
     invalidateCustomThemes();
@@ -155,12 +147,12 @@ describe("index.html boot script", () => {
   }> = [
     { name: "no stored preference on a dark OS", storage: {}, prefersDark: true },
     {
-      name: "T3 Chat follows a dark OS",
+      name: "a retired palette follows a dark OS",
       storage: { [THEME_STORAGE_KEY]: "t3-chat", [THEME_FOLLOW_SYSTEM_STORAGE_KEY]: "true" },
       prefersDark: true,
     },
     {
-      name: "an explicit global dark mode applies to T3 Chat",
+      name: "an explicit global dark mode applies to a retired palette",
       storage: {
         [THEME_STORAGE_KEY]: "t3-chat",
         [THEME_APPEARANCE_MODE_STORAGE_KEY]: "dark",
@@ -194,9 +186,9 @@ describe("index.html boot script", () => {
       prefersDark: true,
     },
     {
-      name: "legacy t3-chat-dark resolves to dark T3 Chat",
+      name: "the retired dark palette stays dark on a light OS",
       storage: { [THEME_STORAGE_KEY]: "t3-chat-dark" },
-      prefersDark: true,
+      prefersDark: false,
     },
     {
       name: "a dual-mode custom theme follows the OS",
@@ -253,7 +245,47 @@ describe("index.html boot script", () => {
 
   it.each(parityCases)("matches the runtime appearance: $name", ({ storage, prefersDark }) => {
     const boot = runBootScript({ storage, prefersDark });
-    expect(boot.isDark).toBe(runtimeResolvedAppearance(storage, prefersDark) === "dark");
+    expect(boot.isDark).toBe(readRuntimePreference(storage, prefersDark).appearance === "dark");
+  });
+
+  it.each([
+    { id: "t3-chat", mode: "light" },
+    { id: "t3-chat-dark", mode: "dark" },
+  ] as const)("migrates $id to the standard theme before first paint", ({ id, mode }) => {
+    const storage = {
+      [THEME_STORAGE_KEY]: id,
+      [ENVIRONMENT_THEMES_STORAGE_KEY]: JSON.stringify([{ ...AURORA_DUAL, id }]),
+    };
+    const prefersDark = mode === "light";
+    const boot = runBootScript({ storage, prefersDark });
+    const palette = mode === "dark" ? T3_CODE_DARK_THEME_COLORS : T3_CODE_LIGHT_THEME_COLORS;
+
+    expect(readRuntimePreference(storage, prefersDark)).toEqual({
+      theme: mode,
+      halves: null,
+      appearance: mode,
+    });
+    expect(boot.isDark).toBe(mode === "dark");
+    expect(boot.themeId).toBeUndefined();
+    expect(boot.themeSelected).toBe("true");
+    expect(boot.bootVariables["--boot-background"]).toBe(palette.canvas);
+    expect(boot.bootVariables["--boot-accent"]).toBe(palette.accent);
+    expect(boot.metaContent).toBe(palette.chrome);
+  });
+
+  it("preserves a retired palette as a standard half of a mix", () => {
+    const storage = {
+      [THEME_STORAGE_KEY]: GROVE_THEME.id,
+      [THEME_APPEARANCE_MODE_STORAGE_KEY]: "system",
+      [THEME_HALVES_STORAGE_KEY]: JSON.stringify({ dark: "t3-chat" }),
+    };
+
+    expect(readRuntimePreference(storage, true).halves).toEqual({ dark: "dark" });
+    const boot = runBootScript({ storage, prefersDark: true });
+    expect(boot.isDark).toBe(true);
+    expect(boot.themeId).toBeUndefined();
+    expect(boot.bootVariables["--boot-background"]).toBe(T3_CODE_DARK_THEME_COLORS.canvas);
+    expect(runBootScript({ storage, prefersDark: false }).themeId).toBe(GROVE_THEME.id);
   });
 
   it("accepts exponent-form OKLCH before the runtime mounts", () => {
@@ -310,7 +342,7 @@ describe("index.html boot script", () => {
   });
 
   it("keeps every built-in boot splash in sync with the real palettes", () => {
-    for (const theme of [T3_CHAT_THEME, GROVE_THEME, OCEAN_THEME, EMBER_THEME, IRIS_THEME]) {
+    for (const theme of BUILT_IN_THEMES) {
       expect(theme.appearance).toBe("light");
       for (const mode of ["light", "dark"] as const) {
         const colors = getThemeColorsForMode(theme, mode);
@@ -335,9 +367,9 @@ describe("index.html boot script", () => {
 
   it("applies the matching half of an automatic mix to the splash", () => {
     const storage = {
-      [THEME_STORAGE_KEY]: "t3-chat",
+      [THEME_STORAGE_KEY]: "system",
       [THEME_APPEARANCE_MODE_STORAGE_KEY]: "system",
-      "t3code:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
+      [THEME_HALVES_STORAGE_KEY]: JSON.stringify({ dark: GROVE_THEME.id }),
     };
 
     const dark = runBootScript({ storage, prefersDark: true });
@@ -349,10 +381,8 @@ describe("index.html boot script", () => {
 
     const light = runBootScript({ storage, prefersDark: false });
     expect(light.isDark).toBe(false);
-    expect(light.themeId).toBe("t3-chat");
-    expect(light.bootVariables["--boot-background"]).toBe(
-      getThemeColorsForMode(T3_CHAT_THEME, "light")!.canvas,
-    );
+    expect(light.themeId).toBeUndefined();
+    expect(light.bootVariables["--boot-background"]).toBe(T3_CODE_LIGHT_THEME_COLORS.canvas);
   });
 
   it("paints the half's splash when the base theme no longer exists", () => {
@@ -360,7 +390,7 @@ describe("index.html boot script", () => {
       storage: {
         [THEME_STORAGE_KEY]: "gone-theme",
         [THEME_APPEARANCE_MODE_STORAGE_KEY]: "system",
-        "t3code:theme-halves:v1": JSON.stringify({ dark: GROVE_THEME.id }),
+        [THEME_HALVES_STORAGE_KEY]: JSON.stringify({ dark: GROVE_THEME.id }),
       },
       prefersDark: true,
     });
@@ -390,9 +420,9 @@ describe("index.html boot script", () => {
     });
 
     expect(boot.themeId).toBe("partial");
-    expect(boot.bootVariables["--boot-background"]).toBe(getDefaultThemeColors("dark").canvas);
+    expect(boot.bootVariables["--boot-background"]).toBe(T3_CODE_DARK_THEME_COLORS.canvas);
     expect(boot.bootVariables["--boot-foreground"]).toBe("#fffaff");
-    expect(boot.bootVariables["--boot-accent"]).toBe(getDefaultThemeColors("dark").accent);
+    expect(boot.bootVariables["--boot-accent"]).toBe(T3_CODE_DARK_THEME_COLORS.accent);
     expect(boot.backgroundColor).toBe(DEFAULT_DARK_CHROME);
     expect(boot.metaContent).toBe(DEFAULT_DARK_CHROME);
   });

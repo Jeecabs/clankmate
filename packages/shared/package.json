@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./clankmate-brand": {
+      "types": "./src/clankmate-brand.ts",
+      "import": "./src/clankmate-brand.ts"
+    },
     "./png": {
       "types": "./src/png.ts",
       "import": "./src/png.ts"
