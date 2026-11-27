@@ -6,9 +6,28 @@ export interface SkillMeta {
   readonly description?: string;
 }
 
+export type IssueCode =
+  | "broken-link"
+  | "loaded-twice"
+  | "own-copy-matches"
+  | "own-copy-differs"
+  | "link-elsewhere-matches"
+  | "link-elsewhere-differs"
+  | "not-in-store"
+  | "no-frontmatter"
+  | "bad-frontmatter"
+  | "no-description"
+  | "long-description"
+  | "no-name"
+  | "bad-name"
+  | "name-mismatch";
+
 export interface Issue {
   readonly level: "error" | "warn" | "info";
+  readonly code: IssueCode;
+  /** English for the CLI; interfaces build their own copy from `code` and `values`. */
   readonly text: string;
+  readonly values?: Readonly<Record<string, string>>;
 }
 
 const FRONTMATTER = /^﻿?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
@@ -41,33 +60,51 @@ export function parseSkillFile(text: string): SkillMeta {
 
 export function skillFileIssues(folder: string, meta: SkillMeta): Issue[] {
   if (meta.frontmatter === "missing") {
-    return [{ level: "error", text: "SKILL.md has no frontmatter, so Codex and Pi skip it" }];
+    return [
+      {
+        level: "error",
+        code: "no-frontmatter",
+        text: "SKILL.md has no frontmatter, so Codex and Pi skip it",
+      },
+    ];
   }
   if (meta.frontmatter === "malformed") {
-    return [{ level: "error", text: "SKILL.md frontmatter is not valid YAML" }];
+    return [
+      { level: "error", code: "bad-frontmatter", text: "SKILL.md frontmatter is not valid YAML" },
+    ];
   }
   const issues: Issue[] = [];
   if (!meta.description) {
-    issues.push({ level: "error", text: "No description, so Codex and Pi skip it" });
+    issues.push({
+      level: "error",
+      code: "no-description",
+      text: "No description, so Codex and Pi skip it",
+    });
   } else if (meta.description.length > 1024) {
     issues.push({
       level: "warn",
+      code: "long-description",
       text: `Description is ${meta.description.length} characters; the limit is 1024`,
+      values: { length: String(meta.description.length) },
     });
   }
   if (meta.name === undefined) {
-    issues.push({ level: "warn", text: "No name in frontmatter" });
+    issues.push({ level: "warn", code: "no-name", text: "No name in frontmatter" });
   } else {
     if (!NAME_RULE.test(meta.name) || meta.name.length > 64) {
       issues.push({
         level: "warn",
+        code: "bad-name",
         text: `Name "${meta.name}" breaks the Agent Skills naming rules`,
+        values: { name: meta.name },
       });
     }
     if (meta.name !== folder) {
       issues.push({
         level: "warn",
+        code: "name-mismatch",
         text: `Name "${meta.name}" differs from its folder "${folder}"`,
+        values: { name: meta.name, folder },
       });
     }
   }

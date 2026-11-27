@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./actions": {
+      "types": "./src/actions.ts",
+      "import": "./src/actions.ts"
+    },
     "./configs": {
       "types": "./src/configs.ts",
       "import": "./src/configs.ts"
@@ -38,6 +42,10 @@
     "./sources": {
       "types": "./src/sources.ts",
       "import": "./src/sources.ts"
+    },
+    "./view": {
+      "types": "./src/view.ts",
+      "import": "./src/view.ts"
     }
   },
   "scripts": {

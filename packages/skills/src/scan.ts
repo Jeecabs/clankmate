@@ -208,9 +208,11 @@ function rowIssues(
       if (entry.broken) {
         issues.push({
           level: "error",
+          code: "broken-link",
           provider: provider.id,
           remedy: "fix",
           text: `${provider.label} has a broken link at ${short(entry.path)}`,
+          values: { path: short(entry.path) },
         });
         continue;
       }
@@ -218,9 +220,11 @@ function rowIssues(
         if (row.store && provider.readsStore && !cell.denied) {
           issues.push({
             level: "warn",
+            code: "loaded-twice",
             provider: provider.id,
             remedy: "fix",
             text: `${provider.label} already reads the store, so the link in ${short(NodePath.dirname(entry.path))} loads it twice`,
+            values: { path: short(entry.path) },
           });
         }
         continue;
@@ -233,15 +237,19 @@ function rowIssues(
         same
           ? {
               level: "warn",
+              code: entry.isLink ? "link-elsewhere-matches" : "own-copy-matches",
               provider: provider.id,
               remedy: "fix",
               text: `${what}; it matches the store`,
+              values: { path: short(entry.isLink ? (entry.realPath as string) : entry.path) },
             }
           : {
               level: "warn",
+              code: entry.isLink ? "link-elsewhere-differs" : "own-copy-differs",
               provider: provider.id,
               remedy: "share",
               text: `${what}, and it differs from the store`,
+              values: { path: short(entry.isLink ? (entry.realPath as string) : entry.path) },
             },
       );
     }
@@ -253,8 +261,10 @@ function rowIssues(
     if (holders.length > 0) {
       issues.push({
         level: "info",
+        code: "not-in-store",
         remedy: "share",
         text: `Not in the store; only ${holders.map((provider) => provider.label).join(" and ")} can use it`,
+        values: { tools: holders.map((provider) => provider.label).join(", ") },
       });
     }
   }

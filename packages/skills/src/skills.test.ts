@@ -3,6 +3,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
+import { applyAction, planAction } from "./actions.ts";
 import { codexDeniedNames, piDeniedNames, withCodexDeny, withPiDeny } from "./configs.ts";
 import { parseSource } from "./install.ts";
 import { commit, undoLast } from "./journal.ts";
@@ -10,6 +11,7 @@ import { planFixAll, planSet, planShare, planToggle, type Outcome } from "./plan
 import { makeContext, type Context } from "./providers.ts";
 import { scan, type Inventory, type Row } from "./scan.ts";
 import { parseSkillFile, skillFileIssues } from "./skillFile.ts";
+import { inventoryView, outcomeView } from "./view.ts";
 
 const homes: string[] = [];
 
@@ -248,5 +250,37 @@ describe("skill files and sources", () => {
       url: "git@github.com:o/r.git",
       subpath: ".",
     });
+  });
+});
+
+describe("actions and views", () => {
+  it("previews, refuses a stale preview and applies a fresh one", async () => {
+    const ctx = fixtureHome();
+    const action = { kind: "toggle", name: "video", provider: "agy" } as const;
+    const preview = outcomeView((await planAction(ctx, action, ctx.home)).outcome, ctx.home);
+    if (preview.kind !== "plan") throw new Error("expected a plan");
+    expect(preview.steps).toEqual([
+      { op: "link", path: "~/.gemini/config/skills/video", target: "~/.agents/skills/video" },
+    ]);
+    expect(await applyAction(ctx, action, ctx.home, "stale")).toEqual({ kind: "changed" });
+    expect(await applyAction(ctx, action, ctx.home, preview.fingerprint)).toMatchObject({
+      kind: "applied",
+    });
+    const view = inventoryView(scan(ctx));
+    expect(view.rows.find((candidate) => candidate.name === "video")?.cells.agy).toMatchObject({
+      kind: "on",
+      linkedAt: "~/.gemini/config/skills/video",
+    });
+    expect(view.lastChange?.title).toBe("Turn on video for agy");
+  });
+
+  it("describes problems with stable codes an interface can translate", () => {
+    const view = inventoryView(scan(fixtureHome()));
+    const codes = (name: string) =>
+      view.rows.find((candidate) => candidate.name === name)?.issues.map((issue) => issue.code);
+    expect(codes("gone")).toEqual(["broken-link"]);
+    expect(codes("shared")).toEqual(["loaded-twice"]);
+    expect(codes("mine")).toEqual(["not-in-store"]);
+    expect(codes("writing")).toEqual(["own-copy-matches"]);
   });
 });
