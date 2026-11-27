@@ -29,7 +29,7 @@ import {
   summarizeIntegrationEvents,
 } from "@t3tools/client-runtime/state/integrations-logic";
 import { IntegrationFieldControl } from "./IntegrationActionFields";
-import { Facts, ItemIcon, Since, StatusDot } from "./IntegrationParts";
+import { BlockButton, Facts, ItemIcon, Since, Tag, blockButton } from "./IntegrationParts";
 import { useIntegrationAction } from "./useIntegrationAction";
 
 // The chat's own reading width, so an item reads the same here as a thread does.
@@ -85,33 +85,29 @@ export function IntegrationItemView({
 
   return (
     <>
-      <header className="flex shrink-0 flex-wrap items-start gap-3 border-b px-4 py-3 md:px-6">
+      <header className="flex shrink-0 flex-wrap items-start gap-x-4 gap-y-3 border-b px-4 py-4 md:px-6">
         <span className="md:hidden">
-          <Button
-            size="icon-sm"
-            variant="ghost"
+          <BlockButton
+            size="icon"
+            variant="quiet"
             aria-label={gt("Back to the list", { $context: "button: return to a list" })}
             onClick={onBack}
           >
             <ArrowLeftIcon />
-          </Button>
+          </BlockButton>
         </span>
-        <div className="grid min-w-0 flex-1 gap-1">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <ItemIcon icon={item.icon} />
-            <h2 className="min-w-0 truncate text-base font-semibold tracking-tight">
-              {item.title}
-            </h2>
-            {item.status ? (
-              <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-                <StatusDot tone={item.status.tone} />
-                {item.status.label}
-              </span>
-            ) : null}
+        <div className="grid min-w-0 flex-1 basis-80 gap-2">
+          <h2 className="flex min-w-0 items-start gap-2.5 text-lg leading-snug font-semibold tracking-tight">
+            <ItemIcon icon={item.icon} className="mt-1.5 text-muted-foreground" />
+            <span className="line-clamp-2 min-w-0">{item.title}</span>
+          </h2>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+            {item.status ? <Tag tone={item.status.tone}>{item.status.label}</Tag> : null}
+            {item.note ? <Tag>{item.note}</Tag> : null}
+            <Facts facts={item.facts} className="text-muted-foreground" />
           </div>
-          <Facts facts={item.facts} className="text-muted-foreground" />
           {item.subtitle ? (
-            <p className="line-clamp-2 pt-1 text-sm text-foreground/80">{item.subtitle}</p>
+            <p className="line-clamp-2 text-sm text-foreground/80">{item.subtitle}</p>
           ) : null}
         </div>
         <ItemActions
@@ -142,16 +138,17 @@ export function IntegrationItemView({
             {fromItem.map((message) => (
               <div
                 key={message.ref}
-                className="grid gap-1.5 rounded-xl border border-info/25 bg-info/6 px-3.5 py-3"
+                className="relative grid gap-1.5 border bg-card py-3 pr-4 pl-5"
               >
-                <p className="flex items-center gap-2 text-xs text-info-foreground">
+                <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-integration" />
+                <p className="flex items-center gap-2 font-mono text-2xs text-muted-foreground">
                   <span className="flex-1">
                     {message.note ?? (
                       <T context="label on a message the person received">Sent to you</T>
                     )}
                   </span>
                   {message.at ? (
-                    <span className="text-muted-foreground tabular-nums">
+                    <span className="tabular-nums">
                       <Since at={message.at} />
                     </span>
                   ) : null}
@@ -229,25 +226,25 @@ function ItemActions({
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-2">
       {shown.map((action) => (
-        <Button
+        <BlockButton
           key={action.id}
-          size="sm"
-          variant="outline"
+          // Starting a thread is the one thing here that moves the work on.
+          variant={action.kind === "starter" ? "solid" : "line"}
           disabled={running !== null}
           onClick={() => void press(action)}
         >
           {action.title}
-        </Button>
+        </BlockButton>
       ))}
       {threadId ? (
-        <Button
-          size="sm"
-          variant="outline"
-          render={<Link to="/$environmentId/$threadId" params={{ environmentId, threadId }} />}
+        <Link
+          to="/$environmentId/$threadId"
+          params={{ environmentId, threadId }}
+          className={blockButton({ variant: "line" })}
         >
           <MessagesSquareIcon />
           <T>Open thread</T>
-        </Button>
+        </Link>
       ) : null}
       {form}
     </div>
@@ -286,22 +283,34 @@ function Timeline({ detail }: { readonly detail: IntegrationItemDetail }) {
   );
 }
 
-/** Said by the person on the end side, by someone named in a bordered bubble, by the item plain. */
+/**
+ * Something said, as a line in a log: who said it and when over the words, with a rule down the
+ * side in the integration's colour for what the person wrote themselves.
+ */
 function Message({ entry }: { readonly entry: IntegrationTimelineEntry }) {
   const mine = entry.side === "end";
-  if (entry.author === undefined && !mine) {
-    return <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{entry.text}</p>;
-  }
   return (
     <div
       className={cn(
-        "grid max-h-64 max-w-[85%] gap-1 overflow-y-auto rounded-2xl px-3.5 py-2 text-sm leading-relaxed",
-        mine ? "ml-auto bg-secondary" : "mr-auto",
-        entry.author !== undefined && "border",
+        "grid gap-1 border-l-2 py-0.5 pl-3.5",
+        mine ? "border-integration" : entry.author === undefined ? "border-transparent" : "",
       )}
     >
-      {entry.author ? <span className="text-xs text-muted-foreground">{entry.author}</span> : null}
-      <span className="whitespace-pre-wrap break-words">{entry.text}</span>
+      {entry.author !== undefined || mine || entry.at ? (
+        <span className="flex items-center gap-2 font-mono text-2xs text-muted-foreground">
+          <span className="min-w-0 truncate text-foreground">
+            {entry.author ?? (mine ? <T context="who wrote a message: the person">You</T> : null)}
+          </span>
+          {entry.at ? (
+            <span className="shrink-0 tabular-nums">
+              <Since at={entry.at} />
+            </span>
+          ) : null}
+        </span>
+      ) : null}
+      <span className="max-h-64 overflow-y-auto whitespace-pre-wrap break-words text-sm leading-relaxed">
+        {entry.text}
+      </span>
     </div>
   );
 }
@@ -328,7 +337,7 @@ function Events({
     <div className="grid gap-1.5">
       {folded.length > 0 ? (
         <Collapsible>
-          <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-sm text-left text-xs text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+          <CollapsibleTrigger className="group flex w-full items-center gap-1.5 text-left font-mono text-2xs text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
             <ChevronRightIcon
               className="-ml-0.5 size-3.5 shrink-0 group-data-panel-open:rotate-90"
               aria-hidden
@@ -370,10 +379,10 @@ function EventList({
         <li
           // oxlint-disable-next-line react/no-array-index-key -- a tail of an append-only timeline
           key={index}
-          className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-2 text-xs"
+          className="grid grid-cols-[5rem_minmax(0,1fr)] items-baseline gap-2 font-mono text-2xs"
         >
           <span className="truncate text-muted-foreground">{event.label}</span>
-          <span className="truncate font-mono text-foreground/75">{event.text}</span>
+          <span className="truncate text-foreground/75">{event.text}</span>
         </li>
       ))}
     </ul>
@@ -434,7 +443,7 @@ function ReplyBox({
     <div className="shrink-0 px-4 pb-4 md:px-6">
       <div className={COLUMN}>
         {/* The button's radius is the surface's minus the padding between them. */}
-        <div className="flex items-end gap-2 rounded-2xl border bg-card p-2 pl-3.5 shadow-composer focus-within:border-ring/70 dark:shadow-composer-dark">
+        <div className="flex items-end gap-2 border bg-card p-1.5 pl-3.5 focus-within:border-integration">
           <textarea
             rows={1}
             value={draft}
@@ -454,17 +463,18 @@ function ReplyBox({
               onChange={(value) => setValues((current) => ({ ...current, [field.name]: value }))}
             />
           ))}
-          <Button
-            size="icon-sm"
+          <BlockButton
+            size="icon"
+            variant="solid"
             aria-label={gt("Send", { $context: "button: send a message" })}
             disabled={!ready || sending}
             onClick={() => void submit()}
           >
             <ArrowUpIcon />
-          </Button>
+          </BlockButton>
         </div>
         {action.hint ? (
-          <p className="mt-2 px-3.5 text-xs text-muted-foreground">{action.hint}</p>
+          <p className="mt-2 font-mono text-2xs text-muted-foreground">{action.hint}</p>
         ) : null}
       </div>
     </div>
