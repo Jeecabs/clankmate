@@ -2,9 +2,13 @@ import type { IntercomSession } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
+  describeIntercomAction,
+  foldIntercomActivity,
+  foldIntercomTranscript,
+  groupIntercomSessions,
   intercomSetupState,
   intercomStatusTone,
-  sortIntercomSessions,
+  summarizeIntercomActions,
   unreadBySender,
 } from "./intercom.logic";
 
@@ -46,21 +50,132 @@ describe("intercomSetupState", () => {
   });
 });
 
-describe("sortIntercomSessions", () => {
-  it("puts busy sessions first, offline last, by name within a status", () => {
-    const sorted = sortIntercomSessions([
+describe("groupIntercomSessions", () => {
+  it("leads with sessions waiting on the person and leaves out empty groups", () => {
+    const groups = groupIntercomSessions([
       session("gone", "offline"),
       session("idle-b", "idle"),
-      session("idle-a", "idle"),
-      session("asking", "waiting"),
       session("busy", "working"),
+      session("asking", "waiting"),
+      session("odd", "compacting"),
     ]);
-    expect(sorted.map((entry) => entry.name)).toEqual([
-      "busy",
-      "asking",
-      "idle-a",
-      "idle-b",
-      "gone",
+    expect(groups.map((group) => [group.id, group.sessions.map((entry) => entry.name)])).toEqual([
+      ["waiting", ["asking"]],
+      ["working", ["busy"]],
+      ["idle", ["idle-b", "odd"]],
+      ["offline", ["gone"]],
+    ]);
+  });
+
+  it("orders quiet sessions by when they last did something", () => {
+    const [idle] = groupIntercomSessions([
+      { ...session("old", "idle"), lastActivity: { at: 1, text: "x" } },
+      { ...session("new", "idle"), lastActivity: { at: 2, text: "x" } },
+    ]);
+    expect(idle?.sessions.map((entry) => entry.name)).toEqual(["new", "old"]);
+  });
+});
+
+describe("foldIntercomActivity", () => {
+  it("keeps messages apart and folds each run of comings and goings", () => {
+    const feed = foldIntercomActivity([
+      { at: 1, text: "a joined (claude, /x)" },
+      { at: 2, text: "a left" },
+      { at: 3, text: "a → b: hello: there" },
+      { at: 4, text: "b left" },
+    ]);
+    expect(feed).toEqual([
+      {
+        kind: "presence",
+        at: 2,
+        events: [
+          { at: 1, text: "a joined (claude, /x)" },
+          { at: 2, text: "a left" },
+        ],
+      },
+      { kind: "message", at: 3, from: "a", to: "b", text: "hello: there" },
+      { kind: "presence", at: 4, events: [{ at: 4, text: "b left" }] },
+    ]);
+  });
+});
+
+describe("describeIntercomAction", () => {
+  it("passes through a line the broker already summarised", () => {
+    expect(describeIntercomAction("Bash git status --short")).toEqual({
+      tool: "Bash",
+      detail: "git status --short",
+    });
+  });
+
+  it("reads the telling argument out of raw JSON, even when it was cut short", () => {
+    expect(describeIntercomAction('Read {"file_path":"/Users/me/work/app/src/page.tsx"}')).toEqual({
+      tool: "Read",
+      detail: "…/src/page.tsx",
+    });
+    expect(describeIntercomAction('Write {"file_path":"/a/b.md","content":"# Tit…')).toEqual({
+      tool: "Write",
+      detail: "/a/b.md",
+    });
+    expect(describeIntercomAction('Skill {"skill":"frontend-design"}').detail).toBe(
+      "frontend-design",
+    );
+  });
+});
+
+describe("foldIntercomTranscript", () => {
+  it("groups each run of tool calls and drops injected blocks from prompts", () => {
+    const blocks = foldIntercomTranscript([
+      { role: "user", text: "<system-reminder>noise</system-reminder>fix it" },
+      { role: "user", text: "<system-reminder>only noise</system-reminder>" },
+      { role: "tool", text: "Bash ls" },
+      { role: "tool", text: "Bash pwd" },
+      { role: "assistant", text: "Done." },
+    ]);
+    expect(blocks).toEqual([
+      { kind: "prompt", text: "fix it" },
+      {
+        kind: "actions",
+        actions: [
+          { tool: "Bash", detail: "ls" },
+          { tool: "Bash", detail: "pwd" },
+        ],
+      },
+      { kind: "reply", text: "Done." },
+    ]);
+  });
+
+  it("tells a message that came over the intercom from a prompt the person typed", () => {
+    expect(
+      foldIntercomTranscript([
+        { role: "user", text: "[intercom] Message from codex-app: tests are green" },
+        {
+          role: "user",
+          text: '[intercom] claude-web asks, and is waiting for your answer: which port? Answer with the intercom reply tool, message_id "m_1".',
+        },
+        {
+          role: "user",
+          text: "[intercom] The user sent this from the agent-intercom CLI; answer here, not with an intercom tool: hello",
+        },
+      ]),
+    ).toEqual([
+      { kind: "intercom", from: "codex-app", text: "tests are green" },
+      { kind: "intercom", from: "claude-web", text: "which port?" },
+      { kind: "intercom", text: "hello" },
+    ]);
+  });
+});
+
+describe("summarizeIntercomActions", () => {
+  it("counts tools, most used first", () => {
+    expect(
+      summarizeIntercomActions([
+        { tool: "Read", detail: "" },
+        { tool: "Bash", detail: "" },
+        { tool: "Bash", detail: "" },
+      ]),
+    ).toEqual([
+      { tool: "Bash", count: 2 },
+      { tool: "Read", count: 1 },
     ]);
   });
 });
