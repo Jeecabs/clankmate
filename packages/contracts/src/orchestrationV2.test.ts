@@ -530,6 +530,26 @@ describe("background work kinds from older or newer servers", () => {
     source,
   });
 
+  it("keeps a removed feedback card exactly as an upstream build stored it", () => {
+    const {
+      source: _source,
+      outcome: _outcome,
+      summary: _summary,
+      ...base
+    } = storedNotification(undefined);
+    const stored = {
+      ...base,
+      id: "feedback",
+      type: "feedback_request",
+      status: "waiting",
+      preview: { kind: "bug", subject: "general", expected: "a", actual: "b", workaround: "" },
+      feedbackStatus: "pending",
+    };
+    expect(encodeOrchestrationV2TurnItemJson(decodeOrchestrationV2TurnItemJson(stored))).toEqual(
+      stored,
+    );
+  });
+
   it("decodes notification sources stored before specific kinds existed", () => {
     const sourceOf = (source: unknown) => {
       const item = decodeOrchestrationV2TurnItemJson(storedNotification(source));

@@ -476,7 +476,6 @@ it.effect(
           nodeId: null,
           type: "feedback_request",
           status: "waiting",
-          feedbackStatus: "pending",
         },
         {
           id: "turn-item:steer:recovery",
@@ -524,7 +523,7 @@ it.effect(
       const secret = cards.find((card) => card.type === "secret_request");
       assert.equal(secret?.status, "cancelled");
       assert.equal(secret?.type === "secret_request" ? secret.secretStatus : null, "cancelled");
-      // Nothing in memory waits on a link or feedback card; the user can still answer it.
+      // Nothing in memory waits on a link card or a legacy feedback card.
       // Claude never reported reading the steer, so the orchestrator queues it.
       assert.deepEqual(
         cards.filter(

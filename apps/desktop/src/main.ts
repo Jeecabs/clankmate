@@ -19,6 +19,7 @@ import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
 
+import * as HttpObservability from "@t3tools/shared/httpObservability";
 import * as NetService from "@t3tools/shared/Net";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 
@@ -244,6 +245,7 @@ const layerDesktopClerk = DesktopClerk.layer.pipe(
 const layerDesktopApplicationRuntime = layerDesktopApplication.pipe(
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   Layer.provideMerge(NodeHttpClient.layerUndici),
+  Layer.provideMerge(HttpObservability.layer),
   Layer.provideMerge(NetService.layer),
   Layer.provideMerge(layerElectron),
 );

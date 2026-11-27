@@ -555,3 +555,12 @@ describe("server model preferences", () => {
     expect(decodeServerSettingsPatch(input)).toEqual(input);
   });
 });
+
+describe("ServerSettings shared with upstream builds", () => {
+  it("keeps the removed agent feedback setting as it was stored", () => {
+    const stored = { agentFeedback: { mode: "auto" } };
+    expect(encodeServerSettings(decodeServerSettings(stored)).agentFeedback).toEqual(
+      stored.agentFeedback,
+    );
+  });
+});
