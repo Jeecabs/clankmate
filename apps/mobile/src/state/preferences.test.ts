@@ -31,6 +31,8 @@ vi.mock("../lib/runtime", async () => {
 import { createMobilePreferencesState } from "./preferences";
 import { useAtomCommand } from "./use-atom-command";
 import * as MobilePreferences from "../persistence/mobile-preferences";
+import { MobileDatabase } from "../persistence/mobile-database";
+import { MobileSecureStorage } from "../persistence/mobile-secure-storage";
 
 function deferred<A>() {
   let resolve!: (value: A) => void;
@@ -62,6 +64,39 @@ function makePreferencesState(
     Atom.runtime(Layer.succeed(MobilePreferences.MobilePreferencesStore, completeService)),
   );
 }
+
+describe("stored mobile preferences", () => {
+  it.effect.each(["t3-chat", "t3-chat-dark"])("migrates the retired %s theme fields", (legacyId) =>
+    Effect.gen(function* () {
+      const preferences = yield* MobilePreferences.MobilePreferencesStore;
+      expect(yield* preferences.load).toMatchObject({
+        themeId: "t3-code",
+        lightThemeId: "t3-code",
+        darkThemeId: "grove",
+        themeMode: "system",
+      });
+    }).pipe(
+      Effect.provide(
+        MobilePreferences.layer.pipe(
+          Layer.provide(
+            Layer.mock(MobileDatabase, {
+              loadPreferencesJson: Effect.succeedSome({
+                payload: JSON.stringify({
+                  themeId: legacyId,
+                  lightThemeId: legacyId,
+                  darkThemeId: "grove",
+                  themeMode: "system",
+                }),
+                updatedAt: 0,
+              }),
+            }),
+          ),
+          Layer.provide(Layer.mock(MobileSecureStorage, { getItem: () => Effect.succeed(null) })),
+        ),
+      ),
+    ),
+  );
+});
 
 describe("mobile preferences state", () => {
   it.effect("preserves an optimistic patch when the initial load finishes later", () =>

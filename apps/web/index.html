@@ -6,14 +6,14 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#080b19" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (() => {
-        const LIGHT_BACKGROUND = "#ffffff";
-        const DARK_BACKGROUND = "#000000";
+        const LIGHT_BACKGROUND = "#fafbfe";
+        const DARK_BACKGROUND = "#080b19";
         const CUSTOM_THEMES_STORAGE_KEY = "t3code:themes:v1";
         const ENVIRONMENT_THEMES_STORAGE_KEY = "t3code:environment-themes:v1";
         const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "t3code:theme-follow-system";
@@ -21,14 +21,14 @@
         const THEME_HALVES_STORAGE_KEY = "t3code:theme-halves:v1";
         const SPLASH_COLORS = {
           light: {
-            background: "#ffffff",
-            foreground: "#262626",
-            accent: "#4f46e5",
+            background: "#fafbfe",
+            foreground: "#141a33",
+            accent: "#174ee6",
           },
           dark: {
-            background: "#000000",
-            foreground: "#f5f5f5",
-            accent: "#818cf8",
+            background: "#080b19",
+            foreground: "#edf0fa",
+            accent: "#5a8dff",
           },
         };
         // These are the runtime defaults used to complete a custom palette
@@ -37,35 +37,21 @@
         // app colors before React mounts.
         const DEFAULT_THEME_PALETTES = {
           light: {
-            background: "oklch(0.982446 0.010114 325.653)",
-            foreground: "oklch(0.325698 0.116116 325.037)",
-            accent: "oklch(0.591646 0.217985 0.584)",
-            chrome: "oklch(0.982446 0.010114 325.653)",
+            background: "#fafbfe",
+            foreground: "#141a33",
+            accent: "#174ee6",
+            chrome: "#fafbfe",
           },
           dark: {
-            background: "oklch(0.22813 0.020366 307.469)",
-            foreground: "oklch(0.980735 0.004092 301.426)",
-            accent: "oklch(0.460685 0.185347 4.099)",
-            chrome: "oklch(0.22813 0.020366 307.469)",
+            background: "#080b19",
+            foreground: "#edf0fa",
+            accent: "#5a8dff",
+            chrome: "#080b19",
           },
         };
         // Keep this small boot-time copy in sync with the built-in palettes so
         // the selected theme is visible before the app has mounted.
         const BUILT_IN_THEME_PALETTES = {
-          "t3-chat": {
-            light: {
-              background: "oklch(0.982446 0.010114 325.653)",
-              foreground: "oklch(0.325698 0.116116 325.037)",
-              accent: "oklch(0.591646 0.217985 0.584)",
-              chrome: "oklch(0.982446 0.010114 325.653)",
-            },
-            dark: {
-              background: "oklch(0.22813 0.020366 307.469)",
-              foreground: "oklch(0.980735 0.004092 301.426)",
-              accent: "oklch(0.460685 0.185347 4.099)",
-              chrome: "oklch(0.22813 0.020366 307.469)",
-            },
-          },
           grove: {
             light: {
               background: "oklch(0.972369 0.005497 157.15)",
@@ -129,16 +115,19 @@
             Object.keys(palettes),
           ]),
         );
+        const RETIRED_THEME_APPEARANCES = {
+          "t3-chat": "light",
+          "t3-chat-dark": "dark",
+        };
         const RESERVED_THEME_IDS = [
           "system",
           "light",
           "dark",
-          "t3-chat",
+          ...Object.keys(RETIRED_THEME_APPEARANCES),
           "grove",
           "ocean",
           "ember",
           "iris",
-          "t3-chat-dark",
           "t3-grove",
           "t3-ocean",
           "t3-ember",
@@ -222,17 +211,20 @@
           const storedTheme = window.localStorage.getItem("t3code:theme");
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const LEGACY_THEME_IDS = {
-            "t3-chat-dark": "t3-chat",
             "t3-grove": "grove",
             "t3-ocean": "ocean",
             "t3-ember": "ember",
             "t3-iris": "iris",
           };
-          const isLegacyT3ChatDark = storedTheme === "t3-chat-dark";
           const themeId =
-            storedTheme === null ? "" : (LEGACY_THEME_IDS[storedTheme] ?? storedTheme);
-          const legacyMode = isLegacyT3ChatDark ? "dark" : null;
-          const builtInModes = BUILT_IN_THEME_MODES[themeId] ?? null;
+            (Object.hasOwn(RETIRED_THEME_APPEARANCES, storedTheme) &&
+              RETIRED_THEME_APPEARANCES[storedTheme]) ||
+            (Object.hasOwn(LEGACY_THEME_IDS, storedTheme) && LEGACY_THEME_IDS[storedTheme]) ||
+            storedTheme ||
+            "";
+          const builtInModes = Object.hasOwn(BUILT_IN_THEME_MODES, themeId)
+            ? BUILT_IN_THEME_MODES[themeId]
+            : null;
           const customTheme = builtInModes ? null : findCustomTheme(themeId);
           const themeModes =
             builtInModes ??
@@ -241,12 +233,8 @@
                   (mode) => mode === customTheme.appearance || customTheme.variants?.[mode],
                 )
               : null);
-          const isKnownTheme =
-            storedTheme === "light" ||
-            storedTheme === "dark" ||
-            storedTheme === "system" ||
-            themeModes !== null;
-          const theme = isKnownTheme && storedTheme ? storedTheme : "system";
+          const isKnownTheme = isThemePreferenceMode(themeId) || themeModes !== null;
+          const theme = isKnownTheme ? themeId : "system";
           const isThemed = isKnownTheme && themeModes !== null;
           const baseAppearance = customTheme ? customTheme.appearance : "light";
           const systemMode = prefersDark ? "dark" : "light";
@@ -254,8 +242,7 @@
             THEME_APPEARANCE_MODE_STORAGE_KEY,
           );
           const storedFollowSystem = window.localStorage.getItem(THEME_FOLLOW_SYSTEM_STORAGE_KEY);
-          const preferenceMode =
-            theme === "light" || theme === "dark" ? theme : (legacyMode ?? baseAppearance);
+          const preferenceMode = theme === "light" || theme === "dark" ? theme : baseAppearance;
           const appearanceMode = isThemePreferenceMode(storedAppearanceMode)
             ? storedAppearanceMode
             : storedFollowSystem === "true"
@@ -277,19 +264,27 @@
             );
             const candidate = isRecord(halvesRaw) ? halvesRaw[wantedMode] : null;
             if (typeof candidate === "string") {
-              const halfId = LEGACY_THEME_IDS[candidate] ?? candidate;
-              const halfBuiltIn = BUILT_IN_THEME_MODES[halfId] ?? null;
-              const halfCustom = halfBuiltIn ? null : findCustomTheme(halfId);
-              const halfModes =
-                halfBuiltIn ??
-                (halfCustom
-                  ? ["light", "dark"].filter(
-                      (mode) => mode === halfCustom.appearance || halfCustom.variants?.[mode],
-                    )
-                  : null);
-              if (halfModes && halfModes.includes(wantedMode)) {
-                halfThemeId = halfId;
-                halfCustomTheme = halfCustom;
+              if (Object.hasOwn(RETIRED_THEME_APPEARANCES, candidate)) {
+                halfThemeId = "";
+              } else {
+                const halfId = Object.hasOwn(LEGACY_THEME_IDS, candidate)
+                  ? LEGACY_THEME_IDS[candidate]
+                  : candidate;
+                const halfBuiltIn = Object.hasOwn(BUILT_IN_THEME_MODES, halfId)
+                  ? BUILT_IN_THEME_MODES[halfId]
+                  : null;
+                const halfCustom = halfBuiltIn ? null : findCustomTheme(halfId);
+                const halfModes =
+                  halfBuiltIn ??
+                  (halfCustom
+                    ? ["light", "dark"].filter(
+                        (mode) => mode === halfCustom.appearance || halfCustom.variants?.[mode],
+                      )
+                    : null);
+                if (halfModes && halfModes.includes(wantedMode)) {
+                  halfThemeId = halfId;
+                  halfCustomTheme = halfCustom;
+                }
               }
             }
           } catch {}
@@ -310,7 +305,7 @@
                 : appearanceMode === "system"
                   ? prefersDark
                   : appearanceMode === "dark";
-          const effectiveIsThemed = halfThemeId !== null || isThemed;
+          const effectiveIsThemed = halfThemeId === null ? isThemed : halfThemeId !== "";
           const effectiveThemeId = halfThemeId ?? themeId;
           const effectiveCustomTheme = halfThemeId !== null ? halfCustomTheme : customTheme;
           const effectiveThemeMode = halfThemeId !== null ? wantedMode : themeMode;

@@ -61,6 +61,7 @@ const withEnvironmentThemes = <A, E>(
   options: {
     /** Receives each theme and appearance the service makes the environment default. */
     selected?: Array<{ readonly theme?: string; readonly appearance?: string }>;
+    defaultTheme?: string;
     wrapFileSystem?: (fs: FileSystem.FileSystem) => FileSystem.FileSystem;
   } = {},
 ) =>
@@ -80,6 +81,10 @@ const withEnvironmentThemes = <A, E>(
           Layer.provideMerge(ServerConfig.layerTest(process.cwd(), baseDir)),
           Layer.provideMerge(
             Layer.mock(ServerSettingsService)({
+              getSettings: Effect.succeed({
+                ...DEFAULT_SERVER_SETTINGS,
+                defaultTheme: options.defaultTheme ?? DEFAULT_SERVER_SETTINGS.defaultTheme,
+              }),
               updateSettings: (patch) =>
                 patch.defaultTheme === REFUSED_THEME_ID
                   ? Effect.fail(
@@ -655,6 +660,21 @@ describe("environment theme", () => {
       { selected },
     );
   });
+
+  it.effect.each(["t3-chat", "t3-chat-dark"])(
+    "reports the stored %s theme as stock",
+    (defaultTheme) =>
+      withEnvironmentThemes(
+        { [`${defaultTheme}.json`]: encodeThemeFile(NIGHTFALL_THEME) },
+        Effect.gen(function* () {
+          const service = yield* EnvironmentTheme.EnvironmentThemeService;
+          const result = yield* service.read();
+          assert.equal(result.current, "");
+          assert.deepEqual(result.themes, []);
+        }),
+        { defaultTheme },
+      ),
+  );
 
   it.effect(
     "reports the image beside a theme as its background, with a new revision per file",
