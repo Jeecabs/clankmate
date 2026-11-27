@@ -137,6 +137,9 @@ function carryTranslations(dir: string, before: Map<string, Catalog>): number {
   return carried;
 }
 
+// Copy outside the translated sources: the tab title set at build time and the boot splash.
+const EXTRA_FILES = ["apps/web/vite.config.ts", "apps/web/index.html"];
+
 // Snapshot every catalog first: client-runtime copy is scanned by both web and mobile.
 const snapshots = new Map(
   APPS.map((app) => [app, readCatalogs(NodePath.join(repoRoot, app.translations))]),
@@ -148,6 +151,15 @@ for (const source of new Set(APPS.flatMap((app) => app.sources))) {
     const text = NodeFS.readFileSync(file, "utf8");
     const next = text.split("\n").map(rewriteLine).join("\n");
     if (next === text) continue;
+    NodeFS.writeFileSync(file, next);
+    changedFiles++;
+  }
+}
+for (const relative of EXTRA_FILES) {
+  const file = NodePath.join(repoRoot, relative);
+  const text = NodeFS.readFileSync(file, "utf8");
+  const next = text.split("\n").map(rewriteLine).join("\n");
+  if (next !== text) {
     NodeFS.writeFileSync(file, next);
     changedFiles++;
   }
