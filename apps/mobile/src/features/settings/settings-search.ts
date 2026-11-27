@@ -80,6 +80,12 @@ const SETTINGS_SEARCH_TERMS = {
     msg("recurring", { $context: "settings search keyword" }),
     msg("webhook", { $context: "settings search keyword" }),
   ],
+  SettingsIntegrations: [
+    msg("plugins", { $context: "settings search keyword" }),
+    msg("extensions", { $context: "settings search keyword" }),
+    msg("inbox", { $context: "settings search keyword" }),
+    "intercom",
+  ],
   SettingsProjectOverview: [
     msg("project", { $context: "settings search keyword" }),
     msg("overview", { $context: "settings search keyword" }),

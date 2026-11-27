@@ -399,9 +399,13 @@
       "types": "./src/state/skills.ts",
       "default": "./src/state/skills.ts"
     },
-    "./state/intercom": {
-      "types": "./src/state/intercom.ts",
-      "default": "./src/state/intercom.ts"
+    "./state/integrations": {
+      "types": "./src/state/integrations.ts",
+      "default": "./src/state/integrations.ts"
+    },
+    "./state/integrations-logic": {
+      "types": "./src/state/integrationsLogic.ts",
+      "default": "./src/state/integrationsLogic.ts"
     },
     "./state/source-control": {
       "types": "./src/state/sourceControl.ts",

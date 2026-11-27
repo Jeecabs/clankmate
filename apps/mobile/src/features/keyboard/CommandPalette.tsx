@@ -342,6 +342,13 @@ export function CommandPalette(props: {
         run: () => openSettings(navigation, "SettingsScheduledTasks"),
       },
       {
+        key: "integrations",
+        kind: "action",
+        title: gt("Open integrations"),
+        searchTerms: ["plugins", "intercom", "agents", "sessions", "message"],
+        run: () => openSettings(navigation, "SettingsIntegrations"),
+      },
+      {
         key: "usage",
         kind: "action",
         title: gt("Usage", { $context: "command, opens usage settings" }),

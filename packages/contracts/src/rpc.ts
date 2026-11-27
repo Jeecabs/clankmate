@@ -74,15 +74,17 @@ import {
   SkillUndoResult,
 } from "./skills.ts";
 import {
-  IntercomError,
-  IntercomInstallInput,
-  IntercomSendInput,
-  IntercomSendResult,
-  IntercomSessionDetail,
-  IntercomSessionInput,
-  IntercomSnapshot,
-  IntercomSubscribeInput,
-} from "./intercom.ts";
+  IntegrationActionResult,
+  IntegrationError,
+  IntegrationInput,
+  IntegrationItemDetail,
+  IntegrationItemInput,
+  IntegrationRunInput,
+  IntegrationViewFrame,
+  IntegrationViewInput,
+  IntegrationViewPage,
+  IntegrationsSnapshot,
+} from "./integration.ts";
 
 import {
   AcpRegistryAcceptUrlAuthInput,
@@ -747,12 +749,14 @@ export const WS_METHODS = {
   skillsApply: "skills.apply",
   skillsUndo: "skills.undo",
   skillsInspectSource: "skills.inspectSource",
-  intercomSubscribe: "intercom.subscribe",
-  intercomGetSession: "intercom.getSession",
-  intercomSend: "intercom.send",
-  intercomMarkRead: "intercom.markRead",
-  intercomInstall: "intercom.install",
-  intercomRemove: "intercom.remove",
+  integrationsSubscribe: "integrations.subscribe",
+  integrationsSubscribeView: "integrations.subscribeView",
+  integrationsGetItem: "integrations.getItem",
+  integrationsGetFrame: "integrations.getFrame",
+  integrationsRunRead: "integrations.runRead",
+  integrationsRunOperate: "integrations.runOperate",
+  integrationsRunManage: "integrations.runManage",
+  integrationsInstall: "integrations.install",
 
   sourceControlLookupRepository: "sourceControl.lookupRepository",
   sourceControlCloneRepository: "sourceControl.cloneRepository",
@@ -1629,47 +1633,57 @@ const WsSkillsInspectSourceRpc = Rpc.make(WS_METHODS.skillsInspectSource, {
   error: SkillsRpcError,
 });
 
-const IntercomRpcError = Schema.Union([IntercomError, EnvironmentAuthorizationError]);
+const IntegrationRpcError = Schema.Union([IntegrationError, EnvironmentAuthorizationError]);
 
-/** What agent-intercom is on this machine: its setup, sessions, the user's unread mail and activity. */
-const WsIntercomSubscribeRpc = Rpc.make(WS_METHODS.intercomSubscribe, {
-  payload: IntercomSubscribeInput,
-  success: IntercomSnapshot,
+/** Every integration on this machine: where each stands, what it declares, and its inbox. */
+const WsIntegrationsSubscribeRpc = Rpc.make(WS_METHODS.integrationsSubscribe, {
+  payload: Schema.Struct({}),
+  success: IntegrationsSnapshot,
   error: EnvironmentAuthorizationError,
   stream: true,
 });
 
-const WsIntercomGetSessionRpc = Rpc.make(WS_METHODS.intercomGetSession, {
-  payload: IntercomSessionInput,
-  success: IntercomSessionDetail,
-  error: IntercomRpcError,
+/** One view's items, again whenever the integration says something changed. */
+const WsIntegrationsSubscribeViewRpc = Rpc.make(WS_METHODS.integrationsSubscribeView, {
+  payload: IntegrationViewInput,
+  success: IntegrationViewPage,
+  error: IntegrationRpcError,
+  stream: true,
 });
 
-/** Sends a message as the user; an idle session wakes and starts a turn on it. */
-const WsIntercomSendRpc = Rpc.make(WS_METHODS.intercomSend, {
-  payload: IntercomSendInput,
-  success: IntercomSendResult,
-  error: IntercomRpcError,
+const WsIntegrationsGetItemRpc = Rpc.make(WS_METHODS.integrationsGetItem, {
+  payload: IntegrationItemInput,
+  success: IntegrationItemDetail,
+  error: IntegrationRpcError,
 });
 
-/** Marks the messages agents sent to the user as read. */
-const WsIntercomMarkReadRpc = Rpc.make(WS_METHODS.intercomMarkRead, {
-  payload: Schema.Struct({}),
+const WsIntegrationsGetFrameRpc = Rpc.make(WS_METHODS.integrationsGetFrame, {
+  payload: IntegrationViewInput,
+  success: IntegrationViewFrame,
+  error: IntegrationRpcError,
+});
+
+// One method per scope an action can declare, so each call is authorized by the grant its action
+// needs. The server refuses an action called through a method of another scope.
+const integrationRun = { payload: IntegrationRunInput, success: IntegrationActionResult };
+const WsIntegrationsRunReadRpc = Rpc.make(WS_METHODS.integrationsRunRead, {
+  ...integrationRun,
+  error: IntegrationRpcError,
+});
+const WsIntegrationsRunOperateRpc = Rpc.make(WS_METHODS.integrationsRunOperate, {
+  ...integrationRun,
+  error: IntegrationRpcError,
+});
+const WsIntegrationsRunManageRpc = Rpc.make(WS_METHODS.integrationsRunManage, {
+  ...integrationRun,
+  error: IntegrationRpcError,
+});
+
+/** Fetches an integration's missing program; progress arrives on the subscription. */
+const WsIntegrationsInstallRpc = Rpc.make(WS_METHODS.integrationsInstall, {
+  payload: IntegrationInput,
   success: Schema.Struct({}),
-  error: IntercomRpcError,
-});
-
-/** Installs or updates agent-intercom; progress arrives on the subscription. */
-const WsIntercomInstallRpc = Rpc.make(WS_METHODS.intercomInstall, {
-  payload: IntercomInstallInput,
-  success: IntercomSnapshot,
-  error: IntercomRpcError,
-});
-
-const WsIntercomRemoveRpc = Rpc.make(WS_METHODS.intercomRemove, {
-  payload: Schema.Struct({}),
-  success: IntercomSnapshot,
-  error: IntercomRpcError,
+  error: IntegrationRpcError,
 });
 
 const WsSourceControlLookupRepositoryRpc = Rpc.make(WS_METHODS.sourceControlLookupRepository, {
@@ -2629,12 +2643,14 @@ export const WsRpcGroup = RpcGroup.make(
   WsSkillsApplyRpc,
   WsSkillsUndoRpc,
   WsSkillsInspectSourceRpc,
-  WsIntercomSubscribeRpc,
-  WsIntercomGetSessionRpc,
-  WsIntercomSendRpc,
-  WsIntercomMarkReadRpc,
-  WsIntercomInstallRpc,
-  WsIntercomRemoveRpc,
+  WsIntegrationsSubscribeRpc,
+  WsIntegrationsSubscribeViewRpc,
+  WsIntegrationsGetItemRpc,
+  WsIntegrationsGetFrameRpc,
+  WsIntegrationsRunReadRpc,
+  WsIntegrationsRunOperateRpc,
+  WsIntegrationsRunManageRpc,
+  WsIntegrationsInstallRpc,
   WsIssueTrackersBindProjectRpc,
   WsGuestShareCreateRpc,
   WsServerProbeRpc,

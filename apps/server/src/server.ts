@@ -63,7 +63,7 @@ import * as PullRequestService from "./pullRequest/PullRequestService.ts";
 import * as IssueService from "./issue/IssueService.ts";
 import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
-import * as Intercom from "./intercom/Intercom.ts";
+import * as Integrations from "./integrations/Integrations.ts";
 import * as IssueTrackerBindings from "./persistence/IssueTrackerBindings.ts";
 import * as IssueTrackerRegistry from "./issue/IssueTrackerRegistry.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
@@ -800,7 +800,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
       layerTerminal,
       layerPreview,
       layerDevice,
-      Intercom.layer.pipe(Layer.provide(ProcessRunner.layer)),
+      Integrations.layer.pipe(Layer.provide(ProcessRunner.layer)),
     ),
   ),
   Layer.provideMerge(layerPersistence),
