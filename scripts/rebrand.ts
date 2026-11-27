@@ -42,6 +42,10 @@ const KEEP = [
   /Written by T3 Code/,
   /T3 Code has moved/,
   /unofficial fork of T3 Code/i,
+  // Profile folder names from upstream releases, which the desktop app migrates from.
+  /legacy:\s*"T3 Code/,
+  /Application Support\/T3 Code/,
+  /T3 Code \\\(/,
   // Paths in tests exercise quoting of spaces, which the fork name does not have.
   /\/T3 Code\//,
 ];
