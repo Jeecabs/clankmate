@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/skills",
+  "name": "@t3tools/skills-cli",
   "private": true,
   "bin": {
     "t3-skills": "./src/bin.ts"
@@ -11,7 +11,7 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "yaml": "catalog:"
+    "@t3tools/skills": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

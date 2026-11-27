@@ -1,4 +1,4 @@
-import type { Context } from "../providers.ts";
+import type { Context } from "@t3tools/skills/providers";
 import { createApp, render } from "./app.ts";
 import { startTerminal, type Terminal } from "./term.ts";
 

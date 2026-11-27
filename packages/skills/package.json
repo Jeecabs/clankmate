@@ -1,0 +1,54 @@
+{
+  "name": "@t3tools/skills",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./configs": {
+      "types": "./src/configs.ts",
+      "import": "./src/configs.ts"
+    },
+    "./install": {
+      "types": "./src/install.ts",
+      "import": "./src/install.ts"
+    },
+    "./journal": {
+      "types": "./src/journal.ts",
+      "import": "./src/journal.ts"
+    },
+    "./ops": {
+      "types": "./src/ops.ts",
+      "import": "./src/ops.ts"
+    },
+    "./plan": {
+      "types": "./src/plan.ts",
+      "import": "./src/plan.ts"
+    },
+    "./providers": {
+      "types": "./src/providers.ts",
+      "import": "./src/providers.ts"
+    },
+    "./scan": {
+      "types": "./src/scan.ts",
+      "import": "./src/scan.ts"
+    },
+    "./skillFile": {
+      "types": "./src/skillFile.ts",
+      "import": "./src/skillFile.ts"
+    },
+    "./sources": {
+      "types": "./src/sources.ts",
+      "import": "./src/sources.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit",
+    "test": "vp test run --config ../../vite.config.ts --dir ."
+  },
+  "dependencies": {
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

@@ -12,9 +12,9 @@ import {
   type Fetched,
   type Found,
   type Source,
-} from "../install.ts";
-import { commit, lastUndoable, undoLast } from "../journal.ts";
-import { describeOp, type Plan } from "../ops.ts";
+} from "@t3tools/skills/install";
+import { commit, lastUndoable, undoLast } from "@t3tools/skills/journal";
+import { describeOp, type Plan } from "@t3tools/skills/ops";
 import {
   PlanError,
   planDelete,
@@ -25,8 +25,8 @@ import {
   planToggle,
   planToggleRow,
   type Outcome,
-} from "../plan.ts";
-import { tildify, type Context, type Provider } from "../providers.ts";
+} from "@t3tools/skills/plan";
+import { tildify, type Context, type Provider } from "@t3tools/skills/providers";
 import {
   needsAttention,
   scan,
@@ -34,8 +34,8 @@ import {
   type CellKind,
   type Inventory,
   type Row,
-} from "../scan.ts";
-import { isValidSkillName, skillTemplate } from "../skillFile.ts";
+} from "@t3tools/skills/scan";
+import { isValidSkillName, skillTemplate } from "@t3tools/skills/skillFile";
 import { fit, fitRight, style, truncate, width, wrap } from "./text.ts";
 import type { Key } from "./term.ts";
 

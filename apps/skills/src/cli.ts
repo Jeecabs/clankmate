@@ -2,12 +2,31 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeUtil from "node:util";
 
-import { fetchSource, findSkills, parseSource, planInstall, planUpdate } from "./install.ts";
-import { commit, lastUndoable, undoLast } from "./journal.ts";
-import { describeOp } from "./ops.ts";
-import { PlanError, planDelete, planFixAll, planSet, planShare, type Outcome } from "./plan.ts";
-import { makeContext, tildify, type Context, type ProviderId } from "./providers.ts";
-import { needsAttention, scan, type CellKind, type Inventory, type Row } from "./scan.ts";
+import {
+  fetchSource,
+  findSkills,
+  parseSource,
+  planInstall,
+  planUpdate,
+} from "@t3tools/skills/install";
+import { commit, lastUndoable, undoLast } from "@t3tools/skills/journal";
+import { describeOp } from "@t3tools/skills/ops";
+import {
+  PlanError,
+  planDelete,
+  planFixAll,
+  planSet,
+  planShare,
+  type Outcome,
+} from "@t3tools/skills/plan";
+import { makeContext, tildify, type Context, type ProviderId } from "@t3tools/skills/providers";
+import {
+  needsAttention,
+  scan,
+  type CellKind,
+  type Inventory,
+  type Row,
+} from "@t3tools/skills/scan";
 
 const USAGE = `Manage agent skills across Claude Code, Codex, agy and Pi.
 
