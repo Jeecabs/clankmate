@@ -1,7 +1,7 @@
 import { EnvironmentId, type IntercomSession, type IntercomSnapshot } from "@t3tools/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
-import { ChevronRightIcon, InboxIcon, RadioTowerIcon, SettingsIcon } from "lucide-react";
+import { InboxIcon, RadioTowerIcon, SettingsIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { isElectron } from "~/env";
@@ -11,7 +11,6 @@ import { intercomEnvironment } from "../../state/intercom";
 import { useEnvironmentQuery } from "../../state/query";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import {
   Dialog,
   DialogDescription,
@@ -31,7 +30,7 @@ import {
   unreadBySender,
   type IntercomSessionGroup,
 } from "./intercom.logic";
-import { IntercomFeed, IntercomInbox } from "./IntercomOverview";
+import { IntercomInbox, IntercomTraffic } from "./IntercomOverview";
 import { KindIcon, Since, StatusDot, StatusLabel, Whereabouts } from "./IntercomParts";
 import { IntercomSessionView } from "./IntercomSessionView";
 import { IntercomSetup } from "./IntercomSetup";
@@ -160,10 +159,7 @@ function EnvironmentIntercom({
   readonly onSetupOpen: (open: boolean) => void;
 }) {
   const gt = useGT();
-  // Offline sessions always come along: the list folds them away itself, so nothing reloads to show them.
-  const query = useEnvironmentQuery(
-    intercomEnvironment.snapshot({ environmentId, input: { includeOffline: true } }),
-  );
+  const query = useEnvironmentQuery(intercomEnvironment.snapshot({ environmentId, input: {} }));
   const snapshot = query.data;
 
   if (snapshot === null) {
@@ -210,8 +206,6 @@ function EnvironmentIntercom({
     selected === null ? null : (snapshot.sessions.find((s) => s.id === selected) ?? null);
   const unread = unreadBySender(snapshot.inbox);
   const kindOf = (id: string) => snapshot.sessions.find((s) => s.id === id)?.kind ?? "agent";
-  const idOf = (name: string) =>
-    snapshot.sessions.find((s) => s.name === name && s.status !== "offline")?.id;
 
   return (
     <div className="flex min-h-0 flex-1">
@@ -301,7 +295,6 @@ function EnvironmentIntercom({
             snapshot={snapshot}
             groups={groups}
             kindOf={kindOf}
-            idOf={idOf}
             onOpen={onSelect}
           />
         ) : (
@@ -379,26 +372,6 @@ function SessionGroup({
       ))}
     </ul>
   );
-  // Offline sessions are history: there to find, folded so they never crowd the live ones.
-  if (group.id === "offline") {
-    return (
-      <Collapsible defaultOpen={group.sessions.some((session) => session.id === selected)}>
-        <CollapsibleTrigger
-          className={cn(
-            GROUP_HEADING,
-            "group rounded-sm outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-          )}
-        >
-          {heading}
-          <ChevronRightIcon
-            className="ml-auto size-3.5 group-data-panel-open:rotate-90"
-            aria-hidden
-          />
-        </CollapsibleTrigger>
-        <CollapsiblePanel>{rows}</CollapsiblePanel>
-      </Collapsible>
-    );
-  }
   return (
     <section>
       <h2 className={GROUP_HEADING}>{heading}</h2>
@@ -424,7 +397,7 @@ function SessionRow({
       type="button"
       onClick={onSelect}
       aria-current={selected ? "true" : undefined}
-      className={cn(ROW, "flex items-start", session.status === "offline" && "opacity-60")}
+      className={cn(ROW, "flex items-start")}
     >
       <KindIcon kind={session.kind} className="mt-0.5" />
       <span className="grid min-w-0 flex-1 gap-0.5">
@@ -466,14 +439,12 @@ function Overview({
   snapshot,
   groups,
   kindOf,
-  idOf,
   onOpen,
 }: {
   readonly environmentId: EnvironmentId;
   readonly snapshot: IntercomSnapshot;
   readonly groups: ReadonlyArray<IntercomSessionGroup>;
   readonly kindOf: (sessionId: string) => string;
-  readonly idOf: (name: string) => string | undefined;
   readonly onOpen: (session: string) => void;
 }) {
   const gt = useGT();
@@ -486,7 +457,7 @@ function Overview({
   ].filter((part) => part !== null);
   return (
     <div className="scrollbar-gutter-both min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto grid w-full max-w-(--chat-content-max-width) gap-8 px-6 py-8">
+      <div className="@container mx-auto grid w-full max-w-(--chat-content-max-width) gap-8 px-6 py-8">
         <div className="grid gap-1">
           <h2 className="text-xl font-semibold tracking-tight tabular-nums">
             {parts.length > 0 ? parts.join(", ") : <T>No agents are running</T>}
@@ -503,7 +474,11 @@ function Overview({
             onOpen={onOpen}
           />
         ) : null}
-        <IntercomFeed activity={snapshot.activity} idOf={idOf} onOpen={onOpen} />
+        <IntercomTraffic
+          sessions={snapshot.sessions}
+          activity={snapshot.activity}
+          onOpen={onOpen}
+        />
       </div>
     </div>
   );

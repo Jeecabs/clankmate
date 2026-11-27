@@ -3,11 +3,12 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   describeIntercomAction,
-  foldIntercomActivity,
   foldIntercomTranscript,
   groupIntercomSessions,
   intercomSetupState,
   intercomStatusTone,
+  layoutIntercomMap,
+  readIntercomActivity,
   summarizeIntercomActions,
   unreadBySender,
 } from "./intercom.logic";
@@ -51,7 +52,7 @@ describe("intercomSetupState", () => {
 });
 
 describe("groupIntercomSessions", () => {
-  it("leads with sessions waiting on the person and leaves out empty groups", () => {
+  it("leads with sessions waiting on the person and leaves out offline ones and empty groups", () => {
     const groups = groupIntercomSessions([
       session("gone", "offline"),
       session("idle-b", "idle"),
@@ -63,7 +64,6 @@ describe("groupIntercomSessions", () => {
       ["waiting", ["asking"]],
       ["working", ["busy"]],
       ["idle", ["idle-b", "odd"]],
-      ["offline", ["gone"]],
     ]);
   });
 
@@ -76,26 +76,61 @@ describe("groupIntercomSessions", () => {
   });
 });
 
-describe("foldIntercomActivity", () => {
-  it("keeps messages apart and folds each run of comings and goings", () => {
-    const feed = foldIntercomActivity([
+describe("readIntercomActivity", () => {
+  it("sorts interleaved lines into one conversation per pair, latest first", () => {
+    const traffic = readIntercomActivity([
       { at: 1, text: "a joined (claude, /x)" },
-      { at: 2, text: "a left" },
-      { at: 3, text: "a → b: hello: there" },
-      { at: 4, text: "b left" },
+      { at: 2, text: "a → b: hello: there" },
+      { at: 3, text: "user → c: hi" },
+      { at: 4, text: "a left" },
+      { at: 5, text: "b → a: back" },
     ]);
-    expect(feed).toEqual([
+    expect(traffic.conversations).toEqual([
       {
-        kind: "presence",
-        at: 2,
-        events: [
-          { at: 1, text: "a joined (claude, /x)" },
-          { at: 2, text: "a left" },
+        id: "a b",
+        parties: ["a", "b"],
+        messages: [
+          { at: 2, from: "a", to: "b", text: "hello: there" },
+          { at: 5, from: "b", to: "a", text: "back" },
         ],
       },
-      { kind: "message", at: 3, from: "a", to: "b", text: "hello: there" },
-      { kind: "presence", at: 4, events: [{ at: 4, text: "b left" }] },
+      {
+        id: "c user",
+        parties: ["user", "c"],
+        messages: [{ at: 3, from: "user", to: "c", text: "hi" }],
+      },
     ]);
+    expect(traffic.presence.map((event) => event.text)).toEqual([
+      "a joined (claude, /x)",
+      "a left",
+    ]);
+  });
+});
+
+describe("layoutIntercomMap", () => {
+  const { conversations } = readIntercomActivity([
+    { at: 1, text: "user → idle-one: hi" },
+    { at: 2, text: "gone → busy: done" },
+  ]);
+
+  it("leads with the person, then live sessions busiest first, then others who spoke", () => {
+    const nodes = layoutIntercomMap(
+      [session("idle-one", "idle"), session("busy", "working"), session("old", "offline")],
+      conversations,
+    );
+    expect(nodes.map((node) => node.name)).toEqual(["user", "busy", "idle-one", "gone"]);
+    expect(nodes[0]).toMatchObject({ x: 50, y: 17, side: "top" });
+    expect(nodes[1]).toMatchObject({ side: "right", session: { name: "busy" } });
+    expect(nodes[0]?.session).toBeUndefined();
+  });
+
+  it("drops quiet sessions that never spoke once the ring is full", () => {
+    const crowd = Array.from({ length: 14 }, (_, index) => session(`quiet-${index}`, "idle"));
+    const nodes = layoutIntercomMap(
+      [...crowd, session("idle-one", "idle"), session("busy", "working")],
+      conversations,
+    );
+    expect(nodes.map((node) => node.name)).toEqual(["user", "busy", "idle-one", "gone"]);
   });
 });
 

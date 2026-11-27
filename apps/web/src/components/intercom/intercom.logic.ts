@@ -36,22 +36,18 @@ export function intercomTimestamp(at: number): string | null {
   return at > 0 ? new Date(at).toISOString() : null;
 }
 
-export type IntercomSessionGroupId = "waiting" | "working" | "idle" | "offline";
+export type IntercomSessionGroupId = "waiting" | "working" | "idle";
 
 export interface IntercomSessionGroup {
   readonly id: IntercomSessionGroupId;
   readonly sessions: ReadonlyArray<IntercomSession>;
 }
 
-const GROUP_ORDER: ReadonlyArray<IntercomSessionGroupId> = [
-  "waiting",
-  "working",
-  "idle",
-  "offline",
-];
+const GROUP_ORDER: ReadonlyArray<IntercomSessionGroupId> = ["waiting", "working", "idle"];
 
 /**
- * Sessions by what they need from the person: the ones waiting on them, the ones busy, the rest.
+ * Live sessions by what they need from the person: the ones waiting on them, the ones busy, the
+ * rest. A session that has gone offline is left out: nothing can be done with it.
  * Busy sessions sort by name because their last action changes every few seconds; quiet ones sort
  * by when they last did something, which holds still.
  */
@@ -59,13 +55,12 @@ export function groupIntercomSessions(
   sessions: ReadonlyArray<IntercomSession>,
 ): ReadonlyArray<IntercomSessionGroup> {
   const groupOf = (session: IntercomSession): IntercomSessionGroupId =>
-    session.status === "waiting" || session.status === "working" || session.status === "offline"
-      ? session.status
-      : "idle";
+    session.status === "waiting" || session.status === "working" ? session.status : "idle";
+  const live = sessions.filter((session) => session.status !== "offline");
   return GROUP_ORDER.flatMap((id) => {
-    const members = sessions.filter((session) => groupOf(session) === id);
+    const members = live.filter((session) => groupOf(session) === id);
     if (members.length === 0) return [];
-    const quiet = id === "idle" || id === "offline";
+    const quiet = id === "idle";
     const sorted = members.toSorted(
       (a, b) =>
         (quiet ? (b.lastActivity?.at ?? 0) - (a.lastActivity?.at ?? 0) : 0) ||
@@ -75,51 +70,114 @@ export function groupIntercomSessions(
   });
 }
 
-export type IntercomFeedItem =
-  | {
-      readonly kind: "message";
-      readonly at: number;
-      readonly from: string;
-      readonly to: string;
-      readonly text: string;
-    }
-  | {
-      readonly kind: "presence";
-      /** When the latest of the folded events happened. */
-      readonly at: number;
-      readonly events: ReadonlyArray<{ readonly at: number; readonly text: string }>;
-    };
+export interface IntercomExchange {
+  readonly at: number;
+  readonly from: string;
+  readonly to: string;
+  readonly text: string;
+}
+
+/** Everything two parties said to each other, in either direction. */
+export interface IntercomConversation {
+  readonly id: string;
+  /** The two ends, the one that spoke first leading. */
+  readonly parties: readonly [string, string];
+  /** Oldest first. */
+  readonly messages: ReadonlyArray<IntercomExchange>;
+}
+
+export interface IntercomTraffic {
+  /** The one with the latest message first. */
+  readonly conversations: ReadonlyArray<IntercomConversation>;
+  /** Sessions joining, leaving and renaming, oldest first. */
+  readonly presence: ReadonlyArray<{ readonly at: number; readonly text: string }>;
+}
+
+/** The name the broker gives the person in its log. */
+export const INTERCOM_PERSON = "user";
 
 const MESSAGE_LINE = /^(\S+) → (\S+): ([\s\S]*)$/;
 
 /**
- * The broker's log as a feed: messages between sessions stand alone, and each run of sessions
- * joining, leaving and renaming folds into one item so it cannot bury them.
+ * The broker's log sorted into who talked to whom. Its lines arrive interleaved, with far more
+ * comings and goings than messages, so read in order they say nothing about any one exchange.
  */
-export function foldIntercomActivity(
-  activity: IntercomSnapshot["activity"],
-): ReadonlyArray<IntercomFeedItem> {
-  const items: Array<IntercomFeedItem> = [];
+export function readIntercomActivity(activity: IntercomSnapshot["activity"]): IntercomTraffic {
+  const byPair = new Map<
+    string,
+    { parties: readonly [string, string]; messages: Array<IntercomExchange> }
+  >();
+  const presence: Array<{ readonly at: number; readonly text: string }> = [];
   for (const entry of activity) {
     const match = MESSAGE_LINE.exec(entry.text);
-    if (match) {
-      items.push({
-        kind: "message",
-        at: entry.at,
-        from: match[1]!,
-        to: match[2]!,
-        text: match[3]!,
-      });
+    if (!match) {
+      presence.push(entry);
       continue;
     }
-    const last = items.at(-1);
-    if (last?.kind === "presence") {
-      items[items.length - 1] = { ...last, at: entry.at, events: [...last.events, entry] };
-    } else {
-      items.push({ kind: "presence", at: entry.at, events: [entry] });
-    }
+    const from = match[1]!;
+    const to = match[2]!;
+    const id = [from, to].toSorted().join(" ");
+    const conversation = byPair.get(id) ?? { parties: [from, to] as const, messages: [] };
+    conversation.messages.push({ at: entry.at, from, to, text: match[3]! });
+    byPair.set(id, conversation);
   }
-  return items;
+  const conversations = [...byPair]
+    .map(([id, conversation]) => ({ id, ...conversation }))
+    .toSorted((a, b) => b.messages.at(-1)!.at - a.messages.at(-1)!.at);
+  return { conversations, presence };
+}
+
+export interface IntercomMapNode {
+  readonly name: string;
+  /** Absent for the person, and for a party that is no longer live. */
+  readonly session?: IntercomSession;
+  /** Percent of the map's width and height. */
+  readonly x: number;
+  readonly y: number;
+  /** Which way the label points, away from the middle of the ring. */
+  readonly side: "left" | "right" | "top" | "bottom";
+}
+
+const MAP_NODE_LIMIT = 12;
+// The ring is narrower than it is tall so names fit beside it.
+const MAP_RADIUS_X = 26;
+const MAP_RADIUS_Y = 33;
+
+/**
+ * Where each party sits on the map: the person, then live sessions busiest first, then anyone
+ * else who spoke. Past the limit, sessions that are quiet and never spoke make room.
+ */
+export function layoutIntercomMap(
+  sessions: ReadonlyArray<IntercomSession>,
+  conversations: ReadonlyArray<IntercomConversation>,
+): ReadonlyArray<IntercomMapNode> {
+  const live = sessions.filter((session) => session.status !== "offline");
+  const find = (name: string) => live.find((session) => session.name === name);
+  const spoke = new Set(conversations.flatMap((conversation) => conversation.parties));
+  const names = [
+    ...(spoke.has(INTERCOM_PERSON) ? [INTERCOM_PERSON] : []),
+    ...groupIntercomSessions(live).flatMap((group) => group.sessions.map((s) => s.name)),
+  ];
+  for (const name of spoke) if (!names.includes(name)) names.push(name);
+  const shown = (
+    names.length <= MAP_NODE_LIMIT
+      ? names
+      : names.filter((name) => spoke.has(name) || find(name)?.status !== "idle")
+  ).slice(0, MAP_NODE_LIMIT);
+  // Two parties face each other across the width, where their names have room.
+  const start = shown.length === 2 ? Math.PI : -Math.PI / 2;
+  return shown.map((name, index) => {
+    const angle = start + (index / shown.length) * 2 * Math.PI;
+    const cos = Math.cos(angle);
+    const session = name === INTERCOM_PERSON ? undefined : find(name);
+    return {
+      name,
+      ...(session ? { session } : {}),
+      x: Math.round((50 + MAP_RADIUS_X * cos) * 100) / 100,
+      y: Math.round((50 + MAP_RADIUS_Y * Math.sin(angle)) * 100) / 100,
+      side: cos > 0.2 ? "right" : cos < -0.2 ? "left" : Math.sin(angle) < 0 ? "top" : "bottom",
+    };
+  });
 }
 
 export interface IntercomAction {
