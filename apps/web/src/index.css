@@ -174,6 +174,13 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono:
     ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  /* The ground the brand's dithered art is drawn on. Fixed, so the art reads the same in every theme. */
+  --color-brand-ink: #071126;
+  /* The bright end of its two ramps, electric and ultraviolet. */
+  --color-brand-lime: #d6ff6b;
+  --color-brand-lilac: #c9a8ff;
+  /* A solid offset block behind a square card, tinted with a shadow colour utility. */
+  --shadow-block: 5px 5px 0 0 var(--color-brand-ink);
 }
 
 @theme inline {

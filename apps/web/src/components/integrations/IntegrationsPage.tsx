@@ -7,7 +7,15 @@ import {
 } from "@t3tools/contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
-import { ArrowLeftIcon, ChevronRightIcon, InboxIcon, PlugIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  InboxIcon,
+  PlugIcon,
+  PlusIcon,
+  SettingsIcon,
+} from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { isElectron } from "~/env";
@@ -37,6 +45,7 @@ import {
   placeIntegrationActions,
   type IntegrationItemGroup,
 } from "@t3tools/client-runtime/state/integrations-logic";
+import { IntegrationArt, integrationRamp } from "./IntegrationArt";
 import { IntegrationFrame } from "./IntegrationFrame";
 import { IntegrationItemView } from "./IntegrationItemView";
 import { Facts, IntegrationIcon, ItemIcon, Since, StatusDot } from "./IntegrationParts";
@@ -275,46 +284,144 @@ function IntegrationList({
   }
   return (
     <div className="scrollbar-gutter-both min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto grid w-full max-w-2xl gap-4 px-6 py-8">
+      <div className="mx-auto grid w-full max-w-5xl gap-5 px-6 py-8">
         {missing ? (
           <p className="text-sm text-muted-foreground">
             <T>That integration is not on this machine. These are.</T>
           </p>
         ) : null}
-        <ul className="grid divide-y rounded-lg border bg-card">
+        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {integrations.map((summary) => (
             <li key={summary.id}>
-              <button
-                type="button"
-                onClick={() => onOpen(summary.id)}
-                className="flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left outline-hidden first:rounded-t-lg last:rounded-b-lg hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-              >
-                <IntegrationIcon icon={summary.icon} className="mt-0.5 text-muted-foreground" />
-                <span className="grid min-w-0 flex-1 gap-0.5">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="min-w-0 truncate text-sm font-medium">{summary.name}</span>
-                    {summary.inbox.length > 0 ? (
-                      <Badge variant="info" size="sm">
-                        {summary.inbox.length}
-                      </Badge>
-                    ) : null}
-                  </span>
-                  {summary.description ? (
-                    <span className="line-clamp-2 text-sm text-muted-foreground">
-                      {summary.description}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="flex shrink-0 items-center gap-1 pt-0.5 text-xs text-muted-foreground">
-                  <StateLabel summary={summary} />
-                  <ChevronRightIcon className="size-3.5" aria-hidden />
-                </span>
-              </button>
+              <IntegrationCard summary={summary} onOpen={() => onOpen(summary.id)} />
             </li>
           ))}
+          <li>
+            <a
+              href={INTEGRATIONS_GUIDE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(
+                CARD,
+                "justify-between gap-6 border-dashed bg-transparent p-5 hover:border-solid hover:border-foreground hover:shadow-block hover:shadow-foreground",
+              )}
+            >
+              <span className="flex size-9 items-center justify-center border border-dashed text-muted-foreground group-hover:border-solid group-hover:border-foreground group-hover:text-foreground">
+                <PlusIcon className="size-4" aria-hidden />
+              </span>
+              <span className="grid gap-2">
+                <span className="text-2xl font-semibold tracking-tight">
+                  <T>Write your own</T>
+                </span>
+                <span className="text-sm text-muted-foreground">
+                  <T>
+                    Any program that speaks MCP on stdio can have a page here. Save a manifest to
+                    the integrations folder on this machine, then restart the server.
+                  </T>
+                </span>
+              </span>
+              <span className="flex items-center gap-1.5 font-mono text-xs">
+                <T>Read the guide</T>
+                <ArrowUpRightIcon className="size-3.5" aria-hidden />
+              </span>
+            </a>
+          </li>
         </ul>
       </div>
     </div>
+  );
+}
+
+const INTEGRATIONS_GUIDE_URL =
+  "https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md";
+
+// Square on purpose: the cards share the dithered art's hard pixel edges. On hover a card shifts
+// up and left onto a solid offset shadow; nothing moves on its own.
+const CARD =
+  "group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-none border bg-card text-left outline-hidden transition-[translate,border-color,box-shadow] duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
+
+// A tab cut into the art's corner, its lower left edge stepped like the pixels beside it.
+const STATE_TAB =
+  "absolute top-0 right-0 flex items-center gap-2 bg-brand-ink py-1.5 pr-3 pl-6 font-mono text-2xs text-white [clip-path:polygon(0_0,100%_0,100%_100%,16px_100%,16px_calc(100%-8px),8px_calc(100%-8px),8px_calc(100%-16px),0_calc(100%-16px))]";
+
+function IntegrationCard({
+  summary,
+  onOpen,
+}: {
+  readonly summary: IntegrationSummary;
+  readonly onOpen: () => void;
+}) {
+  const live = summary.state === "ready" || summary.state === "setup";
+  const electric = integrationRamp(summary.id, summary.icon) === "electric";
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={cn(
+        CARD,
+        electric
+          ? "hover:border-brand-lime hover:shadow-block hover:shadow-brand-lime"
+          : "hover:border-brand-lilac hover:shadow-block hover:shadow-brand-lilac",
+      )}
+    >
+      <span className="relative block aspect-[8/3] w-full shrink-0 overflow-hidden bg-brand-ink">
+        {/* One that is not running is drawn dimmed, as if switched off. */}
+        <IntegrationArt
+          id={summary.id}
+          icon={summary.icon}
+          className={cn(!live && "opacity-35 saturate-50")}
+        />
+        <span className={STATE_TAB}>
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5",
+              summary.state === "ready" && (electric ? "bg-brand-lime" : "bg-brand-lilac"),
+              summary.state === "setup" && "bg-warning",
+              summary.state === "failed" && "bg-destructive",
+              (summary.state === "missing" || summary.state === "starting") && "bg-white/45",
+            )}
+          />
+          <StateLabel summary={summary} />
+        </span>
+        <span className="absolute inset-x-0 bottom-0 flex min-w-0 items-end gap-2.5 px-4 pb-3 text-white">
+          <span className="min-w-0 truncate text-2xl font-semibold tracking-tight">
+            {summary.name}
+          </span>
+          {summary.inbox.length > 0 ? (
+            <span
+              className={cn(
+                "mb-1.5 shrink-0 px-1.5 font-mono text-2xs leading-4 font-semibold text-brand-ink tabular-nums",
+                electric ? "bg-brand-lime" : "bg-brand-lilac",
+              )}
+            >
+              {summary.inbox.length}
+            </span>
+          ) : null}
+        </span>
+      </span>
+      <span className="grid flex-1 content-start p-4">
+        {summary.description ? (
+          <span className="line-clamp-3 text-sm text-muted-foreground">{summary.description}</span>
+        ) : null}
+      </span>
+      <span className="flex items-center gap-3 border-t py-2 pr-2 pl-4 font-mono text-2xs text-muted-foreground">
+        <IntegrationIcon icon={summary.icon} className="size-3.5" />
+        <span className="min-w-0 flex-1 truncate">
+          {live ? (summary.message ?? summary.version) : summary.version}
+        </span>
+        <span
+          className={cn(
+            "flex size-7 shrink-0 items-center justify-center border group-hover:text-brand-ink",
+            electric
+              ? "group-hover:border-brand-lime group-hover:bg-brand-lime"
+              : "group-hover:border-brand-lilac group-hover:bg-brand-lilac",
+          )}
+        >
+          <ArrowRightIcon className="size-3.5" aria-hidden />
+        </span>
+      </span>
+    </button>
   );
 }
 
