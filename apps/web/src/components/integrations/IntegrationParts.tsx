@@ -14,7 +14,7 @@ import {
   UserIcon,
 } from "lucide-react";
 
-import { createElement, type ComponentProps, type CSSProperties, type ReactNode } from "react";
+import { createElement, type ComponentProps, type ReactNode } from "react";
 
 import { cn } from "../../lib/utils";
 import { ClaudeAI, OpenAI } from "../Icons";
@@ -76,74 +76,9 @@ export function IntegrationIcon({
   });
 }
 
-// What a tone looks like wherever it shows: the integration's own bright colour while busy,
-// the warning colour when it wants the person, and outlines when it is quiet or gone.
-const TONE_FILL: Record<IntegrationTone, string> = {
-  active: "bg-integration",
-  attention: "bg-warning",
-  idle: "bg-muted-foreground/40",
-  off: "bg-muted-foreground/20",
-};
-
-const BAYER_4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-const WASH_COLUMNS = 16;
-const WASH_PIXEL = 3;
-
-/**
- * A mask that is dense at one end and thins to nothing at the other, in ordered-dither steps
- * like the art's. One tile four pixels tall, repeated down whatever it covers.
- */
-function ditherFade(): string {
-  let path = "";
-  for (let column = 0; column < WASH_COLUMNS; column++) {
-    const density = 0.95 * (1 - column / (WASH_COLUMNS - 1)) ** 1.2;
-    for (let row = 0; row < 4; row++) {
-      if (density > (BAYER_4[row * 4 + (column % 4)]! + 0.5) / 16)
-        path += `M${column} ${row}h1v1h-1z`;
-    }
-  }
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${WASH_COLUMNS} 4' shape-rendering='crispEdges'><path d='${path}'/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
-const WASH_MASK = ditherFade();
-const WASH_STYLE: CSSProperties = {
-  maskImage: WASH_MASK,
-  WebkitMaskImage: WASH_MASK,
-  maskSize: `${WASH_COLUMNS * WASH_PIXEL}px ${4 * WASH_PIXEL}px`,
-  maskRepeat: "repeat-y",
-};
-
-/**
- * A status as a strip of dithered colour thinning out from an item's far edge. It sits in a lane
- * of its own that the item keeps clear (`TONE_LANE`), so it is never drawn under words. Only what
- * is busy or waiting gets one, so a list can be read by where the colour is.
- */
-export function ToneWash({ tone }: { readonly tone: IntegrationTone | undefined }) {
-  if (tone !== "active" && tone !== "attention") return null;
-  return (
-    <span
-      aria-hidden
-      style={WASH_STYLE}
-      className={cn(
-        "pointer-events-none absolute inset-y-0 right-0 w-12 -scale-x-100",
-        TONE_FILL[tone],
-      )}
-    />
-  );
-}
-
-/** The padding an item leaves at its far edge for its `ToneWash`. */
-export const TONE_LANE = "pr-15";
-
 // A block whose lower right corner steps down in pixels, as the gallery's state tab does.
 export const STEPPED_TAB =
   "[clip-path:polygon(0_0,100%_0,100%_calc(100%-16px),calc(100%-8px)_calc(100%-16px),calc(100%-8px)_calc(100%-8px),calc(100%-16px)_calc(100%-8px),calc(100%-16px)_100%,0_100%)]";
-
-/** A square mark of a tone, for headings and anywhere a bar has no edge to sit on. */
-export function ToneMark({ tone }: { readonly tone: IntegrationTone }) {
-  return <span aria-hidden className={cn("size-1.5 shrink-0", TONE_FILL[tone])} />;
-}
 
 /**
  * A few words in a square block: a status, a kind, a count. A tone fills it; without one it is
