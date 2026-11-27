@@ -5,6 +5,8 @@ import {
   foldIntegrationTimeline,
   groupIntegrationItems,
   hasIntegrationSetup,
+  initialIntegrationValues,
+  integrationValuesReady,
   integrationTimestamp,
   pickIntegration,
   placeIntegrationActions,
@@ -120,6 +122,40 @@ describe("placeIntegrationActions", () => {
     expect(places.remove?.id).toBe("remove");
     expect(places.itemButtons.map((entry) => entry.id)).toEqual(["close"]);
     expect(places.pageButtons.map((entry) => entry.id)).toEqual(["sync"]);
+  });
+
+  it("keeps only the item actions an item says apply, and every page action", () => {
+    const places = placeIntegrationActions(
+      [
+        action("reply", { kind: "reply" }),
+        action("post", { kind: "reply" }),
+        action("start", { kind: "starter" }),
+        action("claim", { onItem: true }),
+        action("release", { onItem: true }),
+        action("sync", {}),
+        action("install", { kind: "setup", scope: "manage" }),
+      ],
+      ["post", "release"],
+    );
+    expect(places.reply?.id).toBe("post");
+    expect(places.starters).toEqual([]);
+    expect(places.itemButtons.map((entry) => entry.id)).toEqual(["release"]);
+    expect(places.pageButtons.map((entry) => entry.id)).toEqual(["sync"]);
+    expect(places.setup?.id).toBe("install");
+  });
+});
+
+describe("action fields", () => {
+  const fields = [
+    { name: "kind", label: "Kind", type: "choice", options: [{ value: "note", label: "Note" }] },
+    { name: "note", label: "Note", type: "text", required: true },
+  ] as const;
+
+  it("starts a choice on its first option and waits for required text", () => {
+    const values = initialIntegrationValues(fields);
+    expect(values).toEqual({ kind: "note", note: "" });
+    expect(integrationValuesReady(fields, values)).toBe(false);
+    expect(integrationValuesReady(fields, { ...values, note: " done " })).toBe(true);
   });
 });
 

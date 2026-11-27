@@ -8,10 +8,24 @@ import {
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react-native";
+import { useState } from "react";
 
 import * as Dialog from "../../components/ui/Dialog";
 import { integrationEnvironment } from "../../state/integrations";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { IntegrationActionForm, type IntegrationValues } from "./IntegrationActionFields";
+
+interface ActionInput {
+  readonly ref?: string;
+  readonly text?: string;
+  readonly values?: IntegrationValues;
+}
+
+interface Asking {
+  readonly action: IntegrationAction;
+  readonly input: ActionInput;
+  readonly settle: (result: IntegrationActionResult | null) => void;
+}
 
 const isIntegrationError = Schema.is(IntegrationError);
 
@@ -34,7 +48,7 @@ export function useIntegrationAction(environmentId: EnvironmentId, integration: 
 
   const run = async (
     action: IntegrationAction,
-    input: { readonly ref?: string; readonly text?: string } = {},
+    input: ActionInput = {},
   ): Promise<IntegrationActionResult | null> => {
     const command =
       action.scope === "read" ? runRead : action.scope === "operate" ? runOperate : runManage;
@@ -56,5 +70,37 @@ export function useIntegrationAction(environmentId: EnvironmentId, integration: 
     return null;
   };
 
-  return { run, allowed };
+  const [asking, setAsking] = useState<Asking | null>(null);
+
+  /** Runs an action, first asking the person for whatever its fields want. */
+  const ask = (
+    action: IntegrationAction,
+    input: ActionInput = {},
+  ): Promise<IntegrationActionResult | null> =>
+    (action.fields ?? []).length === 0
+      ? run(action, input)
+      : new Promise((settle) => {
+          // A second form replaces the first, which is then answered as cancelled.
+          asking?.settle(null);
+          setAsking({ action, input, settle });
+        });
+
+  /** The form `ask` opens, or null. Render it under the buttons that call `ask`. */
+  const form =
+    asking === null ? null : (
+      <IntegrationActionForm
+        key={asking.action.id}
+        action={asking.action}
+        onCancel={() => {
+          asking.settle(null);
+          setAsking(null);
+        }}
+        onSubmit={(values) => {
+          setAsking(null);
+          void run(asking.action, { ...asking.input, values }).then(asking.settle);
+        }}
+      />
+    );
+
+  return { run, ask, form, allowed };
 }

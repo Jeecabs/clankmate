@@ -546,12 +546,21 @@ const make = Effect.gen(function* () {
     if (action.scope !== scope) {
       return yield* new IntegrationError({ integration: input.integration, reason: "wrong-scope" });
     }
+    const answers = Read.readValues(action.fields ?? [], input.values);
+    if (!answers.ok) {
+      return yield* new IntegrationError({
+        integration: input.integration,
+        reason: "refused",
+        detail: `"${answers.field}" is missing or is not one of its choices.`,
+      });
+    }
     const result = Read.readActionResult(
       yield* call(
         entry,
         session,
         action.id,
         {
+          ...answers.values,
           ...(input.ref === undefined ? {} : { ref: input.ref }),
           ...(input.text === undefined ? {} : { text: input.text }),
         },
@@ -628,7 +637,9 @@ const make = Effect.gen(function* () {
       );
       const runtime = Option.getOrUndefined(Option.flatten(started));
       const setup = runtime?.tools.actions.find((action) => action.kind === "setup");
-      if (runtime?.status.state === "setup" && setup !== undefined) {
+      // A setup that asks the person something waits for them on the page.
+      const asks = setup?.fields?.some((field) => field.required === true) === true;
+      if (runtime?.status.state === "setup" && setup !== undefined && !asks) {
         yield* run("manage", { integration: input.integration, action: setup.id }).pipe(
           Effect.ignore,
         );

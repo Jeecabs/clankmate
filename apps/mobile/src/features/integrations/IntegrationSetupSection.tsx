@@ -39,7 +39,7 @@ export function IntegrationSetupSection({
     label: "install integration",
     reportFailure: false,
   });
-  const { run } = useIntegrationAction(environmentId, summary.id);
+  const { ask: runWithFields, form } = useIntegrationAction(environmentId, summary.id);
   // Covers the moment between a press and the first progress the server pushes.
   const [starting, setStarting] = useState(false);
   const places = placeIntegrationActions(summary.actions);
@@ -57,11 +57,12 @@ export function IntegrationSetupSection({
   };
   const runAction = async (action: IntegrationAction) => {
     setStarting(true);
-    await run(action);
+    await runWithFields(action);
     setStarting(false);
   };
   const ask = (action: IntegrationAction) => {
-    if (!action.confirm) {
+    // An action with fields shows its warning in the form that asks for them.
+    if (!action.confirm || (action.fields ?? []).length > 0) {
       void runAction(action);
       return;
     }
@@ -122,6 +123,7 @@ export function IntegrationSetupSection({
           ) : null}
         </View>
       )}
+      {form}
       {needsProgram && !summary.installable ? (
         <Text textRole="footnote" className="px-2 text-foreground-muted">
           <T>

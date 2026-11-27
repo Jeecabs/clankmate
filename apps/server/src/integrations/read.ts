@@ -10,6 +10,7 @@ import {
   IntegrationTone,
   ThreadId,
   type IntegrationAction,
+  type IntegrationActionField,
   type IntegrationActionResult,
   type IntegrationItem,
   type IntegrationItemDetail,
@@ -32,6 +33,9 @@ const STEPS_MAX = 20;
 const TOOLS_MAX = 64;
 const OUTPUT_MAX = 1_500;
 const PROMPT_MAX = 16_000;
+const FIELDS_MAX = 6;
+const OPTIONS_MAX = 12;
+const FIELD_NAME = /^(?!(?:ref|text)$)[a-z][a-z0-9_]{0,39}$/;
 const DATA_MAX_BYTES = 256 * 1024;
 const PAGE_MAX_CHARS = 1024 * 1024;
 
@@ -158,6 +162,10 @@ export function readItemDetail(value: unknown): IntegrationItemDetail | undefine
       .flatMap((entry) => readTimelineEntry(entry) ?? []),
     ...(detail.live === true ? { live: true } : {}),
     ...(notes.length > 0 ? { notes } : {}),
+    // An empty list is an answer too: nothing applies to this item.
+    ...(Array.isArray(detail.actions)
+      ? { actions: detail.actions.slice(0, TOOLS_MAX).flatMap((name) => id(name, 64) ?? []) }
+      : {}),
   };
 }
 
@@ -230,6 +238,59 @@ export function readPage(value: unknown): string | undefined {
   return undefined;
 }
 
+function readField(value: unknown): IntegrationActionField | undefined {
+  const row = record(value);
+  const name = typeof row.name === "string" && FIELD_NAME.test(row.name) ? row.name : undefined;
+  const label = text(row.label, 60);
+  if (name === undefined || label === undefined) return undefined;
+  const options = list(row.options)
+    .slice(0, OPTIONS_MAX)
+    .flatMap((entry) => {
+      const option = record(entry);
+      const optionValue = id(option.value, 64);
+      const optionLabel = text(option.label, 60);
+      return optionValue === undefined || optionLabel === undefined
+        ? []
+        : [{ value: optionValue, label: optionLabel }];
+    });
+  // A choice with nothing to choose from could never be answered.
+  if (row.type === "choice" && options.length === 0) return undefined;
+  return {
+    name,
+    label,
+    type: row.type === "choice" ? "choice" : "text",
+    ...(row.type === "choice" ? { options } : {}),
+    ...(row.required === true ? { required: true } : {}),
+    ...given("placeholder", text(row.placeholder, TITLE_MAX)),
+    ...(row.multiline === true ? { multiline: true } : {}),
+  };
+}
+
+/**
+ * The person's answers an action may be called with: only the fields it declared, a choice only
+ * from its options, and every required one present. Otherwise, which field was at fault.
+ */
+export function readValues(
+  fields: ReadonlyArray<IntegrationActionField>,
+  values: Readonly<Record<string, string>> | undefined,
+):
+  | { readonly ok: true; readonly values: Readonly<Record<string, string>> }
+  | { readonly ok: false; readonly field: string } {
+  const read: Record<string, string> = {};
+  for (const field of fields) {
+    const value = values?.[field.name]?.trim() ?? "";
+    if (value.length === 0) {
+      if (field.required === true) return { ok: false, field: field.label };
+      continue;
+    }
+    if (field.type === "choice" && !field.options?.some((option) => option.value === value)) {
+      return { ok: false, field: field.label };
+    }
+    read[field.name] = value;
+  }
+  return { ok: true, values: read };
+}
+
 export interface IntegrationTools {
   readonly views: ReadonlyArray<IntegrationView>;
   readonly actions: ReadonlyArray<IntegrationAction>;
@@ -276,6 +337,9 @@ export function readTools(value: unknown): IntegrationTools {
     }
     if (meta.role === "action") {
       const kind = isKind(meta.kind) ? meta.kind : "button";
+      const fields = list(meta.fields)
+        .slice(0, FIELDS_MAX)
+        .flatMap((entry) => readField(entry) ?? []);
       // Whatever it claims, setting up and removing software needs the grant that installs it.
       const scope =
         kind === "setup" || kind === "remove"
@@ -292,6 +356,7 @@ export function readTools(value: unknown): IntegrationTools {
         ...(meta.onItem === true ? { onItem: true } : {}),
         ...given("confirm", text(meta.confirm, SUBTITLE_MAX)),
         ...given("hint", text(meta.hint, SUBTITLE_MAX)),
+        ...(fields.length > 0 ? { fields } : {}),
       });
     }
   }

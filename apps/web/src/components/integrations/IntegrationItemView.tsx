@@ -23,9 +23,12 @@ import { Skeleton } from "../ui/skeleton";
 import { toastManager } from "../ui/toast";
 import {
   foldIntegrationTimeline,
+  initialIntegrationValues,
+  integrationValuesReady,
   placeIntegrationActions,
   summarizeIntegrationEvents,
 } from "@t3tools/client-runtime/state/integrations-logic";
+import { IntegrationFieldControl } from "./IntegrationActionFields";
 import { Facts, ItemIcon, Since, StatusDot } from "./IntegrationParts";
 import { useIntegrationAction } from "./useIntegrationAction";
 
@@ -55,7 +58,7 @@ export function IntegrationItemView({
   );
   const detail = query.data;
   const item = listed ?? detail?.item ?? null;
-  const places = placeIntegrationActions(summary.actions);
+  const places = placeIntegrationActions(summary.actions, detail?.actions);
   // What this item sent the person and they have not cleared yet.
   const fromItem = summary.inbox.filter((entry) => (entry.opens ?? entry.ref) === itemRef);
 
@@ -163,6 +166,7 @@ export function IntegrationItemView({
       </div>
       {places.reply ? (
         <ReplyBox
+          key={places.reply.id}
           environmentId={environmentId}
           integration={summary.id}
           action={places.reply}
@@ -187,14 +191,14 @@ function ItemActions({
   readonly actions: ReadonlyArray<IntegrationAction>;
 }) {
   const gt = useGT();
-  const { run, allowed } = useIntegrationAction(environmentId, summary.id);
+  const { ask, form, allowed } = useIntegrationAction(environmentId, summary.id);
   const { handleNewThread, defaultProjectRef } = useHandleNewThread();
   const projects = useProjects();
   const [running, setRunning] = useState<string | null>(null);
 
   const press = async (action: IntegrationAction) => {
     setRunning(action.id);
-    const result = await run(action, { ref: item.ref });
+    const result = await ask(action, { ref: item.ref });
     setRunning(null);
     if (action.kind !== "starter" || !result?.prompt) return;
     // The thread starts on the machine the integration runs on, which is where its item lives.
@@ -245,6 +249,7 @@ function ItemActions({
           <T>Open thread</T>
         </Button>
       ) : null}
+      {form}
     </div>
   );
 }
@@ -388,14 +393,21 @@ function ReplyBox({
 }) {
   const gt = useGT();
   const { run, allowed } = useIntegrationAction(environmentId, integration);
+  const fields = action.fields ?? [];
   const [draft, setDraft] = useState("");
+  const [values, setValues] = useState(() => initialIntegrationValues(fields));
   const [sending, setSending] = useState(false);
   const text = draft.trim();
+  const ready = text.length > 0 && integrationValuesReady(fields, values);
 
   const submit = async () => {
-    if (text.length === 0 || sending) return;
+    if (!ready || sending) return;
     setSending(true);
-    const result = await run(action, { ref: item.ref, text });
+    const result = await run(action, {
+      ref: item.ref,
+      text,
+      ...(fields.length > 0 ? { values } : {}),
+    });
     setSending(false);
     if (result !== null) setDraft("");
   };
@@ -433,10 +445,19 @@ function ReplyBox({
             aria-label={label}
             className="field-sizing-content max-h-40 min-h-8 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-base leading-5 outline-hidden placeholder:text-muted-foreground disabled:opacity-60 sm:text-sm"
           />
+          {fields.map((field) => (
+            <IntegrationFieldControl
+              key={field.name}
+              compact
+              field={field}
+              value={values[field.name] ?? ""}
+              onChange={(value) => setValues((current) => ({ ...current, [field.name]: value }))}
+            />
+          ))}
           <Button
             size="icon-sm"
             aria-label={gt("Send", { $context: "button: send a message" })}
-            disabled={text.length === 0 || sending}
+            disabled={!ready || sending}
             onClick={() => void submit()}
           >
             <ArrowUpIcon />

@@ -105,6 +105,8 @@ export const IntegrationItemDetail = Schema.Struct({
   live: Schema.optionalKey(Schema.Boolean),
   /** Small print under the timeline. */
   notes: Schema.optionalKey(Schema.Array(Schema.String)),
+  /** The item-level actions that apply to this item now. Absent means all of them. */
+  actions: Schema.optionalKey(Schema.Array(ToolName)),
 });
 export type IntegrationItemDetail = typeof IntegrationItemDetail.Type;
 
@@ -130,6 +132,24 @@ export const IntegrationActionKind = Schema.Literals([
 ]);
 export type IntegrationActionKind = typeof IntegrationActionKind.Type;
 
+/** A name the app sends back as an argument, so it cannot shadow `ref` or `text`. */
+const FieldName = Schema.String.check(Schema.isPattern(/^(?!(?:ref|text)$)[a-z][a-z0-9_]{0,39}$/));
+
+/** Something an action asks the person for before it runs: a line of text or one of a few choices. */
+export const IntegrationActionField = Schema.Struct({
+  name: FieldName,
+  label: Schema.String,
+  type: Schema.Literals(["text", "choice"]),
+  /** For `choice`: what can be picked. The first is the default. */
+  options: Schema.optionalKey(
+    Schema.Array(Schema.Struct({ value: Schema.String, label: Schema.String })),
+  ),
+  required: Schema.optionalKey(Schema.Boolean),
+  placeholder: Schema.optionalKey(Schema.String),
+  multiline: Schema.optionalKey(Schema.Boolean),
+});
+export type IntegrationActionField = typeof IntegrationActionField.Type;
+
 export const IntegrationAction = Schema.Struct({
   id: ToolName,
   title: Schema.String,
@@ -143,6 +163,8 @@ export const IntegrationAction = Schema.Struct({
   confirm: Schema.optionalKey(Schema.String),
   /** Small print beside the action, such as what sending does. */
   hint: Schema.optionalKey(Schema.String),
+  /** What to ask the person first. Their answers go to the tool as arguments, by field name. */
+  fields: Schema.optionalKey(Schema.Array(IntegrationActionField)),
 });
 export type IntegrationAction = typeof IntegrationAction.Type;
 
@@ -201,6 +223,7 @@ export const IntegrationToolRole = Schema.Union([
     onItem: Schema.optionalKey(Schema.Boolean),
     confirm: Schema.optionalKey(Schema.String),
     hint: Schema.optionalKey(Schema.String),
+    fields: Schema.optionalKey(Schema.Array(IntegrationActionField)),
   }),
 ]);
 export type IntegrationToolRole = typeof IntegrationToolRole.Type;
@@ -302,6 +325,10 @@ export const IntegrationRunInput = Schema.Struct({
   action: ToolName,
   ref: Schema.optionalKey(ItemRef),
   text: Schema.optionalKey(Schema.String.check(Schema.isMaxLength(20_000))),
+  /** The person's answers to the action's fields, by field name. */
+  values: Schema.optionalKey(
+    Schema.Record(FieldName, Schema.String.check(Schema.isMaxLength(4_000))),
+  ),
 });
 export type IntegrationRunInput = typeof IntegrationRunInput.Type;
 

@@ -84,9 +84,12 @@ An item:
     { "kind": "event", "label": "Paged", "text": "the database rota" }
   ],
   "live": false,
-  "notes": ["Acknowledged 4 minutes ago."]
+  "notes": ["Acknowledged 4 minutes ago."],
+  "actions": ["acknowledge", "reply"]
 }
 ```
+
+`actions` names the reply, starter and on-item button tools that apply to this item now. Leave it out and every one of them shows on every item.
 
 A `message` with `"side": "end"` reads as said by the person, one with an `author` as said by someone else, and one with neither as said by the item itself. A run of `event` entries folds into one line.
 
@@ -107,6 +110,29 @@ A `message` with `"side": "end"` reads as said by the person, one with an `autho
 - A `starter` opens a new thread with `prompt` in the composer, for the person to read and send. Put what the agent needs to know about the item in it.
 - `scope` is what a connected client must be allowed to do: `read`, `operate` (the default, the same as sending a prompt) or `manage` (installing software). `setup` and `remove` are always `manage`.
 - `confirm` is a question asked before the action runs. `hint` is small print beside it.
+- `fields` asks the person for something first, in a small form, or beside the message box for a `reply`. Each answer arrives as a string argument under the field's `name`:
+
+```json
+{
+  "role": "action",
+  "title": "Close",
+  "onItem": true,
+  "fields": [
+    {
+      "name": "how",
+      "label": "How it ended",
+      "type": "choice",
+      "options": [
+        { "value": "fixed", "label": "Fixed" },
+        { "value": "noise", "label": "False alarm" }
+      ]
+    },
+    { "name": "note", "label": "Note", "type": "text", "multiline": true, "required": true }
+  ]
+}
+```
+
+A field is `text` or `choice`; a choice starts on its first option. Names are lowercase letters, digits and underscores, and cannot be `ref` or `text`. An action takes up to six fields and a choice up to twelve options. A `setup` action with a required field is never run for the person; it waits for them to fill it in.
 
 ### Status and setup
 
@@ -153,4 +179,4 @@ The result is `{ "threads": [{ "providerSession": "…", "threadId": "…", "tit
 
 - Text is clipped: titles to 200 characters, subtitles to 400, an item's `body` to 4,000 and each timeline entry to 8,000. A view shows its first 200 items and a timeline its last 400 entries.
 - A call that takes longer than 30 seconds is abandoned. `manage` actions get 10 minutes.
-- Agents do not get an integration's tools. To give an agent the same abilities, add your program to that agent as an MCP server too.
+- Agents reach an integration through T3 Code's own tools, which cover list views, items and actions but not custom pages. They do not get your program's tools directly; to give an agent those, add your program to that agent as an MCP server too.
