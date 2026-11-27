@@ -399,6 +399,10 @@
       "types": "./src/state/skills.ts",
       "default": "./src/state/skills.ts"
     },
+    "./state/intercom": {
+      "types": "./src/state/intercom.ts",
+      "default": "./src/state/intercom.ts"
+    },
     "./state/source-control": {
       "types": "./src/state/sourceControl.ts",
       "default": "./src/state/sourceControl.ts"

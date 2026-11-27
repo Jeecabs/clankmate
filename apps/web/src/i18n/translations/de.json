@@ -1866,6 +1866,7 @@
   "f23f639ba3c98cd6": "Clankmate in einer anderen App verwenden (MCP)",
   "6050f22f63e2bcb5": "Workflows öffnen",
   "a0cc19e60dd99851": "Nutzung öffnen",
+  "150045befc6d290b": "Open intercom",
   "46694969044eee98": "Nächsten Arbeitsbereich fokussieren",
   "0a1011328ba42eef": "Vorherigen Arbeitsbereich fokussieren",
   "90896a7348c4e7ce": "Einstellungen öffnen",
@@ -3258,7 +3259,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "auf dem Computer, der diese Seite geöffnet hat"]
+      "c": [
+        " ",
+        "auf dem Computer, der diese Seite geöffnet hat"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3270,7 +3274,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· wer es ausführt, erhält diesen Zugriff"]
+      "c": [
+        " ",
+        "· wer es ausführt, erhält diesen Zugriff"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Genehmige nur eine Anmeldung, die du gerade selbst gestartet hast.",
@@ -5959,6 +5966,110 @@
   "cbb2129c0dd4f40b": "Angehängte Dateien dürfen insgesamt bis zu 10 MB pro Nachricht groß sein.",
   "03b9cd79cfe0b435": "Diese Datei kann nicht angehängt werden. Bilder müssen PNG, JPEG, GIF oder WebP sein.",
   "8ff29c78798e6ac1": "Dieses Element konnte nicht geladen werden.",
+  "0a8534e6c2ed2b89": "Environment",
+  "8f6589c9e0ac5d4e": "Keine Umgebung verbunden",
+  "bebba1655b209fd7": "Connect an environment to see the agent sessions on its machine.",
+  "ecf5735faa606c72": "Loading intercom",
+  "8e627692285a20f1": "Could not read the intercom",
+  "6994c32341aeddd8": "This server may be too old to show agent sessions.",
+  "cabb23320307580b": "Agent sessions",
+  "cbccfc0dbb80423d": "Nothing has happened yet",
+  "163cc01ff08960c3": "Pick a session to read what it is doing or send it a message. Messages between agents show up here.",
+  "e3790aa75656b194": "Loading session",
+  "cedeb343ac44b06c": "That session is gone",
+  "f23882b8da7d0215": "It closed, or the broker has forgotten it.",
+  "66ad88ffc06f70a2": "Back to sessions",
+  "ae76bef07f86bd46": "The intercom broker did not accept the message.",
+  "c3b50befb5e3f699": "Sent to {name}",
+  "bcf1079c1ffe0534": "It is offline, so it reads the message when it comes back.",
+  "02af338d7b3c0808": "Message {name}",
+  "872f508d1f2abe82": "Intercom",
+  "e74984054583b592": "Let your agents talk to each other",
+  "9996b13a02a78b64": "agent-intercom lets the Claude Code and Codex sessions on this machine see what each other is doing, send messages and ask questions. It is optional, and one click installs everything it needs.",
+  "61e5bfe14051b9f7": "Show offline",
+  "11a6c5fb1357369c": "Setup",
+  "424f84c8dde0fd3d": "Unfinished",
+  "5f55aca592fca9bf": "The intercom broker is not running. It starts with the next agent session, or when you reopen this page.",
+  "7b1a76adbebeda3b": "No agent sessions are connected. Start a thread, or open Claude Code or Codex in a terminal, and it shows up here.",
+  "564e9b86d8314850": "Intercom setup",
+  "e353635380d1a969": "The broker is running on this machine.",
+  "4a03dfc3ad7b8dd8": "The broker is not running on this machine.",
+  "6692018ab03836f9": "Working",
+  "1a358725c802f137": "Waiting for you",
+  "193085431c744afa": "Idle",
+  "93cd7a20ffc12a68": "Offline",
+  "cddadc9102cca9c1": "Messages for you",
+  "01e0499110394de2": "Mark all read",
+  "cd00892827cc8dae": "Activity",
+  "b2dcf6c811244e45": "Back to sessions",
+  "98841c4bcc831d37": "Latest in its transcript",
+  "1e732b72d1a6d330": "Prompt",
+  "efce60bbd5b504d8": "Agent",
+  "ea03092ff49b57d5": "Recent actions",
+  "5b4c38ac1bdcbcdc": "This session has not done anything yet.",
+  "17cbe421013732bd": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " intercom messages are waiting for this session."
+  ],
+  "340f5b4a58fc512a": "This connection can read sessions but is not allowed to message them.",
+  "ecfb46c807365642": "Send",
+  "ff8e02df9c094b35": "This session is offline. It reads the message when it comes back.",
+  "58c882bbb88942f7": "It is working, so it reads this as soon as it can and answers in its own thread.",
+  "207e7863440808ab": "Sending wakes this session and starts a turn. It answers in its own thread.",
+  "c043fe39fc13d47e": "Intercom not installed",
+  "898c6b6fa2d0b954": "Intercom not removed",
+  "4423875f326beeca": "The server could not run the install commands.",
+  "c19784ace120f48b": "Intercom is installed",
+  "f076c0e323e5146f": "Intercom removed",
+  "477ad91bdd9f4be7": "Agent sessions that are already open join after a restart.",
+  "bde59031a2d960f3": "Command line tool and broker",
+  "bf538d8a90eb19b5": "Claude Code plugin",
+  "48758a528fb09568": "Codex plugin",
+  "c74945d12e8acbfc": "Carries the messages and keeps the list of sessions.",
+  "7ee43de4332e89ad": "Connects every Claude Code session, including the ones this app runs.",
+  "9b48ab0438db3e02": "Connects every Codex session, including the ones this app runs.",
+  "53976ded73676782": "Install agent-intercom",
+  "b79a9cab0f956b6d": "Finish setup",
+  "ca78b616fe754f27": "Update",
+  "b6a588597d329725": "Remove",
+  "6595121cbafab208": "This connection is not allowed to install software on this machine.",
+  "47a95fc2e200f645": "Agent sessions that are already open join after a restart. The first time Codex starts with the plugin it asks to trust its hooks; choose “Trust all and continue”.",
+  "58e15a693b2c1682": "Remove agent-intercom?",
+  "c7b56c705d281a8c": "This uninstalls the command line tool and the Claude Code and Codex plugins, and stops the broker. Your agents keep working; they just stop seeing each other.",
+  "235f25266f14adb6": "Removing…",
+  "291a79da06cc5b35": "Queued",
+  "6ab05d286639293e": "Installing…",
+  "d76a8bff7c3e9201": "Failed",
+  "df1eb548525fe312": [
+    "Installed, ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "5aca92a07f55f6fc": "Installed",
+  "91db0bf182cc3bdf": "Not installed",
+  "41a3695b2cc92a54": "Claude Code is not on this machine",
+  "dbddf575d5fb890b": "Codex is not on this machine",
+  "0e7548e68c3efb05": [
+    "This command failed. Run it in a terminal to see why, then try again:",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "k": "_gt_value_2",
+        "v": "v"
+      }
+    }
+  ],
+  "fe9a1a32cf35865e": "The commands ran, but the install did not take effect.",
   "94ab4591ce101233": "Der Kommentar konnte nicht gepostet werden",
   "92d0d4eab2596772": "Der Tracker hat es abgelehnt.",
   "33591d9596fb7cb7": "Kommentar hinzufügen",
@@ -12227,6 +12338,7 @@
   "3f85cc0bd8c741a4": "T3-Code-Startseite",
   "8e9626aa27cb188a": "Issues",
   "9d2fc1003e82feb1": "Nutzung",
+  "7b0aec13a94dc0c8": "Intercom",
   "20283eb1dd6119f9": "{count, plural, one {{count} Anhang} other {{count} Anhänge}}",
   "ffedb03b620f97a9": "Nicht gesendeter Entwurf",
   "90a349d827d1dcf5": "Entwurf verwerfen",
@@ -12942,9 +13054,7 @@
   "c512071143a5ba32": "Diesen Thread gibt es nicht mehr.",
   "ed169d23683fb6ac": "Thread wird geladen…",
   "290e0ab40b87dc17": "Workflows-Breadcrumb",
-  "0a8534e6c2ed2b89": "Environment",
   "34ad53646f06ed80": "Workflows sind aus",
-  "8f6589c9e0ac5d4e": "Keine Umgebung verbunden",
   "744127f8dfad7d22": "Verbinde eine Umgebung, um ihre Workflow-Ausführungen zu sehen.",
   "036182ec7e2ee4d4": "Neben der Ausführung",
   "2d6107cb78382d08": "Workflows",

@@ -73,6 +73,16 @@ import {
   SkillsError,
   SkillUndoResult,
 } from "./skills.ts";
+import {
+  IntercomError,
+  IntercomInstallInput,
+  IntercomSendInput,
+  IntercomSendResult,
+  IntercomSessionDetail,
+  IntercomSessionInput,
+  IntercomSnapshot,
+  IntercomSubscribeInput,
+} from "./intercom.ts";
 
 import {
   AcpRegistryAcceptUrlAuthInput,
@@ -737,6 +747,12 @@ export const WS_METHODS = {
   skillsApply: "skills.apply",
   skillsUndo: "skills.undo",
   skillsInspectSource: "skills.inspectSource",
+  intercomSubscribe: "intercom.subscribe",
+  intercomGetSession: "intercom.getSession",
+  intercomSend: "intercom.send",
+  intercomMarkRead: "intercom.markRead",
+  intercomInstall: "intercom.install",
+  intercomRemove: "intercom.remove",
 
   sourceControlLookupRepository: "sourceControl.lookupRepository",
   sourceControlCloneRepository: "sourceControl.cloneRepository",
@@ -1611,6 +1627,49 @@ const WsSkillsInspectSourceRpc = Rpc.make(WS_METHODS.skillsInspectSource, {
   payload: SkillSourceInput,
   success: SkillSourceContents,
   error: SkillsRpcError,
+});
+
+const IntercomRpcError = Schema.Union([IntercomError, EnvironmentAuthorizationError]);
+
+/** What agent-intercom is on this machine: its setup, sessions, the user's unread mail and activity. */
+const WsIntercomSubscribeRpc = Rpc.make(WS_METHODS.intercomSubscribe, {
+  payload: IntercomSubscribeInput,
+  success: IntercomSnapshot,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
+const WsIntercomGetSessionRpc = Rpc.make(WS_METHODS.intercomGetSession, {
+  payload: IntercomSessionInput,
+  success: IntercomSessionDetail,
+  error: IntercomRpcError,
+});
+
+/** Sends a message as the user; an idle session wakes and starts a turn on it. */
+const WsIntercomSendRpc = Rpc.make(WS_METHODS.intercomSend, {
+  payload: IntercomSendInput,
+  success: IntercomSendResult,
+  error: IntercomRpcError,
+});
+
+/** Marks the messages agents sent to the user as read. */
+const WsIntercomMarkReadRpc = Rpc.make(WS_METHODS.intercomMarkRead, {
+  payload: Schema.Struct({}),
+  success: Schema.Struct({}),
+  error: IntercomRpcError,
+});
+
+/** Installs or updates agent-intercom; progress arrives on the subscription. */
+const WsIntercomInstallRpc = Rpc.make(WS_METHODS.intercomInstall, {
+  payload: IntercomInstallInput,
+  success: IntercomSnapshot,
+  error: IntercomRpcError,
+});
+
+const WsIntercomRemoveRpc = Rpc.make(WS_METHODS.intercomRemove, {
+  payload: Schema.Struct({}),
+  success: IntercomSnapshot,
+  error: IntercomRpcError,
 });
 
 const WsSourceControlLookupRepositoryRpc = Rpc.make(WS_METHODS.sourceControlLookupRepository, {
@@ -2570,6 +2629,12 @@ export const WsRpcGroup = RpcGroup.make(
   WsSkillsApplyRpc,
   WsSkillsUndoRpc,
   WsSkillsInspectSourceRpc,
+  WsIntercomSubscribeRpc,
+  WsIntercomGetSessionRpc,
+  WsIntercomSendRpc,
+  WsIntercomMarkReadRpc,
+  WsIntercomInstallRpc,
+  WsIntercomRemoveRpc,
   WsIssueTrackersBindProjectRpc,
   WsGuestShareCreateRpc,
   WsServerProbeRpc,

@@ -262,6 +262,7 @@ import * as IssueService from "./issue/IssueService.ts";
 import * as ThreadIssueService from "./orchestration-v2/ThreadIssueService.ts";
 import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
+import * as Intercom from "./intercom/Intercom.ts";
 import * as PullRequestReviewGuideService from "./pullRequest/PullRequestReviewGuideService.ts";
 import { listLinkedPullRequestThreads } from "./pullRequest/linkedThreads.ts";
 import { pullRequestSyncKey } from "./pullRequest/pullRequestSyncKey.ts";
@@ -1415,6 +1416,7 @@ export const layerWsRpc = (
       const threadIssues = yield* ThreadIssueService.ThreadIssueService;
       const issueTrackers = yield* IssueTrackerConnections.IssueTrackerConnections;
       const skills = yield* Skills.Skills;
+      const intercom = yield* Intercom.Intercom;
       const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
       const pullRequestSync = yield* PullRequestSyncReactor.PullRequestSyncReactor;
       const deviceService = yield* DeviceService.DeviceService;
@@ -1949,6 +1951,12 @@ export const layerWsRpc = (
         [WS_METHODS.skillsApply]: (input) => skills.apply(input),
         [WS_METHODS.skillsUndo]: () => skills.undo,
         [WS_METHODS.skillsInspectSource]: (input) => skills.inspectSource(input),
+        [WS_METHODS.intercomSubscribe]: (input) => intercom.changes(input),
+        [WS_METHODS.intercomGetSession]: (input) => intercom.getSession(input),
+        [WS_METHODS.intercomSend]: (input) => intercom.send(input),
+        [WS_METHODS.intercomMarkRead]: () => intercom.markRead.pipe(Effect.as({})),
+        [WS_METHODS.intercomInstall]: (input) => intercom.install(input),
+        [WS_METHODS.intercomRemove]: () => intercom.remove,
         [ORCHESTRATION_V2_WS_METHODS.dispatchCommand]: (command) =>
           Effect.annotateCurrentSpan({
             "orchestration_v2.command_id": command.commandId,
@@ -3692,6 +3700,7 @@ export const layer = Layer.unwrap(
     const threadIssues = yield* ThreadIssueService.ThreadIssueService;
     const issueTrackers = yield* IssueTrackerConnections.IssueTrackerConnections;
     const skills = yield* Skills.Skills;
+    const intercom = yield* Intercom.Intercom;
     const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
     const peerLinks = yield* PeerLinks.PeerLinks;
     const peerLinkRequests = yield* PeerLinkRequests.PeerLinkRequests;
@@ -3769,6 +3778,7 @@ export const layer = Layer.unwrap(
                 Layer.succeed(IssueTrackerConnections.IssueTrackerConnections, issueTrackers),
               ),
               Layer.provide(Layer.succeed(Skills.Skills, skills)),
+              Layer.provide(Layer.succeed(Intercom.Intercom, intercom)),
               Layer.provide(OtlpEndpointCheck.layer),
               Layer.provide(
                 Layer.succeed(

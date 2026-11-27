@@ -65,6 +65,7 @@ import {
   ArrowLeftIcon,
   BugIcon,
   ChartNoAxesColumnIcon,
+  RadioTowerIcon,
   CheckIcon,
   ChevronRightIcon,
   CornerLeftUpIcon,
@@ -1810,6 +1811,17 @@ function OpenCommandPaletteDialog(props: {
     shortcutCommand: "usage.open",
     run: async () => {
       await navigate({ to: "/usage" });
+    },
+  });
+
+  actionItems.push({
+    kind: "action",
+    value: "action:intercom",
+    searchTerms: ["intercom", "agents", "sessions", "message", "agent-intercom", "broker"],
+    title: gt("Open intercom"),
+    icon: <RadioTowerIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/intercom" });
     },
   });
 
