@@ -59,12 +59,11 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.skillsApply]: AuthProvidersManageScope,
   [WS_METHODS.skillsUndo]: AuthProvidersManageScope,
   [WS_METHODS.skillsInspectSource]: AuthProvidersManageScope,
-  // An intercom message starts a turn in another agent session, as sending a prompt does.
-  [WS_METHODS.intercomSend]: AuthOrchestrationOperateScope,
-  [WS_METHODS.intercomMarkRead]: AuthOrchestrationOperateScope,
-  // Installing agent-intercom adds a plugin to every agent tool, like installing a provider.
-  [WS_METHODS.intercomInstall]: AuthProvidersManageScope,
-  [WS_METHODS.intercomRemove]: AuthProvidersManageScope,
+  // An integration's action can do what sending a prompt does: message an agent, move an issue.
+  [WS_METHODS.integrationsRunOperate]: AuthOrchestrationOperateScope,
+  // Setting an integration up installs software on the machine, like installing a provider.
+  [WS_METHODS.integrationsRunManage]: AuthProvidersManageScope,
+  [WS_METHODS.integrationsInstall]: AuthProvidersManageScope,
   // Writing a guide runs a model on this environment's providers, which reading one does not.
   [WS_METHODS.pullRequestsGenerateReviewGuide]: AuthOrchestrationOperateScope,
   [WS_METHODS.projectsCreateFromThread]: AuthOrchestrationOperateScope,

@@ -139,6 +139,10 @@ import { SettingsProjectGroupingRouteScreen } from "./features/settings/Settings
 import { SettingsProjectOverviewRouteScreen } from "./features/settings/SettingsProjectOverviewRouteScreen";
 import { UsageLimitAccountScreen } from "./features/usage/UsageLimitsPooled";
 import { UsageRouteScreen } from "./features/usage/UsageRouteScreen";
+import { IntegrationItemRouteScreen } from "./features/integrations/IntegrationItemRouteScreen";
+import { IntegrationRouteScreen } from "./features/integrations/IntegrationRouteScreen";
+import { IntegrationsRouteScreen } from "./features/integrations/IntegrationsRouteScreen";
+import { IntegrationViewRouteScreen } from "./features/integrations/IntegrationViewRouteScreen";
 import { WorkflowRunRouteScreen } from "./features/workflows/WorkflowRunRouteScreen";
 import { WorkflowStepSheet } from "./features/workflows/WorkflowStepSheet";
 import { SettingsAboutRouteScreen } from "./features/settings/SettingsAboutRouteScreen";
@@ -195,6 +199,10 @@ const ROUTE_TITLES: Readonly<Record<string, string>> = {
   SettingsVoice: msg("Voice"),
   SettingsFollowUp: msg("Chat", { $context: "noun, settings page title" }),
   SettingsScheduledTasks: msg("Scheduled tasks"),
+  SettingsIntegrations: msg("Integrations"),
+  SettingsIntegration: msg("Integration"),
+  SettingsIntegrationItem: msg("Integration"),
+  SettingsIntegrationView: msg("Integration"),
   SettingsScheduledTaskNew: msg("New scheduled task"),
   SettingsScheduledTaskEdit: msg("Edit scheduled task"),
   SettingsScheduledTaskBranch: msg("Base branch"),
@@ -367,6 +375,24 @@ const SETTINGS_SCREENS = {
   SettingsFollowUp: createNativeStackScreen({
     screen: SettingsFollowUpRouteScreen,
     linking: "settings/follow-ups",
+    options: settingsPage(),
+  }),
+  SettingsIntegrations: createNativeStackScreen({
+    screen: IntegrationsRouteScreen,
+    linking: "settings/integrations",
+    options: settingsPage(),
+  }),
+  // These carry their place in params, which a linking path would round-trip as query strings.
+  SettingsIntegration: createNativeStackScreen({
+    screen: IntegrationRouteScreen,
+    options: settingsPage(),
+  }),
+  SettingsIntegrationItem: createNativeStackScreen({
+    screen: IntegrationItemRouteScreen,
+    options: settingsPage(),
+  }),
+  SettingsIntegrationView: createNativeStackScreen({
+    screen: IntegrationViewRouteScreen,
     options: settingsPage(),
   }),
   SettingsScheduledTasks: createNativeStackScreen({

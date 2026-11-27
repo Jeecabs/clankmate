@@ -2,9 +2,10 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
-  RadioTowerIcon,
+  BlocksIcon,
   SettingsIcon,
 } from "lucide-react";
+import type { EnvironmentId } from "@t3tools/contracts";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -21,7 +22,13 @@ import {
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { ClankmateWordmark } from "../T3Wordmark";
-import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
+import {
+  useIssuesSupported,
+  usePrimaryEnvironmentId,
+  usePullRequestsSupported,
+} from "../../state/environments";
+import { integrationEnvironment } from "../../state/integrations";
+import { useEnvironmentQuery } from "../../state/query";
 import {
   resolveEnvironmentIdentificationPillLabel,
   resolveSidebarStageBackdropVariant,
@@ -194,13 +201,16 @@ function SidebarUtilityItem({
   icon,
   label,
   onClick,
+  attention = false,
 }: {
   icon: ReactNode;
   label: string;
   onClick: () => void;
+  /** Marks the icon when something behind it is waiting for the person. */
+  attention?: boolean;
 }) {
   return (
-    <SidebarMenuItem className="shrink-0">
+    <SidebarMenuItem className="relative shrink-0">
       <SharedTooltipTrigger
         render={
           <SidebarMenuButton aria-label={label} onClick={onClick} size="icon">
@@ -209,7 +219,54 @@ function SidebarUtilityItem({
         }
         label={label}
       />
+      {attention ? (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-1 right-1 size-1.5 rounded-full bg-warning"
+        />
+      ) : null}
     </SidebarMenuItem>
+  );
+}
+
+function IntegrationsUtilityItem({ onClick }: { onClick: () => void }) {
+  const gt = useGT();
+  const primaryEnvironmentId = usePrimaryEnvironmentId();
+  return primaryEnvironmentId === null ? (
+    <SidebarUtilityItem icon={<BlocksIcon />} label={gt("Integrations")} onClick={onClick} />
+  ) : (
+    <IntegrationsUtilityItemWithInbox environmentId={primaryEnvironmentId} onClick={onClick} />
+  );
+}
+
+function IntegrationsUtilityItemWithInbox({
+  environmentId,
+  onClick,
+}: {
+  environmentId: EnvironmentId;
+  onClick: () => void;
+}) {
+  const gt = useGT();
+  const snapshot = useEnvironmentQuery(
+    integrationEnvironment.snapshot({ environmentId, input: {} }),
+  ).data;
+  const waiting = (snapshot?.integrations ?? []).reduce(
+    (total, integration) => total + integration.inbox.length,
+    0,
+  );
+  return (
+    <SidebarUtilityItem
+      icon={<BlocksIcon />}
+      attention={waiting > 0}
+      label={
+        waiting > 0
+          ? gt("Integrations, {count, plural, one {{count} waiting} other {{count} waiting}}", {
+              count: waiting,
+            })
+          : gt("Integrations")
+      }
+      onClick={onClick}
+    />
   );
 }
 
@@ -251,9 +308,9 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     void navigate({ to: "/usage" });
   };
 
-  const handleIntercomClick = () => {
+  const handleIntegrationsClick = () => {
     closeMobileSidebar();
-    void navigate({ to: "/intercom" });
+    void navigate({ to: "/integrations" });
   };
 
   const handleBackClick = () => {
@@ -298,11 +355,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             label={gt("Usage")}
             onClick={handleUsageClick}
           />
-          <SidebarUtilityItem
-            icon={<RadioTowerIcon />}
-            label={gt("Intercom")}
-            onClick={handleIntercomClick}
-          />
+          <IntegrationsUtilityItem onClick={handleIntegrationsClick} />
         </>
       )}
       <SidebarThreadUndoNotice />

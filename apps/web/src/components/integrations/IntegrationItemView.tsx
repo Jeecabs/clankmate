@@ -1,0 +1,451 @@
+import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import type {
+  EnvironmentId,
+  IntegrationAction,
+  IntegrationItem,
+  IntegrationItemDetail,
+  IntegrationSummary,
+  IntegrationTimelineEntry,
+} from "@t3tools/contracts";
+import { Link } from "@tanstack/react-router";
+import { T, useGT } from "gt-react";
+import { ArrowLeftIcon, ArrowUpIcon, ChevronRightIcon, MessagesSquareIcon } from "lucide-react";
+import { useState, type KeyboardEvent } from "react";
+
+import { useHandleNewThread } from "~/hooks/useHandleNewThread";
+import { cn } from "../../lib/utils";
+import { useProjects } from "../../state/entities";
+import { integrationEnvironment } from "../../state/integrations";
+import { useEnvironmentQuery } from "../../state/query";
+import { Button } from "../ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
+import { Skeleton } from "../ui/skeleton";
+import { toastManager } from "../ui/toast";
+import {
+  foldIntegrationTimeline,
+  placeIntegrationActions,
+  summarizeIntegrationEvents,
+} from "@t3tools/client-runtime/state/integrations-logic";
+import { Facts, ItemIcon, Since, StatusDot } from "./IntegrationParts";
+import { useIntegrationAction } from "./useIntegrationAction";
+
+// The chat's own reading width, so an item reads the same here as a thread does.
+const COLUMN = "mx-auto w-full max-w-(--chat-content-max-width)";
+
+export function IntegrationItemView({
+  environmentId,
+  summary,
+  itemRef,
+  listed,
+  onBack,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly summary: IntegrationSummary;
+  readonly itemRef: string;
+  /** The item's row in the list, shown until its detail arrives and whenever it is newer. */
+  readonly listed: IntegrationItem | null;
+  readonly onBack: () => void;
+}) {
+  const gt = useGT();
+  const query = useEnvironmentQuery(
+    integrationEnvironment.item({
+      environmentId,
+      input: { integration: summary.id, ref: itemRef },
+    }),
+  );
+  const detail = query.data;
+  const item = listed ?? detail?.item ?? null;
+  const places = placeIntegrationActions(summary.actions);
+  // What this item sent the person and they have not cleared yet.
+  const fromItem = summary.inbox.filter((entry) => (entry.opens ?? entry.ref) === itemRef);
+
+  if (item === null) {
+    return query.isPending ? (
+      <div className="grid gap-3 p-6" role="status" aria-label={gt("Loading")}>
+        <Skeleton className="h-6 w-48" />
+        <Skeleton className="h-24 w-full" />
+      </div>
+    ) : (
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+        <p className="text-sm font-medium">
+          <T>That is gone</T>
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {query.error ?? <T>The integration no longer has it.</T>}
+        </p>
+        <Button variant="outline" size="sm" onClick={onBack}>
+          <T context="button: return to a list">Back to the list</T>
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <header className="flex shrink-0 flex-wrap items-start gap-3 border-b px-4 py-3 md:px-6">
+        <span className="md:hidden">
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={gt("Back to the list", { $context: "button: return to a list" })}
+            onClick={onBack}
+          >
+            <ArrowLeftIcon />
+          </Button>
+        </span>
+        <div className="grid min-w-0 flex-1 gap-1">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <ItemIcon icon={item.icon} />
+            <h2 className="min-w-0 truncate text-base font-semibold tracking-tight">
+              {item.title}
+            </h2>
+            {item.status ? (
+              <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+                <StatusDot tone={item.status.tone} />
+                {item.status.label}
+              </span>
+            ) : null}
+          </div>
+          <Facts facts={item.facts} className="text-muted-foreground" />
+          {item.subtitle ? (
+            <p className="line-clamp-2 pt-1 text-sm text-foreground/80">{item.subtitle}</p>
+          ) : null}
+        </div>
+        <ItemActions
+          environmentId={environmentId}
+          summary={summary}
+          item={item}
+          threadId={detail?.item.threadId ?? item.threadId}
+          actions={[...places.starters, ...places.itemButtons]}
+        />
+      </header>
+      {/* Reversed so the newest line stays in view as the timeline grows; the auto margin keeps a
+          short one under the header instead of stranded above the message box. */}
+      <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto">
+        <div className="mb-auto px-4 py-6 md:px-6">
+          <div className={cn(COLUMN, "grid gap-5")}>
+            {detail === null ? (
+              query.error === null ? (
+                <div className="grid gap-3">
+                  <Skeleton className="ml-auto h-9 w-2/3" />
+                  <Skeleton className="h-16 w-full" />
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">{query.error}</p>
+              )
+            ) : (
+              <Timeline detail={detail} />
+            )}
+            {fromItem.map((message) => (
+              <div
+                key={message.ref}
+                className="grid gap-1.5 rounded-xl border border-info/25 bg-info/6 px-3.5 py-3"
+              >
+                <p className="flex items-center gap-2 text-xs text-info-foreground">
+                  <span className="flex-1">
+                    {message.note ?? (
+                      <T context="label on a message the person received">Sent to you</T>
+                    )}
+                  </span>
+                  {message.at ? (
+                    <span className="text-muted-foreground tabular-nums">
+                      <Since at={message.at} />
+                    </span>
+                  ) : null}
+                </p>
+                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+                  {message.body ?? message.subtitle ?? message.title}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {places.reply ? (
+        <ReplyBox
+          environmentId={environmentId}
+          integration={summary.id}
+          action={places.reply}
+          item={item}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function ItemActions({
+  environmentId,
+  summary,
+  item,
+  threadId,
+  actions,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly summary: IntegrationSummary;
+  readonly item: IntegrationItem;
+  readonly threadId: IntegrationItem["threadId"];
+  readonly actions: ReadonlyArray<IntegrationAction>;
+}) {
+  const gt = useGT();
+  const { run, allowed } = useIntegrationAction(environmentId, summary.id);
+  const { handleNewThread, defaultProjectRef } = useHandleNewThread();
+  const projects = useProjects();
+  const [running, setRunning] = useState<string | null>(null);
+
+  const press = async (action: IntegrationAction) => {
+    setRunning(action.id);
+    const result = await run(action, { ref: item.ref });
+    setRunning(null);
+    if (action.kind !== "starter" || !result?.prompt) return;
+    // The thread starts on the machine the integration runs on, which is where its item lives.
+    const project =
+      defaultProjectRef?.environmentId === environmentId
+        ? defaultProjectRef
+        : projects
+            .filter((entry) => entry.environmentId === environmentId)
+            .map((entry) => scopeProjectRef(entry.environmentId, entry.id))[0];
+    const opened =
+      project === undefined
+        ? null
+        : await handleNewThread(project, { prompt: result.prompt }).then(
+            (session) => session,
+            () => null,
+          );
+    if (opened === null) {
+      toastManager.add({
+        type: "error",
+        title: gt("Could not open a thread"),
+        description: gt("Add a project on this environment first, then try again."),
+      });
+    }
+  };
+
+  const shown = actions.filter(allowed);
+  if (shown.length === 0 && !threadId) return null;
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-2">
+      {shown.map((action) => (
+        <Button
+          key={action.id}
+          size="sm"
+          variant="outline"
+          disabled={running !== null}
+          onClick={() => void press(action)}
+        >
+          {action.title}
+        </Button>
+      ))}
+      {threadId ? (
+        <Button
+          size="sm"
+          variant="outline"
+          render={<Link to="/$environmentId/$threadId" params={{ environmentId, threadId }} />}
+        >
+          <MessagesSquareIcon />
+          <T>Open thread</T>
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+function Timeline({ detail }: { readonly detail: IntegrationItemDetail }) {
+  const blocks = foldIntegrationTimeline(detail.timeline);
+  return (
+    <>
+      {blocks.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          <T>Nothing has happened here yet.</T>
+        </p>
+      ) : (
+        blocks.map((block, index) =>
+          block.kind === "events" ? (
+            <Events
+              // oxlint-disable-next-line react/no-array-index-key -- a tail of an append-only timeline
+              key={index}
+              events={block.events}
+              open={detail.live === true && index === blocks.length - 1}
+            />
+          ) : (
+            // oxlint-disable-next-line react/no-array-index-key -- a tail of an append-only timeline
+            <Message key={index} entry={block.entry} />
+          ),
+        )
+      )}
+      {detail.notes?.map((note) => (
+        <p key={note} className="text-xs text-muted-foreground">
+          {note}
+        </p>
+      ))}
+    </>
+  );
+}
+
+/** Said by the person on the end side, by someone named in a bordered bubble, by the item plain. */
+function Message({ entry }: { readonly entry: IntegrationTimelineEntry }) {
+  const mine = entry.side === "end";
+  if (entry.author === undefined && !mine) {
+    return <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{entry.text}</p>;
+  }
+  return (
+    <div
+      className={cn(
+        "grid max-h-64 max-w-[85%] gap-1 overflow-y-auto rounded-2xl px-3.5 py-2 text-sm leading-relaxed",
+        mine ? "ml-auto bg-secondary" : "mr-auto",
+        entry.author !== undefined && "border",
+      )}
+    >
+      {entry.author ? <span className="text-xs text-muted-foreground">{entry.author}</span> : null}
+      <span className="whitespace-pre-wrap break-words">{entry.text}</span>
+    </div>
+  );
+}
+
+// How many of a busy item's latest events stay in view without a click.
+const LIVE_EVENTS = 5;
+
+/**
+ * A run of events as one line that opens into the list, so it never outweighs what was said.
+ * While the item is busy its latest few stay in view below that line.
+ */
+function Events({
+  events,
+  open,
+}: {
+  readonly events: ReadonlyArray<IntegrationTimelineEntry>;
+  readonly open: boolean;
+}) {
+  const gt = useGT();
+  const folded = open ? events.slice(0, -LIVE_EVENTS) : events;
+  const shown = open ? events.slice(-LIVE_EVENTS) : [];
+  const labels = summarizeIntegrationEvents(folded);
+  return (
+    <div className="grid gap-1.5">
+      {folded.length > 0 ? (
+        <Collapsible>
+          <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-sm text-left text-xs text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+            <ChevronRightIcon
+              className="-ml-0.5 size-3.5 shrink-0 group-data-panel-open:rotate-90"
+              aria-hidden
+            />
+            <span className="shrink-0 font-medium tabular-nums">
+              {open
+                ? gt(
+                    "{count, plural, one {{count} earlier action} other {{count} earlier actions}}",
+                    { count: folded.length },
+                  )
+                : gt("{count, plural, one {{count} action} other {{count} actions}}", {
+                    count: folded.length,
+                  })}
+            </span>
+            <span className="min-w-0 truncate tabular-nums">
+              {labels.map((entry) => `${entry.label} ${entry.count}`).join(", ")}
+            </span>
+          </CollapsibleTrigger>
+          <CollapsiblePanel>
+            <EventList events={folded} className="mt-1.5" />
+          </CollapsiblePanel>
+        </Collapsible>
+      ) : null}
+      {shown.length > 0 ? <EventList events={shown} /> : null}
+    </div>
+  );
+}
+
+function EventList({
+  events,
+  className,
+}: {
+  readonly events: ReadonlyArray<IntegrationTimelineEntry>;
+  readonly className?: string;
+}) {
+  return (
+    <ul className={cn("ml-1 grid gap-1.5 border-l pl-3.5", className)}>
+      {events.map((event, index) => (
+        <li
+          // oxlint-disable-next-line react/no-array-index-key -- a tail of an append-only timeline
+          key={index}
+          className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-2 text-xs"
+        >
+          <span className="truncate text-muted-foreground">{event.label}</span>
+          <span className="truncate font-mono text-foreground/75">{event.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ReplyBox({
+  environmentId,
+  integration,
+  action,
+  item,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly integration: string;
+  readonly action: IntegrationAction;
+  readonly item: IntegrationItem;
+}) {
+  const gt = useGT();
+  const { run, allowed } = useIntegrationAction(environmentId, integration);
+  const [draft, setDraft] = useState("");
+  const [sending, setSending] = useState(false);
+  const text = draft.trim();
+
+  const submit = async () => {
+    if (text.length === 0 || sending) return;
+    setSending(true);
+    const result = await run(action, { ref: item.ref, text });
+    setSending(false);
+    if (result !== null) setDraft("");
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    void submit();
+  };
+
+  if (!allowed(action)) {
+    return (
+      <p className="shrink-0 border-t px-4 py-3 text-sm text-muted-foreground md:px-6">
+        <T>This connection can read this but is not allowed to reply.</T>
+      </p>
+    );
+  }
+  const label = gt("{action} {name}", {
+    action: action.title,
+    name: item.title,
+    $context:
+      "placeholder of a message box; {action} is a verb such as Message, {name} is who it goes to",
+  });
+  return (
+    <div className="shrink-0 px-4 pb-4 md:px-6">
+      <div className={COLUMN}>
+        {/* The button's radius is the surface's minus the padding between them. */}
+        <div className="flex items-end gap-2 rounded-2xl border bg-card p-2 pl-3.5 shadow-composer focus-within:border-ring/70 dark:shadow-composer-dark">
+          <textarea
+            rows={1}
+            value={draft}
+            disabled={sending}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder={label}
+            aria-label={label}
+            className="field-sizing-content max-h-40 min-h-8 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-base leading-5 outline-hidden placeholder:text-muted-foreground disabled:opacity-60 sm:text-sm"
+          />
+          <Button
+            size="icon-sm"
+            aria-label={gt("Send", { $context: "button: send a message" })}
+            disabled={text.length === 0 || sending}
+            onClick={() => void submit()}
+          >
+            <ArrowUpIcon />
+          </Button>
+        </div>
+        {action.hint ? (
+          <p className="mt-2 px-3.5 text-xs text-muted-foreground">{action.hint}</p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
