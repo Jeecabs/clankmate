@@ -60,6 +60,19 @@ import {
   ProviderSetupError,
   ProviderSetupInput,
 } from "./providerSetup.ts";
+import {
+  SkillAction,
+  SkillApplyInput,
+  SkillApplyResult,
+  SkillFile,
+  SkillFileInput,
+  SkillInventory,
+  SkillPreview,
+  SkillSourceContents,
+  SkillSourceInput,
+  SkillsError,
+  SkillUndoResult,
+} from "./skills.ts";
 
 import {
   AcpRegistryAcceptUrlAuthInput,
@@ -718,6 +731,12 @@ export const WS_METHODS = {
   issueTrackersList: "issueTrackers.list",
   issueTrackersConnect: "issueTrackers.connect",
   issueTrackersBindProject: "issueTrackers.bindProject",
+  skillsList: "skills.list",
+  skillsReadFile: "skills.readFile",
+  skillsPreview: "skills.preview",
+  skillsApply: "skills.apply",
+  skillsUndo: "skills.undo",
+  skillsInspectSource: "skills.inspectSource",
 
   sourceControlLookupRepository: "sourceControl.lookupRepository",
   sourceControlCloneRepository: "sourceControl.cloneRepository",
@@ -1550,6 +1569,48 @@ const WsIssueTrackersBindProjectRpc = Rpc.make(WS_METHODS.issueTrackersBindProje
   payload: IssueTrackerBindProjectInput,
   success: Schema.Void,
   error: IssueTrackerRpcError,
+});
+
+const SkillsRpcError = Schema.Union([SkillsError, EnvironmentAuthorizationError]);
+
+/** Every skill on this machine and what each agent tool loads for it. */
+const WsSkillsListRpc = Rpc.make(WS_METHODS.skillsList, {
+  payload: Schema.Struct({}),
+  success: SkillInventory,
+  error: SkillsRpcError,
+});
+
+const WsSkillsReadFileRpc = Rpc.make(WS_METHODS.skillsReadFile, {
+  payload: SkillFileInput,
+  success: SkillFile,
+  error: SkillsRpcError,
+});
+
+/** Plans an action without changing anything; an install fetches its source to plan it. */
+const WsSkillsPreviewRpc = Rpc.make(WS_METHODS.skillsPreview, {
+  payload: SkillAction,
+  success: SkillPreview,
+  error: SkillsRpcError,
+});
+
+/** Plans the action again and applies it, refusing when it no longer matches the preview. */
+const WsSkillsApplyRpc = Rpc.make(WS_METHODS.skillsApply, {
+  payload: SkillApplyInput,
+  success: SkillApplyResult,
+  error: SkillsRpcError,
+});
+
+/** Reverses the last skills change, including one made from the CLI. */
+const WsSkillsUndoRpc = Rpc.make(WS_METHODS.skillsUndo, {
+  payload: Schema.Struct({}),
+  success: SkillUndoResult,
+  error: SkillsRpcError,
+});
+
+const WsSkillsInspectSourceRpc = Rpc.make(WS_METHODS.skillsInspectSource, {
+  payload: SkillSourceInput,
+  success: SkillSourceContents,
+  error: SkillsRpcError,
 });
 
 const WsSourceControlLookupRepositoryRpc = Rpc.make(WS_METHODS.sourceControlLookupRepository, {
@@ -2503,6 +2564,12 @@ export const WsRpcGroup = RpcGroup.make(
   WsIssuesReactRpc,
   WsIssueTrackersListRpc,
   WsIssueTrackersConnectRpc,
+  WsSkillsListRpc,
+  WsSkillsReadFileRpc,
+  WsSkillsPreviewRpc,
+  WsSkillsApplyRpc,
+  WsSkillsUndoRpc,
+  WsSkillsInspectSourceRpc,
   WsIssueTrackersBindProjectRpc,
   WsGuestShareCreateRpc,
   WsServerProbeRpc,
