@@ -1,20 +1,33 @@
 import type { SVGProps } from "react";
+import {
+  CLANKMATE_MARK_PATH,
+  CLANKMATE_WORDMARK_GLYPHS,
+  CLANKMATE_WORDMARK_HEIGHT,
+  CLANKMATE_WORDMARK_WIDTH,
+} from "@t3tools/shared/clankmate-brand";
 
 export function T3Wordmark(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg {...props} viewBox="212 160 600 652" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M384 352H640A132 132 0 0 1 772 484V640A132 132 0 0 1 640 772H384A132 132 0 0 1 252 640V484A132 132 0 0 1 384 352Z"
-          strokeWidth={60}
-        />
-        <path d="M512 352V262" strokeWidth={56} />
-        <path d="M436 652Q512 698 588 652" strokeWidth={44} />
+    <svg {...props} viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d={CLANKMATE_MARK_PATH} fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ClankmateWordmark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      role="img"
+      aria-label="Clankmate"
+      {...props}
+      viewBox={`0 0 ${CLANKMATE_WORDMARK_WIDTH} ${CLANKMATE_WORDMARK_HEIGHT}`}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <g fill="currentColor" fillRule="evenodd">
+        {CLANKMATE_WORDMARK_GLYPHS.map(({ x, path }) => (
+          <path key={x} transform={`translate(${x} 0)`} d={path} />
+        ))}
       </g>
-      <path
-        d="M460 222a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM368 540a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM552 540a52 52 0 1 0 104 0a52 52 0 1 0-104 0Z"
-        fill="currentColor"
-      />
     </svg>
   );
 }

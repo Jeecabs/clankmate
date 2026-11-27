@@ -91,6 +91,7 @@ const WEB_ICON_SOURCE_PATHS_BY_BRAND = {
 export function resolveWebIconOverrides(
   brand: WebAssetBrand,
   targetDirectory: string,
+  includeInstallableIcons = true,
 ): ReadonlyArray<IconOverride> {
   const sourcePaths = WEB_ICON_SOURCE_PATHS_BY_BRAND[brand];
   return [
@@ -110,14 +111,18 @@ export function resolveWebIconOverrides(
       sourceRelativePath: sourcePaths.appleTouchIconPng,
       targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.appleTouchIconPng}`,
     },
-    {
-      sourceRelativePath: sourcePaths.icon192Png,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.icon192Png}`,
-    },
-    {
-      sourceRelativePath: sourcePaths.icon512Png,
-      targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.icon512Png}`,
-    },
+    ...(includeInstallableIcons
+      ? [
+          {
+            sourceRelativePath: sourcePaths.icon192Png,
+            targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.icon192Png}`,
+          },
+          {
+            sourceRelativePath: sourcePaths.icon512Png,
+            targetRelativePath: `${targetDirectory}/${WEB_ICON_TARGET_FILENAMES.icon512Png}`,
+          },
+        ]
+      : []),
   ];
 }
 
@@ -126,4 +131,10 @@ export const DEVELOPMENT_ICON_OVERRIDES = resolveWebIconOverrides("development",
 export const DEVELOPMENT_PUBLIC_ICON_OVERRIDES = resolveWebIconOverrides(
   "development",
   "apps/web/public",
+);
+
+export const PRODUCTION_MARKETING_ICON_OVERRIDES = resolveWebIconOverrides(
+  "production",
+  "apps/marketing/public",
+  false,
 );

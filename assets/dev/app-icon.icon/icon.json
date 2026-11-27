@@ -1,6 +1,6 @@
 {
   "fill": {
-    "solid": "display-p3:0.04314,0.18431,0.45098,1.00000"
+    "solid": "display-p3:0.03922,0.18431,0.33725,1.00000"
   },
   "groups": [
     {
@@ -10,7 +10,7 @@
           "image-name": "text.svg",
           "name": "Mark",
           "position": {
-            "scale": 8.5,
+            "scale": 1,
             "translation-in-points": [0, 0]
           }
         },
@@ -19,19 +19,13 @@
           "image-name": "background.svg",
           "name": "Background",
           "position": {
-            "scale": 8.5,
+            "scale": 1,
             "translation-in-points": [0, 0]
           }
         }
       ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
+      "shadow": { "kind": "neutral", "opacity": 0 },
+      "translucency": { "enabled": false, "value": 0.5 }
     }
   ],
   "supported-platforms": {

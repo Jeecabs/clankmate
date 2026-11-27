@@ -1,9 +1,1 @@
-<svg width="128" height="128" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1024" height="1024" rx="229" fill="#0d0d0f"/>
-  <g stroke="white" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M384 352H640A132 132 0 0 1 772 484V640A132 132 0 0 1 640 772H384A132 132 0 0 1 252 640V484A132 132 0 0 1 384 352Z" stroke-width="60"/>
-    <path d="M512 352V262" stroke-width="56"/>
-    <path d="M436 652Q512 698 588 652" stroke-width="44"/>
-  </g>
-  <path d="M460 222a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM368 540a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM552 540a52 52 0 1 0 104 0a52 52 0 1 0-104 0Z" fill="white"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img"><title>Clankmate</title><rect width="32" height="32" rx="7" fill="#070B22"/><path fill="#7DFBC4" d="M2.4 8.4L7.4 3.4L24.4 3.4L25.4 4.4L19.4 10.4L14.4 10.4L14.4 15.4L5.4 24.4L2.4 21.4Z"/><path fill="#C07CFF" d="M29.6 23.6L24.6 28.6L7.6 28.6L6.6 27.6L12.6 21.6L17.6 21.6L17.6 16.6L26.6 7.6L29.6 10.6Z"/></svg>

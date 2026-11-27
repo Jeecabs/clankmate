@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ClankmateWordmark } from "../T3Wordmark";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (
@@ -21,7 +22,7 @@ export function StandalonePageHeader({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
-        <span className="text-lg font-semibold tracking-tight text-foreground">Clankmate</span>
+        <ClankmateWordmark className="h-4 w-auto text-foreground" />
         {context ? <span className="text-sm">{context}</span> : null}
       </div>
       <h1 className="mt-6 text-xl leading-tight font-semibold">{title}</h1>

@@ -12,8 +12,13 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import sharp from "sharp";
 
-import { BRAND_ASSET_PATHS, DEVELOPMENT_PUBLIC_ICON_OVERRIDES } from "./lib/brand-assets.ts";
+import {
+  BRAND_ASSET_PATHS,
+  DEVELOPMENT_PUBLIC_ICON_OVERRIDES,
+  PRODUCTION_MARKETING_ICON_OVERRIDES,
+} from "./lib/brand-assets.ts";
 import { encodePngIco, readPngDimensions, WINDOWS_ICON_SIZES } from "./lib/icon-export.ts";
 
 const DESIGN_GENERATION = 26;
@@ -59,6 +64,8 @@ interface VariantOutputs {
 interface IconVariant {
   readonly label: string;
   readonly source: string;
+  readonly macosSource: string;
+  readonly flatSource: string;
   readonly outputs: VariantOutputs;
 }
 
@@ -132,20 +139,16 @@ export class IconExportCommandFailedError extends Schema.TaggedError<IconExportC
 export class IconExportToolResolutionError extends Schema.TaggedError<IconExportToolResolutionError>()(
   "IconExportToolResolutionError",
   {
-    reason: Schema.Literals(["configured-invalid", "configured-outdated", "not-found"]),
-    designGeneration: Schema.Int,
+    reason: Schema.Literals(["configured-invalid", "not-found"]),
     toolPath: Schema.optional(Schema.String),
-    version: Schema.optional(Schema.String),
   },
 ) {
   override get message(): string {
     switch (this.reason) {
       case "configured-invalid":
         return `ICON_COMPOSER_TOOL does not point to Icon Composer's export-capable ictool: ${this.toolPath}`;
-      case "configured-outdated":
-        return `ICON_COMPOSER_TOOL points to Icon Composer ${this.version}, but version 2 or newer is required for design generation ${this.designGeneration}.`;
       case "not-found":
-        return `Could not find an Icon Composer 2.x exporter compatible with design generation ${this.designGeneration}. Install a compatible Icon Composer/Xcode or set ICON_COMPOSER_TOOL to Icon Composer.app/Contents/Executables/ictool.`;
+        return "Could not find an Icon Composer exporter. Install Icon Composer with Xcode or set ICON_COMPOSER_TOOL to Icon Composer.app/Contents/Executables/ictool.";
     }
   }
 }
@@ -208,6 +211,8 @@ const ICON_VARIANTS = [
   {
     label: "development",
     source: BRAND_ASSET_PATHS.developmentIconComposerProject,
+    macosSource: "assets/brand/electric/app-icon-dev.png",
+    flatSource: "assets/dev/favicon.svg",
     outputs: {
       ios: BRAND_ASSET_PATHS.developmentIosIconPng,
       macos: BRAND_ASSET_PATHS.developmentDesktopIconPng,
@@ -224,6 +229,8 @@ const ICON_VARIANTS = [
   {
     label: "preview",
     source: BRAND_ASSET_PATHS.nightlyIconComposerProject,
+    macosSource: "assets/brand/electric/app-icon-nightly.png",
+    flatSource: "assets/nightly/favicon.svg",
     outputs: {
       ios: BRAND_ASSET_PATHS.nightlyIosIconPng,
       macos: BRAND_ASSET_PATHS.nightlyMacIconPng,
@@ -240,6 +247,8 @@ const ICON_VARIANTS = [
   {
     label: "production",
     source: BRAND_ASSET_PATHS.productionIconComposerProject,
+    macosSource: "assets/brand/electric/app-icon.png",
+    flatSource: "assets/prod/logo.svg",
     outputs: {
       ios: BRAND_ASSET_PATHS.productionIosIconPng,
       macos: BRAND_ASSET_PATHS.productionMacIconPng,
@@ -415,16 +424,7 @@ const resolveIconComposerTool = Effect.fn("iconExport.resolveIconComposerTool")(
     if (Option.isNone(tool)) {
       return yield* new IconExportToolResolutionError({
         reason: "configured-invalid",
-        designGeneration: DESIGN_GENERATION,
         toolPath: configuredTool,
-      });
-    }
-    if (!tool.value.supportsDesignGeneration) {
-      return yield* new IconExportToolResolutionError({
-        reason: "configured-outdated",
-        designGeneration: DESIGN_GENERATION,
-        toolPath: configuredTool,
-        version: tool.value.version,
       });
     }
     return tool.value;
@@ -462,21 +462,21 @@ const resolveIconComposerTool = Effect.fn("iconExport.resolveIconComposerTool")(
   const compatibleTools = probed
     .filter(Option.isSome)
     .map((tool) => tool.value)
-    .filter((tool) => tool.supportsDesignGeneration)
-    .sort((left, right) =>
-      right.bundleVersion.localeCompare(left.bundleVersion, undefined, { numeric: true }),
+    .sort(
+      (left, right) =>
+        Number(right.supportsDesignGeneration) - Number(left.supportsDesignGeneration) ||
+        right.bundleVersion.localeCompare(left.bundleVersion, undefined, { numeric: true }),
     );
   const newestTool = compatibleTools[0];
   if (newestTool) return newestTool;
 
   return yield* new IconExportToolResolutionError({
     reason: "not-found",
-    designGeneration: DESIGN_GENERATION,
   });
 });
 
 const renderIcon = Effect.fn("iconExport.renderIcon")(function* (
-  toolPath: string,
+  tool: IconComposerTool,
   sourcePath: string,
   outputPath: string,
   platform: IconPlatform,
@@ -498,13 +498,12 @@ const renderIcon = Effect.fn("iconExport.renderIcon")(function* (
     String(size),
     "--scale",
     "1",
-    "--design-generation",
-    String(DESIGN_GENERATION),
+    ...(tool.supportsDesignGeneration ? ["--design-generation", String(DESIGN_GENERATION)] : []),
   ];
-  const result = yield* runCommand(toolPath, args);
+  const result = yield* runCommand(tool.path, args);
   if (result.exitCode !== 0) {
     return yield* new IconExportCommandFailedError({
-      command: toolPath,
+      command: tool.path,
       argumentCount: args.length,
       exitCode: result.exitCode,
       sourcePath,
@@ -548,7 +547,7 @@ const renderIcon = Effect.fn("iconExport.renderIcon")(function* (
 });
 
 const renderVariant = Effect.fn("iconExport.renderVariant")(function* (
-  toolPath: string,
+  tool: IconComposerTool,
   repositoryRoot: string,
   temporaryDirectory: string,
   variant: IconVariant,
@@ -580,12 +579,34 @@ const renderVariant = Effect.fn("iconExport.renderVariant")(function* (
     if (cached) return cached;
 
     const outputPath = path.join(temporaryDirectory, `${variant.label}-${platform}-${size}.png`);
-    const contents = yield* renderIcon(toolPath, sourcePath, outputPath, platform, size);
+    const flatPath = path.join(repositoryRoot, variant.flatSource);
+    const contents =
+      size <= 48
+        ? yield* Effect.tryPromise({
+            try: () => sharp(flatPath).resize(size, size).png().toBuffer(),
+            catch: (cause) =>
+              new IconExportRenditionError({
+                sourcePath: flatPath,
+                outputPath,
+                expectedSize: size,
+                cause,
+              }),
+          })
+        : yield* renderIcon(tool, sourcePath, outputPath, platform, size);
     renditionCache.set(cacheKey, contents);
     return contents;
   });
 
   const ios = yield* render("iOS", 1024);
+  const macosPath = path.join(repositoryRoot, variant.macosSource);
+  const macos = yield* fs
+    .readFile(macosPath)
+    .pipe(
+      Effect.mapError(
+        (cause) =>
+          new IconExportFileSystemError({ operation: "read-file", path: macosPath, cause }),
+      ),
+    );
   const icoRenditions = yield* Effect.forEach(
     WINDOWS_ICON_SIZES,
     (size) => render("iOS", size).pipe(Effect.map((contents) => ({ size, contents }))),
@@ -598,6 +619,7 @@ const renderVariant = Effect.fn("iconExport.renderVariant")(function* (
 
   return new Map<string, Buffer>([
     [variant.outputs.ios, ios],
+    [variant.outputs.macos, Buffer.from(macos)],
     [variant.outputs.universal, ios],
     [variant.outputs.appleTouch, yield* render("iOS", 180)],
     [variant.outputs.webIcon192, yield* render("iOS", 192)],
@@ -717,29 +739,25 @@ export const exportBrandIcons = Effect.fn("exportBrandIcons")(function* (checkOn
           }),
       ),
     );
-  yield* Console.log(
-    `Exporting icons with Icon Composer ${tool.version}, design generation ${DESIGN_GENERATION}.`,
-  );
+  yield* Console.log(`Exporting icons with Icon Composer ${tool.version}.`);
 
   const generated = new Map<string, Buffer>();
   for (const variant of ICON_VARIANTS) {
     yield* Console.log(`Rendering ${variant.label} from ${variant.source}...`);
-    const variantAssets = yield* renderVariant(
-      tool.path,
-      repositoryRoot,
-      temporaryDirectory,
-      variant,
-    );
+    const variantAssets = yield* renderVariant(tool, repositoryRoot, temporaryDirectory, variant);
     for (const [relativePath, contents] of variantAssets) {
       generated.set(relativePath, contents);
     }
   }
 
-  for (const override of DEVELOPMENT_PUBLIC_ICON_OVERRIDES) {
+  for (const override of [
+    ...DEVELOPMENT_PUBLIC_ICON_OVERRIDES,
+    ...PRODUCTION_MARKETING_ICON_OVERRIDES,
+  ]) {
     const sourceContents = generated.get(override.sourceRelativePath);
     if (sourceContents === undefined) {
       return yield* Effect.die(
-        new Error(`Generated development web icon is missing: ${override.sourceRelativePath}`),
+        new Error(`Generated web icon is missing: ${override.sourceRelativePath}`),
       );
     }
     generated.set(override.targetRelativePath, sourceContents);
