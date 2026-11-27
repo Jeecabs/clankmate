@@ -53,10 +53,7 @@ import {
   ItemIcon,
   Since,
   STEPPED_TAB,
-  TONE_LANE,
   Tag,
-  ToneWash,
-  ToneMark,
 } from "./IntegrationParts";
 import { IntegrationSetup } from "./IntegrationSetup";
 import { useIntegrationAction } from "./useIntegrationAction";
@@ -485,7 +482,7 @@ function Integration({
 
 // No hover transition: the pointer crosses many rows a second, and a fade trails behind it.
 const ROW =
-  "relative flex w-full cursor-pointer items-start border-b py-2.5 pl-4 text-left outline-hidden hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current]:bg-accent";
+  "flex w-full cursor-pointer items-start px-4 py-2.5 text-left outline-hidden hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current]:bg-accent";
 
 const SECTION_HEADING = "flex items-center gap-2 font-mono text-xs text-muted-foreground";
 
@@ -696,14 +693,17 @@ function ItemGroup({
   return (
     <section>
       {group.heading === null ? null : (
-        <h2 className="flex items-center gap-2 px-4 pt-4 pb-2 font-mono text-2xs text-muted-foreground">
-          {group.tone ? <ToneMark tone={group.tone} /> : null}
-          <span className="text-foreground">{group.heading}</span>
+        <h2 className="flex items-center gap-2 px-4 pt-5 pb-1.5 font-mono text-2xs text-muted-foreground">
+          {group.tone ? (
+            <Tag tone={group.tone}>{group.heading}</Tag>
+          ) : (
+            <span className="text-foreground">{group.heading}</span>
+          )}
           <span className="tabular-nums">{group.items.length}</span>
           <span aria-hidden className="h-px flex-1 bg-border" />
         </h2>
       )}
-      <ul className="border-t">
+      <ul>
         {group.items.map((item) => (
           <li key={item.ref}>
             <ItemRow
@@ -732,6 +732,8 @@ function ItemRow({
   readonly onSelect: () => void;
 }) {
   const loud = item.status?.tone === "active" || item.status?.tone === "attention";
+  // Status is said in words and weight: what is quiet or gone is set lighter, nothing is drawn on.
+  const quiet = item.status?.tone === "idle" || item.status?.tone === "off";
   const status = item.status && item.status.label !== heading ? item.status : undefined;
   const facts = item.facts ?? [];
   return (
@@ -739,13 +741,19 @@ function ItemRow({
       type="button"
       onClick={onSelect}
       aria-current={selected ? "true" : undefined}
-      className={cn(ROW, TONE_LANE)}
+      className={ROW}
     >
-      <ToneWash tone={item.status?.tone} />
-      <span className="relative grid min-w-0 flex-1 gap-1">
+      <span className="grid min-w-0 flex-1 gap-1">
         <span className="flex min-w-0 items-center gap-2">
           <ItemIcon icon={item.icon} className="size-3.5 text-muted-foreground" />
-          <span className="min-w-0 truncate text-sm font-medium">{item.title}</span>
+          <span
+            className={cn(
+              "min-w-0 truncate text-sm",
+              quiet ? "text-foreground/70" : "font-semibold",
+            )}
+          >
+            {item.title}
+          </span>
           {item.count ? <Tag tone="accent">{item.count}</Tag> : null}
           {item.at ? (
             <span className="ml-auto shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
