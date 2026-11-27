@@ -11,19 +11,17 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
-  InboxIcon,
   PlugIcon,
   PlusIcon,
   SettingsIcon,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { isElectron } from "~/env";
 import { cn } from "../../lib/utils";
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
 import { integrationEnvironment } from "../../state/integrations";
 import { useEnvironmentQuery } from "../../state/query";
-import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import {
   Dialog,
@@ -48,7 +46,16 @@ import {
 import { IntegrationArt, integrationRamp } from "./IntegrationArt";
 import { IntegrationFrame } from "./IntegrationFrame";
 import { IntegrationItemView } from "./IntegrationItemView";
-import { Facts, IntegrationIcon, ItemIcon, Since, StatusDot } from "./IntegrationParts";
+import {
+  BlockButton,
+  Facts,
+  IntegrationIcon,
+  ItemIcon,
+  Since,
+  Tag,
+  ToneBar,
+  ToneMark,
+} from "./IntegrationParts";
 import { IntegrationSetup } from "./IntegrationSetup";
 import { useIntegrationAction } from "./useIntegrationAction";
 
@@ -476,10 +483,9 @@ function Integration({
 
 // No hover transition: the pointer crosses many rows a second, and a fade trails behind it.
 const ROW =
-  "w-full cursor-pointer gap-2.5 rounded-lg px-2.5 py-2 text-left outline-hidden hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current]:bg-accent";
+  "relative flex w-full cursor-pointer items-start border-b py-2.5 pr-3 pl-4 text-left outline-hidden hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current]:bg-accent";
 
-const GROUP_HEADING =
-  "flex w-full items-center gap-2 px-2.5 pt-5 pb-1.5 text-xs font-medium text-muted-foreground";
+const SECTION_HEADING = "flex items-center gap-2 font-mono text-xs text-muted-foreground";
 
 function ReadyIntegration({
   environmentId,
@@ -508,14 +514,8 @@ function ReadyIntegration({
   const viewSearch = list !== null && list.id !== lists[0]?.id ? { view: list.id } : {};
   const select = (item: string | null) =>
     go({ ...viewSearch, ...(item === null ? {} : { item }) }, selected !== null && item !== null);
-  const overview = (
-    <Overview
-      environmentId={environmentId}
-      summary={summary}
-      heading={page.data?.summary}
-      onOpen={select}
-    />
-  );
+  const inboxTitle = summary.views.find((view) => view.inbox)?.title;
+  const overview = <Overview environmentId={environmentId} summary={summary} onOpen={select} />;
   const setup = (
     <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
       <DialogPopup>
@@ -531,86 +531,125 @@ function ReadyIntegration({
       </DialogPopup>
     </Dialog>
   );
-  const footer = (
-    <div className="flex shrink-0 items-center gap-2 border-t py-2 pr-2 pl-4.5 text-xs text-muted-foreground">
-      <span className="min-w-0 flex-1 truncate">{summary.message}</span>
-      {hasIntegrationSetup(summary) ? (
-        <Button size="xs" variant="ghost" onClick={() => setSetupOpen(true)}>
-          <SettingsIcon />
-          <T context="button: opens install and setup options">Setup</T>
-        </Button>
-      ) : null}
+  // The page at a glance, on the integration's own art: how much is waiting, how much the open
+  // list holds, and the integration's one line about each.
+  const band = (
+    <div className="relative shrink-0 overflow-hidden border-b bg-brand-ink text-white">
+      {/* Kept to one end at close to the gallery's pixel size, and sunk into the ink beside it. */}
+      <span aria-hidden className="absolute inset-y-0 right-0 hidden w-xl sm:block">
+        <IntegrationArt id={summary.id} icon={summary.icon} />
+        <span className="absolute inset-0 bg-linear-to-r from-brand-ink via-brand-ink/40 to-transparent" />
+      </span>
+      <div className="relative flex flex-wrap items-end gap-x-7 gap-y-2 px-5 py-3.5">
+        <button
+          type="button"
+          onClick={() => select(null)}
+          aria-current={selected === null ? "true" : undefined}
+          className="grid cursor-pointer gap-1 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"
+        >
+          <span
+            className={cn(
+              "text-3xl leading-none font-semibold tracking-tight tabular-nums",
+              summary.inbox.length > 0 ? "text-integration" : "text-white/45",
+            )}
+          >
+            {summary.inbox.length}
+          </span>
+          <span className="font-mono text-2xs text-white/70">
+            {inboxTitle ?? <T context="heading: things that want attention">For you</T>}
+          </span>
+        </button>
+        {list === null ? null : (
+          <span className="grid gap-1">
+            <span className="text-3xl leading-none font-semibold tracking-tight tabular-nums">
+              {page.data === null ? "–" : items.length}
+            </span>
+            <span className="font-mono text-2xs text-white/70">{list.title}</span>
+          </span>
+        )}
+        <span className="grid min-w-0 flex-1 gap-1 pb-px">
+          {page.data?.summary ? (
+            <span className="truncate font-mono text-xs">{page.data.summary}</span>
+          ) : null}
+          {summary.message ? (
+            <span className="truncate font-mono text-2xs text-white/60">{summary.message}</span>
+          ) : null}
+        </span>
+        {hasIntegrationSetup(summary) ? (
+          <BlockButton
+            size="small"
+            className="border-white/30 bg-brand-ink/60 text-white hover:border-white"
+            onClick={() => setSetupOpen(true)}
+          >
+            <SettingsIcon />
+            <T context="button: opens install and setup options">Setup</T>
+          </BlockButton>
+        ) : null}
+      </div>
+    </div>
+  );
+  const accent =
+    integrationRamp(summary.id, summary.icon) === "electric"
+      ? "var(--color-brand-lime)"
+      : "var(--color-brand-lilac)";
+  const frame = (children: ReactNode) => (
+    <div
+      className="flex min-h-0 flex-1 flex-col"
+      style={{ "--integration-accent": accent } as CSSProperties}
+    >
+      {band}
+      {children}
+      {setup}
     </div>
   );
 
   // An integration with nothing to list is its overview alone.
-  if (list === null) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col">
-        {overview}
-        {footer}
-        {setup}
-      </div>
-    );
-  }
-  return (
+  if (list === null) return frame(overview);
+  return frame(
     <div className="flex min-h-0 flex-1">
       <div
         className={cn(
-          "min-h-0 w-full shrink-0 flex-col md:flex md:w-80 md:border-e",
+          "min-h-0 w-full shrink-0 flex-col md:flex md:w-96 md:border-e",
           selected === null ? "flex" : "hidden",
         )}
       >
-        <div className="min-h-0 flex-1 overflow-y-auto px-2 pt-2 pb-4">
-          <button
-            type="button"
-            onClick={() => select(null)}
-            aria-current={selected === null ? "true" : undefined}
-            className={cn(ROW, "hidden items-center md:flex")}
-          >
-            <InboxIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-            <span className="min-w-0 flex-1 truncate text-sm font-medium">
-              <T context="navigation: the page's overview of everything in an integration">
-                Overview
-              </T>
-            </span>
-            {summary.inbox.length > 0 ? (
-              <Badge variant="info" size="sm">
-                {summary.inbox.length}
-              </Badge>
-            ) : null}
-          </button>
+        {lists.length > 1 ? (
+          <div className="flex shrink-0 flex-wrap border-b">
+            {lists.map((view) => (
+              <button
+                key={view.id}
+                type="button"
+                aria-pressed={view.id === list.id}
+                onClick={() => go(view.id === lists[0]?.id ? {} : { view: view.id })}
+                className={cn(
+                  "-mb-px flex-1 shrink-0 cursor-pointer border-b-2 px-3 py-2.5 font-mono text-xs whitespace-nowrap outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  view.id === list.id
+                    ? "border-integration text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {view.title}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        <div className="min-h-0 flex-1 overflow-y-auto pb-4">
           {summary.inbox.length > 0 ? (
-            <div className="px-2.5 pt-2 md:hidden">
+            <div className="border-b p-4 md:hidden">
               <Inbox environmentId={environmentId} summary={summary} onOpen={select} />
-            </div>
-          ) : null}
-          {lists.length > 1 ? (
-            <div className="flex flex-wrap gap-1 px-1 pt-3">
-              {lists.map((view) => (
-                <Button
-                  key={view.id}
-                  size="xs"
-                  variant={view.id === list.id ? "secondary" : "ghost"}
-                  aria-pressed={view.id === list.id}
-                  onClick={() => go(view.id === lists[0]?.id ? {} : { view: view.id })}
-                >
-                  {view.title}
-                </Button>
-              ))}
             </div>
           ) : null}
           {page.data === null ? (
             page.error === null ? (
-              <div className="grid gap-2 px-2.5 pt-4">
+              <div className="grid gap-2 p-4">
                 <Skeleton className="h-12 w-full" />
                 <Skeleton className="h-12 w-full" />
               </div>
             ) : (
-              <p className="px-2.5 py-4 text-sm text-muted-foreground">{page.error}</p>
+              <p className="p-4 text-sm text-muted-foreground">{page.error}</p>
             )
           ) : items.length === 0 ? (
-            <p className="px-2.5 py-4 text-sm text-muted-foreground">
+            <p className="p-4 text-sm text-muted-foreground">
               {page.data.empty ?? <T>Nothing here yet.</T>}
             </p>
           ) : (
@@ -624,7 +663,6 @@ function ReadyIntegration({
             ))
           )}
         </div>
-        {footer}
       </div>
       <div className={cn("min-h-0 min-w-0 flex-1 flex-col md:flex", selected ? "flex" : "hidden")}>
         {selected === null ? (
@@ -640,8 +678,7 @@ function ReadyIntegration({
           />
         )}
       </div>
-      {setup}
-    </div>
+    </div>,
   );
 }
 
@@ -657,17 +694,19 @@ function ItemGroup({
   return (
     <section>
       {group.heading === null ? null : (
-        <h2 className={GROUP_HEADING}>
-          {group.tone ? <StatusDot tone={group.tone} /> : null}
-          <span>{group.heading}</span>
-          <span className="tabular-nums opacity-70">{group.items.length}</span>
+        <h2 className="flex items-center gap-2 px-4 pt-4 pb-2 font-mono text-2xs text-muted-foreground">
+          {group.tone ? <ToneMark tone={group.tone} /> : null}
+          <span className="text-foreground">{group.heading}</span>
+          <span className="tabular-nums">{group.items.length}</span>
+          <span aria-hidden className="h-px flex-1 bg-border" />
         </h2>
       )}
-      <ul className={group.heading === null ? "pt-2" : undefined}>
+      <ul className="border-t">
         {group.items.map((item) => (
           <li key={item.ref}>
             <ItemRow
               item={item}
+              heading={group.heading}
               selected={item.ref === selected}
               onSelect={() => onSelect(item.opens ?? item.ref)}
             />
@@ -680,32 +719,34 @@ function ItemGroup({
 
 function ItemRow({
   item,
+  heading,
   selected,
   onSelect,
 }: {
   readonly item: IntegrationItem;
+  /** The group the row sits under, which a status of the same words would only repeat. */
+  readonly heading: string | null;
   readonly selected: boolean;
   readonly onSelect: () => void;
 }) {
   const loud = item.status?.tone === "active" || item.status?.tone === "attention";
+  const status = item.status && item.status.label !== heading ? item.status : undefined;
+  const facts = item.facts ?? [];
   return (
     <button
       type="button"
       onClick={onSelect}
       aria-current={selected ? "true" : undefined}
-      className={cn(ROW, "flex items-start")}
+      className={ROW}
     >
-      <ItemIcon icon={item.icon} className="mt-0.5" />
-      <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className="flex min-w-0 items-baseline gap-2">
+      <ToneBar tone={item.status?.tone} />
+      <span className="grid min-w-0 flex-1 gap-1">
+        <span className="flex min-w-0 items-center gap-2">
+          <ItemIcon icon={item.icon} className="size-3.5 text-muted-foreground" />
           <span className="min-w-0 truncate text-sm font-medium">{item.title}</span>
-          {item.count ? (
-            <Badge variant="info" size="sm">
-              {item.count}
-            </Badge>
-          ) : null}
+          {item.count ? <Tag tone="accent">{item.count}</Tag> : null}
           {item.at ? (
-            <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
+            <span className="ml-auto shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
               <Since at={item.at} />
             </span>
           ) : null}
@@ -720,23 +761,26 @@ function ItemRow({
             {item.subtitle}
           </span>
         ) : null}
-        <Facts facts={item.facts} className="text-muted-foreground/75" />
+        {status || item.note || facts.length > 0 ? (
+          <span className="flex min-w-0 items-center gap-2 pt-0.5">
+            {status ? <Tag tone={status.tone}>{status.label}</Tag> : null}
+            {item.note ? <Tag>{item.note}</Tag> : null}
+            <Facts facts={item.facts} className="text-muted-foreground" />
+          </span>
+        ) : null}
       </span>
     </button>
   );
 }
 
-/** What the integration is doing at a glance: what wants the person, then its own pages. */
+/** What the integration wants from the person, then its own pages. */
 function Overview({
   environmentId,
   summary,
-  heading,
   onOpen,
 }: {
   readonly environmentId: EnvironmentId;
   readonly summary: IntegrationSummary;
-  /** The listed view's one-line summary. */
-  readonly heading: string | undefined;
   readonly onOpen: (ref: string) => void;
 }) {
   const { ask, form, allowed } = useIntegrationAction(environmentId, summary.id);
@@ -744,26 +788,29 @@ function Overview({
   const buttons = placeIntegrationActions(summary.actions).pageButtons.filter(allowed);
   return (
     <div className="scrollbar-gutter-both min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto grid w-full max-w-(--chat-content-max-width) gap-8 px-6 py-8">
-        <div className="flex flex-wrap items-start gap-3">
-          <div className="grid min-w-0 flex-1 gap-1">
-            <h2 className="text-xl font-semibold tracking-tight tabular-nums">
-              {heading ?? summary.name}
-            </h2>
+      <div className="mx-auto grid w-full max-w-(--chat-content-max-width) gap-8 px-6 py-6">
+        {buttons.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {buttons.map((action) => (
+              <BlockButton key={action.id} onClick={() => void ask(action)}>
+                {action.title}
+              </BlockButton>
+            ))}
+            {form}
+          </div>
+        ) : null}
+        {summary.inbox.length > 0 ? (
+          <Inbox environmentId={environmentId} summary={summary} onOpen={onOpen} />
+        ) : (
+          <div className="grid gap-1.5 border border-dashed px-4 py-3.5">
+            <p className="font-mono text-xs">
+              <T>Nothing is waiting for you.</T>
+            </p>
             {summary.description ? (
               <p className="text-sm text-muted-foreground">{summary.description}</p>
             ) : null}
           </div>
-          {buttons.map((action) => (
-            <Button key={action.id} size="sm" variant="outline" onClick={() => void ask(action)}>
-              {action.title}
-            </Button>
-          ))}
-          {form}
-        </div>
-        {summary.inbox.length > 0 ? (
-          <Inbox environmentId={environmentId} summary={summary} onOpen={onOpen} />
-        ) : null}
+        )}
         {customs.map((view) => (
           <CustomView
             key={view.id}
@@ -791,7 +838,10 @@ function CustomView({
 }) {
   return (
     <section className="grid gap-3">
-      <h2 className="text-sm font-medium">{view.title}</h2>
+      <h2 className={SECTION_HEADING}>
+        <span className="text-foreground">{view.title}</span>
+        <span aria-hidden className="h-px flex-1 bg-border" />
+      </h2>
       <IntegrationFrame
         environmentId={environmentId}
         integration={integration}
@@ -804,7 +854,7 @@ function CustomView({
 }
 
 const NAME_BUTTON =
-  "min-w-0 cursor-pointer truncate rounded-sm font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+  "min-w-0 cursor-pointer truncate text-sm font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
 
 /** What wants the person's attention. The one place on the page that asks for it. */
 function Inbox({
@@ -825,34 +875,32 @@ function Inbox({
   const canReply = places.reply !== undefined;
   return (
     <section className="grid gap-3">
-      <div className="flex items-center gap-2">
-        <h2 className="flex-1 text-sm font-medium">
+      <div className={SECTION_HEADING}>
+        <h2 className="text-foreground">
           {inboxes[0]?.title ?? <T context="heading: things that want attention">For you</T>}
         </h2>
+        <Tag tone="accent">{summary.inbox.length}</Tag>
+        <span aria-hidden className="h-px flex-1 bg-border" />
         {acknowledge ? (
-          <Button size="xs" variant="ghost" onClick={() => void run(acknowledge)}>
+          <BlockButton size="small" variant="quiet" onClick={() => void run(acknowledge)}>
             {acknowledge.title}
-          </Button>
+          </BlockButton>
         ) : null}
       </div>
       <ul className="grid gap-2">
         {summary.inbox.map((message) => {
           const open = () => onOpen(message.opens ?? message.ref);
           return (
-            <li
-              key={message.ref}
-              className="grid gap-1.5 rounded-xl border border-info/25 bg-info/6 px-3.5 py-3"
-            >
-              <div className="flex items-center gap-2 text-sm">
-                <ItemIcon icon={message.icon} className="size-3.5" />
+            <li key={message.ref} className="relative grid gap-2 border bg-card py-3 pr-4 pl-5">
+              <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-integration" />
+              <div className="flex min-w-0 items-center gap-2">
+                <ItemIcon icon={message.icon} className="size-3.5 text-muted-foreground" />
                 <button type="button" onClick={open} className={NAME_BUTTON}>
                   {message.title}
                 </button>
-                {message.note ? (
-                  <span className="shrink-0 text-xs text-info-foreground">{message.note}</span>
-                ) : null}
+                {message.note ? <Tag>{message.note}</Tag> : null}
                 {message.at ? (
-                  <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
+                  <span className="ml-auto shrink-0 font-mono text-2xs text-muted-foreground tabular-nums">
                     <Since at={message.at} />
                   </span>
                 ) : null}
@@ -863,13 +911,13 @@ function Inbox({
                 </p>
               ) : null}
               <div>
-                <Button size="xs" variant="outline" onClick={open}>
+                <BlockButton size="small" onClick={open}>
                   {canReply ? (
                     <T context="button: answer a message">Reply</T>
                   ) : (
                     <T context="button: open an item">Open</T>
                   )}
-                </Button>
+                </BlockButton>
               </div>
             </li>
           );

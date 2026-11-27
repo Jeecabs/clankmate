@@ -14,7 +14,7 @@ import {
   UserIcon,
 } from "lucide-react";
 
-import { createElement } from "react";
+import { createElement, type ComponentProps, type ReactNode } from "react";
 
 import { cn } from "../../lib/utils";
 import { ClaudeAI, OpenAI } from "../Icons";
@@ -76,23 +76,96 @@ export function IntegrationIcon({
   });
 }
 
-/** Filled and pulsing while active, filled when it wants the person, hollow when quiet. */
-export function StatusDot({ tone }: { readonly tone: IntegrationTone }) {
+// What a tone looks like wherever it shows: the integration's own bright colour while busy,
+// the warning colour when it wants the person, and outlines when it is quiet or gone.
+const TONE_FILL: Record<IntegrationTone, string> = {
+  active: "bg-integration",
+  attention: "bg-warning",
+  idle: "bg-muted-foreground/40",
+  off: "bg-muted-foreground/20",
+};
+
+/** A status as a bar down an item's edge, so a list can be read by colour alone. */
+export function ToneBar({ tone }: { readonly tone: IntegrationTone | undefined }) {
   return (
-    <span aria-hidden className="relative flex size-3 shrink-0 items-center justify-center">
-      {tone === "active" ? (
-        <span className="absolute inline-flex size-full rounded-full bg-success/50 motion-safe:animate-status-ping" />
-      ) : null}
-      <span
-        className={cn(
-          "relative size-2 rounded-full",
-          tone === "active" && "bg-success",
-          tone === "attention" && "bg-warning",
-          tone === "idle" && "border border-muted-foreground/70",
-          tone === "off" && "bg-muted-foreground/30",
-        )}
-      />
+    <span
+      aria-hidden
+      className={cn("absolute inset-y-0 left-0 w-0.75", tone ? TONE_FILL[tone] : "bg-transparent")}
+    />
+  );
+}
+
+/** A square mark of a tone, for headings and anywhere a bar has no edge to sit on. */
+export function ToneMark({ tone }: { readonly tone: IntegrationTone }) {
+  return <span aria-hidden className={cn("size-1.5 shrink-0", TONE_FILL[tone])} />;
+}
+
+/**
+ * A few words in a square block: a status, a kind, a count. A tone fills it; without one it is
+ * an outline.
+ */
+export function Tag({
+  tone,
+  children,
+  className,
+}: {
+  readonly tone?: IntegrationTone | "accent" | undefined;
+  readonly children: ReactNode;
+  readonly className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-4.5 max-w-full shrink-0 items-center px-1.5 font-mono text-2xs leading-none tabular-nums",
+        (tone === "active" || tone === "accent") && "bg-integration text-brand-ink",
+        tone === "attention" && "bg-warning text-brand-ink",
+        (tone === "idle" || tone === undefined) && "border text-muted-foreground",
+        tone === "off" && "border border-dashed text-muted-foreground/70",
+        className,
+      )}
+    >
+      <span className="truncate">{children}</span>
     </span>
+  );
+}
+
+const BLOCK_BUTTON =
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 border font-mono text-xs outline-hidden transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-3.5";
+
+type BlockButtonLook = {
+  readonly variant?: "solid" | "line" | "quiet" | "danger" | undefined;
+  readonly size?: "default" | "small" | "icon" | undefined;
+};
+
+/** The classes of a `BlockButton`, for a link that should look like one. */
+export function blockButton({ variant = "line", size = "default" }: BlockButtonLook = {}): string {
+  return cn(
+    BLOCK_BUTTON,
+    size === "default" && "h-8 px-3",
+    size === "small" && "h-6 px-2 text-2xs",
+    size === "icon" && "size-8",
+    variant === "solid" &&
+      "border-integration bg-integration text-brand-ink hover:border-foreground",
+    variant === "line" && "bg-card hover:border-foreground",
+    variant === "quiet" &&
+      "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
+    variant === "danger" && "border-destructive/50 text-destructive hover:border-destructive",
+  );
+}
+
+/**
+ * The integration pages' own button: square and set in the code face, like the art beside it.
+ * `solid` is the one thing to do next, `line` everything else, `quiet` what can be ignored.
+ */
+export function BlockButton({
+  variant,
+  size,
+  className,
+  type = "button",
+  ...props
+}: ComponentProps<"button"> & BlockButtonLook) {
+  return (
+    <button type={type} className={cn(blockButton({ variant, size }), className)} {...props} />
   );
 }
 
@@ -111,7 +184,7 @@ export function Facts({
 }) {
   if (!facts || facts.length === 0) return null;
   return (
-    <span className={cn("flex min-w-0 items-center gap-2.5 text-xs", className)}>
+    <span className={cn("flex min-w-0 items-center gap-3 font-mono text-2xs", className)}>
       {facts.map((fact, index) => (
         // oxlint-disable-next-line react/no-array-index-key -- a short fixed list with no ids
         <Fact key={index} fact={fact} />
@@ -125,8 +198,7 @@ function Fact({ fact }: { readonly fact: IntegrationItemFact }) {
   return (
     <span className="flex min-w-0 shrink items-center gap-1">
       {icon ? createElement(icon, { className: "size-3 shrink-0", "aria-hidden": true }) : null}
-      {/* A folder is a path, which reads best in the code face. */}
-      <span className={cn("truncate", fact.icon === "folder" && "font-mono")}>{fact.text}</span>
+      <span className="truncate">{fact.text}</span>
     </span>
   );
 }
