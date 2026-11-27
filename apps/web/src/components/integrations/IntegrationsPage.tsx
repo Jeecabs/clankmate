@@ -52,8 +52,10 @@ import {
   IntegrationIcon,
   ItemIcon,
   Since,
+  STEPPED_TAB,
+  TONE_LANE,
   Tag,
-  ToneBar,
+  ToneWash,
   ToneMark,
 } from "./IntegrationParts";
 import { IntegrationSetup } from "./IntegrationSetup";
@@ -483,7 +485,7 @@ function Integration({
 
 // No hover transition: the pointer crosses many rows a second, and a fade trails behind it.
 const ROW =
-  "relative flex w-full cursor-pointer items-start border-b py-2.5 pr-3 pl-4 text-left outline-hidden hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current]:bg-accent";
+  "relative flex w-full cursor-pointer items-start border-b py-2.5 pl-4 text-left outline-hidden hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current]:bg-accent";
 
 const SECTION_HEADING = "flex items-center gap-2 font-mono text-xs text-muted-foreground";
 
@@ -737,10 +739,10 @@ function ItemRow({
       type="button"
       onClick={onSelect}
       aria-current={selected ? "true" : undefined}
-      className={ROW}
+      className={cn(ROW, TONE_LANE)}
     >
-      <ToneBar tone={item.status?.tone} />
-      <span className="grid min-w-0 flex-1 gap-1">
+      <ToneWash tone={item.status?.tone} />
+      <span className="relative grid min-w-0 flex-1 gap-1">
         <span className="flex min-w-0 items-center gap-2">
           <ItemIcon icon={item.icon} className="size-3.5 text-muted-foreground" />
           <span className="min-w-0 truncate text-sm font-medium">{item.title}</span>
@@ -853,8 +855,9 @@ function CustomView({
   );
 }
 
-const NAME_BUTTON =
-  "min-w-0 cursor-pointer truncate text-sm font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+// Who a message is from, as a tab in the integration's colour cut into the block's corner.
+const NAME_TAB =
+  "flex min-w-0 cursor-pointer items-center gap-2 bg-integration py-1.5 pr-7 pl-3 font-mono text-xs font-medium text-brand-ink outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-ink";
 
 /** What wants the person's attention. The one place on the page that asks for it. */
 function Inbox({
@@ -891,12 +894,11 @@ function Inbox({
         {summary.inbox.map((message) => {
           const open = () => onOpen(message.opens ?? message.ref);
           return (
-            <li key={message.ref} className="relative grid gap-2 border bg-card py-3 pr-4 pl-5">
-              <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-integration" />
-              <div className="flex min-w-0 items-center gap-2">
-                <ItemIcon icon={message.icon} className="size-3.5 text-muted-foreground" />
-                <button type="button" onClick={open} className={NAME_BUTTON}>
-                  {message.title}
+            <li key={message.ref} className="grid gap-2.5 border bg-card pb-3">
+              <div className="flex min-w-0 items-center gap-2.5 pr-4">
+                <button type="button" onClick={open} className={cn(NAME_TAB, STEPPED_TAB)}>
+                  <ItemIcon icon={message.icon} className="size-3.5" />
+                  <span className="min-w-0 truncate">{message.title}</span>
                 </button>
                 {message.note ? <Tag>{message.note}</Tag> : null}
                 {message.at ? (
@@ -906,11 +908,11 @@ function Inbox({
                 ) : null}
               </div>
               {(message.body ?? message.subtitle) ? (
-                <p className="max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-sm leading-relaxed">
+                <p className="max-h-48 overflow-y-auto px-4 whitespace-pre-wrap break-words text-sm leading-relaxed">
                   {message.body ?? message.subtitle}
                 </p>
               ) : null}
-              <div>
+              <div className="px-4">
                 <BlockButton size="small" onClick={open}>
                   {canReply ? (
                     <T context="button: answer a message">Reply</T>

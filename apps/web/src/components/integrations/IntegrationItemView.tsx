@@ -29,7 +29,15 @@ import {
   summarizeIntegrationEvents,
 } from "@t3tools/client-runtime/state/integrations-logic";
 import { IntegrationFieldControl } from "./IntegrationActionFields";
-import { BlockButton, Facts, ItemIcon, Since, Tag, blockButton } from "./IntegrationParts";
+import {
+  BlockButton,
+  Facts,
+  ItemIcon,
+  STEPPED_TAB,
+  Since,
+  Tag,
+  blockButton,
+} from "./IntegrationParts";
 import { useIntegrationAction } from "./useIntegrationAction";
 
 // The chat's own reading width, so an item reads the same here as a thread does.
@@ -136,24 +144,25 @@ export function IntegrationItemView({
               <Timeline detail={detail} />
             )}
             {fromItem.map((message) => (
-              <div
-                key={message.ref}
-                className="relative grid gap-1.5 border bg-card py-3 pr-4 pl-5"
-              >
-                <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-integration" />
-                <p className="flex items-center gap-2 font-mono text-2xs text-muted-foreground">
-                  <span className="flex-1">
+              <div key={message.ref} className="grid gap-2 border bg-card pb-3">
+                <p className="flex items-center gap-2 pr-4 font-mono text-2xs text-muted-foreground">
+                  <span
+                    className={cn(
+                      STEPPED_TAB,
+                      "bg-integration py-1.5 pr-7 pl-3 text-xs font-medium text-brand-ink",
+                    )}
+                  >
                     {message.note ?? (
                       <T context="label on a message the person received">Sent to you</T>
                     )}
                   </span>
                   {message.at ? (
-                    <span className="tabular-nums">
+                    <span className="ml-auto tabular-nums">
                       <Since at={message.at} />
                     </span>
                   ) : null}
                 </p>
-                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+                <p className="px-4 whitespace-pre-wrap break-words text-sm leading-relaxed">
                   {message.body ?? message.subtitle ?? message.title}
                 </p>
               </div>
@@ -284,23 +293,22 @@ function Timeline({ detail }: { readonly detail: IntegrationItemDetail }) {
 }
 
 /**
- * Something said, as a line in a log: who said it and when over the words, with a rule down the
- * side in the integration's colour for what the person wrote themselves.
+ * Something said, as a line in a log: who said it and when over the words. The person's own
+ * name is a block in the integration's colour, so their side of it stands out down the page.
  */
 function Message({ entry }: { readonly entry: IntegrationTimelineEntry }) {
   const mine = entry.side === "end";
   return (
-    <div
-      className={cn(
-        "grid gap-1 border-l-2 py-0.5 pl-3.5",
-        mine ? "border-integration" : entry.author === undefined ? "border-transparent" : "",
-      )}
-    >
+    <div className="grid gap-1.5">
       {entry.author !== undefined || mine || entry.at ? (
         <span className="flex items-center gap-2 font-mono text-2xs text-muted-foreground">
-          <span className="min-w-0 truncate text-foreground">
-            {entry.author ?? (mine ? <T context="who wrote a message: the person">You</T> : null)}
-          </span>
+          {mine ? (
+            <Tag tone="accent">
+              {entry.author ?? <T context="who wrote a message: the person">You</T>}
+            </Tag>
+          ) : entry.author !== undefined ? (
+            <Tag>{entry.author}</Tag>
+          ) : null}
           {entry.at ? (
             <span className="shrink-0 tabular-nums">
               <Since at={entry.at} />
