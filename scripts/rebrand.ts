@@ -18,7 +18,7 @@ interface App {
 const APPS: readonly App[] = [
   {
     dir: "apps/web",
-    sources: ["apps/web/src", "packages/client-runtime/src"],
+    sources: ["apps/web/src", "packages/client-runtime/src", "packages/shared/src"],
     translations: "apps/web/src/i18n/translations",
   },
   {
@@ -67,13 +67,21 @@ function rewriteLine(line: string): string {
   return line.replaceAll(UPSTREAM_NAME, FORK_NAME);
 }
 
+// The server imports packages/shared, so only its client-only `*Copy` modules carry interface copy.
+const SHARED_SOURCES = NodePath.join("packages", "shared", "src");
+
 function sourceFiles(dir: string, skip: ReadonlySet<string>): string[] {
   const out: string[] = [];
   for (const entry of NodeFS.readdirSync(dir, { withFileTypes: true })) {
     const full = NodePath.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (entry.name !== "node_modules" && !skip.has(full)) out.push(...sourceFiles(full, skip));
-    } else if (/\.(ts|tsx)$/.test(entry.name)) out.push(full);
+    } else if (
+      /\.(ts|tsx)$/.test(entry.name) &&
+      (!full.includes(SHARED_SOURCES) || /Copy\.tsx?$/.test(entry.name))
+    ) {
+      out.push(full);
+    }
   }
   return out;
 }
