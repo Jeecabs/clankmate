@@ -68,12 +68,8 @@ function isComment(line: string): boolean {
 }
 
 function rewriteLine(line: string): string {
-  if (
-    !line.includes(UPSTREAM_NAME) ||
-    isComment(line) ||
-    KEEP.some((pattern) => pattern.test(line))
-  )
-    return line;
+  const named = SPELLINGS.some(([from]) => line.includes(from));
+  if (!named || isComment(line) || KEEP.some((pattern) => pattern.test(line))) return line;
   const commentAt = line.indexOf(" // ");
   if (commentAt >= 0) {
     return rename(line.slice(0, commentAt)) + line.slice(commentAt);
