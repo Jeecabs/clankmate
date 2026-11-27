@@ -1,4 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off - a one-shot maintenance script with no Effect runtime.
+// @effect-diagnostics globalConsole:off - prints a summary for the person running it.
 // Re-applies the fork's product name to interface copy. Run it after merging upstream.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
@@ -41,7 +42,20 @@ const KEEP = [
   /Written by T3 Code/,
   /T3 Code has moved/,
   /unofficial fork of T3 Code/i,
+  // Paths in tests exercise quoting of spaces, which the fork name does not have.
+  /\/T3 Code\//,
 ];
+
+// URL-encoded spellings name the product too, for example a connector name in a link.
+const SPELLINGS = [
+  [UPSTREAM_NAME, FORK_NAME],
+  ["T3%20Code", FORK_NAME],
+  ["T3+Code", FORK_NAME],
+] as const;
+
+function rename(text: string): string {
+  return SPELLINGS.reduce((result, [from, to]) => result.replaceAll(from, to), text);
+}
 
 function isComment(line: string): boolean {
   const trimmed = line.trimStart();
@@ -62,9 +76,9 @@ function rewriteLine(line: string): string {
     return line;
   const commentAt = line.indexOf(" // ");
   if (commentAt >= 0) {
-    return line.slice(0, commentAt).replaceAll(UPSTREAM_NAME, FORK_NAME) + line.slice(commentAt);
+    return rename(line.slice(0, commentAt)) + line.slice(commentAt);
   }
-  return line.replaceAll(UPSTREAM_NAME, FORK_NAME);
+  return rename(line);
 }
 
 // The server imports packages/shared, so only its client-only `*Copy` modules carry interface copy.
