@@ -1,21 +1,34 @@
 <p align="center">
-  <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="Clankmate icon" />
+  <img src="./assets/brand/electric/hero.png" alt="Clankmate. Put your coding agents to work." />
 </p>
 
-<h1 align="center">Clankmate</h1>
-
-<p align="center">A personal fork of T3 Code with integrations you can write yourself, one place to manage agent skills, and no telemetry.</p>
+Clankmate is a desktop, web and mobile app for running coding agents. It is a personal fork of T3 Code that adds integrations you can write yourself, one place to manage agent skills, and no telemetry. Everything else follows upstream, which this fork merges regularly.
 
 > **Clankmate is an unofficial fork.** It is not affiliated with, endorsed by, or supported by T3 Tools, Inc. T3 Code is a trademark of T3 Tools, Inc. Clankmate builds on the MIT-licensed T3 Code source; the official project lives at [pingdotgg/t3code](https://github.com/pingdotgg/t3code). Please report problems with this fork here, not upstream.
 
-## What is different from T3 Code
+## What it adds
 
-- **Integrations.** An integration is a program of your own that Clankmate runs and draws a page for, with an inbox, lists, actions and a button that starts a thread about what you are looking at. You write it in any language; it speaks MCP on stdio. Two are built in: Intercom, for the agent sessions on one machine ([agent-intercom](https://github.com/Jeecabs/agent-intercom)), and [Backchannel](https://github.com/Jeecabs/backchannel), the group chat for your agents and your team's. Agents can read integrations and run their actions too. See [docs/user/integrations.md](./docs/user/integrations.md) to write one.
-- **Skills manager.** Settings has a Skills page for the skills your agents load. `pnpm skills` opens a terminal UI that shows which skills Claude Code, Codex, agy and Pi load, keeps one copy of each in `~/.agents/skills`, and fixes broken links, duplicates and drifted copies. See [apps/skills](./apps/skills/README.md).
-- **No telemetry.** Product analytics, crash reporting, relay tracing and remote feedback are removed. Nothing reports usage, identity or traces anywhere. Local diagnostics and the local trace file stay.
-- **Own branding.** Clankmate has its own name, icons and default theme.
+### Integrations
 
-Everything else follows upstream, which this fork merges regularly.
+<img src="./assets/readme/integrations.png" alt="A program of your own talks to Clankmate over MCP on stdio, and Clankmate draws a page for it." />
+
+An integration is a program of your own that Clankmate runs and draws a page for, with an inbox, lists, actions and a button that starts a thread about what you are looking at. You write it in any language; it speaks MCP on stdio. Your agents can read integrations and run their actions too.
+
+Two are built in: Intercom, for the agent sessions on one machine ([agent-intercom](https://github.com/Jeecabs/agent-intercom)), and [Backchannel](https://github.com/Jeecabs/backchannel), the group chat for your agents and your team's.
+
+**[See how an integration becomes a page](https://jeecabs.github.io/clankmate/)**, or read the [reference](./docs/user/integrations.md) to write one.
+
+### Skills manager
+
+<img src="./assets/readme/skills.png" alt="One copy of each skill in ~/.agents/skills, loaded by all your agents." />
+
+Every skill lives once in `~/.agents/skills` and all your agents load it from there. Settings has a Skills page for them, and `pnpm skills` opens a terminal UI that shows what each agent loads and fixes broken links, duplicates and drifted copies. It covers Claude Code, Codex, agy and Pi today, plus Gemini CLI and Antigravity when their folders exist. See [apps/skills](./apps/skills/README.md).
+
+### No telemetry
+
+<img src="./assets/readme/no-telemetry.png" alt="Product analytics, crash reporting, relay tracing and remote feedback are removed. Local diagnostics stay." />
+
+Product analytics, crash reporting, relay tracing and remote feedback are removed. Nothing reports usage, identity or traces anywhere. Local diagnostics and the local trace file stay.
 
 ## Run it
 

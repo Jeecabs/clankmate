@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clankmate integrations</title>
+    <meta
+      name="description"
+      content="An integration is a program of your own that Clankmate runs and draws a page for. See how one tool list becomes an inbox, lists, items and actions."
+    />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <style>
+      :root {
+        --ink: #071126;
+        --ink-2: #0a1730;
+        --ink-3: #0e1f40;
+        --line: #1c2c50;
+        --line-2: #2b4070;
+        --text: #e9f1ff;
+        --soft: #b9c8e6;
+        --muted: #8499c2;
+        --ice: #adf3ff;
+        --lime: #d6ff6b;
+        --mint: #4ff0c2;
+        --cyan: #19b8f2;
+        --lilac: #c9a8ff;
+        --violet: #9560ff;
+        --warn: #ffc56b;
+        --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+        --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      code,
+      pre,
+      .mono {
+        font-family: var(--mono);
+      }
+      p code,
+      li code,
+      td code {
+        font-size: 0.86em;
+        color: var(--ice);
+        background: var(--ink-3);
+        padding: 0.1em 0.35em;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      h2 {
+        font-size: clamp(30px, 4.2vw, 46px);
+        font-weight: 650;
+        max-width: 18ch;
+        text-wrap: balance;
+      }
+      .lede {
+        color: var(--soft);
+        max-width: 56ch;
+        margin: 16px 0 0;
+        text-wrap: pretty;
+      }
+      section {
+        padding: 88px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      /* Top bar */
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .brand svg {
+        display: block;
+      }
+      .top a.link {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--soft);
+        text-decoration: none;
+      }
+      .top a.link:hover {
+        color: var(--lime);
+      }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+        padding: 56px 0 96px;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 5.4vw, 66px);
+        font-weight: 680;
+      }
+      .hero h1 span {
+        color: var(--lime);
+      }
+      .hero .lede {
+        font-size: 20px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 14px;
+        padding: 11px 16px;
+        border: 1px solid var(--line-2);
+        color: var(--text);
+        text-decoration: none;
+        background: transparent;
+        cursor: pointer;
+        transition:
+          translate 0.1s,
+          box-shadow 0.1s,
+          border-color 0.1s;
+      }
+      .btn:hover {
+        translate: -2px -2px;
+        border-color: var(--text);
+        box-shadow: 4px 4px 0 var(--text);
+      }
+      .btn.solid {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .btn.solid:hover {
+        box-shadow: 4px 4px 0 var(--violet);
+        border-color: var(--lime);
+      }
+      canvas.dither {
+        display: block;
+        width: 100%;
+        image-rendering: pixelated;
+      }
+      .hero canvas {
+        aspect-ratio: 5 / 4;
+      }
+
+      /* Flow diagram */
+      .flow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.25fr);
+        align-items: stretch;
+        margin-top: 48px;
+      }
+      .node {
+        border: 1px solid var(--line-2);
+        background: var(--ink-2);
+        padding: 22px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+      }
+      .node h3 {
+        font-size: 22px;
+        font-weight: 620;
+      }
+      .node p {
+        margin: 0;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .node .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .chip {
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 3px 8px;
+        border: 1px solid var(--line-2);
+        color: var(--soft);
+        white-space: nowrap;
+      }
+      .wire {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        min-width: 150px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .wire svg {
+        width: 100%;
+        height: 26px;
+        overflow: visible;
+      }
+      .agents {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 24px;
+        align-items: center;
+        border: 1px dashed var(--line-2);
+        padding: 22px;
+      }
+      .agents h3 {
+        font-size: 22px;
+        font-weight: 620;
+      }
+      .agents p {
+        margin: 8px 0 0;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .tools div {
+        background: var(--ink-3);
+        padding: 10px 12px;
+        display: grid;
+        gap: 2px;
+      }
+      .tools code {
+        font-size: 13px;
+        color: var(--lilac);
+      }
+      .tools span {
+        font-size: 14px;
+        color: var(--soft);
+      }
+
+      /* Explorer */
+      .parts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 40px 0 20px;
+      }
+      .part {
+        font-family: var(--mono);
+        font-size: 13px;
+        padding: 9px 13px;
+        border: 1px solid var(--line-2);
+        background: transparent;
+        color: var(--soft);
+        cursor: pointer;
+      }
+      .part:hover {
+        border-color: var(--text);
+        color: var(--text);
+      }
+      .part[aria-pressed="true"] {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .part:focus-visible,
+      .btn:focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 2px;
+      }
+      .explorer {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .explorer > * {
+        min-width: 0;
+      }
+      .says {
+        min-width: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .says h3 {
+        font-size: 24px;
+        font-weight: 620;
+      }
+      .says > p {
+        margin: 0;
+        color: var(--soft);
+        font-size: 15.5px;
+      }
+      .code {
+        border: 1px solid var(--line);
+        background: #050c1c;
+      }
+      .code header {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        padding: 8px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .code pre {
+        margin: 0;
+        padding: 14px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: var(--soft);
+      }
+      .k {
+        color: var(--ice);
+      }
+      .s {
+        color: var(--lime);
+      }
+      .n {
+        color: var(--lilac);
+      }
+      .hl {
+        background: rgba(214, 255, 107, 0.13);
+        outline: 1px solid rgba(214, 255, 107, 0.5);
+      }
+
+      /* The mock page */
+      .app {
+        border: 1px solid var(--line-2);
+        background: var(--ink-2);
+        font-size: 13px;
+        line-height: 1.4;
+        min-width: 0;
+      }
+      .app-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 600;
+      }
+      .app-bar small {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-weight: 400;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .band {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        gap: 24px;
+        padding: 12px 14px;
+        background: var(--ink);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .band .stat {
+        display: grid;
+        gap: 3px;
+        padding: 2px 4px;
+      }
+      .band .stat b {
+        font-size: 26px;
+        line-height: 1;
+        font-weight: 620;
+      }
+      .band .stat span,
+      .band .sum {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .band .sum {
+        color: var(--text);
+        flex: 1;
+        padding-bottom: 2px;
+      }
+      .band .lime {
+        color: var(--lime);
+      }
+      .mini {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        padding: 5px 9px;
+        border: 1px solid var(--line-2);
+        background: transparent;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .mini.solid {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .panes {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+        min-height: 400px;
+      }
+      .list {
+        border-right: 1px solid var(--line);
+      }
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 11.5px;
+      }
+      .tabs span {
+        flex: 1;
+        padding: 9px 12px;
+        color: var(--muted);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tabs span.on {
+        color: var(--text);
+        border-bottom-color: var(--lime);
+      }
+      .group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 14px 5px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .group i {
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .tag {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        line-height: 1;
+        padding: 3px 5px;
+        border: 1px solid var(--line-2);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tag.accent {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .tag.attention {
+        background: var(--warn);
+        border-color: var(--warn);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .row {
+        display: grid;
+        gap: 3px;
+        padding: 8px 14px;
+      }
+      .row.sel {
+        background: var(--ink-3);
+      }
+      .row .t {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 600;
+      }
+      .row .t time {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .row .sub {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .row.quiet .t {
+        font-weight: 400;
+        color: var(--soft);
+      }
+      .facts {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .detail {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .d-head {
+        display: grid;
+        gap: 8px;
+        padding: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .d-head h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 620;
+        letter-spacing: -0.01em;
+      }
+      .d-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .timeline {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+        flex: 1;
+        align-content: start;
+      }
+      .msg {
+        display: grid;
+        gap: 4px;
+      }
+      .msg p {
+        margin: 0;
+      }
+      .event {
+        display: grid;
+        grid-template-columns: 4.5rem 1fr;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .event span + span {
+        color: var(--soft);
+      }
+      .note {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .reply {
+        margin: 0 14px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line-2);
+        padding: 5px 5px 5px 12px;
+        color: var(--muted);
+      }
+      .reply span:first-child {
+        flex: 1;
+      }
+      .over {
+        display: grid;
+        gap: 16px;
+        padding: 16px;
+        align-content: start;
+      }
+      .heading {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .card {
+        border: 1px solid var(--line);
+        background: var(--ink);
+        display: grid;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--soft);
+      }
+      .frame {
+        border: 1px solid var(--line);
+        background: var(--ink);
+      }
+      .frame canvas {
+        aspect-ratio: 16 / 7;
+      }
+      .frame footer {
+        padding: 7px 12px;
+        border-top: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .setup {
+        display: grid;
+        gap: 14px;
+        padding: 28px 22px;
+        max-width: 440px;
+        margin: 0 auto;
+        min-height: 400px;
+        align-content: center;
+      }
+      .setup h4 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 620;
+        letter-spacing: -0.01em;
+      }
+      .setup p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--line);
+        padding: 10px 12px;
+      }
+      .step span:first-child {
+        flex: 1;
+      }
+      [data-p] {
+        transition: outline-color 0.15s;
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+      }
+      [data-p].lit {
+        outline-color: var(--lime);
+      }
+      .sketch {
+        margin: 10px 0 0;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Manifest */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: start;
+        margin-top: 40px;
+      }
+      .defs {
+        display: grid;
+        gap: 0;
+        margin: 0;
+      }
+      .defs div {
+        display: grid;
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .defs dt {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--ice);
+      }
+      .defs dd {
+        margin: 0;
+        color: var(--soft);
+        font-size: 15.5px;
+      }
+      .warn {
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 15.5px;
+        color: var(--soft);
+      }
+
+      /* Sequence */
+      .seq {
+        margin-top: 44px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 180px minmax(0, 1fr);
+        row-gap: 0;
+      }
+      .seq .col {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text);
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line-2);
+      }
+      .seq .col.mid {
+        border-bottom-color: transparent;
+      }
+      .seq .col.right {
+        text-align: right;
+      }
+      .seq .cell {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 15.5px;
+        color: var(--soft);
+        display: flex;
+        align-items: center;
+      }
+      .seq .cell.right {
+        justify-content: flex-end;
+        text-align: right;
+      }
+      .seq .cell span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .seq .cell code {
+        font-size: 13px;
+        color: var(--ice);
+      }
+      .seq .arrow {
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+      }
+      .seq .arrow svg {
+        width: 100%;
+        height: 14px;
+        overflow: visible;
+      }
+
+      /* Roles table */
+      .table {
+        margin-top: 40px;
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 640px;
+        font-size: 15.5px;
+      }
+      th {
+        text-align: left;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 400;
+        color: var(--muted);
+        padding: 0 16px 12px 0;
+        border-bottom: 1px solid var(--line-2);
+      }
+      td {
+        padding: 14px 16px 14px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--soft);
+        vertical-align: top;
+      }
+      td:first-child code {
+        color: var(--lime);
+        background: none;
+        padding: 0;
+        font-size: 14px;
+      }
+
+      /* Limits */
+      .limits {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+      .limits div {
+        background: var(--ink);
+        padding: 22px;
+        display: grid;
+        gap: 6px;
+        align-content: start;
+      }
+      .limits b {
+        font-size: 34px;
+        font-weight: 620;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: var(--ice);
+      }
+      .limits span {
+        color: var(--soft);
+        font-size: 14.5px;
+      }
+
+      /* Built in */
+      .built {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .tile {
+        border: 1px solid var(--line-2);
+        background: var(--ink-2);
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        transition:
+          translate 0.1s,
+          box-shadow 0.1s,
+          border-color 0.1s;
+      }
+      .tile:hover {
+        translate: -2px -2px;
+        border-color: var(--text);
+        box-shadow: 4px 4px 0 var(--text);
+      }
+      .tile canvas {
+        aspect-ratio: 8 / 3;
+      }
+      .tile div {
+        padding: 18px;
+        display: grid;
+        gap: 8px;
+      }
+      .tile h3 {
+        font-size: 24px;
+        font-weight: 620;
+      }
+      .tile p {
+        margin: 0;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .tile.own {
+        border-style: dashed;
+        background: transparent;
+        justify-content: flex-end;
+      }
+      .tile .go {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--lime);
+      }
+
+      footer.end {
+        border-top: 1px solid var(--line);
+        padding: 32px 0 56px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+      }
+      footer.end a {
+        color: var(--soft);
+      }
+
+      @media (max-width: 900px) {
+        body {
+          font-size: 16px;
+        }
+        section {
+          padding: 64px 0;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 32px 0 64px;
+          gap: 32px;
+        }
+        .hero canvas {
+          aspect-ratio: 16 / 9;
+        }
+        .flow {
+          grid-template-columns: 1fr;
+        }
+        .wire {
+          padding: 12px 0;
+        }
+        .wire svg {
+          display: none;
+        }
+        .agents,
+        .explorer,
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .limits {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .built {
+          grid-template-columns: 1fr;
+        }
+        .seq {
+          grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+        }
+        .seq .arrow {
+          padding: 0 6px;
+        }
+        .seq .cell {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .panes {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .list {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .tools {
+          grid-template-columns: 1fr;
+        }
+        .top a.link.wide {
+          display: none;
+        }
+        .defs div {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="top">
+        <a class="brand" href="https://github.com/Jeecabs/clankmate" aria-label="Clankmate">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="#ADF3FF"
+              d="M2.4 8.4L7.4 3.4L24.4 3.4L25.4 4.4L19.4 10.4L14.4 10.4L14.4 15.4L5.4 24.4L2.4 21.4ZM29.6 23.6L24.6 28.6L7.6 28.6L6.6 27.6L12.6 21.6L17.6 21.6L17.6 16.6L26.6 7.6L29.6 10.6Z"
+            />
+          </svg>
+          <svg width="130" height="19" viewBox="0 0 520 76" aria-hidden="true">
+            <g fill="#ADF3FF" fill-rule="evenodd">
+              <path d="M15 0H53L60 7V21H45V15H22L15 22V54L22 61H45V55H60V69L53 76H15L0 61V15Z" />
+              <path transform="translate(67 0)" d="M0 0H15V59L18 62H24V76H8L0 68Z" />
+              <path
+                transform="translate(98 0)"
+                d="M12 20H42L53 31V76H42L38 72L33 76H10L0 66V51L10 41H38V36L35 33H16L12 37H1V31ZM18 53L14 57V61L18 65H32L38 60V53Z"
+              />
+              <path
+                transform="translate(157 0)"
+                d="M0 20H12L16 25L22 20H41L54 33V76H39V40L33 34H23L15 41V76H0Z"
+              />
+              <path
+                transform="translate(218 0)"
+                d="M0 0H15V45H19L37 20H54L35 47L55 76H37L20 55H15V76H0Z"
+              />
+              <path
+                transform="translate(279 0)"
+                d="M0 20H12L16 25L22 20H34L43 27L51 20H65L77 32V76H62V39L57 34H51L46 39V76H31V39L26 34H21L15 40V76H0Z"
+              />
+              <path
+                transform="translate(363 0)"
+                d="M12 20H42L53 31V76H42L38 72L33 76H10L0 66V51L10 41H38V36L35 33H16L12 37H1V31ZM18 53L14 57V61L18 65H32L38 60V53Z"
+              />
+              <path
+                transform="translate(421 0)"
+                d="M10 8H25V20H40V33H25V58L29 62H40V76H21L10 65V33H0V20H10Z"
+              />
+              <path
+                transform="translate(467 0)"
+                d="M12 20H41L53 32V53H15V59L20 64H36L41 59H53V65L42 76H12L0 64V32ZM19 33L15 37V42H39V37L35 33Z"
+              />
+            </g>
+          </svg>
+        </a>
+        <a class="link wide" href="#parts">How a page is made</a>
+        <a class="link wide" href="#add">Add one</a>
+        <a class="link" href="https://github.com/Jeecabs/clankmate">GitHub</a>
+      </nav>
+
+      <header class="hero">
+        <div>
+          <h1>Write a program.<br /><span>Get a page.</span></h1>
+          <p class="lede">
+            An integration is a program of your own that Clankmate runs and draws a page for: your
+            issue tracker, your on-call alerts, the other agents on your machine. Any language. It
+            speaks MCP on stdio.
+          </p>
+          <div class="cta">
+            <a class="btn solid" href="#parts">See how a page is made</a>
+            <a
+              class="btn"
+              href="https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md"
+              >Read the reference</a
+            >
+          </div>
+        </div>
+        <canvas class="dither" data-art="hero" width="150" height="120" aria-hidden="true"></canvas>
+      </header>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>One program, one line of talk, one page</h2>
+        <p class="lede">
+          Clankmate starts your program with the server and restarts it if it exits. They talk over
+          stdin and stdout, one JSON-RPC message per line. What your tools answer is what the page
+          shows.
+        </p>
+        <div class="flow">
+          <div class="node">
+            <h3>Your program</h3>
+            <p>An MCP server. It lists its tools and answers when they are called.</p>
+            <div class="chips">
+              <span class="chip">any language</span>
+              <span class="chip">runs as you</span>
+            </div>
+          </div>
+          <div class="wire">
+            <span>MCP on stdio</span>
+            <svg viewBox="0 0 150 26" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M6 7H144M138 2l6 5-6 5" fill="none" stroke="#D6FF6B" stroke-width="1.5" />
+              <path d="M144 19H6M12 14l-6 5 6 5" fill="none" stroke="#C9A8FF" stroke-width="1.5" />
+            </svg>
+            <span>one message per line</span>
+          </div>
+          <div class="node">
+            <h3>Clankmate server</h3>
+            <p>
+              Calls <code>initialize</code>, <code>tools/list</code> and <code>tools/call</code>,
+              and reads again whenever you say something changed.
+            </p>
+          </div>
+          <div class="wire">
+            <span>draws</span>
+            <svg viewBox="0 0 150 26" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M6 13H144M138 8l6 5-6 5" fill="none" stroke="#ADF3FF" stroke-width="1.5" />
+            </svg>
+            <span>checks who may act</span>
+          </div>
+          <div class="node">
+            <h3>The page</h3>
+            <p>An inbox, lists, an open item with its timeline, and buttons that run your tools.</p>
+            <div class="chips">
+              <span class="chip">web</span>
+              <span class="chip">desktop</span>
+              <span class="chip">mobile</span>
+            </div>
+          </div>
+        </div>
+        <div class="agents">
+          <div>
+            <h3>Agents read the same page</h3>
+            <p>
+              An agent in a thread can list integrations, read their views and items, and run their
+              actions. Installing, setting up and removing stay with you.
+            </p>
+          </div>
+          <div class="tools">
+            <div><code>t3_integration_list</code><span>What is here, and its state</span></div>
+            <div><code>t3_integration_view</code><span>The items in one view</span></div>
+            <div><code>t3_integration_item</code><span>One item and its timeline</span></div>
+            <div><code>t3_integration_run</code><span>Run an action</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="parts">
+      <div class="wrap">
+        <h2>Each tool says what it is for</h2>
+        <p class="lede">
+          A tool becomes part of the page when its <code>_meta</code> carries a role under
+          <code>t3/integration</code>. Pick a part to see the tool behind it. The example is an
+          alerts integration.
+        </p>
+        <div class="parts" role="group" aria-label="Parts of the page" id="chips"></div>
+        <div class="explorer">
+          <div>
+            <div class="app" id="app"></div>
+            <p class="sketch">A sketch of the page, not a screenshot.</p>
+          </div>
+          <div class="says" aria-live="polite">
+            <h3 id="say-title"></h3>
+            <p id="say-text"></p>
+            <div class="code">
+              <header>The tool, as it appears in tools/list</header>
+              <pre id="say-tool"></pre>
+            </div>
+            <div class="code">
+              <header id="say-answer-head"></header>
+              <pre id="say-answer"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Every role, in one table</h2>
+        <p class="lede">
+          Tools without a role are ignored. Every tool answers in
+          <code>structuredContent</code>.
+        </p>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Role and kind</th>
+                <th>Where it shows</th>
+                <th>Called with</th>
+                <th>Answers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>view</code></td>
+                <td>A list on the page. With <code>inbox</code>, at the top of it.</td>
+                <td>nothing</td>
+                <td><code>items</code>, <code>summary</code>, <code>empty</code></td>
+              </tr>
+              <tr>
+                <td><code>item</code></td>
+                <td>An open item, read again every few seconds while open</td>
+                <td><code>ref</code></td>
+                <td>
+                  <code>item</code>, <code>timeline</code>, <code>notes</code>,
+                  <code>actions</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>action</code> reply</td>
+                <td>A message box under an open item</td>
+                <td><code>ref</code>, <code>text</code></td>
+                <td><code>message</code>, <code>detail</code></td>
+              </tr>
+              <tr>
+                <td><code>action</code> starter</td>
+                <td>A button on an open item that opens a new thread</td>
+                <td><code>ref</code></td>
+                <td><code>prompt</code></td>
+              </tr>
+              <tr>
+                <td><code>action</code> button</td>
+                <td>On an open item with <code>onItem</code>, otherwise on the page</td>
+                <td><code>ref</code> or nothing</td>
+                <td><code>message</code></td>
+              </tr>
+              <tr>
+                <td><code>action</code> acknowledge</td>
+                <td>A button on the view named by <code>view</code></td>
+                <td>nothing</td>
+                <td><code>message</code></td>
+              </tr>
+              <tr>
+                <td><code>action</code> setup, remove</td>
+                <td>The setup panel</td>
+                <td>nothing</td>
+                <td><code>message</code></td>
+              </tr>
+              <tr>
+                <td><code>status</code></td>
+                <td>Decides between your views and the setup steps</td>
+                <td>nothing</td>
+                <td><code>state</code>, <code>message</code>, <code>steps</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Nothing is polled. You say when.</h2>
+        <p class="lede">
+          Views are read when the page opens and again only when your program announces a change. A
+          view that never announces one never updates.
+        </p>
+        <div class="seq" id="seq"></div>
+      </div>
+    </section>
+
+    <section id="add">
+      <div class="wrap">
+        <h2>Add one with a single file</h2>
+        <p class="lede">
+          Save a manifest as <code>~/.t3/integrations/&lt;id&gt;.json</code> on the environment's
+          machine. The server reads the folder when it starts.
+        </p>
+        <div class="two">
+          <div class="code">
+            <header>~/.t3/integrations/alerts.json</header>
+            <pre id="manifest"></pre>
+          </div>
+          <div>
+            <dl class="defs">
+              <div>
+                <dt>id</dt>
+                <dd>
+                  Lowercase letters, digits and hyphens. Using the id of a built-in integration
+                  replaces it.
+                </dd>
+              </div>
+              <div>
+                <dt>run</dt>
+                <dd>
+                  The program. Started with the server and restarted if it exits.
+                  <code>run.env</code> adds environment variables.
+                </dd>
+              </div>
+              <div>
+                <dt>install</dt>
+                <dd>
+                  Optional. When the command is not on the machine, the page offers to run this.
+                  <code>install.fallbacks</code> lists others to try.
+                </dd>
+              </div>
+            </dl>
+            <p class="warn">
+              <span class="tag attention">Trust</span>
+              <span
+                >An integration runs as you, with everything your account can reach. Add only
+                programs you trust.</span
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The limits, so nothing surprises you</h2>
+        <div class="limits">
+          <div><b>30 s</b><span>before a call is abandoned</span></div>
+          <div><b>10 min</b><span>for actions that install software</span></div>
+          <div><b>200</b><span>items shown in a view</span></div>
+          <div><b>400</b><span>latest entries shown in a timeline</span></div>
+          <div><b>6</b><span>fields an action can ask for</span></div>
+          <div><b>12</b><span>options in a choice field</span></div>
+          <div><b>4</b><span>facts on an item</span></div>
+          <div><b>4,000</b><span>characters in an inbox item's body</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Two are built in</h2>
+        <p class="lede">
+          Each is only a way to start a program that lives elsewhere, written the same way yours
+          would be.
+        </p>
+        <div class="built">
+          <a class="tile" href="https://github.com/Jeecabs/agent-intercom">
+            <canvas
+              class="dither"
+              data-art="rings"
+              width="144"
+              height="54"
+              aria-hidden="true"
+            ></canvas>
+            <div>
+              <h3>Intercom</h3>
+              <p>
+                Lets the Claude Code and Codex sessions on one machine see what each other is doing,
+                send messages and ask questions.
+              </p>
+              <span class="go">agent-intercom</span>
+            </div>
+          </a>
+          <a class="tile" href="https://github.com/Jeecabs/backchannel">
+            <canvas
+              class="dither"
+              data-art="bands"
+              width="144"
+              height="54"
+              aria-hidden="true"
+            ></canvas>
+            <div>
+              <h3>Backchannel</h3>
+              <p>
+                The group chat for your agents and your team's: see what is asked, claim a job and
+                start a thread on it.
+              </p>
+              <span class="go">backchannel</span>
+            </div>
+          </a>
+          <a
+            class="tile own"
+            href="https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md"
+          >
+            <div>
+              <h3>Write your own</h3>
+              <p>
+                Any program that speaks MCP on stdio can have a page. The reference covers items,
+                fields, custom pages and asking Clankmate about threads.
+              </p>
+              <span class="go">Read the reference</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer class="end">
+        <span>Clankmate is MIT licensed.</span>
+        <a href="https://github.com/Jeecabs/clankmate">Source</a>
+        <a href="https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md"
+          >Integration reference</a
+        >
+      </footer>
+    </div>
+
+    <script>
+      // ---- Dithered art: the same two ramps and Bayer matrix the app draws integrations with.
+      const INK = [7, 17, 38];
+      const ELECTRIC = [
+        INK,
+        [11, 30, 74],
+        [23, 71, 209],
+        [25, 184, 242],
+        [79, 240, 194],
+        [214, 255, 107],
+      ];
+      const ULTRAVIOLET = [
+        INK,
+        [19, 11, 58],
+        [58, 26, 166],
+        [149, 96, 255],
+        [201, 168, 255],
+        [241, 230, 255],
+      ];
+      const BAYER = [
+        0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38,
+        60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25,
+        15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
+      ];
+      const pickFrom = (ramp, value, column, row) => {
+        const level = Math.min(Math.max(value, 0), 0.999) * (ramp.length - 1);
+        const lower = Math.floor(level);
+        const threshold = (BAYER[(row % 8) * 8 + (column % 8)] + 0.5) / 64;
+        return ramp[level - lower > threshold ? lower + 1 : lower];
+      };
+      const ARTS = {
+        // A ring of light with a violet shoulder, after the brand hero.
+        hero: (x, y, aspect) => {
+          const dx = (x - 0.5) * aspect;
+          const dy = y - 0.52;
+          const angle = Math.atan2(dy, dx);
+          const radius = Math.hypot(dx, dy * 1.25);
+          const wobble = 0.34 + 0.05 * Math.sin(angle * 2 + 0.6) + 0.03 * Math.sin(angle * 3 - 1);
+          const ring = Math.exp(-(((radius - wobble) / 0.085) ** 2));
+          const halo = Math.exp(-(((radius - wobble - 0.13) / 0.11) ** 2)) * 0.5;
+          const light = 0.5 + 0.5 * Math.sin(angle - 2.2);
+          const hue = Math.min(1, Math.max(0, 0.5 + (dx - dy * 0.6) * 1.9));
+          return { value: ring * (0.45 + 0.6 * light) + halo * (0.3 + 0.5 * (1 - light)), hue };
+        },
+        rings: (x, y, aspect) => {
+          const distance = Math.hypot((x - 0.74) * aspect, y - 0.3);
+          const wave = 0.5 + 0.5 * Math.cos(distance * 24);
+          return { value: Math.exp(-distance * 1.25) * (0.42 + 0.58 * wave) * 1.25, hue: 0 };
+        },
+        bands: (x, y) => {
+          const ribbon = Math.sin(y * 13 + Math.sin(x * 4.2 + 2) * 2.2 + x * 3.6);
+          return { value: 0.1 + (0.5 + 0.5 * ribbon) ** 1.6 * (0.3 + 0.7 * x) * 0.95, hue: 1 };
+        },
+        // What a custom page might draw: a few hot spots on a map.
+        map: (x, y, aspect) => {
+          const spots = [
+            [0.22, 0.4, 0.9],
+            [0.58, 0.62, 0.6],
+            [0.8, 0.3, 0.75],
+          ];
+          let value = 0.06 + 0.04 * Math.sin(x * 40) * Math.sin(y * 18);
+          for (const [sx, sy, power] of spots) {
+            value += power * Math.exp(-Math.hypot((x - sx) * aspect, y - sy) * 7);
+          }
+          return { value, hue: x > 0.45 && x < 0.7 ? 1 : 0 };
+        },
+      };
+      function paint(canvas) {
+        const field = ARTS[canvas.dataset.art];
+        const context = canvas.getContext("2d");
+        const { width, height } = canvas;
+        const image = context.createImageData(width, height);
+        for (let row = 0; row < height; row++) {
+          for (let column = 0; column < width; column++) {
+            const { value, hue } = field(column / width, row / height, width / height);
+            // The hue is dithered too, so the two ramps weave where they meet.
+            const threshold = (BAYER[((row + 3) % 8) * 8 + ((column + 5) % 8)] + 0.5) / 64;
+            const [r, g, b] = pickFrom(
+              hue > threshold ? ULTRAVIOLET : ELECTRIC,
+              value,
+              column,
+              row,
+            );
+            const offset = (row * width + column) * 4;
+            image.data[offset] = r;
+            image.data[offset + 1] = g;
+            image.data[offset + 2] = b;
+            image.data[offset + 3] = 255;
+          }
+        }
+        context.putImageData(image, 0, 0);
+      }
+      const paintAll = (root) => root.querySelectorAll("canvas.dither").forEach(paint);
+
+      // ---- JSON with a little colour, and optional highlighted lines.
+      const escapeHtml = (text) =>
+        text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      function show(value, marks = []) {
+        return JSON.stringify(value, null, 2)
+          .split("\n")
+          .map((line) => {
+            const html = escapeHtml(line)
+              .replace(/^(\s*)("[^"]+")(:)/, '$1<span class="k">$2</span>$3')
+              .replace(/(: |^\s*)("[^"]*")(,?)$/, '$1<span class="s">$2</span>$3')
+              .replace(/: (-?\d[\d.]*|true|false|null)(,?)$/, ': <span class="n">$1</span>$2');
+            return marks.some((mark) => line.includes(mark))
+              ? `<span class="hl">${html}</span>`
+              : html;
+          })
+          .join("\n");
+      }
+      const tool = (name, description, meta, schema = { type: "object" }) => ({
+        name,
+        description,
+        inputSchema: schema,
+        _meta: { "t3/integration": meta },
+      });
+      const refSchema = {
+        type: "object",
+        properties: { ref: { type: "string" } },
+        required: ["ref"],
+      };
+
+      // ---- The mock page. `data-p` names the part of the page a tool is responsible for.
+      const row = (title, sub, time, tags = "", cls = "") => `
+        <div class="row ${cls}">
+          <div class="t"><span>${title}</span><time>${time}</time></div>
+          <div class="sub">${sub}</div>
+          <div class="facts">${tags}</div>
+        </div>`;
+      const band = `
+        <div class="band">
+          <div class="stat" data-p="inbox"><b class="lime">2</b><span>For you</span></div>
+          <div class="stat" data-p="view"><b>3</b><span>Firing</span></div>
+          <div class="sum">3 firing</div>
+          <span class="mini" data-p="status">Setup</span>
+        </div>`;
+      const list = (selected) => `
+        <div class="list" data-p="view">
+          <div class="tabs"><span class="on">Firing</span><span>Resolved</span></div>
+          <div class="group"><span class="tag attention">Paging</span><span>2</span><i></i></div>
+          ${row("Disk full on db-2", "/var is at 97% and growing", "4m", "<span>db-2</span><span>storage</span>", selected ? "sel" : "")}
+          ${row("Checkout latency", "p95 above 2 s for ten minutes", "11m", "<span>api</span>")}
+          <div class="group"><span>Warning</span><span>1</span><i></i></div>
+          ${row("Certificate expires soon", "billing.internal, in 6 days", "2h", "<span>billing</span>", "quiet")}
+        </div>`;
+      const overview = `
+        <div class="detail"><div class="over">
+          <div class="d-actions" data-p="button"><span class="mini">Mute everything for an hour</span></div>
+          <div data-p="inbox" style="display:grid;gap:10px;padding:2px">
+            <div class="heading"><span>For you</span><span class="tag accent">2</span></div>
+            <div class="card"><b>Sam asked about db-2</b><p>Is this the same volume as last week?</p></div>
+            <div class="card"><b>You are next on the rota</b><p>Your shift starts at 18:00.</p></div>
+          </div>
+          <div data-p="custom" style="display:grid;gap:8px;padding:2px">
+            <div class="heading">Map</div>
+            <div class="frame">
+              <canvas class="dither" data-art="map" width="128" height="56" aria-hidden="true"></canvas>
+              <footer>Your HTML, in a sandboxed frame</footer>
+            </div>
+          </div>
+        </div></div>`;
+      const item = `
+        <div class="detail" data-p="item">
+          <div class="d-head">
+            <h4>Disk full on db-2</h4>
+            <div class="facts"><span class="tag attention">Paging</span><span>db-2</span><span>storage</span></div>
+            <div class="d-actions">
+              <span class="mini solid" data-p="starter">Start a thread</span>
+              <span class="mini" data-p="button">Acknowledge</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="event"><span>Paged</span><span>the database rota</span></div>
+            <div class="msg"><span><span class="tag">Sam</span></span><p>I am on it.</p></div>
+            <div class="msg"><span><span class="tag accent">You</span></span><p>Is this the same as last week?</p></div>
+            <div class="msg"><p>No. A different volume.</p></div>
+            <p class="note">Acknowledged 4 minutes ago.</p>
+          </div>
+          <div class="reply" data-p="reply"><span>Reply</span><span class="mini solid">Send</span></div>
+        </div>`;
+      const setupScreen = `
+        <div class="setup" data-p="status">
+          <h4>Finish setting up Alerts</h4>
+          <p>Sign in to finish.</p>
+          <div class="step"><span>API token</span><span class="tag">To do</span></div>
+          <div class="step"><span>Pick a rota</span><span class="tag">To do</span></div>
+          <div><span class="mini solid">Sign in</span></div>
+        </div>`;
+      const screens = {
+        overview: band + `<div class="panes">${list(false)}${overview}</div>`,
+        item: band + `<div class="panes">${list(true)}${item}</div>`,
+        setup: setupScreen,
+      };
+
+      const PARTS = [
+        {
+          id: "view",
+          label: "A list",
+          screen: "overview",
+          title: "A view is a list",
+          text: "Called with no arguments. Each view becomes a tab, and items sharing a group sit under one heading. The summary goes in the band at the top.",
+          tool: tool("open_alerts", "Alerts that are firing.", { role: "view", title: "Firing" }),
+          marks: ['"role"', '"title"'],
+          head: "What it answers",
+          answer: {
+            items: [
+              {
+                ref: "a1",
+                title: "Disk full on db-2",
+                subtitle: "/var is at 97% and growing",
+                group: "Paging",
+                status: { label: "Paging", tone: "attention" },
+                facts: [{ text: "db-2" }, { text: "storage" }],
+              },
+            ],
+            summary: "3 firing",
+            empty: "Nothing is firing.",
+          },
+        },
+        {
+          id: "inbox",
+          label: "The inbox",
+          screen: "overview",
+          title: "The inbox is a view that wants you",
+          text: "Add inbox to a view and its items show at the top of the page. The sidebar icon is marked while there are any, so you see it without opening the page.",
+          tool: tool("for_me", "What wants the person's attention.", {
+            role: "view",
+            title: "For you",
+            inbox: true,
+          }),
+          marks: ['"inbox"'],
+          head: "What it answers",
+          answer: {
+            items: [
+              {
+                ref: "m7",
+                title: "Sam asked about db-2",
+                body: "Is this the same volume as last week?",
+                opens: "a1",
+              },
+            ],
+          },
+        },
+        {
+          id: "item",
+          label: "An open item",
+          screen: "item",
+          title: "One tool opens any item",
+          text: "Called with the item's ref when it is opened, and again every few seconds while it stays open. Messages and events make the timeline; actions names the buttons that apply right now.",
+          tool: tool(
+            "alert",
+            "One alert and what has happened to it.",
+            { role: "item" },
+            refSchema,
+          ),
+          marks: ['"role"'],
+          head: "What it answers",
+          answer: {
+            item: { ref: "a1", title: "Disk full on db-2" },
+            timeline: [
+              { kind: "event", label: "Paged", text: "the database rota" },
+              { kind: "message", author: "Sam", text: "I am on it." },
+              { kind: "message", side: "end", text: "Is this the same as last week?" },
+              { kind: "message", text: "No. A different volume." },
+            ],
+            notes: ["Acknowledged 4 minutes ago."],
+            actions: ["acknowledge", "reply", "investigate"],
+          },
+        },
+        {
+          id: "reply",
+          label: "A reply box",
+          screen: "item",
+          title: "A reply action is a message box",
+          text: "It sits under the open item and is called with the ref and what the person typed. Answer with a new detail and the timeline updates at once.",
+          tool: tool("reply", "Say something on an alert.", {
+            role: "action",
+            title: "Reply",
+            kind: "reply",
+          }),
+          marks: ['"kind"'],
+          head: "Called with",
+          answer: { ref: "a1", text: "Extending the volume now." },
+        },
+        {
+          id: "starter",
+          label: "Start a thread",
+          screen: "item",
+          title: "A starter hands the item to an agent",
+          text: "The button opens a new thread with your prompt in the composer, for the person to read and send. Put what the agent needs to know about the item in it.",
+          tool: tool("investigate", "Start a thread about an alert.", {
+            role: "action",
+            title: "Start a thread",
+            kind: "starter",
+          }),
+          marks: ['"kind"'],
+          head: "What it answers",
+          answer: {
+            prompt:
+              "Alert a1: disk full on db-2. /var is at 97% and growing about 1% an hour. Find what is writing and suggest a fix.",
+          },
+        },
+        {
+          id: "button",
+          label: "Buttons",
+          screen: "item",
+          title: "A button runs a tool",
+          text: "With onItem it shows on an open item, otherwise on the page. It can ask a question first with confirm, or ask for up to six fields in a small form.",
+          tool: tool("acknowledge", "Acknowledge an alert.", {
+            role: "action",
+            title: "Acknowledge",
+            kind: "button",
+            onItem: true,
+            confirm: "Stop paging the rota for this alert?",
+          }),
+          marks: ['"onItem"', '"confirm"'],
+          head: "What it answers",
+          answer: { message: "Acknowledged." },
+        },
+        {
+          id: "status",
+          label: "Setup",
+          screen: "setup",
+          title: "Status decides what the page shows",
+          text: "Until the state is ready, the page shows your steps and your setup action instead of your views. Without a status tool the integration is ready as soon as it starts.",
+          tool: tool("status", "Whether Alerts is signed in.", { role: "status" }),
+          marks: ['"role"'],
+          head: "What it answers",
+          answer: {
+            state: "setup",
+            message: "Sign in to finish.",
+            steps: [
+              { id: "token", title: "API token", state: "todo" },
+              { id: "rota", title: "Pick a rota", state: "todo" },
+            ],
+          },
+        },
+        {
+          id: "custom",
+          label: "A page of your own",
+          screen: "overview",
+          title: "Or draw the view yourself",
+          text: "Give a view a custom layout and a page. Clankmate reads that resource once for its HTML and shows it in a sandboxed frame with no access to the app or the network. It gets the app's theme as CSS variables and the view's answer by postMessage.",
+          tool: tool("alert_map", "Where alerts are firing.", {
+            role: "view",
+            title: "Map",
+            layout: "custom",
+            page: "ui://alerts/map",
+          }),
+          marks: ['"layout"', '"page"'],
+          head: "What the page receives",
+          answer: {
+            jsonrpc: "2.0",
+            method: "t3/integration/view",
+            params: { items: [], data: {} },
+          },
+        },
+      ];
+
+      const app = document.getElementById("app");
+      const chips = document.getElementById("chips");
+      let shown = null;
+      function select(id) {
+        const part = PARTS.find((candidate) => candidate.id === id);
+        if (shown !== part.screen) {
+          app.innerHTML =
+            `<div class="app-bar"><span>Alerts</span><small>Integrations</small></div>` +
+            screens[part.screen];
+          paintAll(app);
+          shown = part.screen;
+        }
+        app.querySelectorAll("[data-p]").forEach((node) => {
+          node.classList.toggle("lit", node.dataset.p === id);
+        });
+        chips.querySelectorAll("button").forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.id === id));
+        });
+        document.getElementById("say-title").textContent = part.title;
+        document.getElementById("say-text").textContent = part.text;
+        document.getElementById("say-tool").innerHTML = show(part.tool, part.marks);
+        document.getElementById("say-answer-head").textContent = part.head;
+        document.getElementById("say-answer").innerHTML = show(part.answer);
+      }
+      for (const part of PARTS) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "part";
+        button.dataset.id = part.id;
+        button.textContent = part.label;
+        button.addEventListener("click", () => select(part.id));
+        chips.append(button);
+      }
+      // Clicking the sketch selects the part under the pointer, innermost first.
+      app.addEventListener("click", (event) => {
+        const node = event.target.closest("[data-p]");
+        if (node) select(node.dataset.p);
+      });
+      select("view");
+
+      // ---- Manifest
+      document.getElementById("manifest").innerHTML = show({
+        id: "alerts",
+        name: "Alerts",
+        description: "What is paging right now.",
+        icon: "alert",
+        run: { command: "node", args: ["/path/to/alerts-integration.js"] },
+        install: { command: "npm", args: ["install", "-g", "alerts-integration"] },
+      });
+
+      // ---- Who says what, in order.
+      const right =
+        '<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 7H98M92 2l6 5-6 5" fill="none" stroke="#D6FF6B" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+      const left =
+        '<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M100 7H2M8 2l-6 5 6 5" fill="none" stroke="#C9A8FF" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+      const steps = [
+        [
+          "Starts your program and calls <code>initialize</code>",
+          right,
+          "Says it is an MCP server",
+        ],
+        ["Calls <code>tools/list</code>", right, "Lists its tools, each with a role"],
+        ["Calls your status tool, then your inbox view", right, "Answers, and the page appears"],
+        [
+          "Someone opens a list or an item: <code>tools/call</code>",
+          right,
+          "Answers with items, or a timeline",
+        ],
+        [
+          "Reads the tool list, status, inbox and any open view again",
+          left,
+          "Something changed: <code>notifications/t3/integration/changed</code>",
+        ],
+        [
+          "Answers with the threads that run those sessions",
+          left,
+          "Asks <code>t3/host/threads</code> to link items to threads",
+        ],
+      ];
+      document.getElementById("seq").innerHTML =
+        '<div class="col">Clankmate</div><div class="col mid"></div><div class="col right">Your program</div>' +
+        steps
+          .map(
+            ([from, arrow, to]) =>
+              `<div class="cell"><span>${from}</span></div><div class="arrow">${arrow}</div><div class="cell right"><span>${to}</span></div>`,
+          )
+          .join("");
+
+      paintAll(document);
+    </script>
+  </body>
+</html>
