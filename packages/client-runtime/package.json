@@ -399,6 +399,14 @@
       "types": "./src/state/skills.ts",
       "default": "./src/state/skills.ts"
     },
+    "./state/mcp-servers": {
+      "types": "./src/state/mcpServers.ts",
+      "default": "./src/state/mcpServers.ts"
+    },
+    "./state/mcp-servers-logic": {
+      "types": "./src/state/mcpServersLogic.ts",
+      "default": "./src/state/mcpServersLogic.ts"
+    },
     "./state/integrations": {
       "types": "./src/state/integrations.ts",
       "default": "./src/state/integrations.ts"

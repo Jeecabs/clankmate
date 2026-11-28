@@ -29,6 +29,7 @@ export type SettingsPath =
   | "/settings/snap-shot"
   | "/settings/providers"
   | "/settings/skills"
+  | "/settings/mcp-servers"
   | "/settings/threads"
   | "/settings/browser"
   | "/settings/devices"
@@ -106,6 +107,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/snap-shot": msg("SnapShots"),
   "/settings/providers": msg("Providers"),
   "/settings/skills": msg("Skills"),
+  "/settings/mcp-servers": msg("MCP servers"),
   "/settings/threads": msg("Threads"),
   "/settings/browser": msg("Browser"),
   "/settings/devices": msg("Devices"),
@@ -157,6 +159,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
     paths: [
       "/settings/providers",
       "/settings/skills",
+      "/settings/mcp-servers",
       "/settings/threads",
       "/settings/browser",
       "/settings/devices",
@@ -1516,6 +1519,16 @@ export const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "mcp-servers",
+    title: msg("MCP servers"),
+    to: "/settings/mcp-servers",
+    searchTerms: [
+      msg(
+        "mcp model context protocol servers tools connectors claude codex cursor opencode kiro check add copy turn off remove config",
+      ),
+    ],
+  },
+  {
     id: "archive",
     title: msg("Archived threads"),
     to: "/settings/archived",
@@ -1539,6 +1552,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/keybindings": null,
   "/settings/providers": null,
   "/settings/skills": "environment",
+  "/settings/mcp-servers": "environment",
   "/settings/threads": null,
   "/settings/browser": null,
   "/settings/devices": null,

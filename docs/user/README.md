@@ -96,6 +96,7 @@ T3 Code is an open-source control plane for coding agents. It gives the coding a
 - [T3 Connect troubleshooting](./t3-connect-troubleshooting.md) — Diagnosing tunnel, port 7844, DNS, clock, and account errors.
 - [Mobile notifications](./mobile-notifications.md) — Push alerts, iOS Live Activities/widgets, and Android Live Updates.
 - [Guest links](./guest-links.md) — Sharing a live thread with a teammate in their browser (no account needed).
+- [MCP servers](./mcp-servers.md) — Every MCP server in each agent tool's config, checks, and copying servers between tools.
 - [Integrations](./integrations.md) — Programs of your own that T3 Code runs and draws a page for, such as Intercom and Backchannel, and how to write one.
 - [Outside agents](./outside-agents.md) — Connecting Claude Code, Codex, ChatGPT, or bots to T3 Code over MCP, plus `t3 thread` host scripting.
 - [Secrets](./secrets.md) — 1Password CLI references and private in-thread agent secret cards.

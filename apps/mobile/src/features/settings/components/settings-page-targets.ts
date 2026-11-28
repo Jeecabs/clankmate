@@ -20,6 +20,7 @@ export const SETTINGS_PAGE_TARGETS = [
   "SettingsFollowUp",
   "SettingsScheduledTasks",
   "SettingsIntegrations",
+  "SettingsMcpServers",
   "SettingsProjectGrouping",
   "SettingsClientStorage",
   "SettingsDiagnostics",

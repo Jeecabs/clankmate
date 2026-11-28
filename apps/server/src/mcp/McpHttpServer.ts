@@ -98,6 +98,8 @@ import * as IssuesHandlers from "./toolkits/issues/handlers.ts";
 import { IssuesToolkit } from "./toolkits/issues/tools.ts";
 import * as IntegrationsHandlers from "./toolkits/integrations/handlers.ts";
 import { IntegrationsToolkit } from "./toolkits/integrations/tools.ts";
+import * as McpServersHandlers from "./toolkits/mcpServers/handlers.ts";
+import { McpServersToolkit } from "./toolkits/mcpServers/tools.ts";
 import * as DeviceHandlers from "./toolkits/device/handlers.ts";
 import {
   DeviceScreenshotTool,
@@ -1326,6 +1328,8 @@ const layerIntegrationsToolkit = toolkitRegistration(
   IntegrationsHandlers.layer,
 );
 
+const layerMcpServersToolkit = toolkitRegistration(McpServersToolkit, McpServersHandlers.layer);
+
 const layerDeviceStandardToolkitRegistration = toolkitRegistration(
   DeviceStandardToolkit,
   DeviceHandlers.layerStandard,
@@ -1385,6 +1389,7 @@ export const layerTools = Layer.mergeAll(
   layerPullRequestsToolkit,
   layerIssuesToolkit,
   layerIntegrationsToolkit,
+  layerMcpServersToolkit,
   layerDeviceToolkit,
   layerHtmlToolkit,
   layerMessageToolkit,

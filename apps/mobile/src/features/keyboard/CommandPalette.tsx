@@ -349,6 +349,13 @@ export function CommandPalette(props: {
         run: () => openSettings(navigation, "SettingsIntegrations"),
       },
       {
+        key: "mcpServers",
+        kind: "action",
+        title: gt("Open MCP servers"),
+        searchTerms: ["mcp", "servers", "tools", "check"],
+        run: () => openSettings(navigation, "SettingsMcpServers"),
+      },
+      {
         key: "usage",
         kind: "action",
         title: gt("Usage", { $context: "command, opens usage settings" }),

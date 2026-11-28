@@ -35,9 +35,14 @@ export class McpStdioError extends Schema.TaggedError<McpStdioError>()("McpStdio
   }
 }
 
+export interface McpServerInfo {
+  readonly name?: string;
+  readonly version?: string;
+}
+
 export interface McpStdioSession {
-  /** The MCP handshake, to run before any other request. Answers the server's version. */
-  readonly initialize: Effect.Effect<string | undefined, McpStdioError>;
+  /** The MCP handshake, to run before any other request. Answers the server's `serverInfo`. */
+  readonly initialize: Effect.Effect<McpServerInfo, McpStdioError>;
   readonly request: (
     method: string,
     params: unknown,
@@ -55,6 +60,7 @@ export interface McpStdioOptions {
   readonly command: string;
   readonly args: ReadonlyArray<string>;
   readonly env: NodeJS.ProcessEnv;
+  readonly cwd?: string;
   /**
    * Answers a request the process sends this side. Undefined means the method is unknown, which
    * the process is told.
@@ -79,6 +85,7 @@ export const open = Effect.fn("McpStdioSession.open")(function* (options: McpStd
     .spawn(
       ChildProcess.make(spawnCommand.command, spawnCommand.args, {
         env: options.env,
+        ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
         shell: spawnCommand.shell,
         stdin: "pipe",
         stdout: "pipe",
@@ -206,8 +213,11 @@ export const open = Effect.fn("McpStdioSession.open")(function* (options: McpStd
       ),
     );
     yield* send({ jsonrpc: "2.0", method: "notifications/initialized" });
-    const version = record(initialized.serverInfo).version;
-    return typeof version === "string" ? version.slice(0, 40) : undefined;
+    const { name, version } = record(initialized.serverInfo);
+    return {
+      ...(typeof name === "string" ? { name: name.slice(0, 200) } : {}),
+      ...(typeof version === "string" ? { version: version.slice(0, 40) } : {}),
+    };
   });
 
   return {
