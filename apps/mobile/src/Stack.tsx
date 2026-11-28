@@ -143,6 +143,8 @@ import { IntegrationItemRouteScreen } from "./features/integrations/IntegrationI
 import { IntegrationRouteScreen } from "./features/integrations/IntegrationRouteScreen";
 import { IntegrationsRouteScreen } from "./features/integrations/IntegrationsRouteScreen";
 import { IntegrationViewRouteScreen } from "./features/integrations/IntegrationViewRouteScreen";
+import { McpServerRouteScreen } from "./features/mcp-servers/McpServerRouteScreen";
+import { McpServersRouteScreen } from "./features/mcp-servers/McpServersRouteScreen";
 import { WorkflowRunRouteScreen } from "./features/workflows/WorkflowRunRouteScreen";
 import { WorkflowStepSheet } from "./features/workflows/WorkflowStepSheet";
 import { SettingsAboutRouteScreen } from "./features/settings/SettingsAboutRouteScreen";
@@ -203,6 +205,8 @@ const ROUTE_TITLES: Readonly<Record<string, string>> = {
   SettingsIntegration: msg("Integration"),
   SettingsIntegrationItem: msg("Integration"),
   SettingsIntegrationView: msg("Integration"),
+  SettingsMcpServers: msg("MCP servers"),
+  SettingsMcpServer: msg("MCP server"),
   SettingsScheduledTaskNew: msg("New scheduled task"),
   SettingsScheduledTaskEdit: msg("Edit scheduled task"),
   SettingsScheduledTaskBranch: msg("Base branch"),
@@ -393,6 +397,16 @@ const SETTINGS_SCREENS = {
   }),
   SettingsIntegrationView: createNativeStackScreen({
     screen: IntegrationViewRouteScreen,
+    options: settingsPage(),
+  }),
+  SettingsMcpServers: createNativeStackScreen({
+    screen: McpServersRouteScreen,
+    linking: "settings/mcp-servers",
+    options: settingsPage(),
+  }),
+  // Its environment and server name are params, like the integration pages above.
+  SettingsMcpServer: createNativeStackScreen({
+    screen: McpServerRouteScreen,
     options: settingsPage(),
   }),
   SettingsScheduledTasks: createNativeStackScreen({

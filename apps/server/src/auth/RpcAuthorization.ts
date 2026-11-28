@@ -160,6 +160,7 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.issueTrackersList]: AuthOrchestrationReadScope,
   [WS_METHODS.skillsList]: AuthOrchestrationReadScope,
   [WS_METHODS.skillsReadFile]: AuthOrchestrationReadScope,
+  [WS_METHODS.mcpServersList]: AuthOrchestrationReadScope,
   [WS_METHODS.integrationsSubscribe]: AuthOrchestrationReadScope,
   [WS_METHODS.integrationsSubscribeView]: AuthOrchestrationReadScope,
   [WS_METHODS.integrationsGetItem]: AuthOrchestrationReadScope,

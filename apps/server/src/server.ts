@@ -63,6 +63,7 @@ import * as PullRequestService from "./pullRequest/PullRequestService.ts";
 import * as IssueService from "./issue/IssueService.ts";
 import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
+import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
 import * as IssueTrackerBindings from "./persistence/IssueTrackerBindings.ts";
 import * as IssueTrackerRegistry from "./issue/IssueTrackerRegistry.ts";
@@ -801,6 +802,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
       layerPreview,
       layerDevice,
       Integrations.layer.pipe(Layer.provide(ProcessRunner.layer)),
+      McpServers.layer,
     ),
   ),
   Layer.provideMerge(layerPersistence),

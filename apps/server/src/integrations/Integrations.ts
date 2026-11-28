@@ -344,7 +344,7 @@ const make = Effect.gen(function* () {
       const started = yield* session.initialize.pipe(
         // Before the refresh that announces it running, so whoever reacts to that can call it.
         Effect.tap(() => Ref.set(entry.session, session)),
-        Effect.flatMap((version) => refresh(entry, session, version)),
+        Effect.flatMap((info) => refresh(entry, session, info.version)),
         Effect.exit,
       );
       if (started._tag === "Failure") {

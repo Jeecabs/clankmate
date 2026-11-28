@@ -59,6 +59,12 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.skillsApply]: AuthProvidersManageScope,
   [WS_METHODS.skillsUndo]: AuthProvidersManageScope,
   [WS_METHODS.skillsInspectSource]: AuthProvidersManageScope,
+  // MCP server changes rewrite what every agent tool loads, as skills do. A check starts the
+  // configured command or calls its URL on this machine, so it needs the same grant.
+  [WS_METHODS.mcpServersPreview]: AuthProvidersManageScope,
+  [WS_METHODS.mcpServersApply]: AuthProvidersManageScope,
+  [WS_METHODS.mcpServersUndo]: AuthProvidersManageScope,
+  [WS_METHODS.mcpServersCheck]: AuthProvidersManageScope,
   // An integration's action can do what sending a prompt does: message an agent, move an issue.
   [WS_METHODS.integrationsRunOperate]: AuthOrchestrationOperateScope,
   // Setting an integration up installs software on the machine, like installing a provider.

@@ -274,6 +274,7 @@ function useSettingsIndexSections(): SettingsListSection[] {
         serverPage("SettingsThreads", "text.bubble", gt("Threads")),
         page("SettingsScheduledTasks", "clock", gt("Scheduled tasks")),
         page("SettingsIntegrations", "square.grid.2x2", gt("Integrations")),
+        page("SettingsMcpServers", "server.rack", gt("MCP servers")),
       ],
     },
     {

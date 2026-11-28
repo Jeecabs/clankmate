@@ -74,6 +74,17 @@ import {
   SkillUndoResult,
 } from "./skills.ts";
 import {
+  McpServerAction,
+  McpServerApplyInput,
+  McpServerApplyResult,
+  McpServerCheckInput,
+  McpServerCheckResult,
+  McpServerInventory,
+  McpServerPreview,
+  McpServersError,
+  McpServerUndoResult,
+} from "./mcpServers.ts";
+import {
   IntegrationActionResult,
   IntegrationError,
   IntegrationInput,
@@ -749,6 +760,11 @@ export const WS_METHODS = {
   skillsApply: "skills.apply",
   skillsUndo: "skills.undo",
   skillsInspectSource: "skills.inspectSource",
+  mcpServersList: "mcpServers.list",
+  mcpServersPreview: "mcpServers.preview",
+  mcpServersApply: "mcpServers.apply",
+  mcpServersUndo: "mcpServers.undo",
+  mcpServersCheck: "mcpServers.check",
   integrationsSubscribe: "integrations.subscribe",
   integrationsSubscribeView: "integrations.subscribeView",
   integrationsGetItem: "integrations.getItem",
@@ -1631,6 +1647,43 @@ const WsSkillsInspectSourceRpc = Rpc.make(WS_METHODS.skillsInspectSource, {
   payload: SkillSourceInput,
   success: SkillSourceContents,
   error: SkillsRpcError,
+});
+
+const McpServersRpcError = Schema.Union([McpServersError, EnvironmentAuthorizationError]);
+
+/** Every MCP server in each agent tool's user-level config on this machine. */
+const WsMcpServersListRpc = Rpc.make(WS_METHODS.mcpServersList, {
+  payload: Schema.Struct({}),
+  success: McpServerInventory,
+  error: McpServersRpcError,
+});
+
+/** Plans an action without changing anything. */
+const WsMcpServersPreviewRpc = Rpc.make(WS_METHODS.mcpServersPreview, {
+  payload: McpServerAction,
+  success: McpServerPreview,
+  error: McpServersRpcError,
+});
+
+/** Plans the action again and applies it, refusing when it no longer matches the preview. */
+const WsMcpServersApplyRpc = Rpc.make(WS_METHODS.mcpServersApply, {
+  payload: McpServerApplyInput,
+  success: McpServerApplyResult,
+  error: McpServersRpcError,
+});
+
+/** Reverses the last MCP server change. */
+const WsMcpServersUndoRpc = Rpc.make(WS_METHODS.mcpServersUndo, {
+  payload: Schema.Struct({}),
+  success: McpServerUndoResult,
+  error: McpServersRpcError,
+});
+
+/** Starts or calls one server the way its tool would, and reports what it answered. */
+const WsMcpServersCheckRpc = Rpc.make(WS_METHODS.mcpServersCheck, {
+  payload: McpServerCheckInput,
+  success: McpServerCheckResult,
+  error: McpServersRpcError,
 });
 
 const IntegrationRpcError = Schema.Union([IntegrationError, EnvironmentAuthorizationError]);
@@ -2643,6 +2696,11 @@ export const WsRpcGroup = RpcGroup.make(
   WsSkillsApplyRpc,
   WsSkillsUndoRpc,
   WsSkillsInspectSourceRpc,
+  WsMcpServersListRpc,
+  WsMcpServersPreviewRpc,
+  WsMcpServersApplyRpc,
+  WsMcpServersUndoRpc,
+  WsMcpServersCheckRpc,
   WsIntegrationsSubscribeRpc,
   WsIntegrationsSubscribeViewRpc,
   WsIntegrationsGetItemRpc,

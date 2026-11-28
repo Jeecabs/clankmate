@@ -2,9 +2,22 @@ import * as React from "react";
 
 import { cn } from "~/lib/utils";
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function Table({
+  className,
+  scroll = "self",
+  ...props
+}: React.ComponentProps<"table"> & {
+  /**
+   * `page` leaves scrolling to the page, so a sticky header sticks to the page's scroll area. The
+   * table must then fit its width: anything wider is clipped.
+   */
+  scroll?: "self" | "page";
+}) {
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+    <div
+      data-slot="table-container"
+      className={cn("relative w-full", scroll === "self" ? "overflow-x-auto" : "overflow-x-clip")}
+    >
       <table
         data-slot="table"
         className={cn("w-full caption-bottom text-xs", className)}
@@ -14,8 +27,26 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   );
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
-  return <thead data-slot="table-header" className={cn("[&_tr]:border-b", className)} {...props} />;
+function TableHeader({
+  className,
+  sticky = false,
+  ...props
+}: React.ComponentProps<"thead"> & {
+  /** Keeps the header in view; set `top` on the call site when the scroll area has a top inset. */
+  sticky?: boolean;
+}) {
+  return (
+    <thead
+      data-slot="table-header"
+      className={cn(
+        "[&_tr]:border-b",
+        // A collapsed table's borders scroll away with the body, so the stuck header draws its own.
+        sticky && "sticky top-0 z-10 bg-card shadow-[inset_0_-1px_0_var(--color-border)]",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {

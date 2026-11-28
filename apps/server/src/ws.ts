@@ -262,6 +262,7 @@ import * as IssueService from "./issue/IssueService.ts";
 import * as ThreadIssueService from "./orchestration-v2/ThreadIssueService.ts";
 import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
+import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
 import * as PullRequestReviewGuideService from "./pullRequest/PullRequestReviewGuideService.ts";
 import { listLinkedPullRequestThreads } from "./pullRequest/linkedThreads.ts";
@@ -1416,6 +1417,7 @@ export const layerWsRpc = (
       const threadIssues = yield* ThreadIssueService.ThreadIssueService;
       const issueTrackers = yield* IssueTrackerConnections.IssueTrackerConnections;
       const skills = yield* Skills.Skills;
+      const mcpServers = yield* McpServers.McpServers;
       const integrations = yield* Integrations.Integrations;
       const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
       const pullRequestSync = yield* PullRequestSyncReactor.PullRequestSyncReactor;
@@ -1951,6 +1953,11 @@ export const layerWsRpc = (
         [WS_METHODS.skillsApply]: (input) => skills.apply(input),
         [WS_METHODS.skillsUndo]: () => skills.undo,
         [WS_METHODS.skillsInspectSource]: (input) => skills.inspectSource(input),
+        [WS_METHODS.mcpServersList]: () => mcpServers.list,
+        [WS_METHODS.mcpServersPreview]: (action) => mcpServers.preview(action),
+        [WS_METHODS.mcpServersApply]: (input) => mcpServers.apply(input),
+        [WS_METHODS.mcpServersUndo]: () => mcpServers.undo,
+        [WS_METHODS.mcpServersCheck]: (input) => mcpServers.check(input),
         [WS_METHODS.integrationsSubscribe]: () => integrations.changes,
         [WS_METHODS.integrationsSubscribeView]: (input) => integrations.viewChanges(input),
         [WS_METHODS.integrationsGetItem]: (input) => integrations.item(input),
@@ -3703,6 +3710,7 @@ export const layer = Layer.unwrap(
     const threadIssues = yield* ThreadIssueService.ThreadIssueService;
     const issueTrackers = yield* IssueTrackerConnections.IssueTrackerConnections;
     const skills = yield* Skills.Skills;
+    const mcpServers = yield* McpServers.McpServers;
     const integrations = yield* Integrations.Integrations;
     const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
     const peerLinks = yield* PeerLinks.PeerLinks;
@@ -3780,7 +3788,12 @@ export const layer = Layer.unwrap(
               Layer.provide(
                 Layer.succeed(IssueTrackerConnections.IssueTrackerConnections, issueTrackers),
               ),
-              Layer.provide(Layer.succeed(Skills.Skills, skills)),
+              Layer.provide(
+                Layer.mergeAll(
+                  Layer.succeed(Skills.Skills, skills),
+                  Layer.succeed(McpServers.McpServers, mcpServers),
+                ),
+              ),
               Layer.provide(Layer.succeed(Integrations.Integrations, integrations)),
               Layer.provide(OtlpEndpointCheck.layer),
               Layer.provide(

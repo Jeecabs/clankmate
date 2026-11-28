@@ -86,6 +86,13 @@ const SETTINGS_SEARCH_TERMS = {
     msg("inbox", { $context: "settings search keyword" }),
     "intercom",
   ],
+  SettingsMcpServers: [
+    "mcp",
+    "model context protocol",
+    msg("servers", { $context: "settings search keyword" }),
+    msg("tools", { $context: "settings search keyword" }),
+    msg("check", { $context: "settings search keyword" }),
+  ],
   SettingsProjectOverview: [
     msg("project", { $context: "settings search keyword" }),
     msg("overview", { $context: "settings search keyword" }),
