@@ -30,6 +30,12 @@ import {
   resolveComposerDispatchMode,
 } from "@t3tools/client-runtime/state/composer-dispatch";
 
+// Steer and queue stay mounted in one cell so holding the modifier cross-fades instead of swapping.
+const dispatchIconClassName =
+  "size-4 transition-[opacity,scale,filter] duration-180 ease-drawer motion-reduce:transition-opacity";
+const hiddenDispatchIconClassName =
+  "scale-75 opacity-0 blur-xs motion-reduce:scale-100 motion-reduce:blur-none";
+
 interface PendingActionState {
   questionIndex: number;
   isLastQuestion: boolean;
@@ -474,10 +480,15 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
         <PlayIcon className="size-4 fill-current" aria-hidden="true" />
       ) : isEditingQueuedMessage ? (
         <CheckIcon className="size-4" aria-hidden="true" />
-      ) : isRunning && isQueuing ? (
-        <ListPlusIcon className="size-4" aria-hidden="true" />
       ) : isRunning ? (
-        <CornerUpRightIcon className="size-4" aria-hidden="true" />
+        <span className="grid *:col-start-1 *:row-start-1" aria-hidden="true">
+          <CornerUpRightIcon
+            className={cn(dispatchIconClassName, isQueuing && hiddenDispatchIconClassName)}
+          />
+          <ListPlusIcon
+            className={cn(dispatchIconClassName, !isQueuing && hiddenDispatchIconClassName)}
+          />
+        </span>
       ) : (
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path
