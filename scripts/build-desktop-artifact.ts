@@ -79,6 +79,8 @@ const WorkspaceConfig = Schema.Struct({
 type WorkspaceConfig = typeof WorkspaceConfig.Type;
 
 const StageWorkspaceConfig = Schema.Struct({
+  // Homebrew's pnpm refuses a pnpm-workspace.yaml without packages, even for one package.
+  packages: Schema.Array(Schema.String),
   supportedArchitectures: Schema.Struct({
     os: Schema.Array(Schema.String),
     cpu: Schema.Array(Schema.String),
@@ -1609,6 +1611,7 @@ export function createStageWorkspaceConfig(input: {
         };
 
   return {
+    packages: ["."],
     supportedArchitectures,
     ...(allowBuilds && Object.keys(allowBuilds).length > 0 ? { allowBuilds } : {}),
     ...(patchedDependencies && Object.keys(patchedDependencies).length > 0
