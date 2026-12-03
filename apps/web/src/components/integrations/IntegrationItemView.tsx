@@ -8,7 +8,7 @@ import type {
   IntegrationTimelineEntry,
 } from "@t3tools/contracts";
 import { Link } from "@tanstack/react-router";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { ArrowLeftIcon, ArrowUpIcon, ChevronRightIcon, MessagesSquareIcon } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
@@ -72,7 +72,7 @@ export function IntegrationItemView({
 
   if (item === null) {
     return query.isPending ? (
-      <div className="grid gap-3 p-6" role="status" aria-label={gt("Loading")}>
+      <div className="grid gap-3 p-6" role="status" aria-label={gt`Loading`}>
         <Skeleton className="h-6 w-48" />
         <Skeleton className="h-24 w-full" />
       </div>
@@ -98,7 +98,7 @@ export function IntegrationItemView({
           <BlockButton
             size="icon"
             variant="quiet"
-            aria-label={gt("Back to the list", { $context: "button: return to a list" })}
+            aria-label={gt({ context: "button: return to a list" })`Back to the list`}
             onClick={onBack}
           >
             <ArrowLeftIcon />
@@ -224,8 +224,8 @@ function ItemActions({
     if (opened === null) {
       toastManager.add({
         type: "error",
-        title: gt("Could not open a thread"),
-        description: gt("Add a project on this environment first, then try again."),
+        title: gt`Could not open a thread`,
+        description: gt`Add a project on this environment first, then try again.`,
       });
     }
   };
@@ -352,13 +352,8 @@ function Events({
             />
             <span className="shrink-0 font-medium tabular-nums">
               {open
-                ? gt(
-                    "{count, plural, one {{count} earlier action} other {{count} earlier actions}}",
-                    { count: folded.length },
-                  )
-                : gt("{count, plural, one {{count} action} other {{count} actions}}", {
-                    count: folded.length,
-                  })}
+                ? gt`${plural({ count: folded.length }, { one: part`${{ count: folded.length }} earlier action`, other: part`${{ count: folded.length }} earlier actions` })}`
+                : gt`${plural({ count: folded.length }, { one: part`${{ count: folded.length }} action`, other: part`${{ count: folded.length }} actions` })}`}
             </span>
             <span className="min-w-0 truncate tabular-nums">
               {labels.map((entry) => `${entry.label} ${entry.count}`).join(", ")}
@@ -441,12 +436,10 @@ function ReplyBox({
       </p>
     );
   }
-  const label = gt("{action} {name}", {
-    action: action.title,
-    name: item.title,
-    $context:
+  const label = gt({
+    context:
       "placeholder of a message box; {action} is a verb such as Message, {name} is who it goes to",
-  });
+  })`${{ action: action.title }} ${{ name: item.title }}`;
   return (
     <div className="shrink-0 px-4 pb-4 md:px-6">
       <div className={COLUMN}>
@@ -474,7 +467,7 @@ function ReplyBox({
           <BlockButton
             size="icon"
             variant="solid"
-            aria-label={gt("Send", { $context: "button: send a message" })}
+            aria-label={gt({ context: "button: send a message" })`Send`}
             disabled={!ready || sending}
             onClick={() => void submit()}
           >

@@ -14,7 +14,7 @@ import type {
   IntegrationSummary,
   IntegrationTimelineEntry,
 } from "@t3tools/contracts";
-import { T, useGT } from "gt-react-native";
+import { T, useGT, plural, part } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -62,7 +62,7 @@ export function IntegrationItemRouteScreen({
   );
   const detail = query.data;
   return (
-    <SettingsScreen title={detail?.item.title ?? summary?.name ?? gt("Integration")}>
+    <SettingsScreen title={detail?.item.title ?? summary?.name ?? gt`Integration`}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
@@ -86,8 +86,8 @@ export function IntegrationItemRouteScreen({
         ) : (
           <EmptyState
             variant="plain"
-            title={gt("That is gone")}
-            detail={query.error ?? gt("The integration no longer has it.")}
+            title={gt`That is gone`}
+            detail={query.error ?? gt`The integration no longer has it.`}
           />
         )}
       </ScrollView>
@@ -213,10 +213,10 @@ function ItemActions({
     );
     if (project === undefined || !loaded) {
       Dialog.alert(
-        gt("Could not open a thread"),
+        gt`Could not open a thread`,
         project === undefined
-          ? gt("Add a project on this environment first, then try again.")
-          : gt("Drafts could not be loaded, so the prompt was not added."),
+          ? gt`Add a project on this environment first, then try again.`
+          : gt`Drafts could not be loaded, so the prompt was not added.`,
       );
       return;
     }
@@ -255,7 +255,7 @@ function ItemActions({
         <Button
           size="compact"
           icon="text.bubble"
-          label={gt("Open thread")}
+          label={gt`Open thread`}
           onPress={() =>
             selectDetail({
               name: "Thread",
@@ -353,12 +353,8 @@ function Events({
     .map((entry) => `${entry.label} ${entry.count}`)
     .join(", ");
   const count = live
-    ? gt("{count, plural, one {{count} earlier action} other {{count} earlier actions}}", {
-        count: folded.length,
-      })
-    : gt("{count, plural, one {{count} action} other {{count} actions}}", {
-        count: folded.length,
-      });
+    ? gt`${plural({ count: folded.length }, { one: part`${{ count: folded.length }} earlier action`, other: part`${{ count: folded.length }} earlier actions` })}`
+    : gt`${plural({ count: folded.length }, { one: part`${{ count: folded.length }} action`, other: part`${{ count: folded.length }} actions` })}`;
   return (
     <View className="gap-1.5 px-2">
       {folded.length > 0 ? (
@@ -460,12 +456,10 @@ function ReplyBox({
     setDraft("");
     if (result.message) onNotice(result.message);
   };
-  const label = gt("{action} {name}", {
-    action: action.title,
-    name: item.title,
-    $context:
+  const label = gt({
+    context:
       "placeholder of a message box; {action} is a verb such as Message, {name} is who it goes to",
-  });
+  })`${{ action: action.title }} ${{ name: item.title }}`;
   return (
     <View className="gap-2">
       <IntegrationFieldList
@@ -494,7 +488,7 @@ function ReplyBox({
         icon="arrow.up"
         loading={sending}
         disabled={!ready}
-        label={gt("Send", { $context: "button: send a message" })}
+        label={gt({ context: "button: send a message" })`Send`}
         onPress={() => void submit()}
       />
     </View>

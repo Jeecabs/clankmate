@@ -99,8 +99,8 @@ export function IntegrationSetupSection({
               loading={busy}
               label={
                 summary.state === "failed"
-                  ? gt("Reinstall", { $context: "button: install software again" })
-                  : gt("Install", { $context: "button: install software" })
+                  ? gt({ context: "button: install software again" })`Reinstall`
+                  : gt({ context: "button: install software" })`Install`
               }
               onPress={() => void runInstall()}
             />
@@ -146,11 +146,11 @@ function StepRow({
   const gt = useGT();
   const note =
     step.state === "running"
-      ? gt("Working…", { $context: "a setup step that is in progress" })
+      ? gt({ context: "a setup step that is in progress" })`Working…`
       : step.state === "queued"
-        ? gt("Queued", { $context: "a setup step that has not started" })
+        ? gt({ context: "a setup step that has not started" })`Queued`
         : step.state === "failed"
-          ? gt("Failed", { $context: "a setup step" })
+          ? gt({ context: "a setup step" })`Failed`
           : step.note;
   return (
     <View className={first ? "gap-2 px-4 py-3" : "gap-2 border-t border-border-subtle px-4 py-3"}>

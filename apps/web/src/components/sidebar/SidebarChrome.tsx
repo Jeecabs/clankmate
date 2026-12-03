@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import type { EnvironmentId } from "@t3tools/contracts";
 import type { ReactNode } from "react";
-import { T, useGT } from "gt-react";
+import { T, useGT, plural, part } from "gt-react";
 import { memo } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 
@@ -43,13 +43,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarTrigger,
-  useSidebar,
+  useSidebarMobile,
 } from "../ui/sidebar";
 import { readPullRequestListPreferences } from "../pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "../issue/issueListPreferences";
 import { IssueGlyph } from "../issue/issuePresentation";
 import { isSidebarUtilityPage, useNavigateToMainApp } from "./mainAppLocation";
 import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
+import { SidebarHostPressureWarning } from "./SidebarHostPressureWarning";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
@@ -85,7 +86,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
         <SidebarTrigger
           variant={backdropVariant ? "media-navigation" : "ghost"}
           className="relative top-auto translate-y-0"
-          aria-label={gt("Toggle main sidebar")}
+          aria-label={gt`Toggle main sidebar`}
         />
       </div>
       <div className="relative z-10 flex h-8 min-w-0 flex-1 flex-wrap content-start items-center gap-x-2 overflow-hidden py-0.5">
@@ -147,7 +148,7 @@ function HistoryNavigationButton({
   const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   const enabled = useCanNavigateHistory(direction);
   const gt = useGT();
-  const label = direction === "back" ? gt("Go back") : gt("Go forward");
+  const label = direction === "back" ? gt`Go back` : gt`Go forward`;
   const shortcutLabel = shortcutLabelForCommand(
     keybindings,
     direction === "back" ? "navigation.back" : "navigation.forward",
@@ -185,7 +186,7 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
   const gt = useGT();
   return (
     <Link
-      aria-label={gt("Clankmate home")}
+      aria-label={gt`Clankmate home`}
       className={cn(
         "relative z-10 ml-[var(--workspace-titlebar-content-left)] hidden h-7 w-fit min-w-0 shrink-0 items-center overflow-hidden rounded-md outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset md:flex",
         onBackdrop ? "text-white" : "text-foreground",
@@ -233,7 +234,7 @@ function IntegrationsUtilityItem({ onClick }: { onClick: () => void }) {
   const gt = useGT();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   return primaryEnvironmentId === null ? (
-    <SidebarUtilityItem icon={<BlocksIcon />} label={gt("Integrations")} onClick={onClick} />
+    <SidebarUtilityItem icon={<BlocksIcon />} label={gt`Integrations`} onClick={onClick} />
   ) : (
     <IntegrationsUtilityItemWithInbox environmentId={primaryEnvironmentId} onClick={onClick} />
   );
@@ -260,10 +261,8 @@ function IntegrationsUtilityItemWithInbox({
       attention={waiting > 0}
       label={
         waiting > 0
-          ? gt("Integrations, {count, plural, one {{count} waiting} other {{count} waiting}}", {
-              count: waiting,
-            })
-          : gt("Integrations")
+          ? gt`Integrations, ${plural({ count: waiting }, { one: part`${{ count: waiting }} waiting`, other: part`${{ count: waiting }} waiting` })}`
+          : gt`Integrations`
       }
       onClick={onClick}
     />
@@ -274,7 +273,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
   const gt = useGT();
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebarMobile();
   const isOnUtilityPage = useLocation({
     select: (location) => isSidebarUtilityPage(location.pathname),
   });
@@ -333,26 +332,26 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         <>
           <SidebarUtilityItem
             icon={<SettingsIcon />}
-            label={gt("Settings")}
+            label={gt`Settings`}
             onClick={handleSettingsClick}
           />
           {pullRequestsSupported ? (
             <SidebarUtilityItem
               icon={<PullRequestGlyph.pullRequest />}
-              label={gt("Pull requests")}
+              label={gt`Pull requests`}
               onClick={handlePullRequestsClick}
             />
           ) : null}
           {issuesSupported ? (
             <SidebarUtilityItem
               icon={<IssueGlyph.issue />}
-              label={gt("Issues", { $context: "sidebar link to the list of issues" })}
+              label={gt({ context: "sidebar link to the list of issues" })`Issues`}
               onClick={handleIssuesClick}
             />
           ) : null}
           <SidebarUtilityItem
             icon={<ChartNoAxesColumnIcon />}
-            label={gt("Usage")}
+            label={gt`Usage`}
             onClick={handleUsageClick}
           />
           <IntegrationsUtilityItem onClick={handleIntegrationsClick} />
@@ -367,8 +366,12 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
 export const SidebarChromeFooter = memo(function SidebarChromeFooter() {
   return (
     <SidebarFooter>
-      <SidebarProviderUpdatePill />
-      <SidebarUpdateArchitectureWarning />
+      {/* Half the footer's gap: the icon buttons below already have space above their icons. */}
+      <div className="-mb-1 flex flex-col gap-2 empty:hidden">
+        <SidebarHostPressureWarning />
+        <SidebarProviderUpdatePill />
+        <SidebarUpdateArchitectureWarning />
+      </div>
       <SidebarUtilityMenu />
     </SidebarFooter>
   );

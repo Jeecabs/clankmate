@@ -75,7 +75,7 @@ const state = vi.hoisted(() => ({
 }));
 
 function setup() {
-  initializeI18n(() => {});
+  initializeI18n();
   state.preview.mockReset();
   state.apply.mockReset();
   state.check.mockReset();

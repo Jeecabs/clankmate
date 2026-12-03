@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -26,7 +26,7 @@ export function IntegrationsRouteScreen() {
   const { availableTargets, selectedTargets } = useSettingsEnvironmentFilter();
   const environmentMenu = useSettingsEnvironmentMenu();
   return (
-    <SettingsScreen title={gt("Integrations")} menus={[environmentMenu]}>
+    <SettingsScreen title={gt`Integrations`} menus={[environmentMenu]}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -41,8 +41,8 @@ export function IntegrationsRouteScreen() {
         ) : (
           <Text className="px-2 text-base text-foreground-muted">
             {availableTargets.length === 0
-              ? gt("Connect an environment to see the integrations on its machine.")
-              : gt("No environments match these filters. Change the filter above.")}
+              ? gt`Connect an environment to see the integrations on its machine.`
+              : gt`No environments match these filters. Change the filter above.`}
           </Text>
         )}
       </ScrollView>
@@ -94,10 +94,9 @@ function EnvironmentIntegrations({ environment }: { readonly environment: Settin
             description={summary.description}
             detail={
               summary.state === "ready" && summary.inbox.length > 0
-                ? gt("{count, plural, one {{count} waiting} other {{count} waiting}}", {
-                    count: summary.inbox.length,
-                    $context: "how many items of an integration want the person's attention",
-                  })
+                ? gt({
+                    context: "how many items of an integration want the person's attention",
+                  })`${plural({ count: summary.inbox.length }, { one: part`${{ count: summary.inbox.length }} waiting`, other: part`${{ count: summary.inbox.length }} waiting` })}`
                 : m(integrationStateLabel(summary.state))
             }
             onPress={() =>

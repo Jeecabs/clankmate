@@ -65,33 +65,27 @@ export function issueText(
   const path = issue.values.path ?? "";
   switch (issue.code) {
     case "broken-link":
-      return resolve(msg("{tool} has a broken link at {path}"), { tool, path });
+      return resolve(msg`${{ tool }} has a broken link at ${{ path }}`);
     case "loaded-twice":
       return resolve(
-        msg("{tool} already reads the shared folder, so the link at {path} loads it twice"),
-        { tool, path },
+        msg`${{ tool }} already reads the shared folder, so the link at ${{ path }} loads it twice`,
       );
     case "own-copy-matches":
-      return resolve(msg("{tool} keeps its own copy at {path}, identical to the shared one"), {
-        tool,
-        path,
-      });
+      return resolve(
+        msg`${{ tool }} keeps its own copy at ${{ path }}, identical to the shared one`,
+      );
     case "own-copy-differs":
-      return resolve(msg("{tool} keeps its own copy at {path}, and it differs"), { tool, path });
+      return resolve(msg`${{ tool }} keeps its own copy at ${{ path }}, and it differs`);
     case "link-elsewhere-matches":
-      return resolve(msg("{tool} links to {path}, a copy identical to the shared one"), {
-        tool,
-        path,
-      });
+      return resolve(msg`${{ tool }} links to ${{ path }}, a copy identical to the shared one`);
     case "link-elsewhere-differs":
-      return resolve(msg("{tool} links to {path}, a copy that differs from the shared one"), {
-        tool,
-        path,
-      });
+      return resolve(
+        msg`${{ tool }} links to ${{ path }}, a copy that differs from the shared one`,
+      );
     case "not-in-store":
-      return resolve(msg("Not in the shared folder, so only {tools} can use it"), {
-        tools: issue.values.tools ?? "",
-      });
+      return resolve(
+        msg`Not in the shared folder, so only ${{ tools: issue.values.tools ?? "" }} can use it`,
+      );
     case "no-frontmatter":
       return resolve(msg("SKILL.md has no frontmatter, so Codex and Pi skip it"));
     case "bad-frontmatter":
@@ -99,38 +93,37 @@ export function issueText(
     case "no-description":
       return resolve(msg("SKILL.md has no description, so Codex and Pi skip it"));
     case "long-description":
-      return resolve(msg("The description is {length} characters; the limit is 1024"), {
-        length: issue.values.length ?? "",
-      });
+      return resolve(
+        msg`The description is ${{ length: issue.values.length ?? "" }} characters; the limit is 1024`,
+      );
     case "no-name":
       return resolve(msg("SKILL.md has no name"));
     case "bad-name":
-      return resolve(msg("The name {name} breaks the Agent Skills naming rules"), {
-        name: issue.values.name ?? "",
-      });
+      return resolve(
+        msg`The name ${{ name: issue.values.name ?? "" }} breaks the Agent Skills naming rules`,
+      );
     case "name-mismatch":
-      return resolve(msg("The name {name} differs from its folder {folder}"), {
-        name: issue.values.name ?? "",
-        folder: issue.values.folder ?? "",
-      });
+      return resolve(
+        msg`The name ${{ name: issue.values.name ?? "" }} differs from its folder ${{ folder: issue.values.folder ?? "" }}`,
+      );
   }
 }
 
 export function stepText(step: SkillStep, resolve: MessageResolver): string {
   switch (step.op) {
     case "link":
-      return resolve(msg("Link {path} to {target}"), { path: step.path, target: step.target });
+      return resolve(msg`Link ${{ path: step.path }} to ${{ target: step.target }}`);
     case "unlink":
-      return resolve(msg("Remove the link at {path}"), { path: step.path });
+      return resolve(msg`Remove the link at ${{ path: step.path }}`);
     case "trash":
-      return resolve(msg("Move {path} to the trash"), { path: step.path });
+      return resolve(msg`Move ${{ path: step.path }} to the trash`);
     case "move":
-      return resolve(msg("Move {from} to {to}"), { from: step.from, to: step.to });
+      return resolve(msg`Move ${{ from: step.from }} to ${{ to: step.to }}`);
     case "copy":
-      return resolve(msg("Copy the skill into {to}"), { to: step.to });
+      return resolve(msg`Copy the skill into ${{ to: step.to }}`);
     case "write":
       return step.remove
-        ? resolve(msg("Delete {path}"), { path: step.path })
-        : resolve(msg("Update {path}"), { path: step.path });
+        ? resolve(msg`Delete ${{ path: step.path }}`)
+        : resolve(msg`Update ${{ path: step.path }}`);
   }
 }

@@ -90,7 +90,7 @@ export function IntegrationViewRouteScreen({
       ) : frame.error === null ? (
         <AppActivityIndicator className="my-12" colorClassName="accent-icon" />
       ) : (
-        <EmptyState variant="plain" title={gt("Page unavailable")} detail={frame.error} />
+        <EmptyState variant="plain" title={gt`Page unavailable`} detail={frame.error} />
       )}
     </SettingsScreen>
   );

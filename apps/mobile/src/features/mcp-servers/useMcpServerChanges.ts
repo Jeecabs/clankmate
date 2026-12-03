@@ -66,14 +66,14 @@ export function useMcpServerChanges(environmentId: EnvironmentId) {
         ? mcpToolLabel(inventory.tools, action.from)
         : undefined;
     const title = mcpConfirmTitle(verb, row.name, tool, m, source);
-    const failed = gt("{server} was not changed", { server: row.name });
+    const failed = gt`${{ server: row.name }} was not changed`;
 
     // Says why a preview is not a plan; true when it is one, worth confirming.
     const explain = (
       result: McpServerPreview,
     ): result is Extract<McpServerPreview, { kind: "plan" }> => {
       if (result.kind === "noop") {
-        Dialog.alert(gt("Nothing to change"), gt("It is already set up that way."));
+        Dialog.alert(gt`Nothing to change`, gt`It is already set up that way.`);
         return false;
       }
       if (result.kind === "refused") {
@@ -100,7 +100,7 @@ export function useMcpServerChanges(environmentId: EnvironmentId) {
     const confirmed = await confirm({
       title,
       message: again
-        ? `${gt("A config file changed since the last look. This is the new plan.")}\n\n${lines}`
+        ? `${gt`A config file changed since the last look. This is the new plan.`}\n\n${lines}`
         : lines,
       confirmText: mcpActionLabel(verb, m),
       destructive: verb === "remove" || verb === "remove-everywhere",
@@ -127,16 +127,16 @@ export function useMcpServerChanges(environmentId: EnvironmentId) {
 
   const undoLast = async (lastChange: NonNullable<McpServerInventory["lastChange"]>) => {
     const confirmed = await confirm({
-      title: gt("Undo the last change?"),
+      title: gt`Undo the last change?`,
       message: lastChange.title,
-      confirmText: gt("Undo", { $context: "button: reverse the last MCP server change" }),
+      confirmText: gt({ context: "button: reverse the last MCP server change" })`Undo`,
     });
     if (!confirmed) return;
     setPending("undo");
     const result = await undo({ environmentId, input: {} });
     setPending(null);
     if (result._tag === "Success") setNotice(mcpUndoMessage(result.value, m));
-    else Dialog.alert(gt("Nothing was undone"), mcpCallFailureMessage(result.cause, m));
+    else Dialog.alert(gt`Nothing was undone`, mcpCallFailureMessage(result.cause, m));
   };
 
   return {

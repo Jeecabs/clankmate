@@ -48,7 +48,7 @@ export function IntegrationRouteScreen({
   const query = useEnvironmentQuery(integrationEnvironment.snapshot({ environmentId, input: {} }));
   const summary = query.data?.integrations.find((entry) => entry.id === integration) ?? null;
   return (
-    <SettingsScreen title={summary?.name ?? gt("Integration")}>
+    <SettingsScreen title={summary?.name ?? gt`Integration`}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
@@ -68,8 +68,8 @@ export function IntegrationRouteScreen({
         ) : (
           <EmptyState
             variant="plain"
-            title={gt("That integration is not on this machine")}
-            detail={query.error ?? gt("Go back to see the ones that are.")}
+            title={gt`That integration is not on this machine`}
+            detail={query.error ?? gt`Go back to see the ones that are.`}
           />
         )}
       </ScrollView>
@@ -88,7 +88,7 @@ function UnreadyIntegration({
   const gt = useGT();
   const detail =
     summary.state === "failed"
-      ? (summary.message ?? gt("Its program started and then stopped answering."))
+      ? (summary.message ?? gt`Its program started and then stopped answering.`)
       : summary.state === "setup"
         ? (summary.message ?? summary.description)
         : summary.description;
@@ -97,12 +97,12 @@ function UnreadyIntegration({
       <View className="gap-1 px-2">
         <Text textRole="title" className="font-t3-bold text-foreground">
           {summary.state === "missing"
-            ? gt("{name} is not installed", { name: summary.name })
+            ? gt`${{ name: summary.name }} is not installed`
             : summary.state === "starting"
-              ? gt("Starting {name}", { name: summary.name })
+              ? gt`Starting ${{ name: summary.name }}`
               : summary.state === "failed"
-                ? gt("{name} is not working", { name: summary.name })
-                : gt("Finish setting up {name}", { name: summary.name })}
+                ? gt`${{ name: summary.name }} is not working`
+                : gt`Finish setting up ${{ name: summary.name }}`}
         </Text>
         {detail ? (
           <Text textRole="body" className="text-foreground-muted">
@@ -190,7 +190,7 @@ function ReadyIntegration({
         />
       ))}
       {customs.length > 0 ? (
-        <ListSection title={gt("Pages", { $context: "heading: an integration's own pages" })}>
+        <ListSection title={gt({ context: "heading: an integration's own pages" })`Pages`}>
           {customs.map((view) => (
             <ListRow
               key={view.id}
@@ -211,7 +211,7 @@ function ReadyIntegration({
         <IntegrationSetupSection
           environmentId={environmentId}
           summary={summary}
-          title={gt("Setup", { $context: "heading: install and setup options" })}
+          title={gt({ context: "heading: install and setup options" })`Setup`}
         />
       ) : null}
     </>
@@ -239,13 +239,13 @@ function Inbox({
     .find((action): action is IntegrationAction => action !== undefined && allowed(action));
   const openLabel =
     places.reply !== undefined
-      ? gt("Reply", { $context: "button: answer a message" })
-      : gt("Open", { $context: "button: open an item" });
+      ? gt({ context: "button: answer a message" })`Reply`
+      : gt({ context: "button: open an item" })`Open`;
   return (
     <View className="gap-2">
       <View className="flex-row items-center justify-between gap-3 px-2">
         <Text textRole="footnote" className="shrink font-t3-medium text-foreground-muted">
-          {inboxes[0]?.title ?? gt("For you", { $context: "heading: things that want attention" })}
+          {inboxes[0]?.title ?? gt({ context: "heading: things that want attention" })`For you`}
         </Text>
         {acknowledge ? (
           <Button

@@ -133,7 +133,7 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
   const failureText = (error: unknown) =>
     isSkillsError(error) && error.reason !== "failed"
       ? error.detail
-      : gt("The skill folders could not be changed.");
+      : gt`The skill folders could not be changed.`;
 
   const commit = async (action: SkillAction, plan: Plan, afterwards?: () => void) => {
     setBusy(true);
@@ -142,7 +142,7 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     if (result._tag !== "Success") {
       toastManager.add({
         type: "error",
-        title: gt("Skills not changed"),
+        title: gt`Skills not changed`,
         description: failureText(squashAtomCommandFailure(result)),
       });
       return;
@@ -150,8 +150,8 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     if (result.value.kind === "changed") {
       toastManager.add({
         type: "warning",
-        title: gt("The skill folders changed"),
-        description: gt("Nothing was changed. Review the new plan."),
+        title: gt`The skill folders changed`,
+        description: gt`Nothing was changed. Review the new plan.`,
       });
       await run(action, { afterwards });
       return;
@@ -172,7 +172,7 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     if (result._tag !== "Success") {
       toastManager.add({
         type: "error",
-        title: gt("Skills not changed"),
+        title: gt`Skills not changed`,
         description: failureText(squashAtomCommandFailure(result)),
       });
       return;
@@ -222,16 +222,14 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     if (result._tag !== "Success") {
       toastManager.add({
         type: "error",
-        title: gt("Could not undo"),
+        title: gt`Could not undo`,
         description: failureText(squashAtomCommandFailure(result)),
       });
       return;
     }
     toastManager.add({
       type: "success",
-      title: result.value.title
-        ? gt("Undid {change}", { change: result.value.title })
-        : gt("Nothing to undo"),
+      title: result.value.title ? gt`Undid ${{ change: result.value.title }}` : gt`Nothing to undo`,
     });
   };
 
@@ -250,8 +248,8 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     return (
       <SettingsSection {...setting("skills")}>
         <SettingsRow
-          title={gt("Could not read the skill folders")}
-          description={query.error ?? gt("This server may be too old to manage skills.")}
+          title={gt`Could not read the skill folders`}
+          description={query.error ?? gt`This server may be too old to manage skills.`}
           control={
             <Button size="xs" variant="outline" onClick={query.refresh}>
               <T>Retry</T>
@@ -292,11 +290,8 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         }
       >
         <SettingsRow
-          title={gt("Shared skills folder")}
-          description={gt(
-            "{count} skills in {folder}. Claude and agy get links to it; Codex and Pi read it themselves.",
-            { count: inventory.rows.length, folder: inventory.storeDir },
-          )}
+          title={gt`Shared skills folder`}
+          description={gt`${{ count: inventory.rows.length }} skills in ${{ folder: inventory.storeDir }}. Claude and agy get links to it; Codex and Pi read it themselves.`}
           control={
             inventory.lastChange ? (
               <Button
@@ -313,10 +308,8 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         />
         {attention > 0 ? (
           <SettingsRow
-            title={gt("{count} skills need attention", { count: attention })}
-            description={gt(
-              "Broken links, skills loaded twice, and copies that match or differ from the shared one.",
-            )}
+            title={gt`${{ count: attention }} skills need attention`}
+            description={gt`Broken links, skills loaded twice, and copies that match or differ from the shared one.`}
             control={
               <div className="flex items-center gap-2">
                 <Button
@@ -337,7 +330,7 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         {inventory.configErrors.map((error) => (
           <SettingsRow
             key={error}
-            title={gt("A config file could not be read")}
+            title={gt`A config file could not be read`}
             description={error}
           />
         ))}
@@ -348,13 +341,13 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         ) : null}
       </SettingsSection>
 
-      <SettingsSection title={gt("Skills by tool")}>
+      <SettingsSection title={gt`Skills by tool`}>
         <div className="px-4 py-3">
           <Input
             value={search}
             onChange={(event) => setSearch(event.currentTarget.value)}
-            placeholder={gt("Search skills")}
-            aria-label={gt("Search skills")}
+            placeholder={gt`Search skills`}
+            aria-label={gt`Search skills`}
           />
         </div>
         <div className="overflow-x-auto">
@@ -474,7 +467,7 @@ function SkillTableRow({
           variant="ghost"
           size="xs"
           onClick={onOpen}
-          aria-label={gt("Open {skill}", { skill: row.name })}
+          aria-label={gt`Open ${{ skill: row.name }}`}
         >
           {row.attention ? <AlertTriangleIcon className="text-warning" /> : null}
           {row.name}
@@ -497,11 +490,7 @@ function SkillTableRow({
                 checked={cellLoads(cell)}
                 disabled={disabled}
                 onCheckedChange={() => onToggle(tool.id)}
-                aria-label={gt("{skill} in {tool}: {state}", {
-                  skill: row.name,
-                  tool: tool.label,
-                  state: cellText(cell, messages),
-                })}
+                aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}: ${{ state: cellText(cell, messages) }}`}
               />
               {badge && cell ? <CellBadge kind={cell.kind} variant={badge} /> : null}
             </div>
@@ -522,14 +511,14 @@ function CellBadge({
   const gt = useGT();
   const label =
     kind === "own"
-      ? gt("Own copy")
+      ? gt`Own copy`
       : kind === "drift"
-        ? gt("Differs")
+        ? gt`Differs`
         : kind === "twice"
-          ? gt("Twice")
+          ? gt`Twice`
           : kind === "broken"
-            ? gt("Broken")
-            : gt("Config");
+            ? gt`Broken`
+            : gt`Config`;
   return (
     <Badge variant={variant} size="sm">
       {label}
@@ -569,7 +558,7 @@ function SkillDetailDialog({
       <DialogPopup className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>{row.name}</DialogTitle>
-          <DialogDescription>{row.description ?? gt("No description")}</DialogDescription>
+          <DialogDescription>{row.description ?? gt`No description`}</DialogDescription>
         </DialogHeader>
         <DialogPanel>
           <div className="grid gap-4">
@@ -577,7 +566,7 @@ function SkillDetailDialog({
               <dt className="text-muted-foreground">
                 <T>Shared copy</T>
               </dt>
-              <dd className="break-all">{row.store ?? gt("Not in the shared folder")}</dd>
+              <dd className="break-all">{row.store ?? gt`Not in the shared folder`}</dd>
               {row.source ? (
                 <>
                   <dt className="text-muted-foreground">
@@ -600,7 +589,7 @@ function SkillDetailDialog({
                         onCheckedChange={() =>
                           onRun({ kind: "toggle", name: row.name, provider: tool.id })
                         }
-                        aria-label={gt("{skill} in {tool}", { skill: row.name, tool: tool.label })}
+                        aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}`}
                       />
                       <span>{cellText(cell, messages)}</span>
                       {place ? (
@@ -629,10 +618,10 @@ function SkillDetailDialog({
                       size="sm"
                     >
                       {issue.level === "error"
-                        ? gt("Error")
+                        ? gt`Error`
                         : issue.level === "warn"
-                          ? gt("Warning")
-                          : gt("Note")}
+                          ? gt`Warning`
+                          : gt`Note`}
                     </Badge>
                     <span>{issueText(issue, inventory, messages)}</span>
                   </li>
@@ -643,7 +632,7 @@ function SkillDetailDialog({
               <div className="grid gap-1.5">
                 <p className="text-xs text-muted-foreground">{row.skillFile}</p>
                 <pre className="max-h-72 overflow-auto rounded-lg border bg-muted/30 p-3 text-xs whitespace-pre-wrap">
-                  {file.data?.text ?? (file.error ? file.error : gt("Loading SKILL.md"))}
+                  {file.data?.text ?? (file.error ? file.error : gt`Loading SKILL.md`)}
                 </pre>
               </div>
             ) : null}
@@ -737,7 +726,7 @@ function InstallSkillsDialog({
       setFailure(
         isSkillsError(error) && error.reason !== "failed"
           ? error.detail
-          : gt("Could not read that source."),
+          : gt`Could not read that source.`,
       );
       return;
     }
@@ -796,8 +785,8 @@ function InstallSkillsDialog({
                 setSource(event.currentTarget.value);
                 setContents(null);
               }}
-              placeholder={gt("owner/repo, a git URL or a folder")}
-              aria-label={gt("Where to install from")}
+              placeholder={gt`owner/repo, a git URL or a folder`}
+              aria-label={gt`Where to install from`}
             />
             {failure ? <p className="text-sm text-destructive-foreground">{failure}</p> : null}
             {contents ? (
@@ -863,7 +852,7 @@ function InstallSkillsDialog({
             form="install-skills-form"
             disabled={looking || source.trim() === "" || (contents !== null && chosen.size === 0)}
           >
-            {contents ? gt("Review install") : looking ? gt("Looking") : gt("Find skills")}
+            {contents ? gt`Review install` : looking ? gt`Looking` : gt`Find skills`}
           </Button>
         </DialogFooter>
       </DialogPopup>
@@ -960,9 +949,7 @@ function PendingDialog({
         ) : pending?.kind === "share-first" ? (
           <>
             <AlertDialogHeader>
-              <AlertDialogTitle>
-                {gt("Share {skill} first?", { skill: pending.name })}
-              </AlertDialogTitle>
+              <AlertDialogTitle>{gt`Share ${{ skill: pending.name }} first?`}</AlertDialogTitle>
               <AlertDialogDescription>
                 <T>
                   It lives in one tool's own folder. Sharing moves it into the shared folder and

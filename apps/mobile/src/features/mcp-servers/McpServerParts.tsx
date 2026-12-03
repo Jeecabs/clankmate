@@ -31,12 +31,9 @@ export function useToolIssueMessage() {
   const gt = useGT();
   return (tool: McpTool) =>
     tool.issue === "invalid"
-      ? gt("{tool}: {file} is not valid, so it is shown empty and left alone.", {
-          tool: tool.label,
-          file: tool.configFile,
-        })
+      ? gt`${{ tool: tool.label }}: ${{ file: tool.configFile }} is not valid, so it is shown empty and left alone.`
       : tool.issue === "unreadable"
-        ? gt("{tool}: {file} could not be read.", { tool: tool.label, file: tool.configFile })
+        ? gt`${{ tool: tool.label }}: ${{ file: tool.configFile }} could not be read.`
         : null;
 }
 
@@ -61,18 +58,18 @@ export function Definition({ transport }: { readonly transport: McpTransport }) 
       {transport.kind === "stdio" ? (
         <>
           <DefinitionLine
-            label={gt("Command", { $context: "the program an MCP server runs" })}
+            label={gt({ context: "the program an MCP server runs" })`Command`}
             value={[transport.command, ...transport.args].join(" ")}
           />
           {transport.cwd ? (
             <DefinitionLine
-              label={gt("Runs in", { $context: "the folder an MCP server's command runs in" })}
+              label={gt({ context: "the folder an MCP server's command runs in" })`Runs in`}
               value={transport.cwd}
             />
           ) : null}
           {transport.envKeys.length > 0 ? (
             <DefinitionLine
-              label={gt("Environment variables")}
+              label={gt`Environment variables`}
               value={transport.envKeys.join(", ")}
             />
           ) : null}
@@ -82,14 +79,14 @@ export function Definition({ transport }: { readonly transport: McpTransport }) 
           <DefinitionLine
             label={
               transport.kind === "sse"
-                ? gt("URL, over server-sent events")
-                : gt("URL", { $context: "where an MCP server is reached" })
+                ? gt`URL, over server-sent events`
+                : gt({ context: "where an MCP server is reached" })`URL`
             }
             value={transport.url}
           />
           {transport.headerKeys.length > 0 ? (
             <DefinitionLine
-              label={gt("Headers", { $context: "HTTP headers sent to an MCP server" })}
+              label={gt({ context: "HTTP headers sent to an MCP server" })`Headers`}
               value={transport.headerKeys.join(", ")}
             />
           ) : null}
@@ -122,8 +119,8 @@ export function LastChange({
       </View>
       <Button
         size="compact"
-        label={gt("Undo", { $context: "button: reverse the last MCP server change" })}
-        accessibilityLabel={gt("Undo {change}", { change: lastChange.title })}
+        label={gt({ context: "button: reverse the last MCP server change" })`Undo`}
+        accessibilityLabel={gt`Undo ${{ change: lastChange.title }}`}
         loading={busy}
         onPress={onUndo}
       />

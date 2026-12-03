@@ -53,9 +53,9 @@ export function McpServersRouteScreen() {
   };
   return (
     <SettingsScreen
-      title={gt("MCP servers")}
+      title={gt`MCP servers`}
       menus={[environmentMenu]}
-      refresh={{ accessibilityLabel: gt("Refresh MCP servers"), onPress: refresh }}
+      refresh={{ accessibilityLabel: gt`Refresh MCP servers`, onPress: refresh }}
     >
       <ScrollView
         alwaysBounceVertical
@@ -73,8 +73,8 @@ export function McpServersRouteScreen() {
         ) : (
           <Text className="px-2 text-base text-foreground-muted">
             {availableTargets.length === 0
-              ? gt("Connect an environment to see the MCP servers on its machine.")
-              : gt("No environments match these filters. Change the filter above.")}
+              ? gt`Connect an environment to see the MCP servers on its machine.`
+              : gt`No environments match these filters. Change the filter above.`}
           </Text>
         )}
       </ScrollView>
@@ -110,9 +110,9 @@ function EnvironmentServers({ environment }: { readonly environment: SettingsTar
         {inventory === null ? (
           <Text className="p-4 text-base text-foreground-muted">
             {query.error === null
-              ? gt("Loading MCP servers…")
+              ? gt`Loading MCP servers…`
               : (mcpErrorMessage(query.failure, m) ??
-                gt("Could not list MCP servers. This server may be too old for this page."))}
+                gt`Could not list MCP servers. This server may be too old for this page.`)}
           </Text>
         ) : (
           <ServerRows
@@ -168,7 +168,7 @@ function ServerRows({
           textRole="footnote"
           className="border-t border-border-subtle px-4 py-3 text-foreground-muted"
         >
-          {gt("No agent tool on this machine has an MCP server of its own.")}
+          {gt`No agent tool on this machine has an MCP server of its own.`}
         </Text>
       ) : null}
     </>
@@ -190,12 +190,12 @@ function ServerRow({
   const m = useMessages();
   const summary = mcpRowSummary(row, columns);
   const line = row.builtIn
-    ? gt("Added to every session {product} starts", { product: "Clankmate" })
+    ? gt`Added to every session ${{ product: "Clankmate" }} starts`
     : mcpSummaryLabel(summary, m);
   const tag = row.builtIn
-    ? gt("Built in", { $context: "an MCP server the app itself adds" })
+    ? gt({ context: "an MCP server the app itself adds" })`Built in`
     : summary.differs
-      ? gt("Differs", { $context: "an MCP server whose definition is not the same in every tool" })
+      ? gt({ context: "an MCP server whose definition is not the same in every tool" })`Differs`
       : null;
   return (
     <RowPressable

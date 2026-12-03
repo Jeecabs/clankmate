@@ -1,6 +1,6 @@
 import { integrationTimestamp } from "@t3tools/client-runtime/state/integrations-logic";
 import type { IntegrationItem, IntegrationSummary, IntegrationTone } from "@t3tools/contracts";
-import { msg } from "gt-react-native";
+import { msg, type Msg } from "gt-react-native";
 import { View } from "react-native";
 
 import { RelativeTime } from "../../components/RelativeTime";
@@ -42,12 +42,12 @@ export const itemSymbol = (icon: string | undefined) => pick(ITEM_ICONS, icon, "
 export const integrationSymbol = (icon: string | undefined) =>
   pick(INTEGRATION_ICONS, icon, "square.grid.2x2");
 
-const STATE_LABELS: Readonly<Record<IntegrationSummary["state"], string>> = {
-  missing: msg("Not installed", { $context: "an integration's state" }),
-  starting: msg("Starting", { $context: "an integration's state" }),
-  failed: msg("Not working", { $context: "an integration's state" }),
-  setup: msg("Needs setup", { $context: "an integration's state" }),
-  ready: msg("Ready", { $context: "an integration's state" }),
+const STATE_LABELS: Readonly<Record<IntegrationSummary["state"], string | Msg>> = {
+  missing: msg({ context: "an integration's state" })`Not installed`,
+  starting: msg({ context: "an integration's state" })`Starting`,
+  failed: msg({ context: "an integration's state" })`Not working`,
+  setup: msg({ context: "an integration's state" })`Needs setup`,
+  ready: msg({ context: "an integration's state" })`Ready`,
 };
 
 export const integrationStateLabel = (state: IntegrationSummary["state"]) => STATE_LABELS[state];

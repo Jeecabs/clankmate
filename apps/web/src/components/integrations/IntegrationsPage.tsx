@@ -101,7 +101,7 @@ export function IntegrationsPage() {
         >
           <SelectTrigger
             size="sm"
-            aria-label={gt("Environment", { $context: "a Clankmate server to pick" })}
+            aria-label={gt({ context: "a Clankmate server to pick" })`Environment`}
           >
             <SelectValue>
               {connected.find((environment) => environment.environmentId === environmentId)
@@ -124,10 +124,10 @@ export function IntegrationsPage() {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background">
         {environmentId === null ? (
           <>
-            <PageHeader title={gt("Integrations")} />
+            <PageHeader title={gt`Integrations`} />
             <PageEmpty
-              title={gt("No environment connected")}
-              description={gt("Connect an environment to see the integrations on its machine.")}
+              title={gt`No environment connected`}
+              description={gt`Connect an environment to see the integrations on its machine.`}
             />
           </>
         ) : (
@@ -158,7 +158,7 @@ function PageHeader({
   return (
     <WorkspacePageHeader electron={isElectron} className="border-b">
       {onBack ? (
-        <Button size="icon-sm" variant="ghost" aria-label={gt("All integrations")} onClick={onBack}>
+        <Button size="icon-sm" variant="ghost" aria-label={gt`All integrations`} onClick={onBack}>
           <ArrowLeftIcon />
         </Button>
       ) : null}
@@ -211,16 +211,16 @@ function EnvironmentIntegrations({
   if (snapshot === null) {
     return (
       <>
-        <PageHeader title={gt("Integrations")}>{environmentPicker}</PageHeader>
+        <PageHeader title={gt`Integrations`}>{environmentPicker}</PageHeader>
         {query.error === null ? (
-          <div className="grid gap-3 p-6" role="status" aria-label={gt("Loading integrations")}>
+          <div className="grid gap-3 p-6" role="status" aria-label={gt`Loading integrations`}>
             <Skeleton className="h-14 w-full max-w-md" />
             <Skeleton className="h-14 w-full max-w-md" />
           </div>
         ) : (
           <PageEmpty
-            title={gt("Could not read the integrations")}
-            description={gt("This server may be too old to run integrations.")}
+            title={gt`Could not read the integrations`}
+            description={gt`This server may be too old to run integrations.`}
           />
         )}
       </>
@@ -231,7 +231,7 @@ function EnvironmentIntegrations({
   if (selected === null) {
     return (
       <>
-        <PageHeader title={gt("Integrations")}>{environmentPicker}</PageHeader>
+        <PageHeader title={gt`Integrations`}>{environmentPicker}</PageHeader>
         <IntegrationList
           integrations={snapshot.integrations}
           missing={search.id !== undefined}
@@ -281,10 +281,8 @@ function IntegrationList({
   if (integrations.length === 0) {
     return (
       <PageEmpty
-        title={gt("No integrations")}
-        description={gt(
-          "Add a manifest to the integrations folder on this machine, then restart the server.",
-        )}
+        title={gt`No integrations`}
+        description={gt`Add a manifest to the integrations folder on this machine, then restart the server.`}
       />
     );
   }
@@ -451,12 +449,12 @@ function Integration({
           <div className="grid gap-2">
             <h2 className="text-xl font-semibold tracking-tight">
               {summary.state === "missing"
-                ? gt("{name} is not installed", { name: summary.name })
+                ? gt`${{ name: summary.name }} is not installed`
                 : summary.state === "starting"
-                  ? gt("Starting {name}", { name: summary.name })
+                  ? gt`Starting ${{ name: summary.name }}`
                   : summary.state === "failed"
-                    ? gt("{name} is not working", { name: summary.name })
-                    : gt("Finish setting up {name}", { name: summary.name })}
+                    ? gt`${{ name: summary.name }} is not working`
+                    : gt`Finish setting up ${{ name: summary.name }}`}
             </h2>
             <p className="text-sm text-muted-foreground">
               {summary.state === "failed"

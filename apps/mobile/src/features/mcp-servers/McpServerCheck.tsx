@@ -5,7 +5,7 @@ import type {
   McpTransport,
 } from "@t3tools/contracts";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { useGT, useMessages } from "gt-react-native";
+import { useGT, useMessages, plural, part } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -66,16 +66,14 @@ export function McpServerCheck({
       <View className="flex-row items-center gap-3">
         <Button
           size="compact"
-          label={running ? gt("Checking") : label}
+          label={running ? gt`Checking` : label}
           loading={running}
           disabled={disabled}
           onPress={() => void run()}
         />
         {running ? (
           <Text textRole="footnote" className="min-w-0 shrink text-foreground-muted">
-            {gt("{seconds, plural, one {Up to {seconds} second} other {Up to {seconds} seconds}}", {
-              seconds: mcpCheckLimitSeconds(transport),
-            })}
+            {gt`${plural({ seconds: mcpCheckLimitSeconds(transport) }, { one: part`Up to ${{ seconds: mcpCheckLimitSeconds(transport) }} second`, other: part`Up to ${{ seconds: mcpCheckLimitSeconds(transport) }} seconds` })}`}
           </Text>
         ) : null}
       </View>
@@ -105,7 +103,7 @@ function CheckResult({
   if (result.status === "needs-sign-in") {
     return (
       <Text textRole="body" className="font-t3-medium text-foreground">
-        {gt("It wants you to sign in before it answers.")}
+        {gt`It wants you to sign in before it answers.`}
       </Text>
     );
   }
@@ -128,7 +126,7 @@ function CheckResult({
           </View>
         ) : null}
         <Text textRole="label" className="text-foreground-muted">
-          {gt("Gave up after {duration}", { duration })}
+          {gt`Gave up after ${{ duration }}`}
         </Text>
       </View>
     );
@@ -138,12 +136,12 @@ function CheckResult({
     <View className="gap-2">
       <Text textRole="body" className="font-t3-medium text-foreground">
         {identity
-          ? gt("{server} answered in {duration}", { server: identity, duration })
-          : gt("Answered in {duration}", { duration })}
+          ? gt`${{ server: identity }} answered in ${{ duration }}`
+          : gt`Answered in ${{ duration }}`}
       </Text>
       {result.tools.length === 0 ? (
         <Text textRole="footnote" className="text-foreground-muted">
-          {gt("It offers no tools.")}
+          {gt`It offers no tools.`}
         </Text>
       ) : (
         <View className="gap-2 rounded-2xl bg-grouped-card px-4 py-3">
@@ -163,7 +161,7 @@ function CheckResult({
       )}
       {result.truncated ? (
         <Text textRole="footnote" className="text-foreground-muted">
-          {gt("It offers more tools than the check lists.")}
+          {gt`It offers more tools than the check lists.`}
         </Text>
       ) : null}
     </View>

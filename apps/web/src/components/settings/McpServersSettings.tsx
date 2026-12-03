@@ -23,7 +23,7 @@ import {
   type McpTransport,
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
-import { useGT, useLocale, useMessages } from "gt-react";
+import { useGT, useLocale, useMessages, plural, part } from "gt-react";
 import {
   ChevronRightIcon,
   InfoIcon,
@@ -119,10 +119,8 @@ export function McpServersSettingsPanel() {
         <SettingsSection {...setting("mcp-servers")}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             {environment
-              ? gt("{environment} is not connected. Its MCP servers show here once it is.", {
-                  environment: environment.label,
-                })
-              : gt("Connect an environment to see the MCP servers on its machine.")}
+              ? gt`${{ environment: environment.label }} is not connected. Its MCP servers show here once it is.`
+              : gt`Connect an environment to see the MCP servers on its machine.`}
           </p>
         </SettingsSection>
       )}
@@ -168,10 +166,10 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
   const errorText = (error: unknown) => {
     if (isMcpServersError(error)) {
       return error.reason === "not-found"
-        ? gt("{server} is no longer configured.", { server: error.server ?? "" })
-        : gt("The config files could not be read or changed.");
+        ? gt`${{ server: error.server ?? "" }} is no longer configured.`
+        : gt`The config files could not be read or changed.`;
     }
-    return error instanceof Error ? error.message : gt("Something went wrong.");
+    return error instanceof Error ? error.message : gt`Something went wrong.`;
   };
 
   const failed = (title: string, error: unknown) => {
@@ -182,7 +180,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
   const show = (action: McpServerAction, outcome: McpServerPreview) => {
     if (outcome.kind === "noop") {
       setPending(null);
-      toastManager.add({ type: "info", title: gt("Nothing to change") });
+      toastManager.add({ type: "info", title: gt`Nothing to change` });
       query.refresh();
       return;
     }
@@ -198,7 +196,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
     const result = await preview({ environmentId, input: action });
     setBusy(false);
     if (result._tag !== "Success") {
-      failed(gt("Not changed"), squashAtomCommandFailure(result));
+      failed(gt`Not changed`, squashAtomCommandFailure(result));
       return;
     }
     show(action, result.value);
@@ -211,7 +209,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
     setBusy(false);
     if (result._tag !== "Success") {
       setPending(null);
-      failed(gt("Not changed"), squashAtomCommandFailure(result));
+      failed(gt`Not changed`, squashAtomCommandFailure(result));
       return;
     }
     const outcome = result.value;
@@ -221,14 +219,14 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
         toastManager.add({
           type: "success",
           title,
-          description: gt("Agents load it when their next session starts."),
+          description: gt`Agents load it when their next session starts.`,
         });
         return;
       case "changed":
         toastManager.add({
           type: "warning",
-          title: gt("A config file changed"),
-          description: gt("Nothing was changed. Review the new plan."),
+          title: gt`A config file changed`,
+          description: gt`Nothing was changed. Review the new plan.`,
         });
         await review(action);
         return;
@@ -243,7 +241,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
     const result = await undo({ environmentId, input: {} });
     setBusy(false);
     if (result._tag !== "Success") {
-      failed(gt("Could not undo"), squashAtomCommandFailure(result));
+      failed(gt`Could not undo`, squashAtomCommandFailure(result));
       return;
     }
     const outcome = result.value;
@@ -251,19 +249,17 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
       case "undone":
         toastManager.add({
           type: "success",
-          title: gt("Undid {change}", { change: outcome.title }),
+          title: gt`Undid ${{ change: outcome.title }}`,
         });
         return;
       case "nothing":
-        toastManager.add({ type: "info", title: gt("Nothing to undo") });
+        toastManager.add({ type: "info", title: gt`Nothing to undo` });
         return;
       case "changed":
         toastManager.add({
           type: "warning",
-          title: gt("Not undone"),
-          description: gt("The server was edited after {change}, so undo left it alone.", {
-            change: outcome.title,
-          }),
+          title: gt`Not undone`,
+          description: gt`The server was edited after ${{ change: outcome.title }}, so undo left it alone.`,
         });
         return;
     }
@@ -305,11 +301,11 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
     return (
       <SettingsSection {...setting("mcp-servers")}>
         <SettingsRow
-          title={gt("Could not read the MCP server configs")}
-          description={query.error ?? gt("This server may be too old to list MCP servers.")}
+          title={gt`Could not read the MCP server configs`}
+          description={query.error ?? gt`This server may be too old to list MCP servers.`}
           control={
             <Button size="xs" variant="outline" onClick={query.refresh}>
-              {gt("Retry")}
+              {gt`Retry`}
             </Button>
           }
         />
@@ -353,7 +349,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
             <Button
               size="icon-xs"
               variant="ghost"
-              aria-label={gt("Read the config files again")}
+              aria-label={gt`Read the config files again`}
               onClick={query.refresh}
             >
               <RefreshIcon refreshing={query.isPending} />
@@ -366,7 +362,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
                 onClick={() => void checkAll()}
               >
                 {checkingAll ? <Spinner /> : null}
-                {checkingAll ? gt("Checking all") : gt("Check all")}
+                {checkingAll ? gt`Checking all` : gt`Check all`}
               </Button>
             ) : null}
           </div>
@@ -379,17 +375,14 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
           ))}
         {!canManage ? (
           <p className="px-4 py-2.5 text-xs text-muted-foreground">
-            {gt("This connection can view these servers but not check or change them.")}
+            {gt`This connection can view these servers but not check or change them.`}
           </p>
         ) : null}
         {configured.length === 0 ? (
           <div className="grid gap-1 px-4 py-8 text-center">
-            <p className="text-sm font-medium">{gt("No MCP servers yet")}</p>
+            <p className="text-sm font-medium">{gt`No MCP servers yet`}</p>
             <p className="text-xs text-muted-foreground">
-              {gt(
-                "No agent tool on this machine has a user-level MCP server. {app} still gives every session it starts its own, t3-code.",
-                { app: APP_BASE_NAME },
-              )}
+              {gt`No agent tool on this machine has a user-level MCP server. ${{ app: APP_BASE_NAME }} still gives every session it starts its own, t3-code.`}
             </p>
           </div>
         ) : (
@@ -403,15 +396,13 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
         )}
         {anyDiffers ? (
           <p className="px-4 py-2.5 text-xs text-muted-foreground">
-            {gt(
-              "≠ marks a copy that differs from the one most tools share. Open the server to see how.",
-            )}
+            {gt`≠ marks a copy that differs from the one most tools share. Open the server to see how.`}
           </p>
         ) : null}
         {canManage && inventory.lastChange ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 text-xs">
             <p className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-              <span className="text-muted-foreground">{gt("Last change")}</span>
+              <span className="text-muted-foreground">{gt`Last change`}</span>
               <span className="font-medium">{inventory.lastChange.title}</span>
               <span className="text-muted-foreground">
                 <RelativeTime timestamp={inventory.lastChange.at} />
@@ -419,7 +410,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
             </p>
             <Button size="xs" variant="outline" disabled={busy} onClick={() => void undoLast()}>
               <RotateCcwIcon />
-              {gt("Undo")}
+              {gt`Undo`}
             </Button>
           </div>
         ) : null}
@@ -447,10 +438,8 @@ function ToolIssue({ tool }: { readonly tool: McpTool }) {
         <span className="font-medium">{tool.label}</span>{" "}
         <span className="text-muted-foreground">
           {tool.issue === "invalid"
-            ? gt("{file} is not valid, so it shows as empty and is never written.", {
-                file: tool.configFile,
-              })
-            : gt("{file} could not be read.", { file: tool.configFile })}
+            ? gt`${{ file: tool.configFile }} is not valid, so it shows as empty and is never written.`
+            : gt`${{ file: tool.configFile }} could not be read.`}
         </span>
       </p>
     </div>
@@ -480,7 +469,7 @@ function ServersTable({
           className="top-(--workspace-titlebar-scroll-fade-height)"
         >
           <TableRow>
-            <TableHead className="w-full">{gt("Server")}</TableHead>
+            <TableHead className="w-full">{gt`Server`}</TableHead>
             {columns.map((tool) => (
               <TableHead
                 key={tool.id}
@@ -498,7 +487,7 @@ function ServersTable({
                   {tool.label}
                   {tool.issue !== undefined ? (
                     <TriangleAlertIcon
-                      aria-label={gt("Config not readable")}
+                      aria-label={gt`Config not readable`}
                       className="size-3 text-warning"
                     />
                   ) : null}
@@ -506,7 +495,7 @@ function ServersTable({
               </TableHead>
             ))}
             <TableHead className="w-28 text-right">
-              <span className="sr-only">{gt("Check result")}</span>
+              <span className="sr-only">{gt`Check result`}</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -544,9 +533,7 @@ function ServerRows({
   readonly onToggle: () => void;
 }) {
   const gt = useGT();
-  const builtInText = gt("{app} adds it to every agent session it starts.", {
-    app: APP_BASE_NAME,
-  });
+  const builtInText = gt`${{ app: APP_BASE_NAME }} adds it to every agent session it starts.`;
   const stackedOnly =
     fit === "xl"
       ? "@xl:hidden"
@@ -577,7 +564,7 @@ function ServerRows({
               )}
               {row.builtIn ? (
                 <Badge variant="outline" size="sm">
-                  {gt("Built in")}
+                  {gt`Built in`}
                 </Badge>
               ) : null}
             </div>
@@ -671,24 +658,20 @@ function CellMark({ code }: { readonly code: McpCellCode }) {
   const gt = useGT();
   switch (code) {
     case "on":
-      return (
-        <Badge variant="success">{gt("On", { $context: "an MCP server is switched on" })}</Badge>
-      );
+      return <Badge variant="success">{gt({ context: "an MCP server is switched on" })`On`}</Badge>;
     case "off":
       return (
-        <Badge variant="outline">{gt("Off", { $context: "an MCP server is switched off" })}</Badge>
+        <Badge variant="outline">{gt({ context: "an MCP server is switched off" })`Off`}</Badge>
       );
     case "on-differs":
     case "off-differs":
       return (
         <Badge variant="warning">
           {code === "on-differs"
-            ? gt("On", { $context: "an MCP server is switched on" })
-            : gt("Off", { $context: "an MCP server is switched off" })}
+            ? gt({ context: "an MCP server is switched on" })`On`
+            : gt({ context: "an MCP server is switched off" })`Off`}
           <span aria-hidden>≠</span>
-          <span className="sr-only">
-            {gt("differs", { $context: "from the usual definition" })}
-          </span>
+          <span className="sr-only">{gt({ context: "from the usual definition" })`differs`}</span>
         </Badge>
       );
     default:
@@ -726,7 +709,7 @@ function CellControl({
                 <Button
                   variant="ghost-muted"
                   size={labelled ? "xs" : "icon-xs"}
-                  aria-label={gt("Add {server} to {tool}", where)}
+                  aria-label={gt`Add ${{ server: where.server }} to ${{ tool: where.tool }}`}
                 />
               }
             >
@@ -735,7 +718,7 @@ function CellControl({
             </MenuTrigger>
             <MenuPopup>
               <MenuGroup>
-                <MenuGroupLabel>{gt("Add {server} to {tool}", where)}</MenuGroupLabel>
+                <MenuGroupLabel>{gt`Add ${{ server: where.server }} to ${{ tool: where.tool }}`}</MenuGroupLabel>
                 {sources.map((from) => (
                   <MenuItem
                     key={from}
@@ -743,7 +726,7 @@ function CellControl({
                       controls.onAction({ kind: "enable", name: row.name, tool: tool.id, from })
                     }
                   >
-                    {gt("Copy from {tool}", { tool: label(from) })}
+                    {gt`Copy from ${{ tool: label(from) }}`}
                   </MenuItem>
                 ))}
               </MenuGroup>
@@ -759,7 +742,7 @@ function CellControl({
             variant="ghost-muted"
             size={labelled ? "xs" : "icon-xs"}
             disabled={busy}
-            aria-label={gt("Add {server} to {tool}", where)}
+            aria-label={gt`Add ${{ server: where.server }} to ${{ tool: where.tool }}`}
             onClick={() => controls.onAction(add)}
           >
             <PlusIcon />
@@ -768,7 +751,7 @@ function CellControl({
         </RevealOnRowHover>
       );
     }
-    return labelled ? null : <span className="sr-only">{gt("Not configured")}</span>;
+    return labelled ? null : <span className="sr-only">{gt`Not configured`}</span>;
   }
 
   const differs = code === "on-differs" || code === "off-differs";
@@ -784,12 +767,12 @@ function CellControl({
   }
   const state =
     code === "on"
-      ? gt("{server} in {tool}: on", where)
+      ? gt`${{ server: where.server }} in ${{ tool: where.tool }}: on`
       : code === "off"
-        ? gt("{server} in {tool}: off", where)
+        ? gt`${{ server: where.server }} in ${{ tool: where.tool }}: off`
         : code === "on-differs"
-          ? gt("{server} in {tool}: on, differs", where)
-          : gt("{server} in {tool}: off, differs", where);
+          ? gt`${{ server: where.server }} in ${{ tool: where.tool }}: on, differs`
+          : gt`${{ server: where.server }} in ${{ tool: where.tool }}: off, differs`;
   return (
     <Menu>
       <MenuTrigger disabled={busy} render={<Button variant="ghost" size="xs" aria-label={state} />}>
@@ -798,7 +781,7 @@ function CellControl({
       </MenuTrigger>
       <MenuPopup>
         <MenuGroup>
-          <MenuGroupLabel>{gt("{server} in {tool}", where)}</MenuGroupLabel>
+          <MenuGroupLabel>{gt`${{ server: where.server }} in ${{ tool: where.tool }}`}</MenuGroupLabel>
           {actions.map((action) => (
             <MenuItem
               key={action.kind}
@@ -806,15 +789,15 @@ function CellControl({
               onClick={() => controls.onAction(action)}
             >
               {action.kind === "enable"
-                ? gt("Turn on", { $context: "an MCP server" })
+                ? gt({ context: "an MCP server" })`Turn on`
                 : action.kind === "disable"
-                  ? gt("Turn off", { $context: "an MCP server" })
-                  : gt("Remove from {tool}", { tool: tool.label })}
+                  ? gt({ context: "an MCP server" })`Turn off`
+                  : gt`Remove from ${{ tool: tool.label }}`}
             </MenuItem>
           ))}
           {differs ? (
             <MenuItem onClick={() => controls.onCheck(row.name, tool.id)}>
-              {gt("Check this copy")}
+              {gt`Check this copy`}
             </MenuItem>
           ) : null}
         </MenuGroup>
@@ -860,10 +843,10 @@ function CheckSummary({
       <Button
         size="xs"
         variant="outline"
-        aria-label={gt("Check {server}", { server: name })}
+        aria-label={gt`Check ${{ server: name }}`}
         onClick={onCheck}
       >
-        {gt("Check", { $context: "verb, tests an MCP server" })}
+        {gt({ context: "verb, tests an MCP server" })`Check`}
       </Button>
     ) : null;
   }
@@ -871,7 +854,7 @@ function CheckSummary({
     return (
       <Button size="xs" variant="outline" disabled>
         <Spinner />
-        {gt("Checking")}
+        {gt`Checking`}
       </Button>
     );
   }
@@ -880,7 +863,7 @@ function CheckSummary({
       size="xs"
       variant="ghost"
       aria-expanded={open}
-      aria-label={gt("Check result for {server}", { server: name })}
+      aria-label={gt`Check result for ${{ server: name }}`}
       onClick={onToggle}
     >
       <CheckMark state={state} />
@@ -890,25 +873,23 @@ function CheckSummary({
 
 function CheckMark({ state }: { readonly state: Exclude<CheckState, { kind: "running" }> }) {
   const gt = useGT();
-  if (state.kind === "error") return <Badge variant="error">{gt("Failed")}</Badge>;
+  if (state.kind === "error") return <Badge variant="error">{gt`Failed`}</Badge>;
   const { result } = state;
   switch (result.status) {
     case "ok":
       return (
         <Badge variant="success">
           {result.tools.length === 0
-            ? gt("No tools")
+            ? gt`No tools`
             : result.truncated
-              ? gt("{count}+ tools", { count: result.tools.length })
-              : gt("{count, plural, one {{count} tool} other {{count} tools}}", {
-                  count: result.tools.length,
-                })}
+              ? gt`${{ count: result.tools.length }}+ tools`
+              : gt`${plural({ count: result.tools.length }, { one: part`${{ count: result.tools.length }} tool`, other: part`${{ count: result.tools.length }} tools` })}`}
         </Badge>
       );
     case "needs-sign-in":
-      return <Badge variant="warning">{gt("Needs sign-in")}</Badge>;
+      return <Badge variant="warning">{gt`Needs sign-in`}</Badge>;
     case "failed":
-      return <Badge variant="error">{gt("Failed")}</Badge>;
+      return <Badge variant="error">{gt`Failed`}</Badge>;
   }
 }
 
@@ -934,17 +915,17 @@ function ServerDetails({
       {transport ? (
         <dl className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-xs @lg:grid-cols-[minmax(0,8rem)_1fr]">
           <dt className="text-muted-foreground">
-            {transport.kind === "stdio" ? gt("Runs") : gt("URL")}
+            {transport.kind === "stdio" ? gt`Runs` : gt`URL`}
           </dt>
           <dd className="font-mono break-all">{mcpTransportLabel(transport)}</dd>
           {transport.kind === "stdio" && transport.cwd !== undefined ? (
             <>
-              <dt className="text-muted-foreground">{gt("Working folder")}</dt>
+              <dt className="text-muted-foreground">{gt`Working folder`}</dt>
               <dd className="font-mono break-all">{transport.cwd}</dd>
             </>
           ) : null}
           <KeyNames
-            title={transport.kind === "stdio" ? gt("Env names") : gt("Header names")}
+            title={transport.kind === "stdio" ? gt`Env names` : gt`Header names`}
             keys={transport.kind === "stdio" ? transport.envKeys : transport.headerKeys}
           />
         </dl>
@@ -965,7 +946,7 @@ function ServerDetails({
               {cell.differs && transport ? (
                 <div className="grid gap-1 text-xs @lg:pl-30">
                   <div className="flex flex-wrap items-center gap-1">
-                    <span className="text-muted-foreground">{gt("Differs in")}</span>
+                    <span className="text-muted-foreground">{gt`Differs in`}</span>
                     {mcpTransportDifferences(transport, cell.transport).map((difference) => (
                       <Badge key={difference} variant="warning" size="sm">
                         {differenceText(difference, messages)}
@@ -984,7 +965,7 @@ function ServerDetails({
                         onClick={() => controls.onCheck(row.name, tool.id)}
                       >
                         {copyCheck?.kind === "running" ? <Spinner /> : null}
-                        {gt("Check this copy")}
+                        {gt`Check this copy`}
                       </Button>
                     </div>
                   ) : null}
@@ -1014,8 +995,8 @@ function ServerDetails({
           >
             {usualCheck?.kind === "running" ? <Spinner /> : null}
             {usualCheck === undefined
-              ? gt("Check", { $context: "verb, tests an MCP server" })
-              : gt("Check again")}
+              ? gt({ context: "verb, tests an MCP server" })`Check`
+              : gt`Check again`}
           </Button>
           <Button
             size="xs"
@@ -1023,7 +1004,7 @@ function ServerDetails({
             disabled={busy}
             onClick={() => controls.onAction({ kind: "remove-everywhere", name: row.name })}
           >
-            {gt("Remove everywhere")}
+            {gt`Remove everywhere`}
           </Button>
         </div>
       ) : null}
@@ -1049,7 +1030,7 @@ function KeyNames({
             <span className="font-mono">{key}</span>
           </Badge>
         ))}
-        <span className="text-muted-foreground">{gt("Values stay on the machine.")}</span>
+        <span className="text-muted-foreground">{gt`Values stay on the machine.`}</span>
       </dd>
     </>
   );
@@ -1082,14 +1063,14 @@ function CheckResultView({
     return (
       <p className="flex items-center gap-2 text-xs text-muted-foreground">
         <Spinner size="sm" />
-        {gt("Starting it the way its tool would. This can take up to 30 seconds.")}
+        {gt`Starting it the way its tool would. This can take up to 30 seconds.`}
       </p>
     );
   }
   if (state.kind === "error") {
     return (
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <Badge variant="error">{gt("Check failed")}</Badge>
+        <Badge variant="error">{gt`Check failed`}</Badge>
         <span className="text-muted-foreground">{state.message}</span>
       </div>
     );
@@ -1100,7 +1081,7 @@ function CheckResultView({
       return (
         <div className="grid gap-2">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <Badge variant="success">{gt("Answered")}</Badge>
+            <Badge variant="success">{gt`Answered`}</Badge>
             {result.serverName !== undefined ? (
               <span className="font-mono font-medium">
                 {result.serverName}
@@ -1110,7 +1091,7 @@ function CheckResultView({
             <Duration ms={result.durationMs} />
             {named ? (
               <span className="text-muted-foreground">
-                {gt("as {tool} runs it", { tool: label(result.tool) })}
+                {gt`as ${{ tool: label(result.tool) }} runs it`}
               </span>
             ) : null}
           </div>
@@ -1120,11 +1101,9 @@ function CheckResultView({
     case "needs-sign-in":
       return (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <Badge variant="warning">{gt("Needs sign-in")}</Badge>
+          <Badge variant="warning">{gt`Needs sign-in`}</Badge>
           <span>
-            {gt("It wants you to sign in. Sign in through {tool}, then check again.", {
-              tool: label(result.tool),
-            })}
+            {gt`It wants you to sign in. Sign in through ${{ tool: label(result.tool) }}, then check again.`}
           </span>
           <Duration ms={result.durationMs} />
         </div>
@@ -1133,7 +1112,7 @@ function CheckResultView({
       return (
         <div className="grid gap-1.5 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="error">{gt("Failed")}</Badge>
+            <Badge variant="error">{gt`Failed`}</Badge>
             <span>{failureText(result, messages)}</span>
             <Duration ms={result.durationMs} />
           </div>
@@ -1160,7 +1139,7 @@ function ToolList({
   const gt = useGT();
   const [all, setAll] = useState(false);
   if (tools.length === 0) {
-    return <p className="text-xs text-muted-foreground">{gt("It offers no tools.")}</p>;
+    return <p className="text-xs text-muted-foreground">{gt`It offers no tools.`}</p>;
   }
   const shown = all ? tools : tools.slice(0, TOOLS_SHOWN_FOLDED);
   const foldable = tools.length > TOOLS_SHOWN_FOLDED || tools.some((tool) => tool.description);
@@ -1184,17 +1163,17 @@ function ToolList({
       </ul>
       {truncated ? (
         <p className="text-xs text-muted-foreground">
-          {gt("The server has more tools than the check lists.")}
+          {gt`The server has more tools than the check lists.`}
         </p>
       ) : null}
       {foldable ? (
         <div>
           <Button size="xs" variant="link" onClick={() => setAll(!all)}>
             {all
-              ? gt("Show less")
+              ? gt`Show less`
               : tools.length > TOOLS_SHOWN_FOLDED
-                ? gt("Show all {count} tools", { count: tools.length })
-                : gt("Show full descriptions")}
+                ? gt`Show all ${{ count: tools.length }} tools`
+                : gt`Show full descriptions`}
           </Button>
         </div>
       ) : null}
@@ -1244,7 +1223,7 @@ function ChangeDialog({
                 {actionTitle(pending.action, label, adds(pending.action), messages)}
               </AlertDialogTitle>
               <AlertDialogDescription>
-                {gt("Only this server's entry is rewritten. Undo puts it back.")}
+                {gt`Only this server's entry is rewritten. Undo puts it back.`}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <div className="grid gap-3 px-6 pb-4 text-sm">
@@ -1284,25 +1263,22 @@ function ChangeDialog({
                   )}
                   <span>
                     {note.code === "not-copied"
-                      ? gt("{tool} has no place for {fields}, so they are not copied.", {
-                          tool: label(note.tool),
-                          fields: (note.fields ?? []).join(", "),
-                        })
-                      : gt("{file} does not exist yet and will be created.", {
+                      ? gt`${{ tool: label(note.tool) }} has no place for ${{ fields: (note.fields ?? []).join(", ") }}, so they are not copied.`
+                      : gt`${{
                           file:
                             pending.plan.changes.find((change) => change.tool === note.tool)
                               ?.configFile ?? fileOf(note.tool),
-                        })}
+                        }} does not exist yet and will be created.`}
                   </span>
                 </p>
               ))}
               <p className="text-xs text-muted-foreground">
-                {gt("Agents load the change when their next session starts.")}
+                {gt`Agents load the change when their next session starts.`}
               </p>
             </div>
             <AlertDialogFooter>
               <AlertDialogClose disabled={busy} render={<Button variant="outline" />}>
-                {gt("Cancel")}
+                {gt`Cancel`}
               </AlertDialogClose>
               <Button
                 variant={
@@ -1315,7 +1291,7 @@ function ChangeDialog({
               >
                 {busy ? <Spinner /> : null}
                 {pending.action.kind === "remove-everywhere"
-                  ? gt("Remove everywhere")
+                  ? gt`Remove everywhere`
                   : changeText(
                       pending.action.kind === "enable"
                         ? adds(pending.action)
@@ -1331,7 +1307,7 @@ function ChangeDialog({
           <>
             <AlertDialogHeader>
               <AlertDialogTitle>
-                {gt("{server} was not changed", { server: pending.action.name })}
+                {gt`${{ server: pending.action.name }} was not changed`}
               </AlertDialogTitle>
               <AlertDialogDescription>
                 {refusalText(
@@ -1344,7 +1320,7 @@ function ChangeDialog({
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogClose render={<Button />}>{gt("Close")}</AlertDialogClose>
+              <AlertDialogClose render={<Button />}>{gt`Close`}</AlertDialogClose>
             </AlertDialogFooter>
           </>
         ) : null}

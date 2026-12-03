@@ -60,14 +60,13 @@ export function useIntegrationAction(environmentId: EnvironmentId, integration: 
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: gt("{action} did not work", {
-          action: action.title,
-          $context: "an action of an integration failed; {action} is the action's name",
-        }),
+        title: gt({
+          context: "an action of an integration failed; {action} is the action's name",
+        })`${{ action: action.title }} did not work`,
         description:
           isIntegrationError(error) && error.detail
             ? error.detail
-            : gt("The integration did not accept that."),
+            : gt`The integration did not accept that.`,
       });
       return null;
     }

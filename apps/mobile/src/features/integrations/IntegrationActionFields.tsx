@@ -143,7 +143,7 @@ export function IntegrationActionForm({
         onChange={(name, value) => setValues((current) => ({ ...current, [name]: value }))}
       />
       <View className="flex-row flex-wrap justify-end gap-2">
-        <Button size="compact" label={gt("Cancel")} onPress={onCancel} />
+        <Button size="compact" label={gt`Cancel`} onPress={onCancel} />
         <Button
           size="compact"
           tone={action.kind === "remove" ? "danger" : "primary"}

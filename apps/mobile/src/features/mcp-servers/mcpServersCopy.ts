@@ -19,7 +19,7 @@ import {
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
-import { msg } from "gt-react-native";
+import { msg, plural, part, type Msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 import { ENVIRONMENT_REQUEST_INTERRUPTED } from "../../state/query";
@@ -64,37 +64,30 @@ export function mcpSummaryLabel(
 ): string {
   if (off === 0) {
     return resolve(
-      msg("{on, plural, one {On in {on} tool} other {On in {on} tools}}", {
-        on,
-        $context: "how many agent tools have an MCP server switched on",
-      }),
+      msg({
+        context: "how many agent tools have an MCP server switched on",
+      })`${plural({ on }, { one: part`On in ${{ on }} tool`, other: part`On in ${{ on }} tools` })}`,
     );
   }
   if (on === 0) {
     return resolve(
-      msg("{off, plural, one {Off in {off} tool} other {Off in {off} tools}}", {
-        off,
-        $context: "how many agent tools have an MCP server switched off",
-      }),
+      msg({
+        context: "how many agent tools have an MCP server switched off",
+      })`${plural({ off }, { one: part`Off in ${{ off }} tool`, other: part`Off in ${{ off }} tools` })}`,
     );
   }
   return resolve(
-    msg(
-      "{on, plural, one {On in {on} tool, off in {off}} other {On in {on} tools, off in {off}}}",
-      {
-        on,
-        off,
-        $context: "how many agent tools have an MCP server switched on and off",
-      },
-    ),
+    msg({
+      context: "how many agent tools have an MCP server switched on and off",
+    })`${plural({ on }, { one: part`On in ${{ on }} tool, off in ${{ off }}`, other: part`On in ${{ on }} tools, off in ${{ off }}` })}`,
   );
 }
 
-const ACTION_LABELS: Readonly<Record<McpChangeVerb, string>> = {
-  add: msg("Add", { $context: "button: copy an MCP server into an agent tool's config" }),
-  "turn-on": msg("Turn on", { $context: "button: switch an MCP server on for a tool" }),
-  "turn-off": msg("Turn off", { $context: "button: switch an MCP server off for a tool" }),
-  remove: msg("Remove", { $context: "button: remove an MCP server from one tool" }),
+const ACTION_LABELS: Readonly<Record<McpChangeVerb, string | Msg>> = {
+  add: msg({ context: "button: copy an MCP server into an agent tool's config" })`Add`,
+  "turn-on": msg({ context: "button: switch an MCP server on for a tool" })`Turn on`,
+  "turn-off": msg({ context: "button: switch an MCP server off for a tool" })`Turn off`,
+  remove: msg({ context: "button: remove an MCP server from one tool" })`Remove`,
   "remove-everywhere": msg("Remove from every tool"),
 };
 
@@ -123,21 +116,21 @@ export function mcpToolActionLabel(
   resolve: MessageResolver = m,
 ): string {
   return action.kind === "enable" && action.from !== undefined
-    ? resolve(msg("Add from {tool}", { tool: mcpToolLabel(tools, action.from) }))
+    ? resolve(msg`Add from ${{ tool: mcpToolLabel(tools, action.from) }}`)
     : mcpActionLabel(mcpChangeVerb(row, action), resolve);
 }
 
-const DIFFERENCE_LABELS: Readonly<Record<McpTransportDifference, string>> = {
-  transport: msg("Transport", { $context: "how an MCP server is reached: a command, HTTP or SSE" }),
-  command: msg("Command", { $context: "the program an MCP server runs" }),
-  args: msg("Arguments", { $context: "the arguments of an MCP server's command" }),
-  cwd: msg("Folder", { $context: "the folder an MCP server's command runs in" }),
+const DIFFERENCE_LABELS: Readonly<Record<McpTransportDifference, string | Msg>> = {
+  transport: msg({ context: "how an MCP server is reached: a command, HTTP or SSE" })`Transport`,
+  command: msg({ context: "the program an MCP server runs" })`Command`,
+  args: msg({ context: "the arguments of an MCP server's command" })`Arguments`,
+  cwd: msg({ context: "the folder an MCP server's command runs in" })`Folder`,
   env: msg("Environment variables"),
-  url: msg("URL", { $context: "where an MCP server is reached" }),
-  headers: msg("Headers", { $context: "HTTP headers sent to an MCP server" }),
-  hidden: msg("A hidden value", {
-    $context: "a value the page does not show, such as a token, differs between copies",
-  }),
+  url: msg({ context: "where an MCP server is reached" })`URL`,
+  headers: msg({ context: "HTTP headers sent to an MCP server" })`Headers`,
+  hidden: msg({
+    context: "a value the page does not show, such as a token, differs between copies",
+  })`A hidden value`,
 };
 
 /** The name of one way a tool's copy differs from the usual one. */
@@ -156,16 +149,16 @@ export function mcpConfirmTitle(
   switch (verb) {
     case "add":
       return source === undefined
-        ? resolve(msg("Add {server} to {tool}?", { server, tool }))
-        : resolve(msg("Add the {source} copy of {server} to {tool}?", { server, tool, source }));
+        ? resolve(msg`Add ${{ server }} to ${{ tool }}?`)
+        : resolve(msg`Add the ${{ source }} copy of ${{ server }} to ${{ tool }}?`);
     case "turn-on":
-      return resolve(msg("Turn on {server} for {tool}?", { server, tool }));
+      return resolve(msg`Turn on ${{ server }} for ${{ tool }}?`);
     case "turn-off":
-      return resolve(msg("Turn off {server} for {tool}?", { server, tool }));
+      return resolve(msg`Turn off ${{ server }} for ${{ tool }}?`);
     case "remove":
-      return resolve(msg("Remove {server} from {tool}?", { server, tool }));
+      return resolve(msg`Remove ${{ server }} from ${{ tool }}?`);
     case "remove-everywhere":
-      return resolve(msg("Remove {server} from every tool?", { server }));
+      return resolve(msg`Remove ${{ server }} from every tool?`);
   }
 }
 
@@ -178,24 +171,21 @@ export function mcpPlanLines(
   const changes = plan.changes.map(({ change, configFile: file }) => {
     switch (change) {
       case "add":
-        return resolve(msg("Adds it to {file}", { file }));
+        return resolve(msg`Adds it to ${{ file }}`);
       case "enable":
-        return resolve(msg("Turns it on in {file}", { file }));
+        return resolve(msg`Turns it on in ${{ file }}`);
       case "disable":
-        return resolve(msg("Turns it off in {file}", { file }));
+        return resolve(msg`Turns it off in ${{ file }}`);
       case "remove":
-        return resolve(msg("Removes it from {file}", { file }));
+        return resolve(msg`Removes it from ${{ file }}`);
     }
   });
   const notes = plan.notes.map((note) => {
     const tool = mcpToolLabel(tools, note.tool);
     return note.code === "new-file"
-      ? resolve(msg("{tool} has no config file yet, so this creates it.", { tool }))
+      ? resolve(msg`${{ tool }} has no config file yet, so this creates it.`)
       : resolve(
-          msg("{tool} has no place for {fields}, so they are not copied.", {
-            tool,
-            fields: (note.fields ?? []).join(", "),
-          }),
+          msg`${{ tool }} has no place for ${{ fields: (note.fields ?? []).join(", ") }}, so they are not copied.`,
         );
   });
   return [...changes, ...notes];
@@ -208,18 +198,14 @@ export function mcpRefusalMessage(
 ): string {
   switch (reason) {
     case "transport-unsupported":
-      return resolve(msg("{tool} cannot reach a server over this transport.", { tool }));
+      return resolve(msg`${{ tool }} cannot reach a server over this transport.`);
     case "cannot-disable":
-      return resolve(
-        msg("{tool} has no off switch for its own servers. Remove it instead.", { tool }),
-      );
+      return resolve(msg`${{ tool }} has no off switch for its own servers. Remove it instead.`);
     case "invalid-config":
-      return resolve(msg("The config file of {tool} is not valid, so it is left alone.", { tool }));
+      return resolve(msg`The config file of ${{ tool }} is not valid, so it is left alone.`);
     case "edit-by-hand":
       return resolve(
-        msg("{tool} keeps this server in a form this page does not edit. Change it in the file.", {
-          tool,
-        }),
+        msg`${{ tool }} keeps this server in a form this page does not edit. Change it in the file.`,
       );
   }
 }
@@ -232,21 +218,15 @@ export function mcpAppliedMessage(
 ): string {
   switch (verb) {
     case "add":
-      return resolve(msg("Added {server} to {tool}. New threads use it.", { server, tool }));
+      return resolve(msg`Added ${{ server }} to ${{ tool }}. New threads use it.`);
     case "turn-on":
-      return resolve(msg("Turned on {server} for {tool}. New threads use it.", { server, tool }));
+      return resolve(msg`Turned on ${{ server }} for ${{ tool }}. New threads use it.`);
     case "turn-off":
-      return resolve(
-        msg("Turned off {server} for {tool}. New threads go without it.", { server, tool }),
-      );
+      return resolve(msg`Turned off ${{ server }} for ${{ tool }}. New threads go without it.`);
     case "remove":
-      return resolve(
-        msg("Removed {server} from {tool}. New threads go without it.", { server, tool }),
-      );
+      return resolve(msg`Removed ${{ server }} from ${{ tool }}. New threads go without it.`);
     case "remove-everywhere":
-      return resolve(
-        msg("Removed {server} from every tool. New threads go without it.", { server }),
-      );
+      return resolve(msg`Removed ${{ server }} from every tool. New threads go without it.`);
   }
 }
 
@@ -254,14 +234,12 @@ export function mcpAppliedMessage(
 export function mcpUndoMessage(result: McpServerUndoResult, resolve: MessageResolver = m): string {
   switch (result.kind) {
     case "undone":
-      return resolve(msg("Undid {change}.", { change: result.title }));
+      return resolve(msg`Undid ${{ change: result.title }}.`);
     case "nothing":
       return resolve(msg("There is no change to undo."));
     case "changed":
       return resolve(
-        msg("{change} was not undone: the server was edited since, and undoing would lose that.", {
-          change: result.title,
-        }),
+        msg`${{ change: result.title }} was not undone: the server was edited since, and undoing would lose that.`,
       );
   }
 }
@@ -284,7 +262,7 @@ export function mcpCheckFailureMessage(
     case "http-error":
       return result.httpStatus === undefined
         ? resolve(msg("Its URL could not be reached."))
-        : resolve(msg("Its URL answered with HTTP {status}.", { status: result.httpStatus }));
+        : resolve(msg`Its URL answered with HTTP ${{ status: result.httpStatus }}.`);
     case "protocol-error":
       return resolve(msg("It answered with an error."));
   }
@@ -301,9 +279,7 @@ export function mcpErrorMessage(error: unknown, resolve: MessageResolver = m): s
   if (!isMcpServersError(error)) return null;
   return error.reason === "not-found"
     ? resolve(
-        msg("No MCP server named {server} is configured on this machine.", {
-          server: error.server ?? "",
-        }),
+        msg`No MCP server named ${{ server: error.server ?? "" }} is configured on this machine.`,
       )
     : resolve(msg("The config files could not be read or changed."));
 }

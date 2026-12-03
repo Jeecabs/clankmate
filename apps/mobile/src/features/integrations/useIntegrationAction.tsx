@@ -59,13 +59,12 @@ export function useIntegrationAction(environmentId: EnvironmentId, integration: 
     if (result._tag === "Success") return result.value;
     const error = squashAtomCommandFailure(result);
     Dialog.alert(
-      gt("{action} did not work", {
-        action: action.title,
-        $context: "an action of an integration failed; {action} is the action's name",
-      }),
+      gt({
+        context: "an action of an integration failed; {action} is the action's name",
+      })`${{ action: action.title }} did not work`,
       isIntegrationError(error) && error.detail
         ? error.detail
-        : gt("The integration did not accept that."),
+        : gt`The integration did not accept that.`,
     );
     return null;
   };

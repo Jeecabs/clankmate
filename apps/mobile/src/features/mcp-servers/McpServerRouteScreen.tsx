@@ -61,9 +61,9 @@ export function McpServerRouteScreen({
   const row = inventory?.rows.find((entry) => entry.name === server) ?? null;
   // Whether this connection may check and change servers here, and why not when it may not.
   const blocked = !connected
-    ? gt("Reconnect to this environment to check or change its servers.")
+    ? gt`Reconnect to this environment to check or change its servers.`
     : !changes.canManage
-      ? gt("This connection can see these servers but not check or change them.")
+      ? gt`This connection can see these servers but not check or change them.`
       : null;
   return (
     <SettingsScreen title={server}>
@@ -102,14 +102,14 @@ export function McpServerRouteScreen({
         ) : inventory === null ? (
           <EmptyState
             variant="plain"
-            title={gt("Could not list MCP servers")}
+            title={gt`Could not list MCP servers`}
             detail={mcpErrorMessage(query.failure, m) ?? query.error ?? ""}
           />
         ) : (
           <EmptyState
             variant="plain"
-            title={gt("{server} is not configured on this machine", { server })}
-            detail={gt("No agent tool's config has it now.")}
+            title={gt`${{ server }} is not configured on this machine`}
+            detail={gt`No agent tool's config has it now.`}
           />
         )}
         {inventory?.lastChange && blocked === null ? (
@@ -142,10 +142,7 @@ function Server({
   if (row.builtIn) {
     return (
       <Text textRole="body" className="px-2 text-foreground-muted">
-        {gt(
-          "{product} adds this server to every session it starts. No tool's config holds it, so it cannot be changed here.",
-          { product: "Clankmate" },
-        )}
+        {gt`${{ product: "Clankmate" }} adds this server to every session it starts. No tool's config holds it, so it cannot be changed here.`}
       </Text>
     );
   }
@@ -159,11 +156,11 @@ function Server({
           environmentId={environmentId}
           server={row.name}
           transport={row.transport}
-          label={gt("Check", { $context: "button: start an MCP server to see whether it answers" })}
+          label={gt({ context: "button: start an MCP server to see whether it answers" })`Check`}
           disabled={changes.pending !== null}
         />
       ) : null}
-      <ListSection title={gt("Agent tools")}>
+      <ListSection title={gt`Agent tools`}>
         {columns.map((tool, index) => (
           <ToolRow
             key={tool.id}
@@ -235,19 +232,19 @@ function ToolRow({
         </Text>
         {cell?.differs ? (
           <Tag
-            label={gt("Differs", {
-              $context: "an MCP server whose definition is not the same in every tool",
-            })}
+            label={gt({
+              context: "an MCP server whose definition is not the same in every tool",
+            })`Differs`}
           />
         ) : null}
         <Tag
           strong={on}
           label={
             !cell
-              ? gt("Not added", { $context: "an agent tool does not have this MCP server" })
+              ? gt({ context: "an agent tool does not have this MCP server" })`Not added`
               : cell.state === "on"
-                ? gt("On", { $context: "an MCP server is switched on for a tool" })
-                : gt("Off", { $context: "an MCP server is switched off for a tool" })
+                ? gt({ context: "an MCP server is switched on for a tool" })`On`
+                : gt({ context: "an MCP server is switched off for a tool" })`Off`
           }
         />
       </View>
@@ -280,7 +277,7 @@ function ToolRow({
       ) : null}
       {unreachable ? (
         <Text textRole="footnote" className="text-foreground-muted">
-          {gt("{tool} cannot reach a server over this transport.", { tool: tool.label })}
+          {gt`${{ tool: tool.label }} cannot reach a server over this transport.`}
         </Text>
       ) : null}
       {actions.length > 0 ? (
@@ -308,9 +305,9 @@ function ToolRow({
           server={row.name}
           tool={tool.id}
           transport={cell.transport}
-          label={gt("Check this copy", {
-            $context: "button: check one tool's own MCP server definition",
-          })}
+          label={gt({
+            context: "button: check one tool's own MCP server definition",
+          })`Check this copy`}
           disabled={changes.pending !== null}
         />
       ) : null}

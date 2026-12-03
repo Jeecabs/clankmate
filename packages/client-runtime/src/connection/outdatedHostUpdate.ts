@@ -116,9 +116,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg("Update Clankmate on {host} manually; it cannot update itself.", {
-            host: descriptor.label,
-          }),
+          msg`Update Clankmate on ${{ host: descriptor.label }} manually; it cannot update itself.`,
         ),
       });
     }
@@ -241,9 +239,7 @@ export const updateOutdatedHost = Effect.fn("clientRuntime.connection.updateOutd
       return yield* new OutdatedHostUpdateError({
         environmentId,
         ...translatableMessage(
-          msg("{host} did not come back on a compatible Clankmate version.", {
-            host: descriptor.label,
-          }),
+          msg`${{ host: descriptor.label }} did not come back on a compatible Clankmate version.`,
         ),
       });
     }
