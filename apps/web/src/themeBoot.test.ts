@@ -10,7 +10,6 @@ import indexHtml from "../index.html?raw";
 import { readAppearanceModePreference, readThemePreference } from "./hooks/useTheme";
 import {
   CUSTOM_THEMES_STORAGE_KEY,
-  ENVIRONMENT_THEMES_STORAGE_KEY,
   getThemeColorsForMode,
   invalidateCustomThemes,
   parseThemeHalves,
@@ -136,6 +135,8 @@ const CHARCOAL_DARK_ONLY = {
   appearance: "dark",
   colors: { canvas: "#1c1210", text: "#ffe8d9", accent: "#ff7a45" },
 };
+
+const ENVIRONMENT_THEMES_STORAGE_KEY = "t3code:environment-themes:v1";
 
 const AURORA_DUAL = {
   id: "aurora",
