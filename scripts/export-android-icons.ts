@@ -11,7 +11,6 @@ import * as Schema from "effect/Schema";
 import sharp from "sharp";
 
 const ADAPTIVE_CANVAS = 432;
-const SPLASH_CANVAS = 1152;
 const OUTPUT_DIRECTORY = "apps/mobile/assets";
 const CHANNELS = ["dev", "nightly", "prod"] as const;
 
@@ -74,22 +73,12 @@ const exportAndroidIcons = Effect.gen(function* () {
   yield* write("android-icon-mark.png", yield* renderMonochrome(ADAPTIVE_CANVAS, 12));
   yield* write("android-notification-icon.png", yield* renderMonochrome(96, 1));
 
-  const splashMark = yield* renderForeground(mark, SPLASH_CANVAS);
   for (const channel of CHANNELS) {
     const plate = yield* readLayer(repositoryRoot, channel, "background.svg");
     const background = yield* render(`${channel} background`, () =>
       sharp(plate).resize(ADAPTIVE_CANVAS, ADAPTIVE_CANVAS).png().toBuffer(),
     );
-    const splash = yield* render(`${channel} splash`, async () => {
-      const resized = await sharp(plate).resize(SPLASH_CANVAS, SPLASH_CANVAS).png().toBuffer();
-      return sharp(resized)
-        .composite([{ input: splashMark }])
-        .png()
-        .toBuffer();
-    });
-
     yield* write(`android-icon-background-${channel}.png`, background);
-    yield* write(`android-splash-icon-${channel}.png`, splash);
   }
 });
 

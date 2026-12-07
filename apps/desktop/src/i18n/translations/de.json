@@ -4,26 +4,47 @@
   "0d4569fb5cff90e0": "Nach einer neueren Version wird gesucht…",
   "be924a534cb8ecc5": [
     "Version ",
-    ["version"],
+    [
+      "version"
+    ],
     " ist verfügbar. Sie enthält möglicherweise eine Korrektur."
   ],
-  "72dea87608e4858d": ["Auf ", ["version"], " aktualisieren"],
+  "72dea87608e4858d": [
+    "Auf ",
+    [
+      "version"
+    ],
+    " aktualisieren"
+  ],
   "5ed3153c24888a6b": [
-    ["version"],
+    [
+      "version"
+    ],
     " wird heruntergeladen. Clankmate startet neu, wenn der Download fertig ist."
   ],
   "f6c271cd1768f152": [
-    ["version"],
+    [
+      "version"
+    ],
     " wird heruntergeladen (",
-    ["percent"],
+    [
+      "percent"
+    ],
     " %). Clankmate startet neu, wenn der Download fertig ist."
   ],
   "bf2b26aeee1552f1": [
     "Version ",
-    ["version"],
+    [
+      "version"
+    ],
     " lief auf diesem Computer korrekt. Lade sie herunter und installiere sie, um zurückzuwechseln."
   ],
-  "518893f91e445430": [["version"], " herunterladen"],
+  "518893f91e445430": [
+    [
+      "version"
+    ],
+    " herunterladen"
+  ],
   "60372d4553a730fd": "Hol dir eine andere Version von der Release-Seite.",
   "c53bda742e62e95f": "Releases öffnen",
   "fe99eb511663e387": "Die verwaltete Richtlinie deiner Organisation hat den Start von Clankmate verhindert. Sende die folgenden Details an deinen IT-Administrator.",
@@ -33,9 +54,13 @@
   "8ac85f6f6b935f15": "Der Server hat keine Ausgabe geschrieben.",
   "9214f309dab54409": [
     "Version ",
-    ["version"],
+    [
+      "version"
+    ],
     ". Clankmate versucht es im Hintergrund erneut. Logs: ",
-    ["logDir"]
+    [
+      "logDir"
+    ]
   ],
   "4f12f349194f1c68": "Das WSL-Backend ist weiterhin nicht verfügbar",
   "9e40a9220600fa1f": "Clankmate verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
@@ -44,34 +69,54 @@
   "5a380c8688df6947": "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne Clankmate dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
   "bf6f91601e400344": [
     "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
-    ["pid"],
+    [
+      "pid"
+    ],
     ", Port ",
-    ["port"],
+    [
+      "port"
+    ],
     ", Version ",
-    ["version"],
+    [
+      "version"
+    ],
     "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Clankmate dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "de091825ee87d24e": [
     "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
-    ["pid"],
+    [
+      "pid"
+    ],
     ", Port ",
-    ["port"],
+    [
+      "port"
+    ],
     "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne Clankmate dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "41c602d4c37f745e": [
     "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
-    ["pid"],
+    [
+      "pid"
+    ],
     ", Port ",
-    ["port"],
+    [
+      "port"
+    ],
     ", Version ",
-    ["version"],
+    [
+      "version"
+    ],
     "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Clankmate erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "99798fc80283b75f": [
     "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
-    ["pid"],
+    [
+      "pid"
+    ],
     ", Port ",
-    ["port"],
+    [
+      "port"
+    ],
     "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Clankmate erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "90ccaf218f2b1927": "Bildschirmaufnahme einrichten",
@@ -83,77 +128,206 @@
   "8930286b4c6e67d8": "Keine vertrauenswürdige Stelle hat dieses Zertifikat ausgestellt.",
   "fafa28a9a0c86ad8": "Dieses Zertifikat gilt nicht für diese Adresse.",
   "534feb3050ddeb82": "Dieses Zertifikat ist abgelaufen oder noch nicht gültig.",
-  "b5c3a0e2519a5be0": [["origin"], " möchte deine Kamera und dein Mikrofon verwenden"],
-  "b1ae3d5ae4066f18": [["origin"], " möchte dein Mikrofon verwenden"],
-  "fae6dfa023d0a4a4": [["origin"], " möchte deine Kamera verwenden"],
+  "b5c3a0e2519a5be0": [
+    [
+      "origin"
+    ],
+    " möchte deine Kamera und dein Mikrofon verwenden"
+  ],
+  "b1ae3d5ae4066f18": [
+    [
+      "origin"
+    ],
+    " möchte dein Mikrofon verwenden"
+  ],
+  "fae6dfa023d0a4a4": [
+    [
+      "origin"
+    ],
+    " möchte deine Kamera verwenden"
+  ],
   "c383e6e2365d54b6": "macOS hat Clankmate den Zugriff auf deine Kamera und dein Mikrofon verweigert",
   "6860fe593d21e455": "macOS hat Clankmate den Zugriff auf dein Mikrofon verweigert",
   "b569f43531ba8e0d": "macOS hat Clankmate den Zugriff auf deine Kamera verweigert",
   "c345d00924a92be1": "Öffnen",
   "744985ab3a0d1e4e": "Abbrechen",
-  "7fbe6d61df6b59b8": ["Diesen ", ["protocol"], "-Link öffnen?"],
-  "e2bde7802b0fb8b2": ["Eine Seite im Browser möchte eine andere Anwendung öffnen:\n\n", ["url"]],
+  "7fbe6d61df6b59b8": [
+    "Diesen ",
+    [
+      "protocol"
+    ],
+    "-Link öffnen?"
+  ],
+  "e2bde7802b0fb8b2": [
+    "Eine Seite im Browser möchte eine andere Anwendung öffnen:\n\n",
+    [
+      "url"
+    ]
+  ],
   "c4e4ae0b8fe1b147": "Vertrauen und merken",
-  "1c99bdb4ea717497": [["host"], " hat ein nicht vertrauenswürdiges Zertifikat"],
-  "cf80c5ce72c27154": ["Ausgestellt für: ", ["name"]],
-  "b6276c40af82225c": ["Ausgestellt von: ", ["name"]],
-  "d6aea91e5a2a33c0": ["Gültig: ", ["start"], " – ", ["end"]],
-  "b6885e2f5a4dda1a": ["Fingerabdruck: ", ["fingerprint"]],
+  "1c99bdb4ea717497": [
+    [
+      "host"
+    ],
+    " hat ein nicht vertrauenswürdiges Zertifikat"
+  ],
+  "cf80c5ce72c27154": [
+    "Ausgestellt für: ",
+    [
+      "name"
+    ]
+  ],
+  "b6276c40af82225c": [
+    "Ausgestellt von: ",
+    [
+      "name"
+    ]
+  ],
+  "d6aea91e5a2a33c0": [
+    "Gültig: ",
+    [
+      "start"
+    ],
+    " – ",
+    [
+      "end"
+    ]
+  ],
+  "b6885e2f5a4dda1a": [
+    "Fingerabdruck: ",
+    [
+      "fingerprint"
+    ]
+  ],
   "adb80c5e0028772a": "Vertraue ihm nur, wenn du weißt, dass dieses Zertifikat zur Website gehört. Beim Löschen der Cookies dieses Browserprofils wird es vergessen.",
-  "08b5d738539b7463": ["Dem Zertifikat für ", ["host"], " konnte nicht vertraut werden"],
+  "08b5d738539b7463": [
+    "Dem Zertifikat für ",
+    [
+      "host"
+    ],
+    " konnte nicht vertraut werden"
+  ],
   "d5f2cfc3952d1969": "Clankmate konnte diese Genehmigung nicht speichern, daher bleibt die Seite blockiert. Prüfe, ob die Festplatte voll ist und ob ihr Datenordner beschreibbar ist, und versuche es dann erneut.",
   "68efd8afc5acda41": "Erlauben",
   "b99b41c2bbd45a69": "Blockieren",
-  "50f30c68d9047924": [["origin"], " möchte deinen Standort erfahren"],
-  "d2531b5fc19c58b3": [["origin"], " möchte in die Zwischenablage kopierte Texte und Bilder sehen"],
+  "50f30c68d9047924": [
+    [
+      "origin"
+    ],
+    " möchte deinen Standort erfahren"
+  ],
+  "d2531b5fc19c58b3": [
+    [
+      "origin"
+    ],
+    " möchte in die Zwischenablage kopierte Texte und Bilder sehen"
+  ],
   "e65bbe9fcd576a10": "OK",
   "29387151625ab949": "Erlaube Clankmate unter Systemeinstellungen › Datenschutz & Sicherheit und starte Clankmate dann neu.",
-  "2605288cfd106cc8": ["Vorschau · ", ["title"]],
+  "2605288cfd106cc8": [
+    "Vorschau · ",
+    [
+      "title"
+    ]
+  ],
   "5fc83e63e028cfed": "Browservorschau",
   "9a977b37cce7d9ea": "Unbenannter Passkey",
   "8cfcc2b2943aae3e": "Passkey auswählen",
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Du bist auf dem neuesten Stand!",
-  "f4a6da5f2d5550f4": ["Clankmate ", ["version"], " ist derzeit die neueste verfügbare Version."],
+  "f4a6da5f2d5550f4": [
+    "Clankmate ",
+    [
+      "version"
+    ],
+    " ist derzeit die neueste verfügbare Version."
+  ],
   "bc180ba81f137d59": "Update verfügbar",
   "a67846a2893b4b8d": "Eine neue Version von Clankmate ist verfügbar.",
-  "99b41aff73224306": ["Clankmate ", ["version"], " ist verfügbar."],
-  "d3be1c8b39e1152f": ["Du verwendest Clankmate ", ["version"], "."],
+  "99b41aff73224306": [
+    "Clankmate ",
+    [
+      "version"
+    ],
+    " ist verfügbar."
+  ],
+  "d3be1c8b39e1152f": [
+    "Du verwendest Clankmate ",
+    [
+      "version"
+    ],
+    "."
+  ],
   "716c7a6c7bba40ad": "Herunterladen",
   "e821adbeb7085e2f": "Später",
   "6b1b0f96f8c91702": "Update wird heruntergeladen",
   "b6435951d95b61a9": "Eine neue Version von Clankmate wird bereits heruntergeladen.",
-  "3c0a7ba83b10c66e": ["Clankmate ", ["version"], " wird bereits heruntergeladen."],
+  "3c0a7ba83b10c66e": [
+    "Clankmate ",
+    [
+      "version"
+    ],
+    " wird bereits heruntergeladen."
+  ],
   "e53efea34895f488": "Update bereit",
   "d319a57c166b7658": "Eine neue Version von Clankmate ist bereit zur Installation.",
-  "a37c6a7f3ef479eb": ["Clankmate ", ["version"], " ist bereit zur Installation."],
+  "a37c6a7f3ef479eb": [
+    "Clankmate ",
+    [
+      "version"
+    ],
+    " ist bereit zur Installation."
+  ],
   "2cce06ba83b64b93": "Clankmate startet zur Installation neu. Laufende Aufgaben werden unterbrochen.",
   "2a756fa33474e953": "Neu starten",
   "ff98238d55935e08": "Suche nach Updates fehlgeschlagen",
   "fd5639b545281ae6": "Es konnte nicht nach Updates gesucht werden.",
   "e370358afa225f8f": [
     "Dieser ",
-    ["build"],
+    [
+      "build"
+    ],
     "-Build kann sich über den Kanal ",
-    ["saved"],
+    [
+      "saved"
+    ],
     " nicht selbst aktualisieren. Stelle den Update-Kanal wieder auf ",
-    ["build"],
+    [
+      "build"
+    ],
     " um oder nutze Review neben Update-Kanal, um den Wechsel zu ",
-    ["saved"],
+    [
+      "saved"
+    ],
     " erneut zu versuchen."
   ],
   "1f5f812f6dfbddce": "Ein unbekannter Fehler ist aufgetreten. Bitte versuche es später erneut.",
   "21f3082feec7a4a3": "Updates nicht verfügbar",
   "f50c240922fc42a6": "Automatische Updates sind derzeit nicht verfügbar.",
-  "461d2709ee66419a": ["Über ", ["appName"]],
+  "461d2709ee66419a": [
+    "Über ",
+    [
+      "appName"
+    ]
+  ],
   "7899be6b2ab267c9": "Nach Updates suchen...",
   "87111169e6f002e4": "Einstellungen...",
   "4a68edd86ac8138e": "Dienste",
-  "ea5807311cde5ccb": [["appName"], " ausblenden"],
+  "ea5807311cde5ccb": [
+    [
+      "appName"
+    ],
+    " ausblenden"
+  ],
   "ed6261c81e85b1be": "Andere ausblenden",
   "683ee862a8f20cb3": "Alle einblenden",
-  "3b81d07d6c446645": [["appName"], " beenden"],
+  "3b81d07d6c446645": [
+    [
+      "appName"
+    ],
+    " beenden"
+  ],
   "0d91c5bf1f88e860": "Datei",
   "3d4f5cfdfbc1ee83": "Entwicklertools schließen",
   "2fc9e196cf9b50a6": "Fenster schließen",
