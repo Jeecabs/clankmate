@@ -19,15 +19,12 @@ import {
   WEB_SERVER_CONFIG_SUBSCRIPTION_OPTIONS,
 } from "../connection/runtime";
 import { resolveShortcutCommand } from "../keybindings";
-import { primaryEnvironmentIdAtom } from "./primaryEnvironment";
 import {
   createProviderLastCheckedAtAtom,
   createShortcutKeybindingsAtom,
   latestProviderCheckedAt,
   providerManualRefreshStampAtom,
-  serverEnvironment,
 } from "./server";
-import { environmentSession } from "./session";
 
 const PRIMARY = EnvironmentId.make("primary");
 const A = EnvironmentId.make("a");

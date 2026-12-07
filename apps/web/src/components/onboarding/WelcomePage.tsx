@@ -86,7 +86,6 @@ import {
 import { newProjectId, randomUUID } from "../../lib/utils";
 import { agentSessionImport } from "../../state/agentSessions";
 import { readProjects, useProjects, waitForProject } from "../../state/entities";
-import { useManagedPolicy } from "../../state/managedPolicy";
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
 import {
   managedInstanceLocks,

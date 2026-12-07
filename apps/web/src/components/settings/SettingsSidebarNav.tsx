@@ -12,7 +12,6 @@ import {
   FlaskConicalIcon,
   BookOpenIcon,
   BotIcon,
-  PlugIcon,
   createLucideIcon,
   CalendarClockIcon,
   FileDiffIcon,

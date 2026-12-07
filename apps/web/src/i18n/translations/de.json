@@ -21,6 +21,18 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
+  "7861dc61994df8c0": [
+    [
+      "organization"
+    ],
+    " verwaltet die Updates von Clankmate."
+  ],
+  "dc3a3d36999c966c": [
+    [
+      "organization"
+    ],
+    " verwaltet die Updates von Clankmate. Nur stabile Versionen können installiert werden."
+  ],
   "78f24f0bffc911e5": [
     [
       "organization"
@@ -98,6 +110,7 @@
   "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
   "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
   "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
+  "df4bb8e73dba7583": "Gib Clankmate in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
   "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
   "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
   "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
@@ -235,12 +248,10 @@
     ],
     " auf dem Server."
   ],
-  "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
-  "d9fb5f81e4193e31": "Nicht gesendet",
-  "1ba73c78066f8f9d": "Sonstiges",
   "d07e2b7e8fb4477a": "Die Datei konnte nicht geladen werden. Verbinde dich erneut und versuch es noch einmal.",
   "efae3b7c2acd13c8": "Vorschau abgebrochen.",
   "3e707505cd7d6d4c": "Streamende Dateivorschauen sind in dieser Laufzeitumgebung nicht verfügbar.",
+  "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
   "f2fb5b61a63f3149": "Angenommen",
   "883d489d2c10e9c0": [
     "Für ",
@@ -777,6 +788,8 @@
     ]
   ],
   "fdd298e5952bda51": "Beantworte die Frage, um Nachrichten in der Warteschlange zu bearbeiten",
+  "efe351f7ec99eea8": "Diese Antwort konnte nicht vorgelesen werden.",
+  "15dd6ee655517763": "Wiedergabe konnte nicht fortgesetzt werden.",
   "84207cfdd492fd97": "Kontext, kein Code",
   "79ffc779b271fe0b": [
     [
@@ -5560,6 +5573,13 @@
     ],
     " zu verbinden."
   ],
+  "d607e4a20ba89c44": [
+    "Dieser Client benötigt einen neueren Server. Aktualisiere Clankmate auf ",
+    [
+      "host"
+    ],
+    ", um dich zu verbinden."
+  ],
   "061db4286660c980": "Dieses Gerät ist offline",
   "7ada273df5553bca": "Dieses Gerät lädt noch seine T3-Connect-Anmeldung",
   "bc1e9f13486ec3a5": [
@@ -5567,6 +5587,12 @@
       "host"
     ],
     " wartet darauf, dass jemand dieses Gerät genehmigt"
+  ],
+  "be6c0b948b420929": [
+    [
+      "host"
+    ],
+    " verwendet eine ältere T3-Code-Version"
   ],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
   "7f1fbbeca06af652": [
@@ -5596,6 +5622,20 @@
       "host"
     ],
     " ist offline"
+  ],
+  "33bd89004a126560": [
+    "Der Tunnel funktioniert, aber Clankmate auf ",
+    [
+      "host"
+    ],
+    " hat nicht geantwortet"
+  ],
+  "d9ed2cf091961930": [
+    "Clankmate auf ",
+    [
+      "host"
+    ],
+    " hat eine unerwartete Antwort gesendet"
   ],
   "1eaee247ae41504e": [
     "Die Tunneladresse von ",
@@ -5641,6 +5681,20 @@
     ],
     " nicht erreichen"
   ],
+  "b855c35a0f9e5e6f": [
+    "Clankmate auf ",
+    [
+      "host"
+    ],
+    " hat dieses Gerät nicht akzeptiert"
+  ],
+  "1799c4350154a556": [
+    "Clankmate auf ",
+    [
+      "host"
+    ],
+    " hat nicht geantwortet"
+  ],
   "bb54c41bcdcd711b": [
     "Prüfe auf ",
     [
@@ -5648,6 +5702,9 @@
     ],
     " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
   ],
+  "ad3dcbcdbcb5460f": "Verbinde dieses Gerät mit dem Internet. Clankmate verbindet sich von selbst neu.",
+  "d1e54a428c2ef2a3": "Warte einen Moment. Clankmate versucht es von selbst erneut.",
+  "cd2b4d4c16eab8c3": "Wenn es weiter wartet, lade Clankmate auf diesem Gerät neu oder starte es neu.",
   "d8acbd125d2486c5": [
     "Öffne auf einem Gerät, das bereits mit ",
     [
@@ -5677,6 +5734,13 @@
     ],
     " aus."
   ],
+  "9b294c759e1ecd37": [
+    "Aktualisiere Clankmate auf ",
+    [
+      "host"
+    ],
+    "."
+  ],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     [
@@ -5692,13 +5756,29 @@
     ],
     " Einstellungen > Freigabe & Zugriff und aktiviere T3 Connect."
   ],
+  "c7134b5add21ddf0": "Warte eine Minute. Clankmate versucht es von selbst erneut.",
+  "3f3fa9b75990e3eb": "Warte ein paar Minuten. Clankmate versucht es von selbst erneut.",
   "e3f82d69d5f4af68": "Wenn es weiter fehlschlägt, kopiere die Diagnosedaten und melde den Fehler.",
+  "7676227a3b71ee92": [
+    "Stelle sicher, dass ",
+    [
+      "host"
+    ],
+    " wach ist und Clankmate darauf läuft."
+  ],
   "39eb7a38b5f05efa": [
     "Ein VPN oder Tailscale-Exit-Node auf ",
     [
       "host"
     ],
     " kann den Tunnel blockieren (Port 7844). Deaktiviere ihn oder lass den Tunnel zu."
+  ],
+  "8eaac8621e9db300": [
+    "Öffne Clankmate auf ",
+    [
+      "host"
+    ],
+    " oder starte es neu."
   ],
   "9bf7e48e6694d2cf": [
     "Stelle sicher, dass ",
@@ -5707,6 +5787,7 @@
     ],
     " wach und online ist."
   ],
+  "84726b7f2630584b": "Starte Clankmate auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     [
@@ -5730,10 +5811,23 @@
     ],
     "."
   ],
+  "597bd712ce1a1971": [
+    "Stelle sicher, dass Clankmate auf ",
+    [
+      "host"
+    ],
+    " läuft."
+  ],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
   "d794ec1b0592d85a": "Dieses Gerät",
   "febd60fc49e52e52": [
     "Tunnel von ",
+    [
+      "host"
+    ]
+  ],
+  "6b6cb607f2e6cc66": [
+    "Clankmate auf ",
     [
       "host"
     ]
@@ -5767,6 +5861,17 @@
       "connectionId"
     ],
     " sind nicht verfügbar."
+  ],
+  "e33dbb7a705bde10": [
+    "Unter dieser Adresse läuft jetzt eine andere Clankmate-Installation (",
+    [
+      "actual"
+    ],
+    ", nicht ",
+    [
+      "expected"
+    ],
+    "). Entferne diese Verbindung und füge sie erneut hinzu."
   ],
   "6a7eefcdebd51956": "Die Zugangsdaten der Umgebung sind ungültig.",
   "0a923bdf389555ac": "Die Zugangsdaten der Umgebung gewähren nicht den erforderlichen Zugriff.",
@@ -5810,6 +5915,13 @@
     ],
     ")."
   ],
+  "fe28f6c7b34b425b": [
+    "Clankmate auf ",
+    [
+      "host"
+    ],
+    " war zu beschäftigt, um zu antworten."
+  ],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -5821,6 +5933,19 @@
   "9e0bfb0117e752dd": "Die URL der Umgebung ist ungültig.",
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
+  "8d4d16cfeef105c6": [
+    "Aktualisiere Clankmate auf ",
+    [
+      "host"
+    ],
+    " manuell; es kann sich nicht selbst aktualisieren."
+  ],
+  "49c0ea3c1b4352c8": [
+    [
+      "host"
+    ],
+    " ist nicht mit einer kompatiblen T3-Code-Version zurückgekommen."
+  ],
   "967e098b5f1cd486": "Verfügbar",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Verbinde...",
@@ -6082,6 +6207,18 @@
     ],
     ")."
   ],
+  "8aa9ad39cfb09049": "Das Relay begrenzt Agentenaktivitäts-Updates von dieser Umgebung.",
+  "60b223a4ed49fb07": "Der Schlüssel dieses Rechners hat sich geändert. Aktualisiere und vergleiche den Code erneut.",
+  "93cd1976850fed52": [
+    "Relay hat die Rechneranfrage abgelehnt (",
+    [
+      "reason"
+    ],
+    ")."
+  ],
+  "2bd26446508bc312": "Diese Rechneranfrage existiert nicht mehr.",
+  "c68e969fff89a16e": "Diese Rechneranfrage wurde bereits bearbeitet.",
+  "6fc38d4f0413a5d5": "Für diese Adresse warten zu viele Rechner.",
   "95690dfe04bff138": [
     "Im Relay ist ein interner Fehler aufgetreten (",
     [
@@ -6097,6 +6234,7 @@
     ],
     " zurückgegeben."
   ],
+  "5a2c92758cc15fb7": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte Clankmate auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
   "2047a3b7ca77f365": "Der DPoP-Nachweisschlüssel des Relays konnte nicht geladen werden.",
   "9516251633488486": "Zeitüberschreitung beim Austausch des DPoP-Zugriffstokens des Relays.",
   "1860144bdea16f13": "Zeitüberschreitung beim Auflisten der Relay-Umgebungen.",
@@ -6113,6 +6251,9 @@
   "aac81e62cf8cd19b": "Zeitüberschreitung bei der Suche nach der T3-Chat-Verknüpfung über das Relay.",
   "fd16edb8e14be650": "Zeitüberschreitung bei der T3-Chat-Verknüpfungsanfrage über das Relay.",
   "3757a7e7e6614061": "Zeitüberschreitung beim Trennen von T3 Chat über das Relay.",
+  "ee5ae0984a30bebf": "Zeitüberschreitung beim Laden der Rechneranfragen.",
+  "d9496b9763a7f3b3": "Zeitüberschreitung beim Hinzufügen des Rechners.",
+  "54466884913fc9fd": "Zeitüberschreitung beim Ablehnen des Rechners.",
   "3972e190f347696f": "Die Relay-URL muss ein sicherer, absoluter HTTPS-Origin sein.",
   "ea5ada135b0ccf17": "Das DPoP-Zugriffstoken des Relays konnte nicht ausgetauscht werden.",
   "737d3906ffff5cc6": "Das DPoP-Zugriffstoken des Relays konnte nicht ausgetauscht werden:",
@@ -6144,6 +6285,12 @@
   "2a84feba2a5a0f50": "Die Verknüpfung mit T3 Chat konnte nicht gestartet werden:",
   "2574c185a04794cc": "Das T3-Chat-Konto konnte nicht getrennt werden.",
   "9aede2e3f482a399": "Das T3-Chat-Konto konnte nicht getrennt werden:",
+  "3fee85a44fb6e14e": "Rechneranfragen konnten nicht geladen werden.",
+  "56aab9a5adf8bd92": "Rechneranfragen konnten nicht geladen werden:",
+  "64d07c90396d11ae": "Der Rechner konnte nicht hinzugefügt werden.",
+  "d94081fe7365f85b": "Der Rechner konnte nicht hinzugefügt werden:",
+  "a91876ba6f77c9da": "Der Rechner konnte nicht abgelehnt werden.",
+  "9d4f6d521e23b390": "Der Rechner konnte nicht abgelehnt werden:",
   "732a89aba392f0e2": "Das Relay hat unerwartete Berechtigungen für das DPoP-Zugriffstoken gewährt.",
   "5f452876d6f22e93": "Der DPoP-Nachweis für das Relay-Token konnte nicht erstellt werden.",
   "5ccb5d6ac62fb4c4": "Der DPoP-Nachweis für die Relay-Anfrage konnte nicht erstellt werden.",
@@ -6153,6 +6300,7 @@
   "5dcd1920bf4390e5": "Melde dich bei T3 Connect an, bevor du eine Umgebung abmeldest.",
   "90eecee7de5a621f": "Melde dich bei T3 Connect an, bevor du T3 Chat verknüpfst.",
   "165d0f587b040a74": "Melde dich bei T3 Connect an, bevor du T3 Chat trennst.",
+  "92ec6fee3f2afee1": "Melde dich bei T3 Connect an, bevor du einen Rechner hinzufügst oder ablehnst.",
   "4ab74e5b04bcbbdb": "Melde dich bei T3 Connect an, bevor du Relay-Daten lädst.",
   "f50c2c167df8c59e": "T3-Connect-Daten konnten nicht geladen werden.",
   "3d04fa76db44a4c8": [
@@ -6808,9 +6956,12 @@
     ],
     " gruppierte Projekteinträge entfernt."
   ],
+  "ac5442084904ff7c": "Diese Threads und alle archivierten Threads werden aus Clankmate gelöscht. Anbietersitzungen bleiben erhalten.",
+  "5b2f471fc13fc2be": "Alle archivierten Threads werden aus Clankmate gelöscht. Anbietersitzungen bleiben erhalten.",
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
+  "a2a3e7993fe3238f": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Clankmate und öffne es erneut.",
   "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
   "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
   "d08ccb18ce9f350f": "Die HTTP-Verbindung der Umgebung ist nicht bereit.",
@@ -7198,6 +7349,13 @@
       "last"
     ]
   ],
+  "9cbfb8fc9be6b579": [
+    "Pull Requests ",
+    [
+      "references"
+    ],
+    " werden beobachtet"
+  ],
   "6c9cb181dee397d3": [
     "Wartet · ",
     [
@@ -7354,6 +7512,7 @@
   "86fd5e56fce46f08": "Konfigurierter Hook",
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
+  "c5d4504b8ad1225b": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Clankmate kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
   "1c7d050a23500052": [
     [
       "count",
@@ -10094,7 +10253,17 @@
     ],
     " (beim Erledigen)"
   ],
+  "3a86edc1c90ae605": [
+    "Dieser Prompt ist länger als ",
+    [
+      "maxLength"
+    ],
+    " Zeichen, daher hat Clankmate ihn nicht geöffnet."
+  ],
+  "69e9ab20172f2cdb": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Clankmate hat ihn nicht geöffnet.",
+  "cb12d24041464a8a": "Dieser Link verweist auf einen Pull Request, den Clankmate nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
+  "82c0260b7d852eeb": "Dieser Link verweist auf ein Repository, das Clankmate nicht lesen kann.",
   "f6dd82054d2c8b75": [
     "Wenn du stoppst, sendet ",
     [
@@ -11014,6 +11183,7 @@
   ],
   "33097b99f6ffff3b": "Die Datei ist auf diesem Computer nicht verfügbar.",
   "5e082ee6394012c0": "Datei kann nicht gezogen werden",
+  "9fd007fdcbb4e722": "Versionskonflikt. Bringe Client und Server auf dieselbe T3-Code-Version.",
   "5a9071da109c45cb": "Diese Design-Datei ist kein gültiges JSON.",
   "891e0ec4c7b45484": "VS-Code-Design",
   "a7bcc4ed3e4e3383": "Dieses VS-Code-Design hat keine Farbe „editor.background“, daher lässt sich keine Palette daraus erstellen.",
@@ -11100,6 +11270,17 @@
   "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "3f9563182b529c14": "Der DPoP-Nachweis konnte nicht signiert werden.",
   "ff1dd4ea3170126c": "Die Verfügbarkeit des Relay-Clients konnte nicht geprüft werden.",
+  "2d4b94ba9edd71ab": [
+    "Clankmate kann den Relay-Client unter ",
+    [
+      "platform"
+    ],
+    "-",
+    [
+      "arch"
+    ],
+    " nicht automatisch installieren."
+  ],
   "d65253205c9f4a93": "Die Installation des Relay-Clients konnte nicht bestätigt werden.",
   "4a5bb477d80642f2": "Die Installation des Relay-Clients wurde abgebrochen.",
   "a5f4d16e788288fe": "Der Relay-Client konnte nicht installiert werden.",
@@ -11598,6 +11779,7 @@
   "a3bf0c85c10be78d": "Nebenchats können keine Nebenchats starten.",
   "809d0e3585ae77f9": "Subagenten-Threads können keine Nebenchats starten.",
   "2bf8fbd744403f7e": "Nebenchats sind noch nicht bereit. Versuche es gleich noch einmal.",
+  "61986a1cbed6131a": "Aktualisiere den T3-Code-Server dieser Umgebung, um Nebenchats zu nutzen.",
   "04c97ae61f290b83": "Nebenchats sind nach der ersten Nachricht verfügbar.",
   "48b6684ebd5e0190": "Verfügbar, sobald der Worktree des Threads eingerichtet ist.",
   "f8abce94738017ae": "Kontext konnte nicht komprimiert werden.",
@@ -11705,6 +11887,7 @@
   "7ad1ff3a368cfe88": "Neuer Thread in...",
   "571ffaa4bc0b1432": "Neuer Thread ohne Projekt",
   "9a9813c9ac981d18": "Ein Issue einordnen",
+  "3e50563c731365d2": "Ein Agent untersucht ein Problem mit Clankmate und hilft beim Erstellen eines Issues",
   "f6386ab1adfc0f0a": "Im aktuellen Thread suchen",
   "0a11016604287688": "Auf der Seite im Browser suchen",
   "1e4799a24780496c": "Prompt-Link kopieren",
@@ -11722,8 +11905,10 @@
   "5e80a98bcdfca4b7": "WSL-Ordner öffnen",
   "62b66356b58cb841": "Pull Requests öffnen",
   "6e63446be265174c": "Issues öffnen",
+  "d641073278672405": "Clankmate in einer anderen App verwenden (MCP)",
   "c4a57796810f295b": "Workflows öffnen",
   "cb786d50180baabf": "Nutzung öffnen",
+  "88a687be2a72eeb1": "Integrationen öffnen",
   "43bf8f748f083289": "Nächsten Arbeitsbereich fokussieren",
   "b67bb846c01caafa": "Vorherigen Arbeitsbereich fokussieren",
   "534ca1f3a56c84db": "Einstellungen öffnen",
@@ -12299,6 +12484,7 @@
       "label"
     ]
   ],
+  "ad747036ffe452f9": "T3-Code-Umgebung",
   "6f06b922ea9c03e7": "Rechner nicht in dieser App",
   "ad68fc61081a248e": "Cloud-VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -12699,6 +12885,7 @@
   "105f99a4e5b6c362": "Dateien",
   "72c74536ea4cbbb4": "Fertig",
   "b0d6a54da63aa886": "Bearbeiten",
+  "9bbecec926c3b695": "Wiederholen",
   "f780864e3218484a": "keine",
   "df6dad594cd78417": "Ausgeschlossen",
   "983426d3b3735ae3": "Commit-Nachricht (optional)",
@@ -12708,7 +12895,9 @@
   "809d74fd98dd8b0f": "Feature-Branch auschecken & fortfahren",
   "cfb1a85746fe42a4": "Stern wird vergeben…",
   "567b7f461cf778d0": "Danke für den Stern!",
+  "6ef76d528a8583ed": "Das hilft Clankmate wirklich beim Wachsen.",
   "3c5be802ccc64b05": "GitHub öffnen",
+  "11774ebe7464a8ee": "Gefällt dir Clankmate?",
   "99020a2649fd8ba8": "Gib uns einen Stern auf GitHub und lass es uns wissen!",
   "0bd1b8f50cb4b363": "Stern auf GitHub",
   "a9c009ddc444e832": "Verwerfen",
@@ -12716,6 +12905,7 @@
   "ae659281075cedc6": "Kein Computer verbunden",
   "3ad17519c118edf8": "Schalte ihn wieder ein oder verbinde einen anderen Computer.",
   "1fa714c0c7855545": "Deine Agenten laufen auf deinem Computer.",
+  "d29a8135fee7360a": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst Clankmate.",
   "0e2f68b7c6915c72": "Umgebungen öffnen",
   "6b4bbecf3df324fa": "Anmeldung wiederholen",
   "83be7aade7ff6360": "Angemeldet",
@@ -13283,6 +13473,7 @@
   ],
   "95edd468c7119d8f": "Ansicht konnte nicht wieder geöffnet werden",
   "158a785cabe10dda": "Arbeitsbereichspanel",
+  "3629959cb0c3cfb7": "Browservorschauen sind nur in der T3-Code-Desktop-App verfügbar.",
   "0391227db64b87f9": "Terminals sind nur aus einem Projekt-Thread verfügbar.",
   "102c7f0fb471514a": "Dateien sind nur verfügbar, wenn ein Projekt geöffnet ist.",
   "f50dec606ae09c8d": "Diffs sind nur für Server-Threads in Git-Repositorys verfügbar.",
@@ -13460,6 +13651,13 @@
   "a44c52a5872e5f6a": "Der Update-Befehl konnte nicht in die Zwischenablage kopiert werden.",
   "d301890d58e8e79d": "Die Zwischenablage-API ist beim Kopieren des Neustart-Befehls nicht verfügbar.",
   "2bf4d5fc40e2f0fa": "Der Neustart-Befehl konnte nicht in die Zwischenablage kopiert werden.",
+  "05561f8512b28181": [
+    "Die T3-Code-Desktop-Apps auf ",
+    [
+      "servers"
+    ],
+    " aktualisieren? Sie werden auf diesen Rechnern geschlossen und neu gestartet."
+  ],
   "4b615738deb70c94": "Alle aktualisieren",
   "fcd997c4fbc229c5": "Update-Befehl kopiert",
   "8b21f11b7c0996f8": "Neustart-Befehl kopiert",
@@ -13486,6 +13684,13 @@
     "` und demselben Unterbefehl und denselben Optionen neu. Ein installierter t3-Befehl wird dadurch nicht aktualisiert."
   ],
   "bb3c0629dd10fa7b": "Update-Befehl konnte nicht kopiert werden",
+  "01311901554ea5e9": [
+    "Die T3-Code-Desktop-App aktualisieren, auf der ",
+    [
+      "serverLabel"
+    ],
+    " läuft? Sie wird auf diesem Rechner geschlossen und neu gestartet."
+  ],
   "791034d8f578b489": "Update-Befehl kopieren",
   "e57d9acafee56822": "Neustart-Befehl kopieren",
   "bbcecf4812943489": "Aktualisieren",
@@ -13801,8 +14006,8 @@
   "3cfff9baf0809826": "Gastanfrage",
   "fdfb7966ab932a7c": "Eingabe nötig",
   "c14ef1651db95d7f": "Thread öffnen",
-  "70bdebaa3d291d3b": "Thread nicht verfügbar",
   "f3de0e2fedbaace6": "Dieser Thread konnte nicht geladen werden",
+  "70bdebaa3d291d3b": "Thread nicht verfügbar",
   "a351ebbdcf1a3f7a": "Dieser Thread liegt in einer Umgebung, mit der diese App nicht verbunden ist.",
   "54fccb6e1ebbd42a": [
     [
@@ -14632,6 +14837,9 @@
     ]
   ],
   "37f1cbba3275d771": "Diese Installation verwendet die richtige Architektur.",
+  "ad4d15debe2091b6": "Dieser Mac hat Apple Silicon, aber Clankmate läuft noch als Intel-Build unter Rosetta. Lade das verfügbare Update herunter, um zum nativen Apple-Silicon-Build zu wechseln.",
+  "53200223bd917866": "Dieser Mac hat Apple Silicon, aber Clankmate läuft noch als Intel-Build unter Rosetta. Starte neu, um den heruntergeladenen Apple-Silicon-Build zu installieren.",
+  "b7ed5647eb740485": "Dieser Mac hat Apple Silicon, aber Clankmate läuft noch als Intel-Build unter Rosetta. Das nächste App-Update ersetzt ihn durch den nativen Apple-Silicon-Build.",
   "58403ab5a809153d": [
     "Update ",
     [
@@ -14692,6 +14900,14 @@
   "da7dbb06eb0521bc": "Auf dem neuesten Stand",
   "1d45e88138b4a837": "Update bereit zum Herunterladen",
   "f44a122983fb1952": "Update bereit zum Installieren",
+  "242c6a9cb200616d": [
+    "Update ",
+    [
+      "version"
+    ],
+    " installieren und Clankmate neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst."
+  ],
+  "ff3a95fff077b005": "Update installieren und Clankmate neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst.",
   "592fa6b64e637926": "Automatische Updates sind in diesem Build nicht verfügbar.",
   "21f3082feec7a4a3": "Updates nicht verfügbar",
   "785d723afe13e35d": "Nach Updates suchen",
@@ -14883,6 +15099,28 @@
     ],
     ", einen anderen Rechner. Füge ihn stattdessen als eigene Umgebung hinzu."
   ],
+  "c9269c99c6e2c667": [
+    [
+      "label"
+    ],
+    " verwendet Clankmate ",
+    [
+      "serverVersion"
+    ],
+    ", dieser Desktop aber ",
+    [
+      "appVersion"
+    ],
+    ", und der Server konnte die Kopplung nicht annehmen. Starte den T3-Server auf ",
+    [
+      "label"
+    ],
+    " neu, damit er ",
+    [
+      "appVersion"
+    ],
+    " verwendet, und versuche es dann erneut."
+  ],
   "c491de1edb2de01a": "Melde dich bei T3 Connect an, um diese Umgebung zu verbinden.",
   "1ffd2114f5398807": "Die T3-Connect-Sitzung ist nicht verfügbar.",
   "584160a2f4e6cbc8": [
@@ -14971,6 +15209,12 @@
       "cause"
     ]
   ],
+  "90dc1a10c5f91071": [
+    "Angeheftete Ziele konnten nicht aufgelistet werden: ",
+    [
+      "cause"
+    ]
+  ],
   "85597037a07d509b": [
     "Verbindung konnte nicht registriert werden: ",
     [
@@ -14991,6 +15235,12 @@
   ],
   "0aec0587f838a979": [
     "Verbindung konnte nicht aktiviert werden: ",
+    [
+      "cause"
+    ]
+  ],
+  "a76c815f75905b7c": [
+    "Anheftstatus der Verbindung konnte nicht festgelegt werden: ",
     [
       "cause"
     ]
@@ -15322,6 +15572,10 @@
   "609cb65aa4b24ee9": "Der Text konnte nicht in die Zwischenablage kopiert werden.",
   "a2e88c6000ce259f": "Die Zwischenablage-API ist beim Lesen des Textes nicht verfügbar.",
   "29e03bbf849d87e3": "Der Text konnte nicht aus der Zwischenablage gelesen werden.",
+  "2738331b829934c0": "Umgebung konnte nicht angeheftet werden",
+  "97f8c83ea826b655": "Umgebung konnte nicht losgelöst werden",
+  "fd9d8d170c75cbb5": "Die Umgebung konnte nicht angeheftet werden.",
+  "4836930a469c8a9c": "Die Umgebung konnte nicht losgelöst werden.",
   "d0615e8d78797816": [
     "Das ",
     [
@@ -15371,6 +15625,7 @@
     ],
     " Es erscheint in der Seitenleiste, sobald dieser Client aufgeholt hat."
   ],
+  "f740602db19d4a40": "Clankmate konnte das Projekt nicht hinzufügen.",
   "fb68ae7ea4686b5e": "Verbinde die ausgewählte Umgebung und versuche es erneut.",
   "12c17fc60b42a941": [
     "Verbinde ",
@@ -15461,6 +15716,7 @@
     ],
     " in einem Terminal auf diesem Rechner aus."
   ],
+  "41b1d7a7e9f966bb": "Clankmate konnte keinen neuen Thread öffnen.",
   "6e01e12de3f3f856": "Dieser Rechner kann keine Threads ohne Projekt starten.",
   "2154e532c4f5d9e7": "Einordnung wird gestartet…",
   "73a5d7d37a9886ae": "Thread-Aktionen nicht verfügbar",
@@ -15834,6 +16090,7 @@
     " neu, um die Einstellungen zu ändern."
   ],
   "886648d451e3a22e": "Vorschau nur auf dem Desktop",
+  "4ebb64fe499fbc55": "Öffne Clankmate in der Desktop-App, um die App-Vorschau zu nutzen.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -16048,6 +16305,16 @@
   ],
   "c54cc9c75db9dc58": "Genehmige nur eine Anmeldung, die du gerade selbst gestartet hast.",
   "e9f4b93c4ec30453": "Anmeldecode",
+  "56ad3b3437a1c5e7": [
+    "Hol dir einen über „Clankmate in einer anderen App verwenden (MCP)“, Einstellungen → Freigabe & Zugriff oder",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "t3 auth pairing create"
+    },
+    " auf diesem Rechner."
+  ],
   "49e3cf16b3ac3e5f": "Zugriff",
   "9699d255b374e215": "Was es tun darf",
   "86f5769278f5fa4d": "Über das reine Lesen hinaus kann es Threads starten, Nachrichten senden und Threads stoppen, und keiner davon kann mit mehr als dem gewählten Modus laufen.",
@@ -16202,11 +16469,13 @@
   "9589508432b3f913": "Klicke auf das Zitat, um es erneut zu versuchen.",
   "6d81f52fa8882a54": "Der zitierte Text hat sich geändert",
   "e6314752a98ebf43": "Die Quellantwort wird angezeigt. Das gespeicherte Zitat bleibt unverändert.",
+  "f6b33f6c6ccc404d": "Auswahlaktionen",
   "ffabe82493bb2edc": "Die Auswahl ist zu lang zum Zitieren",
   "9e1e62e0dcb6c4a6": "Auswahl im Eingabefeld zitieren",
   "3f14c9a413fb5094": "Auswahl kürzen",
   "66181bbbc33b88fc": "Zitieren",
   "b6b373dd217d8ca9": "Im Nebenchat fragen",
+  "a64fc1719e73c34e": "Ab hier vorlesen",
   "b4e94c16db1d9373": "Subagent",
   "a296bc3c238859b9": "Befehl",
   "b6ef047cb7b6c0dd": "Monitor",
@@ -16900,7 +17169,12 @@
   "2b36dc7c5be8ad4e": "Nächstes Medium",
   "49e543f73bb88d18": "Verbinde dich erneut mit dieser Umgebung und öffne das Medium noch einmal.",
   "d6b607cda6d4b09c": "Die Umgebung hat eine ungültige Medien-URL zurückgegeben.",
-  "653405e4ed498d9f": "Senden",
+  "f983c86e40757526": [
+    "Zeile ",
+    [
+      "lineStart"
+    ]
+  ],
   "a2d36524ccd2b5fb": [
     "Zeilen ",
     [
@@ -16988,6 +17262,7 @@
   "abd89e9eefedf11b": "Fertig",
   "18d166056c1ab6ff": "Freigabe beenden",
   "7a2d510eac9e4587": "Gastlink abgelaufen",
+  "653405e4ed498d9f": "Senden",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",
   "f8aff030f772cdeb": "Rechner, auf dem fortgesetzt wird",
   "95aa1ee493ef0d9d": "Verknüpfte Rechner werden abgefragt…",
@@ -17312,11 +17587,11 @@
     ],
     " angemeldet"
   ],
-  "f52e87345a345e4a": [
+  "dcfa74eae09c3e42": [
     [
       "server"
     ],
-    " braucht eine Anmeldung in T3 Code"
+    " braucht eine Anmeldung in Clankmate"
   ],
   "40444c5493b45927": "Der Agent braucht diese Anmeldung, um den Server zu nutzen. Du schließt sie in deinem Browser ab.",
   "8aecbd38f1facf71": "Erlaube den Zugriff in deinem Browser. Danach öffnet er eine Seite, die vielleicht nicht lädt: Kopiere die Adresse dieser Seite und füge sie hier ein.",
@@ -17335,7 +17610,6 @@
       "v": "v"
     }
   ],
-  "9bbecec926c3b695": "Wiederholen",
   "de5331276861cb54": "Nachricht kopieren",
   "4e61e6a74e395adc": [
     [
@@ -17367,6 +17641,7 @@
   ],
   "42b5d2e261922d73": "Ersetzter Versuch",
   "c2cd1abeed1da46d": "Kontextkomprimierung",
+  "96596a9c1cf43dcc": "Vorlesen fehlgeschlagen",
   "b155a9a21242207e": "Kontext aus",
   "fe3b3460786d3529": "Subagent von",
   "06eaa31e4413f4f0": "Übergeordneten Thread öffnen",
@@ -17955,10 +18230,23 @@
   "0a390286be34ef82": "Wird gespeichert",
   "aa48b4d278b7fae5": "Wird im Eingabefeld bearbeitet",
   "49414ffb9aed57ab": "Aus der Warteschlange entfernen",
+  "72708568d0e74d43": "Von Clankmate gesendet",
   "ded43a280aed9f20": "Thread öffnen",
   "7635dd64bbbe10ec": "Automatisierung öffnen",
+  "a5f0bcfda41e0b8c": "Vorlesen fortsetzen",
+  "945aec5c9eb93728": "Vorlesen pausieren",
+  "e8390228d598643b": "Vorlesen",
+  "da71f3e542e592d1": "Vorlesen wird vorbereitet",
+  "93efe2d31392f93f": "Pausiert",
+  "1651b2b4470b3502": "Wird vorgelesen",
+  "ee5965c6551e270b": "Zur aktuellen Stelle",
+  "3156457de567e2e3": "Vorlesegeschwindigkeit",
+  "88e63f144acff25e": "Vorlesen beenden",
+  "912fdb97fe4427d7": "Sprachausgabe abbrechen",
   "6f0e108a57a89d78": "Pull Requests nicht verfügbar",
+  "4a51b4099cb035c0": "Aktualisiere den T3-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
   "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
+  "62d5f25a1ed8be64": "Aktualisiere den T3-Code-Server dieser Umgebung, um Issues zu durchsuchen.",
   "d11234c744676a1e": [
     [
       "label"
@@ -18010,12 +18298,6 @@
     "Terminal-Auszug, ",
     [
       "label"
-    ]
-  ],
-  "f983c86e40757526": [
-    "Zeile ",
-    [
-      "lineStart"
     ]
   ],
   "5ab46cb99970414f": "Erfasste Terminal-Ausgabe",
@@ -18230,6 +18512,85 @@
   ],
   "42f634397f3960aa": "In Thread-Details anzeigen",
   "e3738ef0423ddfe7": "Auf Standard zurücksetzen",
+  "378baf0052fef265": [
+    [
+      "free"
+    ],
+    " frei auf ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " Festplatte"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " Festplatten"
+        ]
+      }
+    ]
+  ],
+  "0ac46648469c172c": [
+    [
+      "used"
+    ],
+    " / ",
+    [
+      "total"
+    ],
+    " belegt (",
+    [
+      "percent"
+    ],
+    "%)"
+  ],
+  "dad537d19fd2b20d": [
+    [
+      "free"
+    ],
+    " frei von ",
+    [
+      "total"
+    ]
+  ],
+  "db135655b9ec1f23": [
+    [
+      "percent"
+    ],
+    "% belegt · 1 Festplatte · ",
+    [
+      "name"
+    ]
+  ],
+  "5e392fe6184a9cfd": [
+    [
+      "percent"
+    ],
+    "% belegt"
+  ],
+  "6e3c8364346c2462": [
+    "Speicherplatz fast voll · ",
+    [
+      "free"
+    ],
+    " frei"
+  ],
+  "73c1c19ec2b2398d": "Speicherplatz fast voll",
+  "dc7dde9e5aa8c55e": "Agents schlagen fehl, sobald die Festplatte voll ist. Schaffe freien Speicherplatz oder entferne ungenutzte Worktrees.",
+  "58a95270c996a4c9": [
+    "Wenig Speicherplatz · ",
+    [
+      "free"
+    ],
+    " frei"
+  ],
+  "8c4d63afc3ec27fc": "Wenig Speicherplatz",
   "6db1a671fe0d556c": "Rechnerauslastung",
   "a249c54a2e2de3b4": "CPU",
   "15166c1be00d83be": "Nicht verfügbar",
@@ -18263,6 +18624,20 @@
   ],
   "2a38ecc77815d9a8": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt.",
   "b4d3e3d43fd03323": "Festplatte",
+  "41301931ddd142c7": [
+    [
+      "used"
+    ],
+    " von ",
+    [
+      "total"
+    ],
+    " belegt, ",
+    [
+      "free"
+    ],
+    " frei"
+  ],
   "8ab1235557b08956": "Wähle, was angezeigt wird",
   "f3e7ef7251a8e6f4": "Zum Eingabefeld hinzugefügt",
   "14f9582ca9470f21": "Die Aufgabe steht im Eingabefeld. Lies sie durch und sende sie dann.",
@@ -19276,6 +19651,7 @@
   "75cdbffdefbbae3a": "Ultrafast-Modus an",
   "79c3a186139f8c86": "Fast-Modus an",
   "a772b49a38a3db40": "Was ist schiefgelaufen?",
+  "ae2bf6cf7ba16a54": "Der Agent liest hier die Logs und den Quellcode von Clankmate und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
   "b29e1856c4aab31f": "Dieser Rechner",
   "275a97b4af3c6482": "Befehl für ein Terminal kopieren",
   "e7588632064e0364": "Kopiert",
@@ -19833,19 +20209,26 @@
     ],
     "“ konnte nicht als Bild gelesen werden."
   ],
-  "422734bb99eac85f": [
-    "Du kannst bis zu ",
-    [
-      "max"
-    ],
-    " Dateien pro Nachricht anhängen."
-  ],
   "e6fe89c225496515": [
     "'",
     [
       "name"
     ],
     "' ist kein unterstützter Bildtyp. Hänge GIF-, HEIC-, HEIF-, JPEG-, PNG- oder WebP-Bilder an."
+  ],
+  "019717b4c58809c6": [
+    "„",
+    [
+      "name"
+    ],
+    "“ ist zu groß zum Anhängen, selbst nach der Komprimierung."
+  ],
+  "422734bb99eac85f": [
+    "Du kannst bis zu ",
+    [
+      "max"
+    ],
+    " Dateien pro Nachricht anhängen."
   ],
   "d4e09351930b6f94": [
     "'",
@@ -19870,13 +20253,6 @@
       "shortcut"
     ],
     " bleibt großer eingefügter Text im Text."
-  ],
-  "019717b4c58809c6": [
-    "„",
-    [
-      "name"
-    ],
-    "“ ist zu groß zum Anhängen, selbst nach der Komprimierung."
   ],
   "0fcedfe017ea763a": [
     [
@@ -20191,6 +20567,7 @@
       "environment"
     ]
   ],
+  "ea83aea8750a8730": "Server",
   "d64269d2c1506700": "Threads dieses Servers ausblenden. Schalte ihn unter Umgebungen wieder ein.",
   "b06850d51cab5711": [
     [
@@ -20308,6 +20685,7 @@
   "5f22769ea6e0ca23": "Mobile Clients",
   "e3fdf96d0915cc82": "Mobilgeräte, die Benachrichtigungen von deinen Umgebungen erhalten.",
   "fe4e834cd36123fe": "Keine mobilen Clients",
+  "13345fc1420ed161": "Installiere Clankmate auf deinem Smartphone und melde dich bei T3 Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
   "de111af2fe5653a6": "Mobile Clients konnten nicht geladen werden",
   "789f6d23627d33da": "T3-Connect-Einstellungen",
   "095fd3460c161958": "Es ist nicht mehr in deinem T3-Connect-Konto.",
@@ -20504,6 +20882,46 @@
   "caaf2ca5395728f5": "Nicht mehr anzeigen",
   "fb4516dffeebe159": "Fertig",
   "a4461ecfdea68985": "In deinem Konto sind noch keine anderen Umgebungen veröffentlicht. Veröffentliche eine von einem anderen Gerät, dann erscheint sie hier.",
+  "f86e7e678621647e": "Rechner konnte nicht hinzugefügt werden",
+  "8b883c038d6b98a6": "Rechner konnte nicht abgelehnt werden",
+  "d87189f4efe88d9a": "Versuche es gleich noch einmal.",
+  "cd54512f1e4f9f95": "Rechner, die beitreten möchten",
+  "5a69d0db29b57382": [
+    "Gemeldet: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    ", Clankmate ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
+  "e68641b96cc3941d": [
+    "Gesehen aus ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b8993e80e33c44b6": [
+    "Angefragt ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b8cdfff5c128f754": "Ablehnen",
+  "826346d0d6895dd7": "Rechner hinzufügen",
+  "60886391b6fa0380": "Der Schlüssel dieser Anfrage passt nicht. Lehne sie ab.",
+  "53d86c6c1d6bd54c": "Füge ihn nur hinzu, wenn der Rechner diesen Code anzeigt.",
+  "ed5a32eddd489a9d": "Warten auf die Verbindung des Rechners",
   "1a8f76b3aee18b3c": "Aktuelle Installation wird geprüft",
   "eff1b91c43c2b398": "Warte auf das Installationsprogramm",
   "5e9af86ca862bfd6": "Relay-Client wird heruntergeladen",
@@ -20512,6 +20930,8 @@
   "cc1b93a186ef9ecd": "Programmdatei wird geprüft",
   "3d8d39f959fa89d0": "Installation wird aktiviert",
   "3b60fb128c3c1e17": "Relay-Client installieren?",
+  "5cf53e83ffc528c9": "Clankmate bereitet diese Umgebung für den sicheren Zugriff über T3 Connect vor.",
+  "6f98113e539612a1": "Clankmate braucht den Relay-Client, um diese Umgebung über T3 Connect verfügbar zu machen.",
   "6ea64dac7a097177": [
     [
       "step"
@@ -20522,7 +20942,17 @@
     ]
   ],
   "8ad71d41ce8a808e": "Installationsfortschritt des Relay-Clients",
+  "daaa4b097f3e64b0": "Lass Clankmate geöffnet, während der Relay-Client installiert wird.",
   "0932e0330e2f409d": "Verwalteter Relay-Client",
+  "711814a014f521e3": [
+    "Clankmate lädt Version",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " herunter und installiert sie lokal."
+  ],
   "f042fc0f38af7e57": "Herunterladen und installieren",
   "07aba5247a9f1d38": [
     "Verknüpfe T3 Chat Pro für bis zu ",
@@ -20605,6 +21035,19 @@
   "be40f211fbbc30c2": "SSH-Verifizierungsabfrage fehlgeschlagen.",
   "525b4957642458df": "Diese SSH-Verifizierungsabfrage ist abgelaufen. Versuche erneut, dich zu verbinden.",
   "f76ea65218a25f9f": "SSH-Verifizierung erforderlich",
+  "3586abb14eed9593": [
+    "Gib das Passwort oder den Verifizierungscode ein, den",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    " verlangt. Clankmate gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. Clankmate schreibt sie nicht auf die Festplatte."
+  ],
   "1c26f62937f27d39": "SSH-Schlüssel können ein Passwort ersetzen, aber dein Server kann trotzdem einen Verifizierungscode verlangen.",
   "542ef10ed251b050": "Zeitüberschreitung beim Faltbefehl.",
   "f3e4e502366e1243": "Faltzustand konnte nicht geändert werden.",
@@ -21026,6 +21469,7 @@
   "5795a0816a769bb2": "HTML-Quelltext anzeigen",
   "e72b61666a3eb635": "Gerenderte Seite anzeigen",
   "66251caf5c62b282": "Diese Datei konnte nicht geladen werden.",
+  "13d102953829974d": "Datei konnte nicht kopiert werden",
   "17152036324b3d69": "Die Datei konnte nicht geladen werden. Versuche es erneut.",
   "844e7289a3f27db4": "Datei konnte nicht gespeichert werden",
   "6c987c36a20ce867": "Bitte versuche es erneut.",
@@ -21036,7 +21480,6 @@
   "cd5b9b44450869c0": "Zeilenumbruch aktivieren",
   "ee361b7450085f83": "Vorschau kopieren",
   "537ec701af9e7cd6": "Inhalt kopieren",
-  "13d102953829974d": "Datei konnte nicht kopiert werden",
   "54367c72c33f08aa": "Warte, bis die Datei geladen ist, bevor du kopierst.",
   "194297f5a3784c22": "Datei wird vorbereitet…",
   "875b2caa1031dd9a": "Datei speichern",
@@ -21193,7 +21636,6 @@
   "8fb4451717425201": "Videovorschau",
   "2d65ecab1d4b2e9e": "Audiovorschau",
   "6b15826a94660c9d": "Vorlesen pausieren",
-  "e8390228d598643b": "Vorlesen",
   "db2ceba8607de735": "Die Vertonung konnte nicht abgespielt werden.",
   "23bbde5000dbfcac": [
     "Kapitel ",
@@ -21577,7 +22019,6 @@
   ],
   "8b66f7a0e87bdd36": "Breite anpassen",
   "7a7a8dede71dc0db": "Im PDF suchen",
-  "00599d4c3d46849e": "In Datei suchen",
   "c1c52ebba3cc943a": "Nächste Seite mit Treffer",
   "b2c0f3e7631946a4": "Bild wird geladen…",
   "d97b3b273277772c": "Bild einpassen",
@@ -21597,6 +22038,7 @@
   "21737fd15a710fa9": "Datei öffnen",
   "25a3381da355603a": "Dateien durchsuchen…",
   "12e0b17270235916": "Öffne ein Projekt, um seine Dateien zu durchsuchen.",
+  "00599d4c3d46849e": "In Datei suchen",
   "6717e2e8af697d48": "Bilddecodierung abgebrochen.",
   "3923e90b159dc12f": "Das Decodieren dieses Bildes hat zu lange gedauert.",
   "2f6d3ddf55da6c24": "Der Bilddecoder konnte nicht geladen werden.",
@@ -21740,6 +22182,7 @@
   "d498e8e9a32fe62b": "Der Server ist nicht erreichbar.",
   "0f6d03b1323bca27": "Etwas ist schiefgelaufen. Versuche es erneut.",
   "7227c80299491e90": "Gesendet",
+  "d9fb5f81e4193e31": "Nicht gesendet",
   "480022a9b9a61408": "Dieser Link ist abgelaufen oder ungültig",
   "514428a5026a2e75": "Bitte den Besitzer um einen neuen Link. Jeder Link funktioniert in einem Browser.",
   "df5572b5037fcc00": "Dieser Link ist abgelaufen",
@@ -21784,6 +22227,144 @@
   "c82c2e3732669c2f": "Angehängte Dateien dürfen insgesamt bis zu 10 MB pro Nachricht groß sein.",
   "b8fa79bd3694a4d5": "Diese Datei kann nicht angehängt werden. Bilder müssen PNG, JPEG, GIF oder WebP sein.",
   "4ac4425e9c5460e8": "Dieses Element konnte nicht geladen werden.",
+  "d976f81f00740e94": "Zurück zur Liste",
+  "c0ddf3d7c5c08ac1": "Thread konnte nicht geöffnet werden",
+  "d6f2e2cca0ed9b60": "Füge zuerst ein Projekt in dieser Umgebung hinzu und versuche es dann erneut.",
+  "107f39fc6d0de349": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " earlier action"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " earlier actions"
+        ]
+      }
+    ]
+  ],
+  "42dda6495686f82c": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " action"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " actions"
+        ]
+      }
+    ]
+  ],
+  "d7e9ef49d769f92d": [
+    [
+      "action"
+    ],
+    " ",
+    [
+      "name"
+    ]
+  ],
+  "d21f452ce17717b2": "Senden",
+  "d2d492a285944b8c": "Das gibt es nicht mehr",
+  "33b5e526b075efb1": "Die Integration hat es nicht mehr.",
+  "07e3f3922679c0d5": "Zurück zur Liste",
+  "f6b7aa0f04d6a705": "An dich gesendet",
+  "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
+  "66ab8d59b72e0b26": "Du",
+  "eb76d91ac5fcd4f1": "Diese Verbindung kann das lesen, darf aber nicht antworten.",
+  "6595121cbafab208": "Diese Verbindung darf auf diesem Rechner keine Software installieren.",
+  "2f10aefa53a173e5": "Neu installieren",
+  "45824a3566165824": "Installieren",
+  "fc0a81fd2b769b1a": "Das Programm ist nicht auf diesem Rechner, und das Manifest sagt nicht, wie man es bekommt. Installiere es selbst; es wird innerhalb einer Minute erkannt.",
+  "3dd4f79f8d63cc33": "Läuft…",
+  "6ac7037fbefd0b95": "In Warteschlange",
+  "803c1ae0fee7e73f": "Fehlgeschlagen",
+  "204d78e7a9c96d0c": [
+    "This command failed. Run it in a terminal to see why, then try again:",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "cffc9bff8869ab18": "Die Befehle liefen, aber die Einrichtung hat nicht gegriffen.",
+  "64e009eccf42a1ee": "Umgebung",
+  "d35254d57d471af6": "Integrationen",
+  "6b3d4937bd201f1a": "Keine Umgebung verbunden",
+  "2f4fc70db0493b37": "Verbinde eine Umgebung, um die Integrationen auf ihrem Rechner zu sehen.",
+  "550cb353b684f892": "Alle Integrationen",
+  "278b946f8e7facd9": "Integrationen werden geladen",
+  "750eeb53f0afdb77": "Integrationen konnten nicht gelesen werden",
+  "a4d123dbd89503f9": "Dieser Server ist möglicherweise zu alt für Integrationen.",
+  "d561aa6517218acb": "Keine Integrationen",
+  "b7ba4bf15670dbc0": "Lege ein Manifest im Integrationsordner auf diesem Rechner ab und starte dann den Server neu.",
+  "7fb8decfa39207cd": [
+    [
+      "name"
+    ],
+    " is not installed"
+  ],
+  "9f5a95fada206f82": [
+    "Starting ",
+    [
+      "name"
+    ]
+  ],
+  "5edd9913eed17cec": [
+    [
+      "name"
+    ],
+    " is not working"
+  ],
+  "d50414ec0f316910": [
+    "Finish setting up ",
+    [
+      "name"
+    ]
+  ],
+  "ed23a8afbf819b20": "Nicht installiert",
+  "1f9f10a07c14e156": "Startet",
+  "7613692e41e9d264": "Funktioniert nicht",
+  "f420b77bc9d19330": "Einrichtung nötig",
+  "803263702c7c0031": "Bereit",
+  "26ef02ea3b6cd840": "Diese Integration gibt es auf diesem Rechner nicht. Diese hier schon.",
+  "75a00c795d7b9fd2": "Eigene schreiben",
+  "38253aa063acdcd6": "Jedes Programm, das MCP über stdio spricht, kann hier eine Seite haben. Lege ein Manifest im Integrationsordner auf diesem Rechner ab und starte dann den Server neu.",
+  "987d69e7d0f8bcf8": "Anleitung lesen",
+  "2e596073487ee6c8": "Das Programm ist gestartet und antwortet dann nicht mehr.",
+  "53f3284e7b2ce035": "Einrichtung",
+  "3ad2adaa2dc85fe7": "Für dich",
+  "11a6c5fb1357369c": "Einrichtung",
+  "5ee1127c826d10ad": "Hier ist noch nichts.",
+  "43258e7f35c83899": "Nichts wartet auf dich.",
+  "380c47703a9e6f23": "Antworten",
+  "f8ab2dd730628fa9": "Öffnen",
+  "43f6fdd6477103c8": [
+    [
+      "action"
+    ],
+    " did not work"
+  ],
+  "70cb2854308c87ec": "Die Integration hat das nicht angenommen.",
   "bbb158c9f8808458": "Der Kommentar konnte nicht gepostet werden",
   "c0a2d58ea50122a3": "Der Tracker hat es abgelehnt.",
   "687d9e0b04e5d23e": "Kommentar hinzufügen",
@@ -21878,7 +22459,6 @@
   "b6a29fff7c7c0808": "Niemand",
   "54420465784bb1bd": "Ältere Kommentare laden",
   "a315f1af55e1949b": "Kommentare konnten nicht geladen werden.",
-  "9d82ebf35bfb4043": "Hier ist noch nichts passiert.",
   "72676bb6ee0259c2": "Status",
   "b41dac24853bef0c": "Beteiligung",
   "5bcb1854d06fdb27": [
@@ -22071,6 +22651,13 @@
     ],
     "."
   ],
+  "003a52e13e15810d": [
+    "Clankmate auf ",
+    [
+      "environment"
+    ],
+    " aktualisieren"
+  ],
   "77270e69fabec88c": [
     "Dieses Gerät braucht die Berechtigung „Relay anzeigen“ auf ",
     [
@@ -22172,6 +22759,14 @@
   "9ec433045537acfc": "Erneut prüfen",
   "88f60e3d23ebcdd8": "T3 Connect wird geprüft…",
   "5492129175e04f8d": "Dein T3-Connect-Konto hat keine Tunnel mehr.",
+  "cef0be4950ba1134": [
+    "Starte Clankmate auf ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " neu."
+  ],
   "82b53d699f86a160": "Welche App?",
   "9df5ffc1581d2291": "Etwas anderes…",
   "075d29f5f2849178": "Apps, die eine eigene Client-ID verlangen, können sich nicht verbinden.",
@@ -22277,9 +22872,11 @@
   "4c55f95d7bf70897": "Einstellungen konnten nicht gelesen werden",
   "a88b5d1676f9a308": "Verbindung wird noch hergestellt",
   "a57764994115b134": "Deine gespeicherten Einstellungen konnten nicht geladen werden.",
+  "dc4b14bda6efeaa4": "Clankmate konnte diesen Arbeitsbereich nicht bestätigen.",
   "cc423ba542c74378": "Neu laden",
   "148cf2b3cf1dc68a": "Die Zwischenablage-API ist beim Kopieren des Anmeldecodes nicht verfügbar.",
   "462408c0af7ee994": "Der Anmeldecode konnte nicht in die Zwischenablage kopiert werden.",
+  "b9c52595a28114dd": "Installation fehlgeschlagen.",
   "9b69b797e414b981": [
     "Anmeldung bei ",
     [
@@ -22287,6 +22884,7 @@
     ],
     " konnte nicht gestartet werden."
   ],
+  "c870f332717d2183": "Anmeldung fehlgeschlagen. Versuche es erneut.",
   "4591b4cd227d043e": "Installiert · als Nächstes",
   "0275eb1124b6ad4a": "Als Nächstes",
   "8eacea665a81477b": "Nicht eingerichtet",
@@ -22325,7 +22923,6 @@
       "agent"
     ]
   ],
-  "c870f332717d2183": "Anmeldung fehlgeschlagen. Versuche es erneut.",
   "8301f8ff80b05204": "Die Anmeldeseite konnte nicht geöffnet werden. Kopiere den Link und öffne ihn in deinem Browser.",
   "fca4fee455eb9f83": [
     "Installiert · ",
@@ -22340,7 +22937,6 @@
     ],
     " installieren"
   ],
-  "b9c52595a28114dd": "Installation fehlgeschlagen.",
   "3cb18bcc0f51cfd2": "Offizielles Installationsprogramm wird gestartet…",
   "fafa2027faa4bc6f": "Installiert mit dem offiziellen Installationsprogramm.",
   "1f9bc880de61009e": "Installieren",
@@ -22358,18 +22954,18 @@
   "30e0e6c6c14637ab": "Anmeldung gestoppt.",
   "1dc0940634d324a9": "Anmeldeseite wird vorbereitet…",
   "7b87ecd5d1497d56": "die Anmeldeseite",
-  "e960190b2d7ffefd": [
-    [
-      "host"
-    ],
-    " geöffnet"
-  ],
   "32f61b4fa30d9d3e": [
     "Bei ",
     [
       "host"
     ],
     " anmelden"
+  ],
+  "e960190b2d7ffefd": [
+    [
+      "host"
+    ],
+    " geöffnet"
   ],
   "f1163af4ee00a757": [
     "Schließe die Anmeldung bei ",
@@ -22633,6 +23229,7 @@
     ]
   ],
   "37594e7aadec2c39": "Smartphone",
+  "fba48fe85fea202d": "T3-Code-App für iPhone und Android",
   "d555ef79e7e50037": "T3 Connect prüfen",
   "13cf23e550bff7c3": "T3 Connect ist aktiv, aber die App kann diesen Computer nicht erreichen.",
   "2a87380f9cfca8b4": "Angemeldet. Gib diesen Computer frei, damit die App ihn erreichen kann.",
@@ -22734,6 +23331,14 @@
   "41c978af6006ea19": "Weitere Agenten in der ACP Registry",
   "2e2db5059c528f47": "Durchsuchen",
   "53d6f3510e1d2505": "Bring deine Projekte mit",
+  "76d0fdf7bf39b695": [
+    "Clankmate kann deinen ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " Sitzungsverlauf lesen, um die Ordner zu finden, in denen du gearbeitet hast, und ihre Git-Remotes."
+  ],
   "f38cfff76578bff1": "Meine Projekte finden",
   "1c90379ba4454864": "Auch meine Nutzungsstatistiken dieser Agents anzeigen, wofür ihre Anmeldung gelesen werden kann, um Limits abzufragen",
   "2b05cda909713662": [
@@ -22752,6 +23357,7 @@
     },
     "-Verlauf"
   ],
+  "50df108f1f9ead84": "Clankmate auf dem Smartphone nutzen",
   "37c66042ce1906da": "Scanne mit deinem Smartphone, um die App zu holen.",
   "1b4364ef89b07f35": "T3 Connect konnte nicht geprüft werden.",
   "7b10d40dd15938e5": "Dein Smartphone kann diesen Computer erreichen. Melde dich in der App mit demselben Konto an.",
@@ -22855,6 +23461,7 @@
   ],
   "ea8745cfdf25286d": "Cookies löschen",
   "2f7b5572591cd41e": "Cache leeren",
+  "aa2d42dad1d03818": "Die Vorschau ist nur in der T3-Code-Desktop-App verfügbar.",
   "4c3c081c81a78125": "Kopple diesen Client erneut mit Vorschauzugriff, um Browservorschauen zu steuern.",
   "62b5ae473fdf126c": [
     [
@@ -22934,6 +23541,7 @@
   "b0a1af4e89b4e8f3": "Das ausgewählte Element konnte nicht erfasst werden",
   "41ac21fdaa637d6d": "Die Anmerkung wurde ohne Screenshot behalten.",
   "9549a160004549ab": "Die Seite wurde nicht geladen. Auswählen ist erst möglich, wenn die Seite gerendert ist",
+  "f9ad79b8abffbcc3": "Dieser Tab ist in der T3-Code-Desktop-App geöffnet.",
   "f106196e1bc1a00a": "Vorschau kann nicht ausgelagert werden",
   "0e3e43dd1a4b9723": "Schwebende Browservorschau",
   "8e68e7854bab1b9f": "Ausgelagerte Vorschau schließen",
@@ -22964,6 +23572,7 @@
   "38227f5b6b4c543f": "Diesen Prompt öffnen",
   "167cf684e9d85641": "Er öffnet sich als Entwurf. Nichts läuft, bevor du auf Senden drückst.",
   "7c0f0bd5e505a698": "Diesen Thread öffnen",
+  "3a9f213d65e4db43": "Er öffnet sich in Clankmate, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
   "cbc73ea0c2e9b6cb": "Öffnet einen deiner Threads.",
   "368639f5fb5b6e49": [
     "Pull Request ",
@@ -22983,10 +23592,33 @@
       "model"
     ]
   ],
+  "16d711eae682f63f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "Clankmate hat ",
+          [
+            "count"
+          ],
+          " verstecktes Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
+        ],
+        "other": [
+          "Clankmate hat ",
+          [
+            "count"
+          ],
+          " versteckte Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
+        ]
+      }
+    ]
+  ],
   "0dbc4480080a386e": "In der App öffnen",
   "60abb7032bfcfda5": "In der Desktop-App öffnen",
   "74da45ffb53c3ab1": "Dieser Prompt enthielt versteckte Zeichen und ist möglicherweise bösartig",
   "2053d7c11214c657": "Hier fortfahren",
+  "79872167351d71e0": "Clankmate holen",
   "d2e48075c05360e5": "Meine Auswahl merken",
   "f3498c9e655a4498": [
     "Der Link verlangte ",
@@ -23007,6 +23639,7 @@
     " hier nicht anbietet, daher wird dessen Standardmodell verwendet."
   ],
   "4b20f4873b1cf837": "Keiner deiner Rechner kann gerade einen Thread ohne Projekt starten.",
+  "2e32bd3d87dfcd09": "Dieser Rechner kann nicht über einen Link klonen. Aktualisiere Clankmate darauf oder klone das Repository über die Befehlspalette.",
   "d15324f768b3e25e": "Das Klonen wurde gestartet, aber das Projekt ist nicht erschienen.",
   "59be9c259fa76f57": [
     [
@@ -23751,7 +24384,6 @@
       }
     ]
   ],
-  "c0ddf3d7c5c08ac1": "Thread konnte nicht geöffnet werden",
   "6c94b1dc306cf78f": "Versuche es erneut aus dem Projekt oder öffne zuerst einen Thread.",
   "a95055a8bc99c595": "In einem Thread gefragt",
   "7730aee3dee27102": [
@@ -23802,6 +24434,19 @@
     ]
   ],
   "8c5f332ff347a550": "Checkout bereit",
+  "34bb5bc6948a02bf": [
+    "Aktivität für ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "Änderungsanfrage",
+        "mr": "Merge Request",
+        "other": "Pull Request"
+      }
+    ],
+    " konnte nicht geladen werden"
+  ],
   "1517e82329a0bdd1": [
     "Branch ",
     [
@@ -25071,6 +25716,7 @@
   "a29603c0eaad2794": "Pull Requests durchsuchen oder label:bug",
   "15ee8bc75c1646fe": "Wähle zuerst einen Pull Request",
   "73b5306b70c02abc": "Pull Requests werden geladen…",
+  "e1d834fd4c6943cf": "Aktualisiere deine T3-Code-Server, um Pull Requests zu durchsuchen.",
   "afacf4f25b6a2a2a": [
     [
       "error"
@@ -26301,6 +26947,8 @@
     ],
     " für diesen Import lesen."
   ],
+  "e15aca4793b86683": "Der Zugriff ist weiterhin erforderlich. Beende Clankmate und öffne es erneut, falls du ihn gerade erlaubt hast, und wiederhole dann den Import.",
+  "2d41c1f3cbc5ffdc": "Falls der Zugriff nach dem Erlauben nicht übernommen wird, beende Clankmate, öffne es erneut und wiederhole dann den Import.",
   "e4955b221bd7c8ed": "Du hast das Profillimit erreicht. Wähle ein vorhandenes Profil für den Import.",
   "85ad4f28189b521f": "Von",
   "d61bde17529b8cf1": "Nach",
@@ -26430,6 +27078,22 @@
     " ist geöffnet, daher können seine Cookies noch nicht gelesen werden. Beende es und fahre dann fort."
   ],
   "33e46d95a6e43975": "Ich habe es beendet",
+  "4d82d5776ffc37e4": [
+    "Clankmate die Cookies von ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " lesen lassen"
+  ],
+  "0a462ae339f38a04": [
+    "Um Cookies aus ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " zu importieren, braucht Clankmate Festplattenvollzugriff. Aktiviere ihn in den Systemeinstellungen und kehre dann zurück, um den Import abzuschließen. Nach dem Import kannst du ihn wieder entziehen."
+  ],
   "defcbc970d66a405": [
     "Aus ",
     {
@@ -26493,6 +27157,7 @@
   "23c1cb8450787fa4": "Änderungen werden vorbereitet…",
   "e5303c69b96c06dc": "Änderungen prüfen",
   "c2ab637b0bf64772": "Verbindung mit deinem Desktop…",
+  "addc82bb388517b7": "Starte Clankmate neu, um die Einrichtung des Tastenkürzels abzuschließen.",
   "85474a0da7454f91": "Verwende die Tastenkürzel-Einstellungsdatei deines Desktops. Ein eigenes --config oder NIRI_CONFIG kann ihren Ort ändern.",
   "b62fb1454a000d47": "Verwende die Tastenkürzel-Einstellungsdatei deines Desktops. Unter Omarchy verwende deine eigene Bindings-Datei, nicht die Standarddatei.",
   "1fea9b88e86bfcea": [
@@ -26513,8 +27178,10 @@
   "256a718904049152": "Tastenkürzel",
   "8e69f303e7e62311": "Drücke dein Tastenkürzel. Esc bricht ab.",
   "8ab8ef3dc5c9ccbe": "Nur diese Änderungen werden gespeichert. Wir behalten eine Sicherung.",
+  "77152ae9b6bec798": "Erlaube Clankmate, deine Desktop-Einstellungen zu lesen. Du prüfst alle Änderungen hier, bevor sie gespeichert werden.",
   "0f3ce8b38a3b806f": "Fehlerbehebung",
   "b472a7b2482b54bf": "Einstellungsdatei",
+  "8a6ebd6a26b46f22": "Clankmate liest auch alle Dateien, die diese Datei einbindet.",
   "527020f2ae8b43af": [
     "Verknüpft mit ",
     {
@@ -26527,6 +27194,15 @@
   "e1fcc4b74faaae02": "Tastenkürzel entfernen…",
   "efa55bbb1d3aa45e": "Änderungen prüfen",
   "3e02b74615e20d82": "Manuelle Einrichtung",
+  "8b0dfa4105570a18": [
+    "Turn capture off in Clankmate to stop it. Remove the shortcut from",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " to free up the keys."
+  ],
   "4bf700ad94c0c486": "Ich habe das Tastenkürzel hinzugefügt",
   "cfbbe439fd61d6dd": "Zu verbindendes ChatGPT-Konto",
   "b0f535667fb1e651": "ChatGPT neu verbinden",
@@ -26535,6 +27211,7 @@
   "647aa17e2ff223b1": "Verbindung entfernen",
   "182883a609f139c2": "Mit ChatGPT fortfahren",
   "6b9b6ebc5d641bc1": "Dein ChatGPT-Abo ist verbunden",
+  "552953956fadfeb4": "Berechtigte Nutzung in Clankmate läuft über dein ChatGPT-Abo. Verwalte deine geteilte Nutzung und Guthabeneinstellungen in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -26549,6 +27226,14 @@
   "e2965944edd98775": "t3 konnte nicht installiert werden",
   "53d25c6a8148e181": "t3 konnte nicht entfernt werden",
   "c5e4d388ae5d901d": "t3 konnte nicht zu PATH hinzugefügt werden",
+  "206c22ca3073b656": [
+    "Ein anderes t3 unter ",
+    [
+      "path"
+    ],
+    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Clankmate zu verwenden."
+  ],
+  "a95c410cb6b56cad": "Die CLI von Clankmate als `t3` in jedem Terminal ausführen.",
   "497204e7b2dfae2d": [
     "Installiert unter ",
     [
@@ -26669,7 +27354,6 @@
     ", um OpenRouter-Diktat zu nutzen."
   ],
   "d7acad5dde4c1d1b": "Es wird nach einem API-Schlüssel gesucht…",
-  "8257030da7a4ad4e": "Modell",
   "e3202f9db28aaf1c": [
     "Bitte einen Administrator auf ",
     {
@@ -26727,7 +27411,16 @@
     ],
     "."
   ],
+  "291c6e26217e1dd2": [
+    "Verwaltet von Clankmate · v",
+    [
+      "version"
+    ],
+    "."
+  ],
   "ce84e0c74d921247": "Verwendet dein installiertes Codex.",
+  "666db1299887aadf": "Verwaltet von Clankmate.",
+  "7486b840cdf23813": "Clankmate lädt Codex für dich herunter und verwaltet es.",
   "66f98835467ce801": "Anmeldung wird abgeschlossen...",
   "222f13f4adfb81ed": [
     "Fahre bei OpenAI als ",
@@ -26754,6 +27447,7 @@
   "06356117a40f80ea": "Konto neu verbinden",
   "564d9e9e3de4ea8d": "Der Einrichtungsstatus von Codex konnte nicht gelesen werden. Verbinde dich neu und versuche es erneut.",
   "9a12ec418f919ea5": "Programmpfad",
+  "ea02d5081d6d1f7f": "Von Clankmate ausgewählt.",
   "5154ad8f04662671": "Codex-Programmpfad",
   "3dade534f028d632": "Laufzeitpfad konnte nicht gelesen werden",
   "9fe8ab688d5a67b8": "CODEX_HOME-Pfad",
@@ -26775,6 +27469,7 @@
     },
     "."
   ],
+  "a2525229df2b7c59": "Wenn die Anmeldung nicht zu Clankmate zurückkehrt, füge die URL der letzten localhost-Seite ein.",
   "90f46dbf8782cfde": "Verbinden",
   "2c2103f711ffceb5": "Anmeldung im Browser versuchen",
   "f2400365e53495c3": "Andere Verbindungswege",
@@ -26979,6 +27674,7 @@
   "4b3ae2362abf9fda": "WSL-Backend",
   "40054beb65cb31c5": "(Standard)",
   "d239ed7c6e542da6": "Nur WSL",
+  "2017a6ccae9b05dc": "Nur das WSL-Backend ausführen. Clankmate startet neu, wenn sich dies ändert.",
   "ba3bf51fa2a6ae22": "Nur WSL ausführen",
   "6a8d63ab52d247dd": "Tailscale Serve verwenden, um dieses Backend über eine MagicDNS-HTTPS-URL freizugeben.",
   "98d6a6eacdf5ff2b": "Tailscale HTTPS aktivieren",
@@ -27003,6 +27699,8 @@
   "4014c9f0505a6337": "Informationen zur Netzwerkfreigabe sind nicht verfügbar.",
   "49811d498a77ce28": "Primäre Umgebung",
   "7174ec78d27b54d4": "Weitere Aktionen für diesen Rechner",
+  "70cf445fcddd0a13": "Loslösen",
+  "a0264063c718257f": "Anheften",
   "32f50e2de26da758": "Version",
   "7bc4713b617218c1": "Server",
   "a6fb12d3c1a0859c": "Update wiederholen",
@@ -27018,6 +27716,8 @@
   "a353886ba6693ab7": "Autorisierte Clients",
   "320abbac2c297ca3": "Netzwerkzugriff aktivieren?",
   "e3f8e8aa11137a18": "Netzwerkzugriff deaktivieren?",
+  "1e7de573cf5d9670": "Lass deine anderen Geräte sich über das Netzwerk mit Clankmate verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Clankmate wird neu gestartet.",
+  "e08e0ca90524e37c": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie T3 Connect oder Tailscale HTTPS funktionieren weiter. Clankmate wird neu gestartet.",
   "cbe80eca0e698d0a": "Neu starten und aktivieren",
   "2628614d596fcd69": "Neu starten und deaktivieren",
   "a2d5eb6f5a1d67ea": "WSL deaktivieren und zu Windows zurückwechseln?",
@@ -27026,7 +27726,12 @@
   "25514bc3306419ab": "WSL-Backend starten",
   "05274816cd0b8669": "Nur das WSL-Backend ausführen?",
   "c3e67c8230a47a12": "Windows-Backend wieder aktivieren?",
+  "38d0b1e3452231a7": "Clankmate startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
+  "0a59488ddcb8e036": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Clankmate aber nicht verfügbar, bis du WSL erneut aktivierst.",
+  "b659296b3115da0f": "Clankmate startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
   "bf5ef5a44a36a059": "Das WSL-Backend neben dem Windows-Backend ausführen oder das Windows-Backend stoppen und nur WSL verwenden? Du kannst das später in den Einstellungen ändern.",
+  "8bea7cf3717d59e5": "Clankmate startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
+  "12aeecab2d1a5970": "Clankmate startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
   "033c5775e5fb5b00": "Nur WSL verwenden",
   "c920939b5c6dd8af": "Beide Backends ausführen",
   "81c78109f4ae0e38": "Zu Windows wechseln",
@@ -27056,11 +27761,15 @@
   "5efa21c55ba2ac54": "Diese Verbindung kann Zugriffslinks erstellen, aber keine autorisierten Clients anzeigen.",
   "40335d08877bc746": "Wird angewendet…",
   "84fc63fcbcce915e": "Tailscale HTTPS deaktivieren?",
+  "5b954ea6f89e7a04": "Clankmate startet das lokale Backend ohne Tailscale Serve neu.",
   "336b538d6e55ed78": "Wird neu gestartet…",
   "cd7ad8d91a063d09": "Tailscale HTTPS einrichten?",
+  "d21fd364e6d12e69": "Clankmate startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
   "2a0148ea9068a814": "HTTPS-Port",
   "7f4f2ba57d3d1c76": "Gib einen Port von 1 bis 65535 ein.",
   "82af9c66caf2f40c": "HTTPS-Endpunkt",
+  "3f48a92617b7e6ce": "Angeheftet",
+  "f505b62311ba6476": "Andere Umgebungen",
   "7925ae502ce5cf55": "Wert",
   "ed9c8f4da4edf8e3": "Auswahlwert",
   "05464c1206795a4e": "Auswahlbezeichnung",
@@ -27117,12 +27826,26 @@
     ],
     " wird zurückgewonnen"
   ],
+  "107ed7fd2fa9cbc8": [
+    "Clankmate wird dort neu gestartet und ist in etwa ",
+    [
+      "minutes"
+    ],
+    " Min. wieder da."
+  ],
   "891e6a0042a5823d": [
     "Speicher auf ",
     [
       "environment"
     ],
     " konnte nicht zurückgewonnen werden"
+  ],
+  "dd9e4fdb0c7094de": [
+    "Startet Clankmate dort neu. Es ist etwa ",
+    [
+      "minutes"
+    ],
+    " Min. offline."
   ],
   "127d03b4d22e1c7e": [
     "Der letzte Versuch ist fehlgeschlagen: ",
@@ -27143,6 +27866,19 @@
       "v": "v"
     },
     " zurückgewinnen?"
+  ],
+  "74132543dde685e0": [
+    "Clankmate auf ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wird beendet, baut seine Datenbank neu auf und startet erneut. Es ist etwa ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " Min. offline. Laufende Agenten werden beim Neustart beendet."
   ],
   "c56b618d212bf018": "Neu starten und zurückgewinnen",
   "2f712bd044f73b7d": "Umgebungen werden geprüft…",
@@ -28264,6 +29000,9 @@
   "82af8a0e0d14fc69": "Benutzerdefinierte Such-URL",
   "31d7676b713825e4": "Setze %s an die Stelle der Suchbegriffe.",
   "a34a786b38317a5a": "Gib eine http- oder https-URL mit %s ein. Bis dahin wird DuckDuckGo verwendet.",
+  "851dc494b8033360": "Ein Klick auf einen Pull-Request-Link öffnet ihn in Clankmate. Schalte das aus, um Pull-Request-Links wie andere Links bei deinem Git-Host zu öffnen.",
+  "eb9ede6526cc58b7": "Pull Requests in Clankmate öffnen auf Standard zurücksetzen",
+  "85752611d9cdf66b": "Pull Requests in Clankmate öffnen",
   "62017ef7b25bf4cd": "Geräteeinstellungen nicht in allen Umgebungen gespeichert",
   "1fa14cc049b3d8bc": [
     [
@@ -28476,6 +29215,7 @@
   "51bd15d8252ba5c0": "Dateiauswahl: Umschalten",
   "cee9ef2f56b8a6fe": "Projektsuche: Umschalten",
   "f5ba039534aba954": "Nutzung: Umschalten",
+  "6c7b5cf075c9c46a": "Integrationen: Öffnen",
   "29da4b42e31e8c18": "Design: Auswählen",
   "3c179a2c2a4a2564": "Darstellung: Wechseln",
   "5e3be85aabbe71d4": "Design-Editor: Umschalten",
@@ -28630,6 +29370,7 @@
   "0d1271defa812dae": "keybindings.json öffnen",
   "ba861fd9cbf4595e": "Verbinde eine Umgebung, um Tastenkürzel zu ändern.",
   "d2579ef5c9a5da83": "Diese Verbindung kann Tastenkürzel anzeigen, aber nicht ändern.",
+  "3df930c4cf341db1": "Clankmate erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
   "be1f3ea0fa490562": "Wenn beide Bedingungen zutreffen können, gewinnt die zuletzt passende Zuweisung.",
   "bc73d7a0c9ccc021": "Korrigiere den Ausdruck oben, um visuell weiterzubearbeiten.",
   "7189314b73d9fe61": "Nicht zugewiesen",
@@ -28637,8 +29378,6 @@
   "d3866ead082d14e5": "Tastenkürzel hinzufügen",
   "d4345c90894a3220": "keybindings.json öffnen",
   "e56a8d51219efaa0": "Keine Tastenkürzel entsprechen deiner Suche.",
-  "30744965b7824336": "Aus",
-  "7649181bd2173f19": "Automatisch",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
@@ -28655,7 +29394,7 @@
   "bb45f1f3e73b1a88": "Gemischt",
   "1fdf38562bbcf86e": "Nach einer Claude- oder Codex-Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen. Tab übernimmt sie. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Erfordert Codex 0.165+. Claude-Threads werden nach einem Neustart aktualisiert.",
   "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
-  "4674823505f89562": "Agenten erreichen HTTP-MCP-Server über T3 Code, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
+  "14d30fe2083d5775": "Agenten erreichen HTTP-MCP-Server über Clankmate, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
   "889c35cc22f62748": "MCP-Gateway",
   "a9a30551ce8c448f": "Simlock-Geräte-Hosts",
   "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
@@ -28679,6 +29418,24 @@
       "c": "Verbindungen"
     },
     ". Solange es aus ist, startet nichts Neues über eine Verknüpfung; laufende Aufgaben werden beendet."
+  ],
+  "3d471fba963b43f7": [
+    "Lass den Gerätebereich Simulatoren und Emulatoren aus deinem eigenen",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Simlock"
+    },
+    "-",
+    "Pool leihen, hinzugefügt unter",
+    " ",
+    {
+      "t": "Link",
+      "i": 2,
+      "c": "Geräte"
+    },
+    ". Eine Alpha-Version, die sich ändern oder kaputtgehen kann. Clankmate installiert Simlock nie."
   ],
   "3836976622328d61": "Was Agenten von hier dort tun dürfen",
   "b20c269e7ad96f42": "Ein Agent bekommt dort nie mehr Zugriff als sein eigener Modus hier. Unterhalb von Vollzugriff kann er nur Threads ändern, die diese Verknüpfung gestartet hat, nicht die eigenen Threads, Projekte oder Einstellungen dieses Rechners.",
@@ -28824,6 +29581,7 @@
   "03860d65c4052ab5": "Es wird geprüft, welche Rechner bereits verknüpft sind…",
   "6ae265d3fb660da8": "Verknüpfte Umgebungen konnten nicht geladen werden",
   "0b6c86f601844b68": "Keine verknüpften Umgebungen",
+  "c3d3791e48b2c7bc": "Verknüpfe einen anderen Rechner mit Clankmate, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
   "193ef0f7d070bed2": [
     [
       "via"
@@ -28921,6 +29679,13 @@
     ],
     " hat nicht geantwortet"
   ],
+  "5a1433793fc58ec4": [
+    "Widerrufe „Clankmate · …“ unter „Freigabe & Zugriff“ auf ",
+    [
+      "label"
+    ],
+    ", um die Sitzung auch dort zu beenden."
+  ],
   "135dc50eb50cd920": "Verknüpfung konnte nicht vergessen werden",
   "130e51beb6cf5aad": "Umgebung verknüpfen",
   "122c3e355699e69d": "Agenten hier können dort dann Threads starten, ihnen Nachrichten senden und auf sie warten. Sie erscheint unter „Autorisierte Clients“ in „Freigabe & Zugriff“ dieser Umgebung und kann dort widerrufen werden.",
@@ -28957,10 +29722,13 @@
   ],
   "a49a651079f9664d": "Neue Threads in gemeinsamen Projekten starten auf dem Rechner mit der meisten freien CPU und dem meisten freien Speicher, gewichtet nach der Präferenz jedes Rechners.",
   "eee9cceb562f819c": "Diese Einstellung konnte nicht geändert werden.",
+  "38f3cd53e41c62ee": "Agenten auf diesem Computer ausführen. Ausschalten, um Clankmate nur mit Remote-Umgebungen zu nutzen.",
   "6dae9abc78e31699": "Ausgeschaltet. Agenten laufen nur in Remote-Umgebungen.",
   "c876a52d35e9bda6": "Lokale Umgebung",
   "98f22d2462790e6b": "Lokale Umgebung ausschalten?",
   "b0923967c1b81c03": "Lokale Umgebung einschalten?",
+  "1f5aa85649725404": "Clankmate startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
+  "37014dbda1050579": "Clankmate startet neu und führt wieder einen Server auf diesem Computer aus.",
   "ad4c0dc7cb149010": "Neu starten und ausschalten",
   "6cf55bab5d92fa90": "Neu starten und einschalten",
   "46d479d1b152442f": [
@@ -28982,18 +29750,18 @@
     ],
     " bearbeiten"
   ],
-  "66436082d2f0231b": [
+  "35f392e2feb9250b": [
     [
       "server"
     ],
-    " zu T3 Code hinzufügen"
+    " zu Clankmate hinzufügen"
   ],
-  "8c7e8e15a62e2dea": "Wie T3 Code ihn erreicht",
+  "fefabcf542a53199": "Wie Clankmate ihn erreicht",
   "b9c4c7d3dfe7987e": "Client-Registrierung",
   "e97d4e7821636f8b": "Gespeichert. Tippe, um ihn zu ersetzen.",
   "29dd981bf838aad1": "Nur falls der Client eines hat",
-  "a09e9567c6f08d66": [
-    "Diese Einstellungen übernimmt T3 Code nicht: ",
+  "b8cdb7fdc1ea0484": [
+    "Diese Einstellungen übernimmt Clankmate nicht: ",
     [
       "settings"
     ],
@@ -29016,7 +29784,7 @@
   ],
   "305dbd9eab931373": "Header entfernen",
   "a8f1086a51ee475d": "Variable entfernen",
-  "6c0859dc1af3b156": "Jeder Agent erhält ihn über T3 Code. Die eigene Konfiguration des Agenten bleibt unverändert.",
+  "68a7a6e451f0e833": "Jeder Agent erhält ihn über Clankmate. Die eigene Konfiguration des Agenten bleibt unverändert.",
   "c6441dec648218e1": "Jeder Agent in dieser Umgebung erhält ihn.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Argumente, eines pro Zeile",
@@ -29036,14 +29804,14 @@
   "8bc4b2121710b2ea": "Client-Registrierung",
   "5f35cdb6701a255d": "Automatisch",
   "503855211a14e0ae": "Manuell",
-  "f119b08bc6441449": "Nutze einen Client, den du beim Server registriert hast, für Server wie die von Google, bei denen T3 Code keinen registrieren kann.",
-  "86e96d05466345ab": "T3 Code registriert selbst einen Client, wenn sich der Server per OAuth anmeldet und das erlaubt.",
+  "a34343fb882b733b": "Nutze einen Client, den du beim Server registriert hast, für Server wie die von Google, bei denen Clankmate keinen registrieren kann.",
+  "7bedf4575e591910": "Clankmate registriert selbst einen Client, wenn sich der Server per OAuth anmeldet und das erlaubt.",
   "43c1f0f9ff920a00": "Client-ID",
   "c684ff9c409fc8c0": "Client-Secret",
   "2645be659a9140fb": "Aussteller, falls nicht der des Servers",
   "7cdd2d273988c65d": "Token-Endpunkt, falls nicht unter der Adresse des Ausstellers",
   "27b44316eab62b46": "Server hinzufügen",
-  "47ad995f980033f7": "T3 Code hat bereits einen Server mit diesem Namen.",
+  "925c949a551252c4": "Clankmate hat bereits einen Server mit diesem Namen.",
   "d5ae1220fef464ca": "Verwende Kleinbuchstaben, Ziffern, - und _, beginnend mit einem Buchstaben.",
   "b8f689eb90bde889": "Gib den Befehl ein, der den Server startet.",
   "5997d8db800cf069": "Gib die URL des Servers ein.",
@@ -29053,6 +29821,361 @@
   "25a4a012dd886310": "Dieser Name wird oben bereits verwendet.",
   "00d8e3b4b0df9b81": "Gib einen Wert ein oder entferne ihn.",
   "5528dc2da8d80128": "Geheim",
+  "8f7e9b3098a75f49": "Transport",
+  "e1a48486f64d840b": "Befehl",
+  "bbe00a01354e49f9": "Argumente",
+  "cf778f0e4343719f": "Arbeitsordner",
+  "53764e419c4f224b": "Env-Namen",
+  "2bcabe0dbfa8d972": "Header-Namen",
+  "2d808b73d719be51": "Verborgene Werte",
+  "ed9c346ab79d0085": "Hinzufügen",
+  "0c584ce7fbeceb6e": "Aktivieren",
+  "16b5e5c768990f8f": "Ausschalten",
+  "bf0ce029fd578afd": "Entfernen",
+  "fcf73f6c02fbb495": [
+    "Remove ",
+    [
+      "server"
+    ],
+    " everywhere"
+  ],
+  "f3153d4bcec9b12d": [
+    "Remove ",
+    [
+      "server"
+    ],
+    " from ",
+    [
+      "tool"
+    ]
+  ],
+  "fe6e4758eb5fb269": [
+    "Turn off ",
+    [
+      "server"
+    ],
+    " for ",
+    [
+      "tool"
+    ]
+  ],
+  "b2281ec590081d9f": [
+    "Turn on ",
+    [
+      "server"
+    ],
+    " for ",
+    [
+      "tool"
+    ]
+  ],
+  "667dea6f9a3434ef": [
+    "Add ",
+    [
+      "server"
+    ],
+    " to ",
+    [
+      "tool"
+    ]
+  ],
+  "1fbf1abbe93cfeea": [
+    "Copy ",
+    [
+      "server"
+    ],
+    " from ",
+    [
+      "from"
+    ],
+    " to ",
+    [
+      "tool"
+    ]
+  ],
+  "209b68b342345ed6": [
+    [
+      "tool"
+    ],
+    " cannot reach a server over ",
+    [
+      "transport"
+    ],
+    "."
+  ],
+  "1e3d75f22ee0ad30": [
+    [
+      "tool"
+    ],
+    " has no off switch for its own servers. Remove it instead."
+  ],
+  "46c8ffbe83dde583": [
+    [
+      "file"
+    ],
+    " is not valid, so it is left alone. Fix it by hand first."
+  ],
+  "0d942e612970d170": [
+    [
+      "file"
+    ],
+    " defines this server in a form this page does not edit. Change it by hand."
+  ],
+  "e9cf6dd6f65f11f3": "Der Befehl konnte nicht gestartet werden.",
+  "45cf92d8edca8757": "Der Befehl wurde beendet, bevor er antwortete.",
+  "fb06bfbe332c4b62": [
+    "No answer within ",
+    [
+      "seconds"
+    ],
+    " seconds."
+  ],
+  "206e374c1030e1c8": "Die URL war nicht erreichbar.",
+  "7cf6774d5a321bbd": [
+    "The URL answered with HTTP ",
+    [
+      "status"
+    ],
+    "."
+  ],
+  "91e8ba1047516ad0": "Er antwortete, aber nicht wie ein MCP-Server.",
+  "5028fcab45927251": [
+    [
+      "environment"
+    ],
+    " is not connected. Its MCP servers show here once it is."
+  ],
+  "feb44c42a3e36b0f": "Verbinde eine Umgebung, um die MCP-Server auf ihrem Rechner zu sehen.",
+  "9d16fa6963a84e8b": [
+    [
+      "server"
+    ],
+    " is no longer configured."
+  ],
+  "5a0eedc3a2b7592e": "Die Konfigurationsdateien konnten nicht gelesen oder geändert werden.",
+  "9be7fc7d0c7c2a50": "Nichts zu ändern",
+  "7536130db30a46b0": "Nicht geändert",
+  "31d392c83c8373eb": "Agenten laden es beim Start ihrer nächsten Sitzung.",
+  "fc8010aa8cf844c9": "Eine Konfigurationsdatei hat sich geändert",
+  "381fb68c715f122f": "Nothing was changed. Review the new plan.",
+  "ed3e38074ae85052": "Could not undo",
+  "50803178f560f82f": [
+    "Undid ",
+    [
+      "change"
+    ]
+  ],
+  "653607660e99b3aa": "Nothing to undo",
+  "840c75e5d83611c3": "Nicht rückgängig gemacht",
+  "7948bde188ecac6a": [
+    "The server was edited after ",
+    [
+      "change"
+    ],
+    ", so undo left it alone."
+  ],
+  "5354af8984833c85": "Die MCP-Serverkonfigurationen konnten nicht gelesen werden",
+  "2cef561a5ce78286": "Dieser Server ist vielleicht zu alt, um MCP-Server aufzulisten.",
+  "8b36a4ababe31951": "Konfigurationsdateien neu lesen",
+  "b1ba5b250f1d7552": "Alle werden geprüft",
+  "409b6c33159f37d1": "Alle prüfen",
+  "949ab55ff7d616d5": "Diese Verbindung kann die Server ansehen, aber nicht prüfen oder ändern.",
+  "aa63283a68eda47d": "Noch keine MCP-Server",
+  "e356cc4e8b7656e6": [
+    "No agent tool on this machine has a user-level MCP server. ",
+    [
+      "app"
+    ],
+    " still gives every session it starts its own, t3-code."
+  ],
+  "d952a5cc729c446a": "≠ markiert eine Kopie, die von der der meisten Tools abweicht. Öffne den Server, um zu sehen, wie.",
+  "313b7dbb8483023d": "Letzte Änderung",
+  "fb2f94133eb80763": [
+    [
+      "file"
+    ],
+    " is not valid, so it shows as empty and is never written."
+  ],
+  "b04b64bcfc7a1a7b": [
+    [
+      "file"
+    ],
+    " could not be read."
+  ],
+  "ae36609653fdcc96": "Konfiguration nicht lesbar",
+  "256c42196588a5c7": "Prüfergebnis",
+  "b2d0ff37d38fc723": [
+    [
+      "app"
+    ],
+    " adds it to every agent session it starts."
+  ],
+  "9eb70e5a9aa02c5c": "Integriert",
+  "9980627eed9ca7d5": "An",
+  "bf80a4b20107a02c": "Aus",
+  "e1b0dfe2cdc03ae4": "weicht ab",
+  "06dedb77de6b0d8d": [
+    "Copy from ",
+    [
+      "tool"
+    ]
+  ],
+  "e8e47aa47f3ed89f": "Nicht konfiguriert",
+  "fdd12100c1db12c7": [
+    [
+      "server"
+    ],
+    " in ",
+    [
+      "tool"
+    ],
+    ": on"
+  ],
+  "dd886f3e6e30032a": [
+    [
+      "server"
+    ],
+    " in ",
+    [
+      "tool"
+    ],
+    ": off"
+  ],
+  "bb8fbff6416c9f0e": [
+    [
+      "server"
+    ],
+    " in ",
+    [
+      "tool"
+    ],
+    ": on, differs"
+  ],
+  "d0626f4112eeeb6a": [
+    [
+      "server"
+    ],
+    " in ",
+    [
+      "tool"
+    ],
+    ": off, differs"
+  ],
+  "743b49751860678a": [
+    [
+      "server"
+    ],
+    " in ",
+    [
+      "tool"
+    ]
+  ],
+  "52b0cde98cea15a8": [
+    "Remove from ",
+    [
+      "tool"
+    ]
+  ],
+  "68a1baeb4080b223": "Diese Kopie prüfen",
+  "7f14c2136fddc859": [
+    "Check ",
+    [
+      "server"
+    ]
+  ],
+  "77cac427240237ac": "Prüfen",
+  "851798a4c85015c2": "Wird geprüft",
+  "9199e9048544fb2f": [
+    "Check result for ",
+    [
+      "server"
+    ]
+  ],
+  "c7f4dfe6055bda8b": "Keine Tools",
+  "16da15d460c3763a": [
+    [
+      "count"
+    ],
+    "+ tools"
+  ],
+  "fdc1d111c1e2d0b6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " tool"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " tools"
+        ]
+      }
+    ]
+  ],
+  "1a72bbbe42a2aaa1": "Anmeldung nötig",
+  "9df234c85ea4dd13": "Startet",
+  "2f57ea7e4acba6b0": "Env-Namen",
+  "4e561ec7ab91f1fe": "Header-Namen",
+  "b2f0d31e20db7c35": "Weicht ab bei",
+  "d253f28648369976": "Überall entfernen",
+  "00ffde7dd27654c0": "Werte bleiben auf dem Rechner.",
+  "fb1d371b9223e3b4": "Wird so gestartet, wie sein Tool es tun würde. Das kann bis zu 30 Sekunden dauern.",
+  "11d1bcee559817f3": "Prüfung fehlgeschlagen",
+  "8add4081e25298b3": "Antwortet",
+  "3bf5537c26ef4d5c": [
+    "as ",
+    [
+      "tool"
+    ],
+    " runs it"
+  ],
+  "80333913cf4f5e2f": [
+    "It wants you to sign in. Sign in through ",
+    [
+      "tool"
+    ],
+    ", then check again."
+  ],
+  "c7406bc25ae1d1d9": "Er bietet keine Tools an.",
+  "ef9939fbb9ff85f4": "Der Server hat mehr Tools, als die Prüfung auflistet.",
+  "aea3e9157cb5ad91": [
+    "Show all ",
+    [
+      "count"
+    ],
+    " tools"
+  ],
+  "040613595ddda6ca": "Vollständige Beschreibungen anzeigen",
+  "9e2ba19e864044d2": "Nur der Eintrag dieses Servers wird neu geschrieben. Rückgängig stellt ihn wieder her.",
+  "95ba662833f61274": [
+    [
+      "tool"
+    ],
+    " has no place for ",
+    [
+      "fields"
+    ],
+    ", so they are not copied."
+  ],
+  "48e92d9640995392": [
+    [
+      "file"
+    ],
+    " does not exist yet and will be created."
+  ],
+  "63abecf9b3e4eb5d": "Agenten laden die Änderung beim Start ihrer nächsten Sitzung.",
+  "2ab5dec65d7f767d": [
+    [
+      "server"
+    ],
+    " was not changed"
+  ],
   "cf6dd5eb5d624b4b": "Mikrofone, bevorzugte zuerst",
   "77ed3a8ee4c895f3": [
     [
@@ -29100,10 +30223,62 @@
     "-Link"
   ],
   "cdcdc54a444a3636": "Mit der Kamera deines Smartphones scannen.",
+  "4d8e39af5dac3ee2": "Alle Sprachen",
+  "a08041ce01ad26cd": "Modelle suchen",
+  "09239b357ef4f844": [
+    "Nach Sprache filtern: ",
+    [
+      "languagesLabel"
+    ]
+  ],
+  "8718916fbebbc891": "Sprachen durchsuchen",
+  "77dce8bc4cb85009": "Modelle nach Sprache durchsuchen",
+  "ef01f3dbff322a51": [
+    "Modelle sortieren und filtern: ",
+    [
+      "sort"
+    ],
+    ", nur heruntergeladene"
+  ],
+  "4b3d0128311d3d2f": [
+    "Modelle sortieren und filtern: ",
+    [
+      "sort"
+    ]
+  ],
+  "dc4980666a27677e": "Alle Sprachen",
+  "111dbc8f88feacff": "Keine passenden Sprachen.",
+  "003aa9115365f752": "Sortieren nach",
+  "736406a96ddadcd8": "Nur heruntergeladene",
+  "87398c8501806b7c": [
+    "Wir raten davon ab, mehrere ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "-Konten in Clankmate zu verwalten.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Mehr Infos"
+    }
+  ],
+  "f8ded7b6b60ac35b": "Systembenachrichtigungen, wenn ein Thread fertig ist, fehlschlägt oder auf Eingabe oder Genehmigung wartet. Gilt für dieses Gerät, solange Clankmate geöffnet ist.",
   "8f3543ce0f2efc8f": "Benachrichtigungen erfordern einen unterstützten Browser über HTTPS oder die Desktop-App. Nur Ton ist weiterhin verfügbar.",
   "ef17f1556922239b": "Benachrichtigungen sind in diesem Browser nicht verfügbar. Nur Ton ist weiterhin verfügbar.",
   "9ee6f063bf6f5ed6": "Erlaube Benachrichtigungen in deinen Browser- oder Systemeinstellungen und wähle diese Option dann erneut. Nur Ton ist weiterhin verfügbar.",
   "492e983fffbd2d95": "Thread-Benachrichtigungen",
+  "09b131a81b2a523b": "Die Anmeldung bei OpenRouter konnte nicht gestartet werden. Versuche es erneut.",
+  "02157f2744ed96c4": "OpenRouter hat diese Anmeldung nicht akzeptiert. Melde dich erneut an.",
+  "293d38ac52586556": "OpenRouter ist nicht erreichbar. Versuche es erneut.",
+  "e395a22746810e5d": "Diese OpenRouter-Anmeldung ist abgelaufen. Melde dich erneut an.",
+  "f4abbd30baa9742f": "OpenRouter hat diesen Code nicht akzeptiert. Melde dich erneut an.",
+  "3b93e2367d454a12": "Code von OpenRouter",
+  "efe494823426a7f9": "Erneut anmelden",
+  "fa06965dfd9ea0d0": "Mit OpenRouter anmelden",
+  "afbadb4e8f9cf280": "Schließe die Anmeldung bei OpenRouter ab und komm dann hierher zurück.",
+  "394673f8222519ae": "oder füge einen API-Schlüssel ein",
   "6fecb28c9edcca49": [
     "Die Anfrage für das Lizenzmanifest ist mit Status ",
     [
@@ -29352,6 +30527,7 @@
   "1381f649a54865d2": "Name",
   "82b10d50406f35b8": "Der gemeinsame Name dieser Projektgruppe in der Seitenleiste und in Thread-Listen.",
   "5c0bce378e4ca231": "Projektname auf Standard zurücksetzen",
+  "7649181bd2173f19": "Automatisch",
   "6776ca527dd2a19f": "Projektsymbol auf Standard zurücksetzen",
   "5529e66f8d55eb10": "Projektsymbol auswählen",
   "93e0eb836924340b": "Datei für Projektsymbol auswählen",
@@ -29807,6 +30983,7 @@
   "49c842ce00271970": "Pfad zur Kiro-CLI-Binärdatei.",
   "8c50f508a32ef536": "Pfad zur Muse-Code-Binärdatei in dieser Umgebung. Melde dich auf diesem Host mit muse login an.",
   "55c5e772a15a272b": "Pfad zur OpenCode-Binärdatei.",
+  "54b747e3f9f0a1f8": "Leer lassen, damit Clankmate den Server bei Bedarf startet.",
   "85ed7d87f9d82e97": "Wird separat auf dem Host gespeichert.",
   "05100e67460b0231": "Pfad zur Binärdatei des Pi-Coding-Agenten.",
   "0cd1d572e8d4d0de": "Zusätzliche CLI-Argumente, die beim Sitzungsstart an pi --mode rpc übergeben werden.",
@@ -29876,6 +31053,7 @@
   ],
   "f3d22b20bb1626fd": "Der Update-Befehl des Anbieters konnte nicht gestartet werden.",
   "bf8dc75bfb03ff52": "Anbieterinstanz konnte nicht aktualisiert werden",
+  "1780d24ba2b1d75c": "Diese Umgebung unterstützt diese Einstellung nicht. Aktualisiere Clankmate dort.",
   "169deb753849aaea": [
     "Die Anbieterinstanz ",
     [
@@ -30065,8 +31243,226 @@
     ]
   ],
   "ae4761ddc038b102": "Rechner, denen du hier vertraust, können PR-Daten über den Versionskontrollzugriff des jeweils anderen lesen. Aktiviere es auf beiden Rechnern. „Lesen und handeln“ kann weitergehende Berechtigungen nutzen als der Rechner, dem sie gehören. Gilt nur für dieses Gerät.",
+  "06b1ecea7b15828d": [
+    "Antworten mit ",
+    [
+      "name"
+    ],
+    " vorlesen?"
+  ],
+  "bee4ec4cd3cfddf7": "Wenn Sie den Schlüssel aktualisieren, bleibt Vorlesen aktiviert.",
+  "d714166664a03cf0": [
+    "Alle, die ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " auf ",
+    {
+      "c": {
+        "i": 3,
+        "v": "v"
+      },
+      "i": 2,
+      "t": "strong"
+    },
+    " zum Diktieren oder Vorlesen nutzen, verlieren den Zugriff."
+  ],
+  "6a2aa7285096e11d": [
+    "Antworten, die Sie abspielen, werden über ",
+    {
+      "c": {
+        "i": 3,
+        "v": "v"
+      },
+      "i": 2,
+      "t": "strong"
+    },
+    " an ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " gesendet und über dessen API-Schlüssel abgerechnet. Der Schlüssel wird mit dem Diktat geteilt."
+  ],
+  "82c3fa468dc6423c": [
+    "Verbinden Sie sich mit ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", um fortzufahren."
+  ],
+  "b0900f4938210634": "API-Schlüssel",
+  "0387aace40c65bee": [
+    "Deine Datei ",
+    [
+      "name"
+    ],
+    " nicht mehr verwenden; die Datei bleibt auf der Festplatte"
+  ],
+  "d810ec7c6078968a": [
+    [
+      "name"
+    ],
+    " löschen"
+  ],
+  "d36051f565e7adbe": "Das Modell konnte nicht heruntergeladen werden. Prüfen Sie die Verbindung und den Speicherplatz der Umgebung.",
+  "0a75e07822f0a9dc": "Das Modell konnte nicht geändert werden. Versuchen Sie es erneut.",
+  "b04636a77e7686a9": "Empfohlen",
+  "d7a188a723ac7d5a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " Sprache"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " Sprachen"
+        ]
+      }
+    ]
+  ],
+  "382b5d1725db7488": [
+    "Downloadfortschritt von ",
+    [
+      "name"
+    ]
+  ],
+  "43585b71a2f6edd2": "Download wird verifiziert…",
+  "f3df412f1662e110": [
+    [
+      "percent"
+    ],
+    " % heruntergeladen"
+  ],
+  "635dac88b4f0e978": [
+    "Download von ",
+    [
+      "name"
+    ],
+    " abbrechen"
+  ],
+  "71c234bec79ffadf": "Wort-Timing",
+  "3c7e71927fd34fac": "Folgt jedem gesprochenen Wort genau und beginnt das Vorlesen direkt bei dem Wort, das du auswählst. Ohne Wort-Timing wird die Hervorhebung geschätzt. Das Modell ist nur für die nicht-kommerzielle Nutzung bestimmt.",
+  "6824eba4ad58e35a": "Download des Wort-Timings abbrechen",
+  "6914a3bab90407f8": "Wort-Timing-Modell löschen",
+  "28b12cbfd2d8ff59": [
+    [
+      "size"
+    ],
+    " herunterladen"
+  ],
+  "5980af7915ca477f": "Unter diesem Pfad wurde keine Sprachmodelldatei gefunden.",
+  "f604a0ac7b8d5637": "Pfad zu einer Modelldatei oder einem Modellordner, der bereits in dieser Umgebung liegt",
+  "18cdcfdb859e8bde": "Bereits anderswo heruntergeladen? Füge den Pfad der Modelldatei oder des Modellordners ein",
+  "4c322a734555389a": "Kleinste",
+  "7cf85962765685ae": "Wird einmal in die ausgewählte Umgebung heruntergeladen, die Antworten vorliest, ohne dass der Text sie verlässt.",
+  "5022f68899d7f68b": "Sprachmodelle suchen",
+  "a895ce2cca36dcc5": "Vorlese-Modelle",
+  "885e0aee8c35a656": "Sprachmodelle konnten nicht geladen werden. Prüfen Sie die ausgewählte Umgebung und die Anbieterkonfiguration.",
+  "261386581f512a13": "Sprachanbieter",
+  "9ed2e7d282523c0e": [
+    [
+      "environment"
+    ],
+    " hat keinen ",
+    [
+      "company"
+    ],
+    "-API-Schlüssel. Fügen Sie über die Schlüssel-Schaltfläche einen hinzu."
+  ],
+  "effc8d20d853fff8": [
+    "Diese Umgebung hat keinen ",
+    [
+      "company"
+    ],
+    "-API-Schlüssel. Fügen Sie über die Schlüssel-Schaltfläche einen hinzu."
+  ],
+  "281d3070965b1ad3": "Lesen Sie fertige Antworten mit der Wiedergabe-Schaltfläche neben „Kopieren“ vor. Gehostete Anbieter erhalten den Antworttext über die ausgewählte Umgebung; ein lokales Modell läuft darauf.",
+  "6245b7bc0bbe2c25": "Vorlese-Anbieter",
+  "2852779774344558": "Gewählte Umgebung (nicht verfügbar)",
+  "53e6bb4bce806746": "nicht verfügbare Umgebung",
+  "16686b85fec51704": "Systemstimmen",
+  "dae732e30148d98c": "Aus",
+  "d5d3f2346f187a20": "Vorlese-Schlüssel verwalten",
+  "b4ce3aedbbaf7da7": "Modell",
+  "22ad648f364e866c": [
+    "Das ",
+    [
+      "company"
+    ],
+    "-Modell, das Antworten vorliest."
+  ],
+  "46358e5ef2c56554": "Vorlese-Modell",
+  "19e2a9ff13a49122": "Stimme",
+  "eebf4c72cea52c81": "Ohne Angabe wird die Standardstimme des Anbieters verwendet.",
+  "3a00471c7a24c9ca": "Standard",
+  "191adbb054026bc0": "Vorlese-Stimme",
+  "97f5396b2104de65": "Stimmen suchen",
+  "95392c8b9041ca83": "Standardstimme",
+  "b971c34c2a6001c1": "Geschwindigkeit",
+  "b406fdff78ca6204": "Wiedergabegeschwindigkeit.",
+  "06159fe223ae0433": "Codeblöcke überspringen",
+  "8e581086faee8a75": "Liest Fließtext und Inline-Bezeichner, ohne Codeblöcke vorzulesen.",
+  "a7ed9f047a895afc": "Codeblöcke beim Vorlesen überspringen",
+  "c4bc14284dfb850e": "Vorschau",
+  "327315889483ee44": "Spielt ein kurzes Beispiel mit dem ausgewählten Sprachanbieter ab.",
+  "e7f539cb49cdfa72": "Das ist Clankmate. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
+  "95be9183d2878d55": "Vorschau beenden",
+  "92d17671e6a4dff8": "Vorschau abspielen",
+  "41713934f94f2521": [
+    "Deine Datei unter ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wird verwendet"
+  ],
+  "bff944189ba9c100": "Herunterladen",
+  "b3976c9787134fd1": "Ausgewählt",
+  "f4c5cba0cd5dbb68": "Modell verwenden",
+  "0b5ab0399461fdbd": "Vorhandenes verwenden",
+  "b2ae5ae37b088f1b": "Keine passenden Modelle.",
+  "3b7e02db063aee0c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "c": [
+        "über ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ],
+      "i": 2,
+      "t": "span"
+    }
+  ],
+  "26aafec418058787": "Auf diesem Gerät",
+  "23196cabaa71f1da": "In einer Umgebung",
+  "0380a55af2abd035": [
+    "Cloud über ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6793112a0a873441": "Schlüssel verwalten",
+  "172bd168010e1783": "Kein Sprachmodell passt.",
+  "15cf1e5f6faf65ee": "Keine Stimme passt.",
   "add9fe899cdbb545": "Verbinde dich mit dieser Umgebung, um sie umzubenennen.",
-  "b628f596e7e9e45d": "Aktualisiere T3 Code in dieser Umgebung, um sie umzubenennen.",
+  "937aacb23d572e1f": "Aktualisiere Clankmate in dieser Umgebung, um sie umzubenennen.",
   "d9b307729a2ddeaf": "Rechnername",
   "7a5b4572ef7aeae7": "Umgebung umbenennen",
   "5316e9d9a5da0eb9": [
@@ -30415,6 +31811,18 @@
     ]
   ],
   "7c16da895b8f6c2a": "Aktualisieren",
+  "36fe056f9e13d36f": [
+    [
+      "label"
+    ],
+    " loslösen"
+  ],
+  "b71568956ab7ff02": [
+    [
+      "label"
+    ],
+    " anheften"
+  ],
   "b0c86b3130480d20": [
     [
       "label"
@@ -30488,6 +31896,7 @@
   "62af7bbbac72b205": "T3 Connect ist aktiv. Die Erreichbarkeit wurde noch nicht geprüft.",
   "fecead165d17a845": "T3 Connect ist nicht synchron. Diese Umgebung ist nur zum Veröffentlichen der Agentenaktivität verknüpft, daher können sich andere Geräte nicht verbinden. Schalte T3 Connect ein, um das zu reparieren.",
   "96c9afd98d0a44c0": "Diese Umgebung wurde aus T3 Connect entfernt. Führe `t3 connect link` auf dem Host aus, um sie erneut zu verknüpfen.",
+  "1351abfa113779a7": "Führe `t3 connect link` auf dem Host aus und starte Clankmate dort neu.",
   "6e2e0ba1e1976ebf": "Melde dich an, um Aktivität an mobile Benachrichtigungen und Live-Aktivitäten zu senden.",
   "ca17332d83eb1bd3": "Aktivität ohne T3 Connect an mobile Benachrichtigungen und Live-Aktivitäten senden.",
   "d7034d415686736e": "Agentenaktivität an mobile Clients veröffentlichen",
@@ -30538,29 +31947,6 @@
     [
       "environments"
     ]
-  ],
-  "ee29435a561b86a5": "Nicht geplant",
-  "91c0fe1419e4a850": "in weniger als einer Minute",
-  "7137f6f0bd5b92f5": [
-    "in ",
-    [
-      "minutes"
-    ],
-    " Min."
-  ],
-  "6a7f69bef2f46ade": [
-    "in ",
-    [
-      "hours"
-    ],
-    " Std."
-  ],
-  "1f2255cd761b5a11": [
-    "in ",
-    [
-      "days"
-    ],
-    " T."
   ],
   "c234d189cb320d47": "Nie ausgeführt",
   "fc52382a95ac165d": "Läuft",
@@ -30619,8 +32005,8 @@
   ],
   "916cac37cfe13e64": "Das kann nicht rückgängig gemacht werden.",
   "b0526919863fa87e": "Geplante Aufgabe konnte nicht aktualisiert werden",
-  "93efe2d31392f93f": "Pausiert",
   "1c4e8f979f5fe1f0": "Lauscht",
+  "ee29435a561b86a5": "Nicht geplant",
   "9eef6c4b1c023fee": [
     [
       "title"
@@ -30698,6 +32084,7 @@
   "4f24fa4f183c947d": "Ungültiges Intervall",
   "20ff7cde5d7004c3": "Gib ein Intervall von mindestens einer Minute ein.",
   "5e234c337a1af33b": "„Einmal“ ist hier nicht verfügbar",
+  "bbdaaf7c1d4dc354": "Diese Umgebung verwendet eine ältere Version von Clankmate. Aktualisiere sie, um eine einmalige Aufgabe zu planen, oder wähle einen anderen Zeitplan.",
   "99799e968e7056d2": "Checkout-Pfad ist erforderlich",
   "cab08d42617e77cc": "Gib den Pfad des Checkouts ein, in dem die Aufgabe laufen soll.",
   "e9cb2528597b7ea5": "Geplante Aufgabe konnte nicht gespeichert werden",
@@ -30897,6 +32284,14 @@
     ],
     ")"
   ],
+  "534a83a1e53c67f3": [
+    "Aktualisiere Clankmate auf ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", um seine Geheimnisanbieter zu verwalten."
+  ],
   "13d4f258e93f1dc1": "Verbinde eine Umgebung, um die Geheimnisanbieter zu verwalten, aus denen ihre Anbietervariablen lesen.",
   "88466f5a03be2419": "Umgebungsweite Einstellung. Wähle eine Umgebung, um sie zu ändern.",
   "086f5a6d6476d383": [
@@ -30929,6 +32324,8 @@
   "26fa470bd81ee396": "Diese Berechtigungen gelten für die aktuelle Verbindung dieses Clients.",
   "1782dacf498be3dc": "Repository-Konventionen",
   "06365705636b0fb8": "Conventional Commits",
+  "30744965b7824336": "Aus",
+  "67b629d0f2dcabdb": "When I ask",
   "f9f3f5a213e56730": "Nie",
   "747a2a601e144c99": "Modell für Textgenerierung",
   "a0eb7688cfcce321": "Modell für Versionskontrolltexte",
@@ -31316,6 +32713,7 @@
   ],
   "f21837892a7c1322": "Sieh deine Agenten, importiere Projekte und richte dein Smartphone ein.",
   "4caaafb5bd6e5556": "Rechtliches",
+  "ef024f1d469b698e": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die Clankmate verwendet.",
   "e39a57514be028e9": "Prüfen",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -31695,6 +33093,267 @@
     },
     " dieses Gateway ist."
   ],
+  "64f7cb7b689e1f19": "Uses the shared copy",
+  "5ddfcf6613d64f57": "Uses its own copy",
+  "2799d028d76b98b3": "Uses its own copy, which differs from the shared one",
+  "c3ffdee3a01293f0": "Loads it twice",
+  "4fc8953466f67fcc": "Has a broken link",
+  "1f4c4d8525462991": "Turned off in its config",
+  "3529840314bf2e7e": [
+    [
+      "tool"
+    ],
+    " has a broken link at ",
+    [
+      "path"
+    ]
+  ],
+  "bcd4a2692b5002e0": [
+    [
+      "tool"
+    ],
+    " already reads the shared folder, so the link at ",
+    [
+      "path"
+    ],
+    " loads it twice"
+  ],
+  "8bc4127ec90878de": [
+    [
+      "tool"
+    ],
+    " keeps its own copy at ",
+    [
+      "path"
+    ],
+    ", identical to the shared one"
+  ],
+  "28feb268a560080f": [
+    [
+      "tool"
+    ],
+    " keeps its own copy at ",
+    [
+      "path"
+    ],
+    ", and it differs"
+  ],
+  "0880a4cb769e1eef": [
+    [
+      "tool"
+    ],
+    " links to ",
+    [
+      "path"
+    ],
+    ", a copy identical to the shared one"
+  ],
+  "7d44daee7927ce9e": [
+    [
+      "tool"
+    ],
+    " links to ",
+    [
+      "path"
+    ],
+    ", a copy that differs from the shared one"
+  ],
+  "09ccd7aae1052c80": [
+    "Not in the shared folder, so only ",
+    [
+      "tools"
+    ],
+    " can use it"
+  ],
+  "9505162509afde1d": "SKILL.md has no frontmatter, so Codex and Pi skip it",
+  "e29cbb28614ddc90": "SKILL.md frontmatter is not valid YAML",
+  "d92e6f71121c2085": "SKILL.md has no description, so Codex and Pi skip it",
+  "285e4e3053078930": [
+    "The description is ",
+    [
+      "length"
+    ],
+    " characters; the limit is 1024"
+  ],
+  "b3eb40748d2096d1": "SKILL.md has no name",
+  "dd45f7e1d4d2aa79": [
+    "The name ",
+    [
+      "name"
+    ],
+    " breaks the Agent Skills naming rules"
+  ],
+  "4f053173c9695184": [
+    "The name ",
+    [
+      "name"
+    ],
+    " differs from its folder ",
+    [
+      "folder"
+    ]
+  ],
+  "c96d82dce7079018": [
+    "Link ",
+    [
+      "path"
+    ],
+    " to ",
+    [
+      "target"
+    ]
+  ],
+  "cad3f99ef6796e51": [
+    "Remove the link at ",
+    [
+      "path"
+    ]
+  ],
+  "5d7acbf05957fee1": [
+    "Move ",
+    [
+      "path"
+    ],
+    " to the trash"
+  ],
+  "bf14b5d9b3dc4544": [
+    "Move ",
+    [
+      "from"
+    ],
+    " to ",
+    [
+      "to"
+    ]
+  ],
+  "81ea1be9684e1ca9": [
+    "Copy the skill into ",
+    [
+      "to"
+    ]
+  ],
+  "c52c3c43d7e96c31": [
+    "Delete ",
+    [
+      "path"
+    ]
+  ],
+  "2dba9a21487058c4": [
+    "Update ",
+    [
+      "path"
+    ]
+  ],
+  "5e116c4be21326dc": "The skill folders could not be changed.",
+  "e41107bcf8a4fa27": "Skills not changed",
+  "8e6cc040b01cf185": "The skill folders changed",
+  "d470d5de1d773995": "Could not read the skill folders",
+  "e58f8e981106722d": "This server may be too old to manage skills.",
+  "64a853d8a51010ce": "Shared skills folder",
+  "73310d15b9803a3c": [
+    [
+      "count"
+    ],
+    " skills in ",
+    [
+      "folder"
+    ],
+    ". Claude and agy get links to it; Codex and Pi read it themselves."
+  ],
+  "265723a4f7de0454": [
+    [
+      "count"
+    ],
+    " skills need attention"
+  ],
+  "c942457a64fee473": "Broken links, skills loaded twice, and copies that match or differ from the shared one.",
+  "0922a47303917e8f": "A config file could not be read",
+  "625e24a93a75c777": "Skills by tool",
+  "56b74515b80d312a": "Search skills",
+  "79aef81735a13b75": [
+    "Open ",
+    [
+      "skill"
+    ]
+  ],
+  "b64015e24fa4124b": [
+    [
+      "skill"
+    ],
+    " in ",
+    [
+      "tool"
+    ],
+    ": ",
+    [
+      "state"
+    ]
+  ],
+  "646555b6ef892448": "Own copy",
+  "e78a0a1b8ded01e5": "Differs",
+  "6d8ae02009b58c23": "Twice",
+  "0b30114c91344562": "Broken",
+  "949767f9939ba91a": "Konfiguration",
+  "2ca70150a3bfdece": "No description",
+  "bc9a668c7e63cdb7": "Not in the shared folder",
+  "c84caba65b6fadda": [
+    [
+      "skill"
+    ],
+    " in ",
+    [
+      "tool"
+    ]
+  ],
+  "921e608e5fef7ef6": "Fehler",
+  "529ca4b1d7fc951c": "Loading SKILL.md",
+  "f14bd80042a6480c": "Could not read that source.",
+  "5a028825347319a5": "owner/repo, a git URL or a folder",
+  "7d81c65bd62410c1": "Where to install from",
+  "dd034d4939ac6d42": "Review install",
+  "a0f820c11d31fa48": "Looking",
+  "1c5e6b1630cc24ea": "Find skills",
+  "6085a5d85aa31190": [
+    "Share ",
+    [
+      "skill"
+    ],
+    " first?"
+  ],
+  "0415ccdd7b43d016": "Connect an environment to manage the agent skills on its machine.",
+  "48f8204eb3be57b3": "Update from git",
+  "80f8e84d469eeed4": "Install skills",
+  "2ad3a58e34b30b5d": "Undo last change",
+  "6bc7d41e095831d3": "Alle anzeigen",
+  "0c79755c8ba491bc": "Show them",
+  "96cdd47eaa4291ca": "Fix automatically",
+  "9963f78d7a6373c3": "You can view these skills, but this connection is not allowed to change them.",
+  "b818ef003da6f1ae": "Skill",
+  "f426ad42ce9a1fd0": "No skills found on this machine.",
+  "c2012eda0b042861": "No skills match.",
+  "af314283b30075fd": "Shared copy",
+  "617b612d7ab213f8": "Installed from",
+  "9ed8d1ff18055f2a": "Delete everywhere",
+  "ae1ad0714c5a7e0f": "Share one copy",
+  "bae50a65d0e54fe2": "Beheben",
+  "55ac0b98191a5877": "Turn on for all tools",
+  "3904c7986f3c0258": [
+    "From a GitHub repo such as ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", a git URL, or a folder on the server. Skills are copied into the shared folder."
+  ],
+  "4ebad3a0708124a9": "Skills",
+  "1deef4ce1dea60e5": "Replaces the shared copy",
+  "0bc5b6aebd06a1c3": "Turn on for",
+  "27497b863908f7cb": "Link to the folder instead of copying, so edits there show up live",
+  "3171f5cd5353075f": "Folders that are removed go to the trash, and Undo reverses the whole change.",
+  "e321d312eb7386a8": "Apply",
+  "41b403dee67a9257": "Every tool will use the copy you pick. The others go to the trash.",
+  "90c5e7dad58f6a13": "It lives in one tool's own folder. Sharing moves it into the shared folder and links that tool back, so every tool can use the same copy.",
+  "154f05c8cb22281c": "Share it",
   "aea955d43377a7fc": "Snapshots werden geprüft…",
   "47c140553625f808": "Auf dieser Plattform nicht unterstützt.",
   "b86ef3ff81126e2d": "Schalte das ein, um Snapshots einzurichten.",
@@ -31738,6 +33397,13 @@
   "7c4ba57761477cff": "Textaufnahme aus Apps konnte nicht erlaubt werden",
   "f39eb68f8fe1edc6": "Dieses Tastenkürzel konnte nicht geprüft werden.",
   "33de3826e1268c6a": "Drücke dein Tastenkürzel. Esc bricht ab.",
+  "52a252fb7fad582b": [
+    "Clankmate verwendet das bereits für „",
+    [
+      "command"
+    ],
+    "“."
+  ],
   "eb34ce091b425e55": "Tastenkürzel wird geprüft…",
   "8babdbdd84de9c84": "Bereit zum Speichern.",
   "3f6cbae9912730a2": "Versuch ein Tastenkürzel wie Ctrl+Shift+2.",
@@ -31781,6 +33447,7 @@
   "2d192f49e02b8859": "Zugriff",
   "17c269657b2c23a1": "Tastenkürzel",
   "1815b62081d354ef": "Erweiterung installieren",
+  "8f21260e4f2ebab9": "Mit der GNOME-Erweiterung von Clankmate kannst du andere Fenster aufnehmen und in deinen Entwurf übernehmen. Melde dich nach der Installation einmal ab.",
   "08a52827eb121ee5": "Erweiterung installiert",
   "82803d4b15897dd5": "Speichere deine Arbeit und melde dich dann ab und wieder an. Deine Einrichtung wartet hier auf dich.",
   "7fa9827113b721e0": "Erweiterung aktualisieren",
@@ -31788,11 +33455,13 @@
   "c0b46f14d6e28750": "GNOME-Erweiterungen erlauben",
   "18d968335ebca0e2": "Öffne GNOME-Erweiterungen, schalte Erweiterungen ein und prüfe dann erneut.",
   "9f3f07294dea7d56": "Erweiterung aktivieren",
+  "9110cef596ba0dae": "Aktiviere Clankmate SnapShots, um Fenster aufzunehmen.",
   "a89203266254bb69": "Aufnahme ist bereit",
   "f9e09253d998c3a3": "Wähle als Nächstes dein Tastenkürzel.",
   "76a265aaea458a65": "Automatische Aufnahme ist nicht verfügbar",
   "a34017c7bb90d72b": "Verwende „Snapshot aufnehmen“ in der Befehlspalette, um ein Fenster zu wählen.",
   "9368ba432b822921": "Erweiterung konnte nicht eingerichtet werden",
+  "11197a91add14d36": "Prüfe Clankmate SnapShots in GNOME-Erweiterungen und versuch es dann erneut.",
   "b330a212b79494e3": "Versuchen wir es noch einmal",
   "b2ade4e31e35e148": "Snapshots konnten nicht geprüft werden. Versuch es erneut, um fortzufahren.",
   "40ad1b4baf743921": "Aufnahmezugriff prüfen",
@@ -31801,6 +33470,7 @@
   "0cc7fef8947a1735": "Installiere das Aufnahme-Hilfsprogramm neu und prüfe dann erneut.",
   "09b4a36d585552d2": "Aufnahme-Hilfsprogramm aktualisieren",
   "b360e6afc4560223": "Snapshots erlauben",
+  "9341f70abdfb5717": "Mit dem Aufnahme-Hilfsprogramm von Clankmate kannst du andere Apps aufnehmen und zu deinem Entwurf zurückkehren. Es ist in Clankmate enthalten.",
   "1c17416799e52ded": "Jedes Mal ein Fenster wählen",
   "83c414f0c86928ae": "Dein Desktop unterstützt keine automatische Aufnahme. Du wählst stattdessen das aufzunehmende Fenster.",
   "f23678ed61f02362": "Dein Desktop fragt bei der ersten Aufnahme möglicherweise nach einer Berechtigung.",
@@ -31837,6 +33507,7 @@
   "065d4e8c98bf7fd1": "Hilfsprogramm neu installieren",
   "96f626130ea0ccc5": "Aufnahme erfordert Aufmerksamkeit. Geh zurück, um den Zugriff zu prüfen.",
   "435b1ca4e061c17d": "Dieser Schritt konnte nicht abgeschlossen werden. Versuch es erneut oder sieh unter „Erweitert“ nach Hilfe.",
+  "34c7dc893fd9f909": "In Clankmate enthalten. Kein Download nötig.",
   "e67452f247cc5272": "Erweiterung deaktivieren",
   "199401965e68b97b": "Aufnahme-Hilfsprogramm entfernen",
   "1da20f6040c60f86": [
@@ -32670,7 +34341,6 @@
     ]
   ],
   "62ed9af1f3e53073": "Speichern und fortfahren",
-  "a08041ce01ad26cd": "Modelle suchen",
   "9ad488fdfbc6d6b0": [
     [
       "name"
@@ -32734,7 +34404,6 @@
     " hat geantwortet. Es funktioniert."
   ],
   "74718b8533319acb": "Folgt dem Modell für Textgenerierung",
-  "b2ae5ae37b088f1b": "Keine passenden Modelle.",
   "726e44c1a56e4a44": "Hintergrund",
   "89d6e86f80c8fc6b": "Hintergrund der Werkzeugleiste",
   "27fa2e889df0f1ce": "Text der Werkzeugleiste",
@@ -32847,7 +34516,6 @@
   "93bcc448d9f131d0": "Bedienelemente der Seitenleiste",
   "5351d8c32e601f49": "Auswahl in der Seitenleiste",
   "4206a8260db40259": "Terminal-Hintergrund",
-  "921e608e5fef7ef6": "Fehler",
   "f9dacebb4b0c056b": [
     "„",
     [
@@ -32992,6 +34660,7 @@
   "2d5c2ae988aab0e2": "Diese Design-Datei ist ungültig.",
   "e0dba26c06830eb7": "Dateien auswählen",
   "7a0519cb192a9918": "Wird gelesen…",
+  "2a13b0a92fa34503": "T3-Code- oder VS-Code-.json-Dateien hier ablegen",
   "d9b33fc9ec6e71e5": "Design hinzufügen",
   "bd980445dcea2bc1": "oder eine Datei importieren",
   "00980f2deaad3a4c": "Design-JSON",
@@ -33380,14 +35049,14 @@
   ],
   "ed16b7112186fcee": "In deinen Agenten gefunden",
   "ac0e43322ffe0fa7": "Server anzeigen von",
-  "79a8700babd53540": "Bereits in T3 Code.",
-  "4d1ac47e59ac5c68": "Verwendet SSE, das T3 Code nicht unterstützt.",
+  "e85b8739cf9670a0": "Bereits in Clankmate.",
+  "e13a84448e8a6e8b": "Verwendet SSE, das Clankmate nicht unterstützt.",
   "62f675cebd956a18": "Deaktiviert",
-  "e2ee6e4a9f2bcaaa": "In den Einstellungen deaktiviert. T3 Code ist weiterhin angemeldet.",
+  "141a567bc2e2449a": "In den Einstellungen deaktiviert. Clankmate ist weiterhin angemeldet.",
   "0462bb0803bc46c8": "Lokal",
-  "cc1a9b02fe13c9a9": "Läuft auf diesem Rechner. T3 Code ist weiterhin angemeldet.",
+  "15c862684a536aab": "Läuft auf diesem Rechner. Clankmate ist weiterhin angemeldet.",
   "4fb23f60717d69d3": "Nur HTTP",
-  "507dc2d8e54de112": "Unverschlüsseltes HTTP zu einem anderen Rechner; T3 Code sendet keine Anmeldung dorthin. T3 Code ist weiterhin angemeldet.",
+  "c04fb8e7295b4305": "Unverschlüsseltes HTTP zu einem anderen Rechner; Clankmate sendet keine Anmeldung dorthin. Clankmate ist weiterhin angemeldet.",
   "eb18941d08cbd941": "Nicht erreichbar",
   "56f2dbd498ad43c7": "Konnte ihn nicht erreichen, um eine Anmeldung zu prüfen.",
   "6e26e63dc5feafca": "Nutzt Header",
@@ -33395,7 +35064,7 @@
   "599789f783e8fee1": "Keine Anmeldung",
   "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
   "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
-  "9707bea3eb79cb1a": "Unverschlüsseltes HTTP zu einem anderen Rechner; T3 Code sendet keine Anmeldung dorthin.",
+  "91de1b56c520a40a": "Unverschlüsseltes HTTP zu einem anderen Rechner; Clankmate sendet keine Anmeldung dorthin.",
   "87f474254f5564fe": "In den Einstellungen deaktiviert.",
   "d7bf7c4fdd617190": "MCP-Server werden geprüft …",
   "0b5843cf39b250c2": "MCP-Server konnten nicht geprüft werden",
@@ -33412,9 +35081,9 @@
   "09699211838572a5": "Anmeldung erforderlich",
   "4cfc9c05b5b568d7": "Weitere Server",
   "ce3e67b64d87bb9c": "Wird abgemeldet …",
-  "b8754f7527d78d38": "Agenten erhalten ihn nicht mehr über T3 Code, und T3 Code meldet sich von ihm ab.",
-  "e1c877654d08f0ac": "Agenten erhalten ihn nicht mehr über T3 Code.",
-  "871c4d2ef9412bb1": "Server aus den eigenen Konfigurationen deiner Agenten. Beim Hinzufügen wird ein Eintrag nach T3 Code kopiert, ohne ihre Dateien zu ändern.",
+  "bc0a9b4ff47f5582": "Agenten erhalten ihn nicht mehr über Clankmate, und Clankmate meldet sich von ihm ab.",
+  "2a35de9b52436a7f": "Agenten erhalten ihn nicht mehr über Clankmate.",
+  "e470a099c094d1e3": "Server aus den eigenen Konfigurationen deiner Agenten. Beim Hinzufügen wird ein Eintrag nach Clankmate kopiert, ohne ihre Dateien zu ändern.",
   "7d15dc75ec276b91": "Konfigurationen deiner Agenten werden gelesen …",
   "14f96c8b70800339": "Konfigurationen deiner Agenten konnten nicht gelesen werden",
   "afa0931235ed3081": "Keine MCP-Server gefunden",
@@ -33422,9 +35091,9 @@
   "3a47c1420ef44a91": "Alle Agenten",
   "e9f4c03a60bb16e0": "Von",
   "1c5d25b5c3efcf91": "SSE-Transport",
-  "21e94917129d1ec8": "Hinzugefügt",
+  "926a548d959509d8": "Added",
   "3b7f35692d960ae2": "Nicht unterstützt",
-  "954a6cf2ca4a8afd": "Hinzufügen",
+  "94ba44bf2ceddab9": "Add",
   "885c3f0f158e54e3": "System-Monospace",
   "fcb3d30a4941a9ff": "Schrift der Oberfläche auf Standard zurücksetzen",
   "cd06083d34011f56": "Alles außerhalb von Codeblöcken und dem Terminal.",
@@ -33496,6 +35165,7 @@
     " wechseln?"
   ],
   "b12bea69716ccd10": "Updates dieser App sind hier deaktiviert, daher musst du sie selbst neu installieren, um zu wechseln.",
+  "d3b1183b64a7f7bd": "Falls sich Clankmate nach dem Neustart nicht wieder öffnet, öffne es erneut.",
   "af1ffbe630449b72": [
     "Zu ",
     [
@@ -33534,7 +35204,6 @@
   "c40923cf1430cbfe": "Nach 10 Minuten",
   "4bd1a474bd649f6f": "Nach 15 Minuten",
   "cbf46839bd191a3b": "Nach 1 Stunde",
-  "b04636a77e7686a9": "Empfohlen",
   "2f66d69eba48ff4c": "Schneller",
   "f354124cf85736d0": "Genauer",
   "d6680863aecd5aad": "Ausgewogene Genauigkeit und Geschwindigkeit für deine ausgewählten Sprachen in Handys Referenz-Benchmarks.",
@@ -33544,59 +35213,6 @@
   "a7e74fc6f2e96237": "Zeigt Wörter beim Sprechen in deinem Entwurf an, bevor die Aufnahme endet.",
   "0e49a875f4e8853c": "Übersetzen",
   "e8ec4ed1bb30bb41": "Kann aus Sprache in einer anderen Sprache englischen Text schreiben. Schalte „Ins Englische übersetzen“ ein, um das zu nutzen.",
-  "d7a188a723ac7d5a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " Sprache"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " Sprachen"
-        ]
-      }
-    ]
-  ],
-  "382b5d1725db7488": [
-    "Downloadfortschritt von ",
-    [
-      "name"
-    ]
-  ],
-  "43585b71a2f6edd2": "Download wird verifiziert…",
-  "f3df412f1662e110": [
-    [
-      "percent"
-    ],
-    " % heruntergeladen"
-  ],
-  "635dac88b4f0e978": [
-    "Download von ",
-    [
-      "name"
-    ],
-    " abbrechen"
-  ],
-  "0387aace40c65bee": [
-    "Deine Datei ",
-    [
-      "name"
-    ],
-    " nicht mehr verwenden; die Datei bleibt auf der Festplatte"
-  ],
-  "d810ec7c6078968a": [
-    [
-      "name"
-    ],
-    " löschen"
-  ],
   "07eef13e9bd59a25": "Wörter hinzufügen, durch Kommas getrennt",
   "79bd76f73cb78738": [
     "Ein Wort oder eine Phrase zu ",
@@ -33660,10 +35276,8 @@
   "41672160686ac197": "Modell entladen",
   "df473787d3255703": "Den Speicher des Modells in der Umgebung freigeben, nachdem es inaktiv war.",
   "8b1eae2b2d097c84": "Zeitpunkt zum Entladen des Modells konnte nicht geändert werden",
-  "4c322a734555389a": "Kleinste",
   "7093490e3e3d7f13": "Genaueste",
   "b0666712d61dddd1": "Schnellste",
-  "4d8e39af5dac3ee2": "Alle Sprachen",
   "49948e775d2c43a0": [
     "Diese Umgebung kann kein Audio transkribieren: ",
     [
@@ -33678,27 +35292,6 @@
     ],
     ", nicht auf deiner Hardware. Wähle Sprachen aus, um ausgewogene Empfehlungen zu erhalten."
   ],
-  "09239b357ef4f844": [
-    "Nach Sprache filtern: ",
-    [
-      "languagesLabel"
-    ]
-  ],
-  "8718916fbebbc891": "Sprachen durchsuchen",
-  "77dce8bc4cb85009": "Modelle nach Sprache durchsuchen",
-  "ef01f3dbff322a51": [
-    "Modelle sortieren und filtern: ",
-    [
-      "sort"
-    ],
-    ", nur heruntergeladene"
-  ],
-  "4b3d0128311d3d2f": [
-    "Modelle sortieren und filtern: ",
-    [
-      "sort"
-    ]
-  ],
   "23604cafef636979": [
     "Am genauesten auf ",
     [
@@ -33711,8 +35304,6 @@
   "d3d4ee48c1a1c271": "Der Download konnte nicht abgebrochen werden",
   "61dcc4eb4e4ea337": "Das Modell konnte nicht gelöscht werden",
   "fcd0d677469f083a": "Ein Modell aus diesem Pfad konnte nicht verwendet werden",
-  "f604a0ac7b8d5637": "Pfad zu einer Modelldatei oder einem Modellordner, der bereits in dieser Umgebung liegt",
-  "18cdcfdb859e8bde": "Bereits anderswo heruntergeladen? Füge den Pfad der Modelldatei oder des Modellordners ein",
   "798b900ac3d8496c": "Warte auf die Verbindung der Umgebung",
   "87f5a4a50c13781c": "Testtranskript",
   "8315d9aff8b15b04": "Keine Sprache erkannt. Versuch es erneut.",
@@ -33732,8 +35323,8 @@
     " kann Audio nicht lokal transkribieren. Wähle ein anderes Ziel."
   ],
   "74f386d545336418": "Wo deine Sprache in Text umgewandelt wird.",
-  "2852779774344558": "Gewählte Umgebung (nicht verfügbar)",
-  "53e6bb4bce806746": "nicht verfügbare Umgebung",
+  "466fedece1f482ae": "Modell",
+  "b04d07a7e53f477b": "Das OpenRouter-Modell, das dein Diktat transkribiert.",
   "5e9c9a38a3605adb": "Prüfe, welche Sprachen das Modell unterstützt…",
   "93fbea9e08d34925": "„Automatisch“ verwendet die Sprache deines Mac. Bei der ersten Verwendung einer Sprache wird sie geladen.",
   "366c2e196d62d437": "Der Anbieter erkennt deine Sprache automatisch.",
@@ -33772,38 +35363,14 @@
   "c0669001abafbec7": "Eigene Bereinigungsanweisungen",
   "aee29150e98ad30c": "Korrektursignal",
   "a828c1aab4c856c6": "Die Phrase, die du sagst, um einen Fehler zu korrigieren, etwa „streich das“.",
-  "41713934f94f2521": [
-    "Deine Datei unter ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " wird verwendet"
-  ],
-  "bff944189ba9c100": "Herunterladen",
-  "b3976c9787134fd1": "Ausgewählt",
-  "f4c5cba0cd5dbb68": "Modell verwenden",
   "38b344bfa7d50343": "Alias",
   "c893707203cb6aee": "Verbinde zuerst eine Umgebung.",
   "adbdddea9a7ee3ec": "Jetzt entladen",
   "a4f43ec3d6dbdef6": "Automatisch",
-  "dc4980666a27677e": "Alle Sprachen",
-  "111dbc8f88feacff": "Keine passenden Sprachen.",
-  "003aa9115365f752": "Sortieren nach",
-  "736406a96ddadcd8": "Nur heruntergeladene",
-  "0b5ab0399461fdbd": "Vorhandenes verwenden",
   "790951b4fc82052f": "Modell testen",
   "a3eda37e8d337ebb": "Sprich einen Satz. Die Bereinigung wird übersprungen, damit du genau siehst, was das Modell gehört hat.",
   "c613b9c5d54f3c91": "Mikrofone aktualisieren",
   "1119a2b45988a069": "Auf diesem Mac",
-  "23196cabaa71f1da": "In einer Umgebung",
-  "0380a55af2abd035": [
-    "Cloud über ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "625f25278bc683ba": "Gewählte Umgebung (nicht verfügbar)",
   "e69e34d4f44d4136": "Integriert",
   "cddc988a3dec56bf": "Verwendet den neuesten Commit des verfolgten Remote-Branches des Basis-Branches, auch wenn der Name abweicht. Andernfalls den gleichnamigen Branch auf origin. Fehlt dieser Remote-Branch, wird dein lokaler Branch verwendet.",
@@ -33947,6 +35514,7 @@
   "d0e96f3fe761fab8": "Eigener API-Endpunkt",
   "8666717172688da8": "Anbieterstatus wird geprüft",
   "e855a298a345f695": "Warte darauf, dass der Server Installations- und Authentifizierungsdetails meldet.",
+  "f94166fd175186b8": "Dieser Anbieter ist installiert, aber in Clankmate für neue Sitzungen deaktiviert.",
   "0e32cc7d63961210": "Nicht gefunden",
   "f07b905ec4f8c3cb": "CLI nicht im PATH gefunden.",
   "08edaeb8f59af541": [
@@ -34086,6 +35654,28 @@
   "422484200eafc3e7": "Zu alt",
   "f7dd19c838cedc00": "Zeitfenster geöffnet",
   "501f7cad16bb6365": "Ausgeführt",
+  "91c0fe1419e4a850": "in weniger als einer Minute",
+  "7137f6f0bd5b92f5": [
+    "in ",
+    [
+      "minutes"
+    ],
+    " Min."
+  ],
+  "6a7f69bef2f46ade": [
+    "in ",
+    [
+      "hours"
+    ],
+    " Std."
+  ],
+  "1f2255cd761b5a11": [
+    "in ",
+    [
+      "days"
+    ],
+    " T."
+  ],
   "78f1a93496fc08c7": "Diese Einstellung gilt umgebungsweit und kann nicht von einem Projekt überschrieben werden.",
   "2cd5344147152fed": "Verbinde die ausgewählten Checkouts oder aktualisiere ihre Umgebungen, um eine Projektüberschreibung zu speichern.",
   "7adfab5b775b2fbe": [
@@ -34217,6 +35807,7 @@
   "f64cfb78d6194173": "beta alpha simlock callstack simulator emulator ios android pool lease gateway",
   "53893f6abff70b43": "beta schneller worktree checkout klonen apfs copy-on-write cache macos geschwindigkeit",
   "7980d0b2268783f3": "mikrofon audio senden diktat ziel sprache spracheingabe stt transkription umgebung rechner einwilligung datenschutz cloud OpenAI Grok OpenRouter",
+  "e7099a2abf7a2773": "tts text to speech sprachausgabe vorlesen sprechen stimme wiedergabe Grok OpenRouter ElevenLabs",
   "3645943f4c91d7ff": "mikrofon eingabe audio gerät reihenfolge priorität bevorzugt",
   "a2fbf8687257120c": "sprache spracheingabe tastatur hotkey halten umschalten auto",
   "4313846f0ecda368": "sprache spracheingabe übersetzen englisch automatisch erkennen",
@@ -34358,6 +35949,8 @@
   "59dec694d3e79544": "1password tresor zugangsdaten api-schlüssel",
   "1530004d22f67c92": "Geheimnisanbieter hinzufügen",
   "f1d6eafab620f7a8": "neu 1password tresor op cli konto",
+  "225716c70255526a": "agent skills SKILL.md claude codex agy antigravity pi install links shared",
+  "c4c0e695fb3ff167": "mcp model context protocol server tools konnektoren claude codex cursor opencode kiro prüfen hinzufügen kopieren ausschalten entfernen konfiguration",
   "3ef2f40a87c9dfca": "Archivierte Threads",
   "bdf0ae3b21ae39bf": "wiederherstellen wieder öffnen gelöscht verlauf projekte",
   "848e3a957d60d93d": "Gib dem Host eine Bezeichnung.",
@@ -34478,6 +36071,28 @@
   "5d79960ab601b701": "Tastenkürzel wählen",
   "2fbd421139ce3c29": "Zurück",
   "c4828c33d09ed09c": "Vorwärts",
+  "757b9f530a2db1bf": "T3-Code-Startseite",
+  "da0ca051df82f56d": [
+    "Integrations, ",
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          [
+            "count"
+          ],
+          " waiting"
+        ],
+        "other": [
+          [
+            "count"
+          ],
+          " waiting"
+        ]
+      }
+    ]
+  ],
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -34511,6 +36126,7 @@
     ],
     "“ konnte nicht hinzugefügt werden"
   ],
+  "ec2c61a5d234ec2f": "Clankmate konnte den Pfad des Ordners nicht lesen.",
   "975137f883225ea8": "Nur Ordner können als Projekte hinzugefügt werden",
   "b1334089f58d4000": "Lege Dateien auf einem Thread ab, um sie anzuhängen.",
   "ba96aa0a018ba351": "Ordner ablegen, um Projekte hinzuzufügen",
@@ -34552,7 +36168,6 @@
     ],
     " hat wenig Arbeitsspeicher"
   ],
-  "73c1c19ec2b2398d": "Speicherplatz fast voll",
   "ac73cf5a2fe2e009": [
     [
       "name"
@@ -34568,6 +36183,13 @@
   ],
   "cc68f10e6c5a1150": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt, und reagieren eventuell nicht mehr. Den größten Agent zu stoppen hilft den übrigen.",
   "86bfd4007360f1b2": "Agents schlagen fehl, sobald die Festplatte voll ist. Entferne Worktrees, die du nicht mehr brauchst.",
+  "62c4349942aca5c7": [
+    "Noch ",
+    [
+      "free"
+    ],
+    " frei, wo Clankmate seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
+  ],
   "79c1175191d93fb9": "Die Arbeit wartet die meiste Zeit auf eine freie CPU, daher laufen Agents und Builds langsam.",
   "a6932d527b6e3772": "Die Arbeit wartet die meiste Zeit auf Lese- und Schreibzugriffe der Festplatte, daher laufen Agents langsam.",
   "3bcac46e6636e88c": [
@@ -35048,6 +36670,7 @@
   "3d9a2f6b9c114039": "Anbieter",
   "f4baf8deafbb227d": "Übersprungen",
   "f938bb483eb3d189": "startet zuletzt neu",
+  "ad0437d350eb7349": "Clankmate auf diesem Rechner aktualisieren",
   "4a537961b4c9ed6d": "nicht verbunden",
   "b65827a0bb2842d9": "erfordert manuelles Update",
   "034c3b83bc55849a": [
@@ -35558,6 +37181,17 @@
     " Minuten nicht zurück"
   ],
   "2d7f09fb99b5c4a9": "Update wurde nicht angewendet",
+  "5aa72701d6b893ad": [
+    "Clankmate ist noch auf ",
+    [
+      "current"
+    ],
+    ". Installiere ",
+    [
+      "version"
+    ],
+    " erneut über die Update-Schaltfläche."
+  ],
   "9e415f0ae5ad30e1": "Anbieter-Update unterbrochen",
   "aed147971ae54e39": "Kopieren fehlgeschlagen",
   "6f1987ad33d55517": [
@@ -35631,11 +37265,13 @@
     ]
   ],
   "8d802467f2a7f93b": "Agenten-Nutzung anzeigen?",
+  "13a3640a4dc7d5ab": "Clankmate liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
   "d0eb90f0a42166b7": "Nicht erlauben",
   "c23c1f8ee3808edb": "Erlauben",
   "bdce0ad68690fdc1": "Liest den Sitzungsverlauf und die Anmeldung, um Limits deinem Konto zuzuordnen und bei Anthropic deine Reset-Guthaben abzufragen.",
   "693a46777fff9c2c": "Liest die Nutzungsdatenbank und den Go-Schlüssel, um bei OpenCode deine Go-Limits abzufragen.",
   "642b2fc0473884a4": "Liest den Gesprächsverlauf und die Anmeldung, um bei Google deine Limits abzufragen.",
+  "ef039e4579cf7761": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du Clankmate gegeben hast.",
   "dd05e52097323d6a": "Liest den Sitzungsverlauf.",
   "7c9ec5cf59c9dbda": "Über dem Tempo: Verbrauch schneller als das Zeitfenster vergeht",
   "5c8b7faca2aff2b3": "Im Tempo des Zeitfensters",
@@ -36005,6 +37641,7 @@
   "6753deea17e91bf5": "Geteilte ChatGPT-Nutzung",
   "b3481abb98960bd9": "Summen",
   "8a86175b5560c0b4": "Aufschlüsselung",
+  "8257030da7a4ad4e": "Modell",
   "f144193ca84271f5": "Kosten",
   "fc41173bcd7495a4": "Anteil",
   "b4ae29a86f8a6ade": "Tokens",
@@ -36104,6 +37741,7 @@
   "28b61d66af6934a2": "Cache-Lesen",
   "8a51da6d48b38844": "Cache-Schreiben",
   "0d0ebe731397aaf5": "Ausgabe",
+  "1ba73c78066f8f9d": "Sonstiges",
   "d1d1a52cef61e4ec": "Standard",
   "713e62905a105d79": "Schnell",
   "b451c62a2d45932a": "Ultraschnell",
@@ -36223,7 +37861,6 @@
   "3c5913885f50099a": "Kein Lauf passt zum Filter.",
   "faddd2cd3785f761": "Nichts wartet auf dich.",
   "42db5ac20ca78625": "Keine Frage passt zum Filter.",
-  "9df234c85ea4dd13": "Startet",
   "cf89c8609f7d9be1": "Fragen",
   "ddb4eff81475fcdd": "Anderswo geschlossen",
   "53df0600313b6fc3": [
@@ -36411,7 +38048,6 @@
   "1513a15edb785f58": "Zurück zum Lauf",
   "a9daa49a2cea608e": "Zurück zur Frage",
   "b46c8cabe10d10dc": "Was der Lauf getan hat",
-  "6bc7d41e095831d3": "Alle anzeigen",
   "fab2b840662befd1": "zurück zur Entscheidung",
   "10adc9b6e0f77f91": "zurück zum Lauf",
   "63b70a451c08e1aa": "zurück zur Liste",
@@ -36740,7 +38376,6 @@
   "1cc2901cea59419c": "Anzeige der Workflows",
   "5a91caa9e89d9378": "Definitionen",
   "97c2f81dfd3f97c7": "Workflows sind aus",
-  "6b3d4937bd201f1a": "Keine Umgebung verbunden",
   "1f4cbbe2dbf718ea": "Verbinde eine Umgebung, um ihre Workflow-Ausführungen zu sehen.",
   "2d6107cb78382d08": "Workflows",
   "16f7df687349b399": "Definitionen",
@@ -37021,1697 +38656,5 @@
   "8a7fde7c3ead39fc": "Review-Leitfaden bereit",
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
-  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
-  "60b223a4ed49fb07": "Der Schlüssel dieses Rechners hat sich geändert. Aktualisiere und vergleiche den Code erneut.",
-  "93cd1976850fed52": [
-    "Relay hat die Rechneranfrage abgelehnt (",
-    [
-      "reason"
-    ],
-    ")."
-  ],
-  "2bd26446508bc312": "Diese Rechneranfrage existiert nicht mehr.",
-  "c68e969fff89a16e": "Diese Rechneranfrage wurde bereits bearbeitet.",
-  "6fc38d4f0413a5d5": "Für diese Adresse warten zu viele Rechner.",
-  "ee5ae0984a30bebf": "Zeitüberschreitung beim Laden der Rechneranfragen.",
-  "d9496b9763a7f3b3": "Zeitüberschreitung beim Hinzufügen des Rechners.",
-  "54466884913fc9fd": "Zeitüberschreitung beim Ablehnen des Rechners.",
-  "3fee85a44fb6e14e": "Rechneranfragen konnten nicht geladen werden.",
-  "56aab9a5adf8bd92": "Rechneranfragen konnten nicht geladen werden:",
-  "64d07c90396d11ae": "Der Rechner konnte nicht hinzugefügt werden.",
-  "d94081fe7365f85b": "Der Rechner konnte nicht hinzugefügt werden:",
-  "a91876ba6f77c9da": "Der Rechner konnte nicht abgelehnt werden.",
-  "9d4f6d521e23b390": "Der Rechner konnte nicht abgelehnt werden:",
-  "92ec6fee3f2afee1": "Melde dich bei T3 Connect an, bevor du einen Rechner hinzufügst oder ablehnst.",
-  "f86e7e678621647e": "Rechner konnte nicht hinzugefügt werden",
-  "8b883c038d6b98a6": "Rechner konnte nicht abgelehnt werden",
-  "d87189f4efe88d9a": "Versuche es gleich noch einmal.",
-  "cd54512f1e4f9f95": "Rechner, die beitreten möchten",
-  "d0f0ffdbc8828415": [
-    "Gemeldet: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    ", T3 Code ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
-  "e68641b96cc3941d": [
-    "Gesehen aus ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8993e80e33c44b6": [
-    "Angefragt ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8cdfff5c128f754": "Ablehnen",
-  "826346d0d6895dd7": "Rechner hinzufügen",
-  "60886391b6fa0380": "Der Schlüssel dieser Anfrage passt nicht. Lehne sie ab.",
-  "53d86c6c1d6bd54c": "Füge ihn nur hinzu, wenn der Rechner diesen Code anzeigt.",
-  "ed5a32eddd489a9d": "Warten auf die Verbindung des Rechners",
-  "90dc1a10c5f91071": [
-    "Angeheftete Ziele konnten nicht aufgelistet werden: ",
-    [
-      "cause"
-    ]
-  ],
-  "a76c815f75905b7c": [
-    "Anheftstatus der Verbindung konnte nicht festgelegt werden: ",
-    [
-      "cause"
-    ]
-  ],
-  "2738331b829934c0": "Umgebung konnte nicht angeheftet werden",
-  "97f8c83ea826b655": "Umgebung konnte nicht losgelöst werden",
-  "fd9d8d170c75cbb5": "Die Umgebung konnte nicht angeheftet werden.",
-  "4836930a469c8a9c": "Die Umgebung konnte nicht losgelöst werden.",
-  "70cf445fcddd0a13": "Loslösen",
-  "a0264063c718257f": "Anheften",
-  "3f48a92617b7e6ce": "Angeheftet",
-  "f505b62311ba6476": "Andere Umgebungen",
-  "36fe056f9e13d36f": [
-    [
-      "label"
-    ],
-    " loslösen"
-  ],
-  "b71568956ab7ff02": [
-    [
-      "label"
-    ],
-    " anheften"
-  ],
-  "34bb5bc6948a02bf": [
-    "Aktivität für ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "Änderungsanfrage",
-        "mr": "Merge Request",
-        "other": "Pull Request"
-      }
-    ],
-    " konnte nicht geladen werden"
-  ],
-  "6e3c8364346c2462": [
-    "Speicherplatz fast voll · ",
-    [
-      "free"
-    ],
-    " frei"
-  ],
-  "dc7dde9e5aa8c55e": "Agents schlagen fehl, sobald die Festplatte voll ist. Schaffe freien Speicherplatz oder entferne ungenutzte Worktrees.",
-  "58a95270c996a4c9": [
-    "Wenig Speicherplatz · ",
-    [
-      "free"
-    ],
-    " frei"
-  ],
-  "db135655b9ec1f23": [
-    [
-      "percent"
-    ],
-    "% belegt · 1 Festplatte · ",
-    [
-      "name"
-    ]
-  ],
-  "378baf0052fef265": [
-    [
-      "free"
-    ],
-    " frei auf ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " Festplatte"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " Festplatten"
-        ]
-      }
-    ]
-  ],
-  "0ac46648469c172c": [
-    [
-      "used"
-    ],
-    " / ",
-    [
-      "total"
-    ],
-    " belegt (",
-    [
-      "percent"
-    ],
-    "%)"
-  ],
-  "dad537d19fd2b20d": [
-    [
-      "free"
-    ],
-    " frei von ",
-    [
-      "total"
-    ]
-  ],
-  "5e392fe6184a9cfd": [
-    [
-      "percent"
-    ],
-    "% belegt"
-  ],
-  "41301931ddd142c7": [
-    [
-      "used"
-    ],
-    " von ",
-    [
-      "total"
-    ],
-    " belegt, ",
-    [
-      "free"
-    ],
-    " frei"
-  ],
-  "8c4d63afc3ec27fc": "Wenig Speicherplatz",
-  "efe351f7ec99eea8": "Diese Antwort konnte nicht vorgelesen werden.",
-  "15dd6ee655517763": "Wiedergabe konnte nicht fortgesetzt werden.",
-  "f6b33f6c6ccc404d": "Auswahlaktionen",
-  "a64fc1719e73c34e": "Ab hier vorlesen",
-  "96596a9c1cf43dcc": "Vorlesen fehlgeschlagen",
-  "a5f0bcfda41e0b8c": "Vorlesen fortsetzen",
-  "945aec5c9eb93728": "Vorlesen pausieren",
-  "da71f3e542e592d1": "Vorlesen wird vorbereitet",
-  "1651b2b4470b3502": "Wird vorgelesen",
-  "ee5965c6551e270b": "Zur aktuellen Stelle",
-  "3156457de567e2e3": "Vorlesegeschwindigkeit",
-  "88e63f144acff25e": "Vorlesen beenden",
-  "912fdb97fe4427d7": "Sprachausgabe abbrechen",
-  "09b131a81b2a523b": "Die Anmeldung bei OpenRouter konnte nicht gestartet werden. Versuche es erneut.",
-  "02157f2744ed96c4": "OpenRouter hat diese Anmeldung nicht akzeptiert. Melde dich erneut an.",
-  "293d38ac52586556": "OpenRouter ist nicht erreichbar. Versuche es erneut.",
-  "e395a22746810e5d": "Diese OpenRouter-Anmeldung ist abgelaufen. Melde dich erneut an.",
-  "f4abbd30baa9742f": "OpenRouter hat diesen Code nicht akzeptiert. Melde dich erneut an.",
-  "3b93e2367d454a12": "Code von OpenRouter",
-  "efe494823426a7f9": "Erneut anmelden",
-  "fa06965dfd9ea0d0": "Mit OpenRouter anmelden",
-  "afbadb4e8f9cf280": "Schließe die Anmeldung bei OpenRouter ab und komm dann hierher zurück.",
-  "394673f8222519ae": "oder füge einen API-Schlüssel ein",
-  "06b1ecea7b15828d": [
-    "Antworten mit ",
-    [
-      "name"
-    ],
-    " vorlesen?"
-  ],
-  "bee4ec4cd3cfddf7": "Wenn Sie den Schlüssel aktualisieren, bleibt Vorlesen aktiviert.",
-  "d714166664a03cf0": [
-    "Alle, die ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " auf ",
-    {
-      "c": {
-        "i": 3,
-        "v": "v"
-      },
-      "i": 2,
-      "t": "strong"
-    },
-    " zum Diktieren oder Vorlesen nutzen, verlieren den Zugriff."
-  ],
-  "6a2aa7285096e11d": [
-    "Antworten, die Sie abspielen, werden über ",
-    {
-      "c": {
-        "i": 3,
-        "v": "v"
-      },
-      "i": 2,
-      "t": "strong"
-    },
-    " an ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " gesendet und über dessen API-Schlüssel abgerechnet. Der Schlüssel wird mit dem Diktat geteilt."
-  ],
-  "82c3fa468dc6423c": [
-    "Verbinden Sie sich mit ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ", um fortzufahren."
-  ],
-  "b0900f4938210634": "API-Schlüssel",
-  "d36051f565e7adbe": "Das Modell konnte nicht heruntergeladen werden. Prüfen Sie die Verbindung und den Speicherplatz der Umgebung.",
-  "0a75e07822f0a9dc": "Das Modell konnte nicht geändert werden. Versuchen Sie es erneut.",
-  "71c234bec79ffadf": "Wort-Timing",
-  "3c7e71927fd34fac": "Folgt jedem gesprochenen Wort genau und beginnt das Vorlesen direkt bei dem Wort, das du auswählst. Ohne Wort-Timing wird die Hervorhebung geschätzt. Das Modell ist nur für die nicht-kommerzielle Nutzung bestimmt.",
-  "6824eba4ad58e35a": "Download des Wort-Timings abbrechen",
-  "6914a3bab90407f8": "Wort-Timing-Modell löschen",
-  "28b12cbfd2d8ff59": [
-    [
-      "size"
-    ],
-    " herunterladen"
-  ],
-  "5980af7915ca477f": "Unter diesem Pfad wurde keine Sprachmodelldatei gefunden.",
-  "7cf85962765685ae": "Wird einmal in die ausgewählte Umgebung heruntergeladen, die Antworten vorliest, ohne dass der Text sie verlässt.",
-  "5022f68899d7f68b": "Sprachmodelle suchen",
-  "a895ce2cca36dcc5": "Vorlese-Modelle",
-  "885e0aee8c35a656": "Sprachmodelle konnten nicht geladen werden. Prüfen Sie die ausgewählte Umgebung und die Anbieterkonfiguration.",
-  "261386581f512a13": "Sprachanbieter",
-  "9ed2e7d282523c0e": [
-    [
-      "environment"
-    ],
-    " hat keinen ",
-    [
-      "company"
-    ],
-    "-API-Schlüssel. Fügen Sie über die Schlüssel-Schaltfläche einen hinzu."
-  ],
-  "effc8d20d853fff8": [
-    "Diese Umgebung hat keinen ",
-    [
-      "company"
-    ],
-    "-API-Schlüssel. Fügen Sie über die Schlüssel-Schaltfläche einen hinzu."
-  ],
-  "281d3070965b1ad3": "Lesen Sie fertige Antworten mit der Wiedergabe-Schaltfläche neben „Kopieren“ vor. Gehostete Anbieter erhalten den Antworttext über die ausgewählte Umgebung; ein lokales Modell läuft darauf.",
-  "6245b7bc0bbe2c25": "Vorlese-Anbieter",
-  "16686b85fec51704": "Systemstimmen",
-  "dae732e30148d98c": "Aus",
-  "d5d3f2346f187a20": "Vorlese-Schlüssel verwalten",
-  "b4ce3aedbbaf7da7": "Modell",
-  "22ad648f364e866c": [
-    "Das ",
-    [
-      "company"
-    ],
-    "-Modell, das Antworten vorliest."
-  ],
-  "46358e5ef2c56554": "Vorlese-Modell",
-  "19e2a9ff13a49122": "Stimme",
-  "eebf4c72cea52c81": "Ohne Angabe wird die Standardstimme des Anbieters verwendet.",
-  "3a00471c7a24c9ca": "Standard",
-  "191adbb054026bc0": "Vorlese-Stimme",
-  "97f5396b2104de65": "Stimmen suchen",
-  "95392c8b9041ca83": "Standardstimme",
-  "b971c34c2a6001c1": "Geschwindigkeit",
-  "b406fdff78ca6204": "Wiedergabegeschwindigkeit.",
-  "06159fe223ae0433": "Codeblöcke überspringen",
-  "8e581086faee8a75": "Liest Fließtext und Inline-Bezeichner, ohne Codeblöcke vorzulesen.",
-  "a7ed9f047a895afc": "Codeblöcke beim Vorlesen überspringen",
-  "c4bc14284dfb850e": "Vorschau",
-  "327315889483ee44": "Spielt ein kurzes Beispiel mit dem ausgewählten Sprachanbieter ab.",
-  "184c28e16922152d": "Das ist T3 Code. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
-  "95be9183d2878d55": "Vorschau beenden",
-  "92d17671e6a4dff8": "Vorschau abspielen",
-  "3b7e02db063aee0c": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "c": [
-        "über ",
-        {
-          "i": 3,
-          "v": "v"
-        }
-      ],
-      "i": 2,
-      "t": "span"
-    }
-  ],
-  "26aafec418058787": "Auf diesem Gerät",
-  "6793112a0a873441": "Schlüssel verwalten",
-  "172bd168010e1783": "Kein Sprachmodell passt.",
-  "15cf1e5f6faf65ee": "Keine Stimme passt.",
-  "466fedece1f482ae": "Modell",
-  "b04d07a7e53f477b": "Das OpenRouter-Modell, das dein Diktat transkribiert.",
-  "e7099a2abf7a2773": "tts text to speech sprachausgabe vorlesen sprechen stimme wiedergabe Grok OpenRouter ElevenLabs",
-  "9cbfb8fc9be6b579": [
-    "Pull Requests ",
-    [
-      "references"
-    ],
-    " werden beobachtet"
-  ],
-  "8aa9ad39cfb09049": "Das Relay begrenzt Agentenaktivitäts-Updates von dieser Umgebung.",
-  "7861dc61994df8c0": [
-    [
-      "organization"
-    ],
-    " verwaltet die Updates von Clankmate."
-  ],
-  "dc3a3d36999c966c": [
-    [
-      "organization"
-    ],
-    " verwaltet die Updates von Clankmate. Nur stabile Versionen können installiert werden."
-  ],
-  "df4bb8e73dba7583": "Gib Clankmate in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
-  "d607e4a20ba89c44": [
-    "Dieser Client benötigt einen neueren Server. Aktualisiere Clankmate auf ",
-    [
-      "host"
-    ],
-    ", um dich zu verbinden."
-  ],
-  "be6c0b948b420929": [
-    [
-      "host"
-    ],
-    " verwendet eine ältere T3-Code-Version"
-  ],
-  "33bd89004a126560": [
-    "Der Tunnel funktioniert, aber Clankmate auf ",
-    [
-      "host"
-    ],
-    " hat nicht geantwortet"
-  ],
-  "d9ed2cf091961930": [
-    "Clankmate auf ",
-    [
-      "host"
-    ],
-    " hat eine unerwartete Antwort gesendet"
-  ],
-  "b855c35a0f9e5e6f": [
-    "Clankmate auf ",
-    [
-      "host"
-    ],
-    " hat dieses Gerät nicht akzeptiert"
-  ],
-  "1799c4350154a556": [
-    "Clankmate auf ",
-    [
-      "host"
-    ],
-    " hat nicht geantwortet"
-  ],
-  "ad3dcbcdbcb5460f": "Verbinde dieses Gerät mit dem Internet. Clankmate verbindet sich von selbst neu.",
-  "d1e54a428c2ef2a3": "Warte einen Moment. Clankmate versucht es von selbst erneut.",
-  "cd2b4d4c16eab8c3": "Wenn es weiter wartet, lade Clankmate auf diesem Gerät neu oder starte es neu.",
-  "9b294c759e1ecd37": [
-    "Aktualisiere Clankmate auf ",
-    [
-      "host"
-    ],
-    "."
-  ],
-  "c7134b5add21ddf0": "Warte eine Minute. Clankmate versucht es von selbst erneut.",
-  "3f3fa9b75990e3eb": "Warte ein paar Minuten. Clankmate versucht es von selbst erneut.",
-  "7676227a3b71ee92": [
-    "Stelle sicher, dass ",
-    [
-      "host"
-    ],
-    " wach ist und Clankmate darauf läuft."
-  ],
-  "8eaac8621e9db300": [
-    "Öffne Clankmate auf ",
-    [
-      "host"
-    ],
-    " oder starte es neu."
-  ],
-  "84726b7f2630584b": "Starte Clankmate auf diesem Gerät neu.",
-  "597bd712ce1a1971": [
-    "Stelle sicher, dass Clankmate auf ",
-    [
-      "host"
-    ],
-    " läuft."
-  ],
-  "6b6cb607f2e6cc66": [
-    "Clankmate auf ",
-    [
-      "host"
-    ]
-  ],
-  "e33dbb7a705bde10": [
-    "Unter dieser Adresse läuft jetzt eine andere Clankmate-Installation (",
-    [
-      "actual"
-    ],
-    ", nicht ",
-    [
-      "expected"
-    ],
-    "). Entferne diese Verbindung und füge sie erneut hinzu."
-  ],
-  "fe28f6c7b34b425b": [
-    "Clankmate auf ",
-    [
-      "host"
-    ],
-    " war zu beschäftigt, um zu antworten."
-  ],
-  "8d4d16cfeef105c6": [
-    "Aktualisiere Clankmate auf ",
-    [
-      "host"
-    ],
-    " manuell; es kann sich nicht selbst aktualisieren."
-  ],
-  "49c0ea3c1b4352c8": [
-    [
-      "host"
-    ],
-    " ist nicht mit einer kompatiblen T3-Code-Version zurückgekommen."
-  ],
-  "5a2c92758cc15fb7": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte Clankmate auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
-  "ac5442084904ff7c": "Diese Threads und alle archivierten Threads werden aus Clankmate gelöscht. Anbietersitzungen bleiben erhalten.",
-  "5b2f471fc13fc2be": "Alle archivierten Threads werden aus Clankmate gelöscht. Anbietersitzungen bleiben erhalten.",
-  "a2a3e7993fe3238f": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Clankmate und öffne es erneut.",
-  "c5d4504b8ad1225b": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Clankmate kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
-  "3a86edc1c90ae605": [
-    "Dieser Prompt ist länger als ",
-    [
-      "maxLength"
-    ],
-    " Zeichen, daher hat Clankmate ihn nicht geöffnet."
-  ],
-  "69e9ab20172f2cdb": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Clankmate hat ihn nicht geöffnet.",
-  "cb12d24041464a8a": "Dieser Link verweist auf einen Pull Request, den Clankmate nicht lesen kann.",
-  "82c0260b7d852eeb": "Dieser Link verweist auf ein Repository, das Clankmate nicht lesen kann.",
-  "9fd007fdcbb4e722": "Versionskonflikt. Bringe Client und Server auf dieselbe T3-Code-Version.",
-  "2d4b94ba9edd71ab": [
-    "Clankmate kann den Relay-Client unter ",
-    [
-      "platform"
-    ],
-    "-",
-    [
-      "arch"
-    ],
-    " nicht automatisch installieren."
-  ],
-  "61986a1cbed6131a": "Aktualisiere den T3-Code-Server dieser Umgebung, um Nebenchats zu nutzen.",
-  "3e50563c731365d2": "Ein Agent untersucht ein Problem mit Clankmate und hilft beim Erstellen eines Issues",
-  "d641073278672405": "Clankmate in einer anderen App verwenden (MCP)",
-  "88a687be2a72eeb1": "Integrationen öffnen",
-  "ad747036ffe452f9": "T3-Code-Umgebung",
-  "6ef76d528a8583ed": "Das hilft Clankmate wirklich beim Wachsen.",
-  "11774ebe7464a8ee": "Gefällt dir Clankmate?",
-  "d29a8135fee7360a": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst Clankmate.",
-  "3629959cb0c3cfb7": "Browservorschauen sind nur in der T3-Code-Desktop-App verfügbar.",
-  "05561f8512b28181": [
-    "Die T3-Code-Desktop-Apps auf ",
-    [
-      "servers"
-    ],
-    " aktualisieren? Sie werden auf diesen Rechnern geschlossen und neu gestartet."
-  ],
-  "01311901554ea5e9": [
-    "Die T3-Code-Desktop-App aktualisieren, auf der ",
-    [
-      "serverLabel"
-    ],
-    " läuft? Sie wird auf diesem Rechner geschlossen und neu gestartet."
-  ],
-  "ad4d15debe2091b6": "Dieser Mac hat Apple Silicon, aber Clankmate läuft noch als Intel-Build unter Rosetta. Lade das verfügbare Update herunter, um zum nativen Apple-Silicon-Build zu wechseln.",
-  "53200223bd917866": "Dieser Mac hat Apple Silicon, aber Clankmate läuft noch als Intel-Build unter Rosetta. Starte neu, um den heruntergeladenen Apple-Silicon-Build zu installieren.",
-  "b7ed5647eb740485": "Dieser Mac hat Apple Silicon, aber Clankmate läuft noch als Intel-Build unter Rosetta. Das nächste App-Update ersetzt ihn durch den nativen Apple-Silicon-Build.",
-  "242c6a9cb200616d": [
-    "Update ",
-    [
-      "version"
-    ],
-    " installieren und Clankmate neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst."
-  ],
-  "ff3a95fff077b005": "Update installieren und Clankmate neu starten?\n\nLaufende Aufgaben werden unterbrochen. Stelle sicher, dass du bereit bist, bevor du fortfährst.",
-  "c9269c99c6e2c667": [
-    [
-      "label"
-    ],
-    " verwendet Clankmate ",
-    [
-      "serverVersion"
-    ],
-    ", dieser Desktop aber ",
-    [
-      "appVersion"
-    ],
-    ", und der Server konnte die Kopplung nicht annehmen. Starte den T3-Server auf ",
-    [
-      "label"
-    ],
-    " neu, damit er ",
-    [
-      "appVersion"
-    ],
-    " verwendet, und versuche es dann erneut."
-  ],
-  "f740602db19d4a40": "Clankmate konnte das Projekt nicht hinzufügen.",
-  "41b1d7a7e9f966bb": "Clankmate konnte keinen neuen Thread öffnen.",
-  "4ebb64fe499fbc55": "Öffne Clankmate in der Desktop-App, um die App-Vorschau zu nutzen.",
-  "56ad3b3437a1c5e7": [
-    "Hol dir einen über „Clankmate in einer anderen App verwenden (MCP)“, Einstellungen → Freigabe & Zugriff oder",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3 auth pairing create"
-    },
-    " auf diesem Rechner."
-  ],
-  "72708568d0e74d43": "Von Clankmate gesendet",
-  "4a51b4099cb035c0": "Aktualisiere den T3-Code-Server dieser Umgebung, um Pull Requests zu durchsuchen.",
-  "62d5f25a1ed8be64": "Aktualisiere den T3-Code-Server dieser Umgebung, um Issues zu durchsuchen.",
-  "f0d408903e9fc56e": "Wo Clankmate seine Daten und Worktrees speichert",
-  "ae2bf6cf7ba16a54": "Der Agent liest hier die Logs und den Quellcode von Clankmate und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
-  "ea83aea8750a8730": "Server",
-  "13345fc1420ed161": "Installiere Clankmate auf deinem Smartphone und melde dich bei T3 Connect an, um Push-Benachrichtigungen und Live-Aktivitäten zu erhalten.",
-  "5cf53e83ffc528c9": "Clankmate bereitet diese Umgebung für den sicheren Zugriff über T3 Connect vor.",
-  "6f98113e539612a1": "Clankmate braucht den Relay-Client, um diese Umgebung über T3 Connect verfügbar zu machen.",
-  "daaa4b097f3e64b0": "Lass Clankmate geöffnet, während der Relay-Client installiert wird.",
-  "711814a014f521e3": [
-    "Clankmate lädt Version",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " herunter und installiert sie lokal."
-  ],
-  "3586abb14eed9593": [
-    "Gib das Passwort oder den Verifizierungscode ein, den",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    " verlangt. Clankmate gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. Clankmate schreibt sie nicht auf die Festplatte."
-  ],
-  "d976f81f00740e94": "Zurück zur Liste",
-  "d6f2e2cca0ed9b60": "Füge zuerst ein Projekt in dieser Umgebung hinzu und versuche es dann erneut.",
-  "107f39fc6d0de349": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " earlier action"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " earlier actions"
-        ]
-      }
-    ]
-  ],
-  "42dda6495686f82c": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " action"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " actions"
-        ]
-      }
-    ]
-  ],
-  "d7e9ef49d769f92d": [
-    [
-      "action"
-    ],
-    " ",
-    [
-      "name"
-    ]
-  ],
-  "d21f452ce17717b2": "Senden",
-  "d2d492a285944b8c": "Das gibt es nicht mehr",
-  "33b5e526b075efb1": "Die Integration hat es nicht mehr.",
-  "07e3f3922679c0d5": "Zurück zur Liste",
-  "f6b7aa0f04d6a705": "An dich gesendet",
-  "66ab8d59b72e0b26": "Du",
-  "eb76d91ac5fcd4f1": "Diese Verbindung kann das lesen, darf aber nicht antworten.",
-  "6595121cbafab208": "Diese Verbindung darf auf diesem Rechner keine Software installieren.",
-  "2f10aefa53a173e5": "Neu installieren",
-  "45824a3566165824": "Installieren",
-  "fc0a81fd2b769b1a": "Das Programm ist nicht auf diesem Rechner, und das Manifest sagt nicht, wie man es bekommt. Installiere es selbst; es wird innerhalb einer Minute erkannt.",
-  "3dd4f79f8d63cc33": "Läuft…",
-  "6ac7037fbefd0b95": "In Warteschlange",
-  "803c1ae0fee7e73f": "Fehlgeschlagen",
-  "204d78e7a9c96d0c": [
-    "This command failed. Run it in a terminal to see why, then try again:",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "cffc9bff8869ab18": "Die Befehle liefen, aber die Einrichtung hat nicht gegriffen.",
-  "64e009eccf42a1ee": "Umgebung",
-  "d35254d57d471af6": "Integrationen",
-  "2f4fc70db0493b37": "Verbinde eine Umgebung, um die Integrationen auf ihrem Rechner zu sehen.",
-  "550cb353b684f892": "Alle Integrationen",
-  "278b946f8e7facd9": "Integrationen werden geladen",
-  "750eeb53f0afdb77": "Integrationen konnten nicht gelesen werden",
-  "a4d123dbd89503f9": "Dieser Server ist möglicherweise zu alt für Integrationen.",
-  "d561aa6517218acb": "Keine Integrationen",
-  "b7ba4bf15670dbc0": "Lege ein Manifest im Integrationsordner auf diesem Rechner ab und starte dann den Server neu.",
-  "7fb8decfa39207cd": [
-    [
-      "name"
-    ],
-    " is not installed"
-  ],
-  "9f5a95fada206f82": [
-    "Starting ",
-    [
-      "name"
-    ]
-  ],
-  "5edd9913eed17cec": [
-    [
-      "name"
-    ],
-    " is not working"
-  ],
-  "d50414ec0f316910": [
-    "Finish setting up ",
-    [
-      "name"
-    ]
-  ],
-  "ed23a8afbf819b20": "Nicht installiert",
-  "1f9f10a07c14e156": "Startet",
-  "7613692e41e9d264": "Funktioniert nicht",
-  "f420b77bc9d19330": "Einrichtung nötig",
-  "803263702c7c0031": "Bereit",
-  "26ef02ea3b6cd840": "Diese Integration gibt es auf diesem Rechner nicht. Diese hier schon.",
-  "75a00c795d7b9fd2": "Eigene schreiben",
-  "38253aa063acdcd6": "Jedes Programm, das MCP über stdio spricht, kann hier eine Seite haben. Lege ein Manifest im Integrationsordner auf diesem Rechner ab und starte dann den Server neu.",
-  "987d69e7d0f8bcf8": "Anleitung lesen",
-  "2e596073487ee6c8": "Das Programm ist gestartet und antwortet dann nicht mehr.",
-  "53f3284e7b2ce035": "Einrichtung",
-  "3ad2adaa2dc85fe7": "Für dich",
-  "11a6c5fb1357369c": "Einrichtung",
-  "5ee1127c826d10ad": "Hier ist noch nichts.",
-  "43258e7f35c83899": "Nichts wartet auf dich.",
-  "380c47703a9e6f23": "Antworten",
-  "f8ab2dd730628fa9": "Öffnen",
-  "43f6fdd6477103c8": [
-    [
-      "action"
-    ],
-    " did not work"
-  ],
-  "70cb2854308c87ec": "Die Integration hat das nicht angenommen.",
-  "003a52e13e15810d": [
-    "Clankmate auf ",
-    [
-      "environment"
-    ],
-    " aktualisieren"
-  ],
-  "cef0be4950ba1134": [
-    "Starte Clankmate auf ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " neu."
-  ],
-  "dc4b14bda6efeaa4": "Clankmate konnte diesen Arbeitsbereich nicht bestätigen.",
-  "fba48fe85fea202d": "T3-Code-App für iPhone und Android",
-  "723ad2d1ccd49176": "Willkommen bei Clankmate",
-  "76d0fdf7bf39b695": [
-    "Clankmate kann deinen ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " Sitzungsverlauf lesen, um die Ordner zu finden, in denen du gearbeitet hast, und ihre Git-Remotes."
-  ],
-  "50df108f1f9ead84": "Clankmate auf dem Smartphone nutzen",
-  "aa2d42dad1d03818": "Die Vorschau ist nur in der T3-Code-Desktop-App verfügbar.",
-  "f9ad79b8abffbcc3": "Dieser Tab ist in der T3-Code-Desktop-App geöffnet.",
-  "3a9f213d65e4db43": "Er öffnet sich in Clankmate, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
-  "16d711eae682f63f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Clankmate hat ",
-          [
-            "count"
-          ],
-          " verstecktes Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
-        ],
-        "other": [
-          "Clankmate hat ",
-          [
-            "count"
-          ],
-          " versteckte Zeichen entfernt. Lies den Prompt, bevor du ihn sendest."
-        ]
-      }
-    ]
-  ],
-  "79872167351d71e0": "Clankmate holen",
-  "2e32bd3d87dfcd09": "Dieser Rechner kann nicht über einen Link klonen. Aktualisiere Clankmate darauf oder klone das Repository über die Befehlspalette.",
-  "e1d834fd4c6943cf": "Aktualisiere deine T3-Code-Server, um Pull Requests zu durchsuchen.",
-  "e15aca4793b86683": "Der Zugriff ist weiterhin erforderlich. Beende Clankmate und öffne es erneut, falls du ihn gerade erlaubt hast, und wiederhole dann den Import.",
-  "2d41c1f3cbc5ffdc": "Falls der Zugriff nach dem Erlauben nicht übernommen wird, beende Clankmate, öffne es erneut und wiederhole dann den Import.",
-  "4d82d5776ffc37e4": [
-    "Clankmate die Cookies von ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " lesen lassen"
-  ],
-  "0a462ae339f38a04": [
-    "Um Cookies aus ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " zu importieren, braucht Clankmate Festplattenvollzugriff. Aktiviere ihn in den Systemeinstellungen und kehre dann zurück, um den Import abzuschließen. Nach dem Import kannst du ihn wieder entziehen."
-  ],
-  "addc82bb388517b7": "Starte Clankmate neu, um die Einrichtung des Tastenkürzels abzuschließen.",
-  "77152ae9b6bec798": "Erlaube Clankmate, deine Desktop-Einstellungen zu lesen. Du prüfst alle Änderungen hier, bevor sie gespeichert werden.",
-  "8a6ebd6a26b46f22": "Clankmate liest auch alle Dateien, die diese Datei einbindet.",
-  "8b0dfa4105570a18": [
-    "Turn capture off in Clankmate to stop it. Remove the shortcut from",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " to free up the keys."
-  ],
-  "552953956fadfeb4": "Berechtigte Nutzung in Clankmate läuft über dein ChatGPT-Abo. Verwalte deine geteilte Nutzung und Guthabeneinstellungen in ChatGPT.",
-  "206c22ca3073b656": [
-    "Ein anderes t3 unter ",
-    [
-      "path"
-    ],
-    " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Clankmate zu verwenden."
-  ],
-  "a95c410cb6b56cad": "Die CLI von Clankmate als `t3` in jedem Terminal ausführen.",
-  "291c6e26217e1dd2": [
-    "Verwaltet von Clankmate · v",
-    [
-      "version"
-    ],
-    "."
-  ],
-  "666db1299887aadf": "Verwaltet von Clankmate.",
-  "7486b840cdf23813": "Clankmate lädt Codex für dich herunter und verwaltet es.",
-  "ea02d5081d6d1f7f": "Von Clankmate ausgewählt.",
-  "a2525229df2b7c59": "Wenn die Anmeldung nicht zu Clankmate zurückkehrt, füge die URL der letzten localhost-Seite ein.",
-  "2017a6ccae9b05dc": "Nur das WSL-Backend ausführen. Clankmate startet neu, wenn sich dies ändert.",
-  "1e7de573cf5d9670": "Lass deine anderen Geräte sich über das Netzwerk mit Clankmate verbinden. Kopple Geräte, um ihnen Zugriff zu geben. Clankmate wird neu gestartet.",
-  "e08e0ca90524e37c": "Über dein lokales Netzwerk verbundene Geräte werden getrennt. Bestehende Tunnel wie T3 Connect oder Tailscale HTTPS funktionieren weiter. Clankmate wird neu gestartet.",
-  "38d0b1e3452231a7": "Clankmate startet mit dem Windows-Backend neu. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution und sind wieder verfügbar, wenn du WSL erneut aktivierst.",
-  "0a59488ddcb8e036": "Das WSL-Backend wird gestoppt. Threads und Projekte, die in WSL geöffnet wurden, bleiben sicher in der Distribution, sind in Clankmate aber nicht verfügbar, bis du WSL erneut aktivierst.",
-  "b659296b3115da0f": "Clankmate startet das WSL-Backend mit der neuen Distribution neu. Sitzungen, die noch in der aktuellen Distribution laufen, werden unterbrochen.",
-  "8bea7cf3717d59e5": "Clankmate startet neu und startet nur das WSL-Backend. Deine Projekte auf der Windows-Seite sind nicht zugänglich, bis du dies wieder ausschaltest.",
-  "12aeecab2d1a5970": "Clankmate startet neu und bringt das Windows-Backend neben WSL wieder hoch.",
-  "5b954ea6f89e7a04": "Clankmate startet das lokale Backend ohne Tailscale Serve neu.",
-  "d21fd364e6d12e69": "Clankmate startet das lokale Backend mit aktiviertem Tailscale Serve neu und bittet Tailscale, HTTPS-Verkehr an dieses Backend weiterzuleiten.",
-  "107ed7fd2fa9cbc8": [
-    "Clankmate wird dort neu gestartet und ist in etwa ",
-    [
-      "minutes"
-    ],
-    " Min. wieder da."
-  ],
-  "dd9e4fdb0c7094de": [
-    "Startet Clankmate dort neu. Es ist etwa ",
-    [
-      "minutes"
-    ],
-    " Min. offline."
-  ],
-  "74132543dde685e0": [
-    "Clankmate auf ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " wird beendet, baut seine Datenbank neu auf und startet erneut. Es ist etwa ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " Min. offline. Laufende Agenten werden beim Neustart beendet."
-  ],
-  "851dc494b8033360": "Ein Klick auf einen Pull-Request-Link öffnet ihn in Clankmate. Schalte das aus, um Pull-Request-Links wie andere Links bei deinem Git-Host zu öffnen.",
-  "eb9ede6526cc58b7": "Pull Requests in Clankmate öffnen auf Standard zurücksetzen",
-  "85752611d9cdf66b": "Pull Requests in Clankmate öffnen",
-  "6c7b5cf075c9c46a": "Integrationen: Öffnen",
-  "3df930c4cf341db1": "Clankmate erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
-  "3d471fba963b43f7": [
-    "Lass den Gerätebereich Simulatoren und Emulatoren aus deinem eigenen",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Simlock"
-    },
-    "-",
-    "Pool leihen, hinzugefügt unter",
-    " ",
-    {
-      "t": "Link",
-      "i": 2,
-      "c": "Geräte"
-    },
-    ". Eine Alpha-Version, die sich ändern oder kaputtgehen kann. Clankmate installiert Simlock nie."
-  ],
-  "c3d3791e48b2c7bc": "Verknüpfe einen anderen Rechner mit Clankmate, etwa einen VPS, damit Agenten hier dort Threads starten und steuern können.",
-  "5a1433793fc58ec4": [
-    "Widerrufe „Clankmate · …“ unter „Freigabe & Zugriff“ auf ",
-    [
-      "label"
-    ],
-    ", um die Sitzung auch dort zu beenden."
-  ],
-  "38f3cd53e41c62ee": "Agenten auf diesem Computer ausführen. Ausschalten, um Clankmate nur mit Remote-Umgebungen zu nutzen.",
-  "1f5aa85649725404": "Clankmate startet neu, ohne einen Server auf diesem Computer auszuführen. Hier laufende Agenten und Terminals werden beendet, und andere Geräte können sich nicht mehr mit diesem Computer verbinden. Deine Projekte, dein Verlauf und deine Remote-Umgebungen sind nicht betroffen.",
-  "37014dbda1050579": "Clankmate startet neu und führt wieder einen Server auf diesem Computer aus.",
-  "8f7e9b3098a75f49": "Transport",
-  "e1a48486f64d840b": "Befehl",
-  "bbe00a01354e49f9": "Argumente",
-  "cf778f0e4343719f": "Arbeitsordner",
-  "53764e419c4f224b": "Env-Namen",
-  "2bcabe0dbfa8d972": "Header-Namen",
-  "2d808b73d719be51": "Verborgene Werte",
-  "ed9c346ab79d0085": "Hinzufügen",
-  "0c584ce7fbeceb6e": "Aktivieren",
-  "16b5e5c768990f8f": "Ausschalten",
-  "bf0ce029fd578afd": "Entfernen",
-  "fcf73f6c02fbb495": [
-    "Remove ",
-    [
-      "server"
-    ],
-    " everywhere"
-  ],
-  "f3153d4bcec9b12d": [
-    "Remove ",
-    [
-      "server"
-    ],
-    " from ",
-    [
-      "tool"
-    ]
-  ],
-  "fe6e4758eb5fb269": [
-    "Turn off ",
-    [
-      "server"
-    ],
-    " for ",
-    [
-      "tool"
-    ]
-  ],
-  "b2281ec590081d9f": [
-    "Turn on ",
-    [
-      "server"
-    ],
-    " for ",
-    [
-      "tool"
-    ]
-  ],
-  "667dea6f9a3434ef": [
-    "Add ",
-    [
-      "server"
-    ],
-    " to ",
-    [
-      "tool"
-    ]
-  ],
-  "1fbf1abbe93cfeea": [
-    "Copy ",
-    [
-      "server"
-    ],
-    " from ",
-    [
-      "from"
-    ],
-    " to ",
-    [
-      "tool"
-    ]
-  ],
-  "209b68b342345ed6": [
-    [
-      "tool"
-    ],
-    " cannot reach a server over ",
-    [
-      "transport"
-    ],
-    "."
-  ],
-  "1e3d75f22ee0ad30": [
-    [
-      "tool"
-    ],
-    " has no off switch for its own servers. Remove it instead."
-  ],
-  "46c8ffbe83dde583": [
-    [
-      "file"
-    ],
-    " is not valid, so it is left alone. Fix it by hand first."
-  ],
-  "0d942e612970d170": [
-    [
-      "file"
-    ],
-    " defines this server in a form this page does not edit. Change it by hand."
-  ],
-  "e9cf6dd6f65f11f3": "Der Befehl konnte nicht gestartet werden.",
-  "45cf92d8edca8757": "Der Befehl wurde beendet, bevor er antwortete.",
-  "fb06bfbe332c4b62": [
-    "No answer within ",
-    [
-      "seconds"
-    ],
-    " seconds."
-  ],
-  "206e374c1030e1c8": "Die URL war nicht erreichbar.",
-  "7cf6774d5a321bbd": [
-    "The URL answered with HTTP ",
-    [
-      "status"
-    ],
-    "."
-  ],
-  "91e8ba1047516ad0": "Er antwortete, aber nicht wie ein MCP-Server.",
-  "5028fcab45927251": [
-    [
-      "environment"
-    ],
-    " is not connected. Its MCP servers show here once it is."
-  ],
-  "feb44c42a3e36b0f": "Verbinde eine Umgebung, um die MCP-Server auf ihrem Rechner zu sehen.",
-  "9d16fa6963a84e8b": [
-    [
-      "server"
-    ],
-    " is no longer configured."
-  ],
-  "5a0eedc3a2b7592e": "Die Konfigurationsdateien konnten nicht gelesen oder geändert werden.",
-  "9be7fc7d0c7c2a50": "Nichts zu ändern",
-  "7536130db30a46b0": "Nicht geändert",
-  "31d392c83c8373eb": "Agenten laden es beim Start ihrer nächsten Sitzung.",
-  "fc8010aa8cf844c9": "Eine Konfigurationsdatei hat sich geändert",
-  "381fb68c715f122f": "Nothing was changed. Review the new plan.",
-  "ed3e38074ae85052": "Could not undo",
-  "50803178f560f82f": [
-    "Undid ",
-    [
-      "change"
-    ]
-  ],
-  "653607660e99b3aa": "Nothing to undo",
-  "840c75e5d83611c3": "Nicht rückgängig gemacht",
-  "7948bde188ecac6a": [
-    "The server was edited after ",
-    [
-      "change"
-    ],
-    ", so undo left it alone."
-  ],
-  "5354af8984833c85": "Die MCP-Serverkonfigurationen konnten nicht gelesen werden",
-  "2cef561a5ce78286": "Dieser Server ist vielleicht zu alt, um MCP-Server aufzulisten.",
-  "8b36a4ababe31951": "Konfigurationsdateien neu lesen",
-  "b1ba5b250f1d7552": "Alle werden geprüft",
-  "409b6c33159f37d1": "Alle prüfen",
-  "949ab55ff7d616d5": "Diese Verbindung kann die Server ansehen, aber nicht prüfen oder ändern.",
-  "aa63283a68eda47d": "Noch keine MCP-Server",
-  "e356cc4e8b7656e6": [
-    "No agent tool on this machine has a user-level MCP server. ",
-    [
-      "app"
-    ],
-    " still gives every session it starts its own, t3-code."
-  ],
-  "d952a5cc729c446a": "≠ markiert eine Kopie, die von der der meisten Tools abweicht. Öffne den Server, um zu sehen, wie.",
-  "313b7dbb8483023d": "Letzte Änderung",
-  "fb2f94133eb80763": [
-    [
-      "file"
-    ],
-    " is not valid, so it shows as empty and is never written."
-  ],
-  "b04b64bcfc7a1a7b": [
-    [
-      "file"
-    ],
-    " could not be read."
-  ],
-  "ae36609653fdcc96": "Konfiguration nicht lesbar",
-  "256c42196588a5c7": "Prüfergebnis",
-  "b2d0ff37d38fc723": [
-    [
-      "app"
-    ],
-    " adds it to every agent session it starts."
-  ],
-  "9eb70e5a9aa02c5c": "Integriert",
-  "9980627eed9ca7d5": "An",
-  "bf80a4b20107a02c": "Aus",
-  "e1b0dfe2cdc03ae4": "weicht ab",
-  "06dedb77de6b0d8d": [
-    "Copy from ",
-    [
-      "tool"
-    ]
-  ],
-  "e8e47aa47f3ed89f": "Nicht konfiguriert",
-  "fdd12100c1db12c7": [
-    [
-      "server"
-    ],
-    " in ",
-    [
-      "tool"
-    ],
-    ": on"
-  ],
-  "dd886f3e6e30032a": [
-    [
-      "server"
-    ],
-    " in ",
-    [
-      "tool"
-    ],
-    ": off"
-  ],
-  "bb8fbff6416c9f0e": [
-    [
-      "server"
-    ],
-    " in ",
-    [
-      "tool"
-    ],
-    ": on, differs"
-  ],
-  "d0626f4112eeeb6a": [
-    [
-      "server"
-    ],
-    " in ",
-    [
-      "tool"
-    ],
-    ": off, differs"
-  ],
-  "743b49751860678a": [
-    [
-      "server"
-    ],
-    " in ",
-    [
-      "tool"
-    ]
-  ],
-  "52b0cde98cea15a8": [
-    "Remove from ",
-    [
-      "tool"
-    ]
-  ],
-  "68a1baeb4080b223": "Diese Kopie prüfen",
-  "7f14c2136fddc859": [
-    "Check ",
-    [
-      "server"
-    ]
-  ],
-  "77cac427240237ac": "Prüfen",
-  "851798a4c85015c2": "Wird geprüft",
-  "9199e9048544fb2f": [
-    "Check result for ",
-    [
-      "server"
-    ]
-  ],
-  "c7f4dfe6055bda8b": "Keine Tools",
-  "16da15d460c3763a": [
-    [
-      "count"
-    ],
-    "+ tools"
-  ],
-  "fdc1d111c1e2d0b6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " tool"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " tools"
-        ]
-      }
-    ]
-  ],
-  "1a72bbbe42a2aaa1": "Anmeldung nötig",
-  "2f57ea7e4acba6b0": "Env-Namen",
-  "4e561ec7ab91f1fe": "Header-Namen",
-  "b2f0d31e20db7c35": "Weicht ab bei",
-  "d253f28648369976": "Überall entfernen",
-  "00ffde7dd27654c0": "Werte bleiben auf dem Rechner.",
-  "fb1d371b9223e3b4": "Wird so gestartet, wie sein Tool es tun würde. Das kann bis zu 30 Sekunden dauern.",
-  "11d1bcee559817f3": "Prüfung fehlgeschlagen",
-  "8add4081e25298b3": "Antwortet",
-  "3bf5537c26ef4d5c": [
-    "as ",
-    [
-      "tool"
-    ],
-    " runs it"
-  ],
-  "80333913cf4f5e2f": [
-    "It wants you to sign in. Sign in through ",
-    [
-      "tool"
-    ],
-    ", then check again."
-  ],
-  "c7406bc25ae1d1d9": "Er bietet keine Tools an.",
-  "ef9939fbb9ff85f4": "Der Server hat mehr Tools, als die Prüfung auflistet.",
-  "aea3e9157cb5ad91": [
-    "Show all ",
-    [
-      "count"
-    ],
-    " tools"
-  ],
-  "040613595ddda6ca": "Vollständige Beschreibungen anzeigen",
-  "9e2ba19e864044d2": "Nur der Eintrag dieses Servers wird neu geschrieben. Rückgängig stellt ihn wieder her.",
-  "95ba662833f61274": [
-    [
-      "tool"
-    ],
-    " has no place for ",
-    [
-      "fields"
-    ],
-    ", so they are not copied."
-  ],
-  "48e92d9640995392": [
-    [
-      "file"
-    ],
-    " does not exist yet and will be created."
-  ],
-  "63abecf9b3e4eb5d": "Agenten laden die Änderung beim Start ihrer nächsten Sitzung.",
-  "2ab5dec65d7f767d": [
-    [
-      "server"
-    ],
-    " was not changed"
-  ],
-  "87398c8501806b7c": [
-    "Wir raten davon ab, mehrere ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "-Konten in Clankmate zu verwalten.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Mehr Infos"
-    }
-  ],
-  "f8ded7b6b60ac35b": "Systembenachrichtigungen, wenn ein Thread fertig ist, fehlschlägt oder auf Eingabe oder Genehmigung wartet. Gilt für dieses Gerät, solange Clankmate geöffnet ist.",
-  "54b747e3f9f0a1f8": "Leer lassen, damit Clankmate den Server bei Bedarf startet.",
-  "1351abfa113779a7": "Führe `t3 connect link` auf dem Host aus und starte Clankmate dort neu.",
-  "bbdaaf7c1d4dc354": "Diese Umgebung verwendet eine ältere Version von Clankmate. Aktualisiere sie, um eine einmalige Aufgabe zu planen, oder wähle einen anderen Zeitplan.",
-  "534a83a1e53c67f3": [
-    "Aktualisiere Clankmate auf ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ", um seine Geheimnisanbieter zu verwalten."
-  ],
-  "ef024f1d469b698e": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die Clankmate verwendet.",
-  "64f7cb7b689e1f19": "Uses the shared copy",
-  "5ddfcf6613d64f57": "Uses its own copy",
-  "2799d028d76b98b3": "Uses its own copy, which differs from the shared one",
-  "c3ffdee3a01293f0": "Loads it twice",
-  "4fc8953466f67fcc": "Has a broken link",
-  "1f4c4d8525462991": "Turned off in its config",
-  "3529840314bf2e7e": [
-    [
-      "tool"
-    ],
-    " has a broken link at ",
-    [
-      "path"
-    ]
-  ],
-  "bcd4a2692b5002e0": [
-    [
-      "tool"
-    ],
-    " already reads the shared folder, so the link at ",
-    [
-      "path"
-    ],
-    " loads it twice"
-  ],
-  "8bc4127ec90878de": [
-    [
-      "tool"
-    ],
-    " keeps its own copy at ",
-    [
-      "path"
-    ],
-    ", identical to the shared one"
-  ],
-  "28feb268a560080f": [
-    [
-      "tool"
-    ],
-    " keeps its own copy at ",
-    [
-      "path"
-    ],
-    ", and it differs"
-  ],
-  "0880a4cb769e1eef": [
-    [
-      "tool"
-    ],
-    " links to ",
-    [
-      "path"
-    ],
-    ", a copy identical to the shared one"
-  ],
-  "7d44daee7927ce9e": [
-    [
-      "tool"
-    ],
-    " links to ",
-    [
-      "path"
-    ],
-    ", a copy that differs from the shared one"
-  ],
-  "09ccd7aae1052c80": [
-    "Not in the shared folder, so only ",
-    [
-      "tools"
-    ],
-    " can use it"
-  ],
-  "9505162509afde1d": "SKILL.md has no frontmatter, so Codex and Pi skip it",
-  "e29cbb28614ddc90": "SKILL.md frontmatter is not valid YAML",
-  "d92e6f71121c2085": "SKILL.md has no description, so Codex and Pi skip it",
-  "285e4e3053078930": [
-    "The description is ",
-    [
-      "length"
-    ],
-    " characters; the limit is 1024"
-  ],
-  "b3eb40748d2096d1": "SKILL.md has no name",
-  "dd45f7e1d4d2aa79": [
-    "The name ",
-    [
-      "name"
-    ],
-    " breaks the Agent Skills naming rules"
-  ],
-  "4f053173c9695184": [
-    "The name ",
-    [
-      "name"
-    ],
-    " differs from its folder ",
-    [
-      "folder"
-    ]
-  ],
-  "c96d82dce7079018": [
-    "Link ",
-    [
-      "path"
-    ],
-    " to ",
-    [
-      "target"
-    ]
-  ],
-  "cad3f99ef6796e51": [
-    "Remove the link at ",
-    [
-      "path"
-    ]
-  ],
-  "5d7acbf05957fee1": [
-    "Move ",
-    [
-      "path"
-    ],
-    " to the trash"
-  ],
-  "bf14b5d9b3dc4544": [
-    "Move ",
-    [
-      "from"
-    ],
-    " to ",
-    [
-      "to"
-    ]
-  ],
-  "81ea1be9684e1ca9": [
-    "Copy the skill into ",
-    [
-      "to"
-    ]
-  ],
-  "c52c3c43d7e96c31": [
-    "Delete ",
-    [
-      "path"
-    ]
-  ],
-  "2dba9a21487058c4": [
-    "Update ",
-    [
-      "path"
-    ]
-  ],
-  "5e116c4be21326dc": "The skill folders could not be changed.",
-  "e41107bcf8a4fa27": "Skills not changed",
-  "8e6cc040b01cf185": "The skill folders changed",
-  "d470d5de1d773995": "Could not read the skill folders",
-  "e58f8e981106722d": "This server may be too old to manage skills.",
-  "64a853d8a51010ce": "Shared skills folder",
-  "73310d15b9803a3c": [
-    [
-      "count"
-    ],
-    " skills in ",
-    [
-      "folder"
-    ],
-    ". Claude and agy get links to it; Codex and Pi read it themselves."
-  ],
-  "265723a4f7de0454": [
-    [
-      "count"
-    ],
-    " skills need attention"
-  ],
-  "c942457a64fee473": "Broken links, skills loaded twice, and copies that match or differ from the shared one.",
-  "0922a47303917e8f": "A config file could not be read",
-  "625e24a93a75c777": "Skills by tool",
-  "56b74515b80d312a": "Search skills",
-  "79aef81735a13b75": [
-    "Open ",
-    [
-      "skill"
-    ]
-  ],
-  "b64015e24fa4124b": [
-    [
-      "skill"
-    ],
-    " in ",
-    [
-      "tool"
-    ],
-    ": ",
-    [
-      "state"
-    ]
-  ],
-  "646555b6ef892448": "Own copy",
-  "e78a0a1b8ded01e5": "Differs",
-  "6d8ae02009b58c23": "Twice",
-  "0b30114c91344562": "Broken",
-  "949767f9939ba91a": "Konfiguration",
-  "2ca70150a3bfdece": "No description",
-  "bc9a668c7e63cdb7": "Not in the shared folder",
-  "c84caba65b6fadda": [
-    [
-      "skill"
-    ],
-    " in ",
-    [
-      "tool"
-    ]
-  ],
-  "529ca4b1d7fc951c": "Loading SKILL.md",
-  "f14bd80042a6480c": "Could not read that source.",
-  "5a028825347319a5": "owner/repo, a git URL or a folder",
-  "7d81c65bd62410c1": "Where to install from",
-  "dd034d4939ac6d42": "Review install",
-  "a0f820c11d31fa48": "Looking",
-  "1c5e6b1630cc24ea": "Find skills",
-  "6085a5d85aa31190": [
-    "Share ",
-    [
-      "skill"
-    ],
-    " first?"
-  ],
-  "0415ccdd7b43d016": "Connect an environment to manage the agent skills on its machine.",
-  "48f8204eb3be57b3": "Update from git",
-  "80f8e84d469eeed4": "Install skills",
-  "2ad3a58e34b30b5d": "Undo last change",
-  "0c79755c8ba491bc": "Show them",
-  "96cdd47eaa4291ca": "Fix automatically",
-  "9963f78d7a6373c3": "You can view these skills, but this connection is not allowed to change them.",
-  "b818ef003da6f1ae": "Skill",
-  "f426ad42ce9a1fd0": "No skills found on this machine.",
-  "c2012eda0b042861": "No skills match.",
-  "af314283b30075fd": "Shared copy",
-  "617b612d7ab213f8": "Installed from",
-  "9ed8d1ff18055f2a": "Delete everywhere",
-  "ae1ad0714c5a7e0f": "Share one copy",
-  "bae50a65d0e54fe2": "Beheben",
-  "55ac0b98191a5877": "Turn on for all tools",
-  "3904c7986f3c0258": [
-    "From a GitHub repo such as ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ", a git URL, or a folder on the server. Skills are copied into the shared folder."
-  ],
-  "4ebad3a0708124a9": "Skills",
-  "1deef4ce1dea60e5": "Replaces the shared copy",
-  "0bc5b6aebd06a1c3": "Turn on for",
-  "27497b863908f7cb": "Link to the folder instead of copying, so edits there show up live",
-  "3171f5cd5353075f": "Folders that are removed go to the trash, and Undo reverses the whole change.",
-  "e321d312eb7386a8": "Apply",
-  "41b403dee67a9257": "Every tool will use the copy you pick. The others go to the trash.",
-  "90c5e7dad58f6a13": "It lives in one tool's own folder. Sharing moves it into the shared folder and links that tool back, so every tool can use the same copy.",
-  "154f05c8cb22281c": "Share it",
-  "52a252fb7fad582b": [
-    "Clankmate verwendet das bereits für „",
-    [
-      "command"
-    ],
-    "“."
-  ],
-  "8f21260e4f2ebab9": "Mit der GNOME-Erweiterung von Clankmate kannst du andere Fenster aufnehmen und in deinen Entwurf übernehmen. Melde dich nach der Installation einmal ab.",
-  "9110cef596ba0dae": "Aktiviere Clankmate SnapShots, um Fenster aufzunehmen.",
-  "11197a91add14d36": "Prüfe Clankmate SnapShots in GNOME-Erweiterungen und versuch es dann erneut.",
-  "9341f70abdfb5717": "Mit dem Aufnahme-Hilfsprogramm von Clankmate kannst du andere Apps aufnehmen und zu deinem Entwurf zurückkehren. Es ist in Clankmate enthalten.",
-  "34c7dc893fd9f909": "In Clankmate enthalten. Kein Download nötig.",
-  "2a13b0a92fa34503": "T3-Code- oder VS-Code-.json-Dateien hier ablegen",
-  "d3b1183b64a7f7bd": "Falls sich Clankmate nach dem Neustart nicht wieder öffnet, öffne es erneut.",
-  "f94166fd175186b8": "Dieser Anbieter ist installiert, aber in Clankmate für neue Sitzungen deaktiviert.",
-  "1780d24ba2b1d75c": "Diese Umgebung unterstützt diese Einstellung nicht. Aktualisiere Clankmate dort.",
-  "225716c70255526a": "agent skills SKILL.md claude codex agy antigravity pi install links shared",
-  "c4c0e695fb3ff167": "mcp model context protocol server tools konnektoren claude codex cursor opencode kiro prüfen hinzufügen kopieren ausschalten entfernen konfiguration",
-  "757b9f530a2db1bf": "T3-Code-Startseite",
-  "da0ca051df82f56d": [
-    "Integrations, ",
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          [
-            "count"
-          ],
-          " waiting"
-        ],
-        "other": [
-          [
-            "count"
-          ],
-          " waiting"
-        ]
-      }
-    ]
-  ],
-  "ec2c61a5d234ec2f": "Clankmate konnte den Pfad des Ordners nicht lesen.",
-  "62c4349942aca5c7": [
-    "Noch ",
-    [
-      "free"
-    ],
-    " frei, wo Clankmate seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
-  ],
-  "ad0437d350eb7349": "Clankmate auf diesem Rechner aktualisieren",
-  "5aa72701d6b893ad": [
-    "Clankmate ist noch auf ",
-    [
-      "current"
-    ],
-    ". Installiere ",
-    [
-      "version"
-    ],
-    " erneut über die Update-Schaltfläche."
-  ],
-  "13a3640a4dc7d5ab": "Clankmate liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
-  "ef039e4579cf7761": "Fragt bei Grok Build die Nutzung deines Kontos ab, mit dem API-Schlüssel, den du Clankmate gegeben hast.",
-  "dcfa74eae09c3e42": [
-    [
-      "server"
-    ],
-    " braucht eine Anmeldung in Clankmate"
-  ],
-  "5a69d0db29b57382": [
-    "Gemeldet: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    ", Clankmate ",
-    {
-      "i": 3,
-      "v": "v"
-    }
-  ],
-  "14d30fe2083d5775": "Agenten erreichen HTTP-MCP-Server über Clankmate, das sie anmeldet und die Anmeldung aus der Konfiguration des Agenten heraushält. Anderswo angemeldete Server werden hier neu angemeldet. Offene Threads wechseln, sobald ihr Agent neu startet.",
-  "35f392e2feb9250b": [
-    [
-      "server"
-    ],
-    " zu Clankmate hinzufügen"
-  ],
-  "fefabcf542a53199": "Wie Clankmate ihn erreicht",
-  "b8cdb7fdc1ea0484": [
-    "Diese Einstellungen übernimmt Clankmate nicht: ",
-    [
-      "settings"
-    ],
-    "."
-  ],
-  "68a7a6e451f0e833": "Jeder Agent erhält ihn über Clankmate. Die eigene Konfiguration des Agenten bleibt unverändert.",
-  "a34343fb882b733b": "Nutze einen Client, den du beim Server registriert hast, für Server wie die von Google, bei denen Clankmate keinen registrieren kann.",
-  "7bedf4575e591910": "Clankmate registriert selbst einen Client, wenn sich der Server per OAuth anmeldet und das erlaubt.",
-  "925c949a551252c4": "Clankmate hat bereits einen Server mit diesem Namen.",
-  "e7f539cb49cdfa72": "Das ist Clankmate. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
-  "937aacb23d572e1f": "Aktualisiere Clankmate in dieser Umgebung, um sie umzubenennen.",
-  "67b629d0f2dcabdb": "When I ask",
-  "e85b8739cf9670a0": "Bereits in Clankmate.",
-  "e13a84448e8a6e8b": "Verwendet SSE, das Clankmate nicht unterstützt.",
-  "141a567bc2e2449a": "In den Einstellungen deaktiviert. Clankmate ist weiterhin angemeldet.",
-  "15c862684a536aab": "Läuft auf diesem Rechner. Clankmate ist weiterhin angemeldet.",
-  "c04fb8e7295b4305": "Unverschlüsseltes HTTP zu einem anderen Rechner; Clankmate sendet keine Anmeldung dorthin. Clankmate ist weiterhin angemeldet.",
-  "91de1b56c520a40a": "Unverschlüsseltes HTTP zu einem anderen Rechner; Clankmate sendet keine Anmeldung dorthin.",
-  "bc0a9b4ff47f5582": "Agenten erhalten ihn nicht mehr über Clankmate, und Clankmate meldet sich von ihm ab.",
-  "2a35de9b52436a7f": "Agenten erhalten ihn nicht mehr über Clankmate.",
-  "e470a099c094d1e3": "Server aus den eigenen Konfigurationen deiner Agenten. Beim Hinzufügen wird ein Eintrag nach Clankmate kopiert, ohne ihre Dateien zu ändern.",
-  "926a548d959509d8": "Added",
-  "94ba44bf2ceddab9": "Add"
+  "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden"
 }

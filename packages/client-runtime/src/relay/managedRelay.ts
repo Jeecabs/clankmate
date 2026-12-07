@@ -892,169 +892,13 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
 
   return ManagedRelayClient.of({
     relayUrl,
-    listEnvironments: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .listEnvironments({ headers: bearerHeaders(input.clerkToken) })
-          .pipe(
-            Effect.map((response) => response.environments),
-            Effect.mapError(relayRequestError("list relay-managed environments")),
-            timeoutRelayRequest("Relay environment listing"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.listEnvironments"),
-    ),
-    listDevices: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .listDevicesV2({
-            headers: bearerHeaders(input.clerkToken),
-          })
-          .pipe(
-            Effect.map((response) => response.devices),
-            Effect.mapError(relayRequestError("list relay client devices")),
-            timeoutRelayRequest("Relay client device listing"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.listDevices"),
-    ),
-    createEnvironmentLinkChallenge: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .createEnvironmentLinkChallenge({
-            headers: bearerHeaders(input.clerkToken),
-            payload: input.payload,
-          })
-          .pipe(
-            Effect.mapError(relayRequestError("create relay environment link challenge")),
-            timeoutRelayRequest("Relay environment link challenge"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.createEnvironmentLinkChallenge"),
-    ),
-    linkEnvironment: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .linkEnvironment({
-            headers: bearerHeaders(input.clerkToken),
-            payload: input.payload,
-          })
-          .pipe(
-            Effect.mapError(relayRequestError("link relay environment")),
-            timeoutRelayRequest("Relay environment linking"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.linkEnvironment"),
-    ),
-    unlinkEnvironment: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .unlinkEnvironment({
-            headers: bearerHeaders(input.clerkToken),
-            params: { environmentId: input.environmentId },
-          })
-          .pipe(
-            Effect.mapError(relayRequestError("unlink relay environment")),
-            timeoutRelayRequest("Relay environment unlinking"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.unlinkEnvironment"),
-    ),
-    listHostRequests: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .listHostRequests({ headers: bearerHeaders(input.clerkToken) })
-          .pipe(
-            Effect.map((response) => response.requests),
-            Effect.mapError(relayRequestError("list relay host requests")),
-            timeoutRelayRequest("Relay host request listing"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.listHostRequests"),
-    ),
-    approveHostRequest: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .approveHostRequest({
-            headers: bearerHeaders(input.clerkToken),
-            params: { requestId: input.requestId },
-            payload: { hostKeyThumbprint: input.hostKeyThumbprint },
-          })
-          .pipe(
-            Effect.mapError(relayRequestError("approve relay host request")),
-            timeoutRelayRequest("Relay host request approval"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.approveHostRequest"),
-    ),
-    rejectHostRequest: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .rejectHostRequest({
-            headers: bearerHeaders(input.clerkToken),
-            params: { requestId: input.requestId },
-          })
-          .pipe(
-            Effect.mapError(relayRequestError("reject relay host request")),
-            timeoutRelayRequest("Relay host request rejection"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.rejectHostRequest"),
-    ),
-    getT3ChatLink: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .getT3ChatLink({ headers: bearerHeaders(input.clerkToken) })
-          .pipe(
-            Effect.mapError(relayRequestError("read linked T3 Chat account")),
-            timeoutRelayRequest("Relay T3 Chat link lookup"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.getT3ChatLink"),
-    ),
-    createT3ChatLinkRequest: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .createT3ChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
-          .pipe(
-            Effect.mapError(relayRequestError("start T3 Chat linking")),
-            timeoutRelayRequest("Relay T3 Chat link request"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.createT3ChatLinkRequest"),
-    ),
-    unlinkT3Chat: Effect.fnUntraced(
-      function* (input) {
-        return yield* client.client
-          .unlinkT3Chat({ headers: bearerHeaders(input.clerkToken) })
-          .pipe(
-            Effect.mapError(relayRequestError("unlink T3 Chat account")),
-            timeoutRelayRequest("Relay T3 Chat unlinking"),
-          );
-      },
-      Effect.withSpan("clientRuntime.managedRelay.unlinkT3Chat"),
-    ),
-    getEnvironmentStatus: Effect.fnUntraced(
-      function* (input) {
-        yield* Effect.annotateCurrentSpan({
-          "environment.id": input.environmentId,
-        });
-        return yield* runDpopRequest(
-          {
-            clerkToken: input.clerkToken,
-            scopes: input.scopes,
-            target: dpopProofTargets.getEnvironmentStatus(input.environmentId),
-          },
-          (authorization) =>
-            client.dpopClient
-              .getEnvironmentStatus({
-                headers: dpopHeaders(authorization),
-                params: { environmentId: input.environmentId },
-              })
-              .pipe(
-                Effect.mapError(relayRequestError("get relay environment status")),
-                timeoutRelayRequest("Relay environment status request"),
-              ),
+    listEnvironments: Effect.fnUntraced(function* (input) {
+      return yield* client.client
+        .listEnvironments({ headers: bearerHeaders(input.clerkToken) })
+        .pipe(
+          Effect.map((response) => response.environments),
+          Effect.mapError(relayRequestError("list relay-managed environments")),
+          timeoutRelayRequest("Relay environment listing"),
         );
     }, Effect.withSpan("clientRuntime.managedRelay.listEnvironments")),
     listDevices: Effect.fnUntraced(function* (input) {
@@ -1101,6 +945,38 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
           timeoutRelayRequest("Relay environment unlinking"),
         );
     }, Effect.withSpan("clientRuntime.managedRelay.unlinkEnvironment")),
+    listHostRequests: Effect.fnUntraced(function* (input) {
+      return yield* client.client
+        .listHostRequests({ headers: bearerHeaders(input.clerkToken) })
+        .pipe(
+          Effect.map((response) => response.requests),
+          Effect.mapError(relayRequestError("list relay host requests")),
+          timeoutRelayRequest("Relay host request listing"),
+        );
+    }, Effect.withSpan("clientRuntime.managedRelay.listHostRequests")),
+    approveHostRequest: Effect.fnUntraced(function* (input) {
+      return yield* client.client
+        .approveHostRequest({
+          headers: bearerHeaders(input.clerkToken),
+          params: { requestId: input.requestId },
+          payload: { hostKeyThumbprint: input.hostKeyThumbprint },
+        })
+        .pipe(
+          Effect.mapError(relayRequestError("approve relay host request")),
+          timeoutRelayRequest("Relay host request approval"),
+        );
+    }, Effect.withSpan("clientRuntime.managedRelay.approveHostRequest")),
+    rejectHostRequest: Effect.fnUntraced(function* (input) {
+      return yield* client.client
+        .rejectHostRequest({
+          headers: bearerHeaders(input.clerkToken),
+          params: { requestId: input.requestId },
+        })
+        .pipe(
+          Effect.mapError(relayRequestError("reject relay host request")),
+          timeoutRelayRequest("Relay host request rejection"),
+        );
+    }, Effect.withSpan("clientRuntime.managedRelay.rejectHostRequest")),
     getT3ChatLink: Effect.fnUntraced(function* (input) {
       return yield* client.client
         .getT3ChatLink({ headers: bearerHeaders(input.clerkToken) })
