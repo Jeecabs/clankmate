@@ -58,7 +58,7 @@ const makeToolFailures = () => {
 };
 
 /** The latest failed call of each tool in each thread; remembers nothing without `layer`. */
-export const ToolFailures = Context.Reference<ReturnType<typeof makeToolFailures>>(
+const ToolFailures = Context.Reference<ReturnType<typeof makeToolFailures>>(
   "t3/mcp/ToolFailures",
   { defaultValue: () => ({ note: () => {}, latest: () => undefined }) },
 );
