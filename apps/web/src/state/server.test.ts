@@ -12,7 +12,7 @@ import {
   extractKeybindingOverrides,
 } from "@t3tools/shared/keybindings";
 import { Atom, AtomRegistry } from "effect/reactivity";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
   shouldSubscribeEnvironmentThemes,

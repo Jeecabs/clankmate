@@ -10,6 +10,7 @@ import indexHtml from "../index.html?raw";
 import { readAppearanceModePreference, readThemePreference } from "./hooks/useTheme";
 import {
   CUSTOM_THEMES_STORAGE_KEY,
+  ENVIRONMENT_THEMES_STORAGE_KEY,
   getThemeColorsForMode,
   invalidateCustomThemes,
   parseThemeHalves,
@@ -134,6 +135,14 @@ const CHARCOAL_DARK_ONLY = {
   label: "Charcoal",
   appearance: "dark",
   colors: { canvas: "#1c1210", text: "#ffe8d9", accent: "#ff7a45" },
+};
+
+const AURORA_DUAL = {
+  id: "aurora",
+  label: "Aurora",
+  appearance: "light",
+  colors: { canvas: "#f8fbff", text: "#10243d", accent: "#5b6cff" },
+  variants: { dark: { canvas: "#101827", text: "#eef5ff", accent: "#7c93ff" } },
 };
 
 describe("index.html boot script", () => {

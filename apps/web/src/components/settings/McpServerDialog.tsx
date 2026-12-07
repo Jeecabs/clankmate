@@ -320,8 +320,8 @@ function McpServerForm({
                   </T>
                 ) : (
                   <T>
-                    Clankmate registers a client itself when the server signs in with OAuth and allows
-                    it.
+                    Clankmate registers a client itself when the server signs in with OAuth and
+                    allows it.
                   </T>
                 )}
               </p>

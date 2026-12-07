@@ -217,5 +217,4 @@ describe("mobile themes", () => {
       T3_CODE_DARK_THEME_COLORS.canvas,
     );
   });
-
 });

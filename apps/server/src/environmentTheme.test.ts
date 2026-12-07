@@ -258,5 +258,4 @@ describe("environment theme", () => {
         { defaultTheme },
       ),
   );
-
 });
