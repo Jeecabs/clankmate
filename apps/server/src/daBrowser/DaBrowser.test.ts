@@ -189,7 +189,7 @@ describe("DaBrowser", () => {
     ),
   );
 
-  it.live("adds its server only to agents without a native da-browser", () =>
+  it.live("adds its server to every agent but Pi, which needs its own package", () =>
     withHome(
       (home) =>
         Effect.gen(function* () {
@@ -214,23 +214,20 @@ describe("DaBrowser", () => {
             daBrowserInstructions: true,
             inject: true,
           });
+          // Claude's native plugin is switched off in the sessions Clankmate serves.
           assert.deepEqual(yield* policy("claudeAgent"), {
             suppressPreview: true,
             daBrowserInstructions: true,
-            inject: false,
+            inject: true,
           });
           // Pi without its own package has no da-browser, so it keeps the built-in preview.
           assert.deepEqual(yield* policy("pi"), DaBrowser.NO_DA_BROWSER_POLICY);
 
           writeTree(home, {
-            ".claude/settings.json": JSON.stringify({
-              enabledPlugins: { "da-browser@da-browser": false },
-            }),
             ".pi/agent/settings.json": JSON.stringify({
               packages: [{ source: "https://github.com/Jeecabs/da-browser" }],
             }),
           });
-          assert.isTrue((yield* policy("claudeAgent")).inject);
           assert.deepEqual(yield* policy("pi"), {
             suppressPreview: true,
             daBrowserInstructions: true,

@@ -732,6 +732,29 @@ describe("ClaudeAdapterV2 native protocol logging", () => {
     assert.deepEqual(logged.settingKeys, ["env", "showThinkingSummaries"]);
     assert.notInclude(JSON.stringify(logged), "secret-settings-key");
   });
+
+  it("switches off the native da-browser plugin only when Clankmate serves da-browser", () => {
+    const enabledPluginsWith = (
+      mcpServers: Parameters<typeof ClaudeAdapterV2.makeClaudeQueryOptions>[0]["mcpServers"],
+    ) => {
+      const { settings } = ClaudeAdapterV2.makeClaudeQueryOptions({
+        modelSelection: CLAUDE_TEST_MODEL_SELECTION,
+        nativeThreadId: "native-thread-claude-da-browser",
+        resume: false,
+        cwd: "/workspace",
+        sdkSettings: { enabledPlugins: { "other@market": true } },
+        mcpServers,
+      });
+      return typeof settings === "object" ? settings.enabledPlugins : undefined;
+    };
+    assert.deepEqual(
+      enabledPluginsWith({
+        "da-browser": { type: "http", url: "http://127.0.0.1/mcp/da-browser" },
+      }),
+      { "other@market": true, "da-browser@da-browser": false },
+    );
+    assert.deepEqual(enabledPluginsWith({}), { "other@market": true });
+  });
 });
 
 describe("ClaudeAdapterV2 T3 tool instructions", () => {

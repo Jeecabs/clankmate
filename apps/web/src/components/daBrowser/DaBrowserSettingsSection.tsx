@@ -342,9 +342,9 @@ function DaBrowserPanel({
           title={gt`Native plugins`}
           description={
             claude?.detected === true && pi?.detected === true
-              ? gt`Claude Code and Pi load their own da browser, so Clankmate adds it only to other agents.`
+              ? gt`Pi loads its own da browser. Clankmate adds it to every other agent and turns off Claude Code's own plugin in its threads.`
               : claude?.detected === true
-                ? gt`Claude Code loads its own da browser, so Clankmate adds it only to other agents.`
+                ? gt`Clankmate adds da browser to every agent except Pi, which needs its own package. Claude Code's own plugin is turned off in Clankmate threads.`
                 : pi?.detected === true
                   ? gt`Pi loads its own da browser. Clankmate adds it to every other agent.`
                   : gt`Clankmate adds da browser to every agent except Pi, which needs its own package.`

@@ -11,6 +11,8 @@ import { ThreadId, TrimmedString } from "./baseSchemas.ts";
 
 export const DA_BROWSER_MCP_SERVER_NAME = "da-browser";
 export const DA_BROWSER_HTTP_PATH = "/mcp/da-browser";
+/** The native Claude Code plugin, which Clankmate switches off in sessions it serves itself. */
+export const DA_BROWSER_CLAUDE_PLUGIN_ID = "da-browser@da-browser";
 export const DA_BROWSER_REPO_URL = "https://github.com/Jeecabs/da-browser.git";
 export const DA_BROWSER_REPO_SSH_URL = "git@github.com:Jeecabs/da-browser.git";
 const DEFAULT_DA_BROWSER_PORT = 9222;

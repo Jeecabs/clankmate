@@ -22,6 +22,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as SqlClient from "effect/sql/SqlClient";
 import {
+  DA_BROWSER_CLAUDE_PLUGIN_ID,
   DA_BROWSER_HTTP_PATH,
   DA_BROWSER_MCP_SERVER_NAME,
   DA_BROWSER_REPO_SSH_URL,
@@ -223,18 +224,16 @@ function cdpRelaunchCommand(platform: NodeJS.Platform, port: number): string {
   return `chromium --remote-debugging-port=${port}`;
 }
 
-const CLAUDE_PLUGIN_KEY = "da-browser@da-browser";
-
 /** Claude Code loads the native plugin only when it is installed and enabled in settings. */
 function detectClaudeNativePlugin(
   installedPluginsJson: string | undefined,
   settingsJson: string | undefined,
 ): { readonly detected: boolean; readonly detail?: string } {
   const installed = parseJsonRecord(installedPluginsJson ?? "");
-  const entries = asRecord(installed?.plugins)?.[CLAUDE_PLUGIN_KEY];
+  const entries = asRecord(installed?.plugins)?.[DA_BROWSER_CLAUDE_PLUGIN_ID];
   if (!Array.isArray(entries) || entries.length === 0) return { detected: false };
   const enabledPlugins = asRecord(parseJsonRecord(settingsJson ?? "")?.enabledPlugins);
-  if (enabledPlugins?.[CLAUDE_PLUGIN_KEY] !== true) {
+  if (enabledPlugins?.[DA_BROWSER_CLAUDE_PLUGIN_ID] !== true) {
     return { detected: false, detail: "Installed but not enabled" };
   }
   const version = asRecord(entries[0])?.version;
@@ -1175,8 +1174,9 @@ const make = Effect.gen(function* () {
     const native = nativeProviders.some(
       (entry) => entry.provider === input.providerDriverKind && entry.detected,
     );
+    // Claude sessions switch the native plugin off when Clankmate serves them (ClaudeAdapterV2).
     // Pi takes no extra MCP servers, so only its own da-browser package can serve it.
-    const inject = repoInstalled && !native && input.providerDriverKind !== "pi";
+    const inject = repoInstalled && input.providerDriverKind !== "pi";
     const available = native || inject;
     // Built-in preview stays the fallback until the agent actually has da-browser.
     return {

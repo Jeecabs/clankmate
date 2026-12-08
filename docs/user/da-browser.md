@@ -26,9 +26,11 @@ The choice applies to new and resumed agent sessions. Agents that can't use da b
 
 These settings belong to the environment, so a phone or another computer connected to it changes the same ones. On mobile they are in **Settings → Threads**, above **Preview browser**.
 
-## Agents that bring their own
+## Claude Code's plugin and Pi
 
-If Claude Code has the da browser plugin enabled, or Pi lists the da browser package, they load it themselves and Clankmate doesn't add a second copy. Every other agent (Codex, Cursor, OpenCode, Grok, Kiro, fx, Antigravity, and Claude Code without the plugin) gets da browser from Clankmate. Pi needs its own package.
+Clankmate gives da browser to every agent except Pi, which needs its own da browser package.
+
+If you also have Claude Code's da browser plugin enabled, Clankmate turns it off in its own threads so Claude doesn't get a second copy. Claude Code in your terminal keeps the plugin. The plugin's skills, such as `slack`, then come from **Skills** below: sync them, and turn them on for Claude Code on the Skills screen.
 
 ## Quick checks without your login
 

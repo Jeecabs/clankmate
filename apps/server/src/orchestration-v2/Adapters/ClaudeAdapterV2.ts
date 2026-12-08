@@ -100,6 +100,8 @@ import {
 } from "@t3tools/shared/claudeCompaction";
 import {
   type ChatAttachment,
+  DA_BROWSER_CLAUDE_PLUGIN_ID,
+  DA_BROWSER_MCP_SERVER_NAME,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   ClaudeSettings,
   TrimmedNonEmptyString,
@@ -2813,6 +2815,18 @@ export function makeClaudeQueryOptions(input: {
               : { ENABLE_TOOL_SEARCH: input.toolSearchOverride }),
           },
         } as ClaudeSdkSettings);
+  // Clankmate serves da-browser itself here; the native plugin would load a second, unpinned copy.
+  const sessionSettings =
+    input.mcpServers?.[DA_BROWSER_MCP_SERVER_NAME] === undefined ||
+    typeof effectiveQuerySettings === "string"
+      ? effectiveQuerySettings
+      : ({
+          ...effectiveQuerySettings,
+          enabledPlugins: {
+            ...effectiveQuerySettings?.enabledPlugins,
+            [DA_BROWSER_CLAUDE_PLUGIN_ID]: false,
+          },
+        } as ClaudeSdkSettings);
   const deviceInstructions = input.mcpServers !== undefined && input.deviceToolsAvailable === true;
   const options: ClaudeAgentSdkQueryOptions = {
     model: compiledSelection.apiModelId,
@@ -2843,16 +2857,16 @@ export function makeClaudeQueryOptions(input: {
       ? {
           thinking: { type: "adaptive" as const, display: "summarized" as const },
           settings:
-            typeof effectiveQuerySettings === "string"
-              ? effectiveQuerySettings
+            typeof sessionSettings === "string"
+              ? sessionSettings
               : {
-                  ...effectiveQuerySettings,
+                  ...sessionSettings,
                   showThinkingSummaries: true,
                 },
         }
-      : effectiveQuerySettings === undefined
+      : sessionSettings === undefined
         ? {}
-        : { settings: effectiveQuerySettings }),
+        : { settings: sessionSettings }),
     ...(input.onUserDialog === undefined ? {} : { onUserDialog: input.onUserDialog }),
     ...(input.onElicitation === undefined ? {} : { onElicitation: input.onElicitation }),
     ...(input.supportedDialogKinds === undefined
