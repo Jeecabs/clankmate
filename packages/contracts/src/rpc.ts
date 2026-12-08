@@ -111,6 +111,13 @@ import {
   IntegrationViewPage,
   IntegrationsSnapshot,
 } from "./integration.ts";
+import {
+  DaBrowserCleanupInput,
+  DaBrowserConfigPatch,
+  DaBrowserError,
+  DaBrowserStatus,
+  DaBrowserSyncSkillsResult,
+} from "./daBrowser.ts";
 
 import {
   AcpRegistryAcceptUrlAuthInput,
@@ -811,6 +818,13 @@ export const WS_METHODS = {
   integrationsRunOperate: "integrations.runOperate",
   integrationsRunManage: "integrations.runManage",
   integrationsInstall: "integrations.install",
+  daBrowserStatus: "daBrowser.status",
+  daBrowserSubscribe: "daBrowser.subscribe",
+  daBrowserUpdateConfig: "daBrowser.updateConfig",
+  daBrowserInstall: "daBrowser.install",
+  daBrowserInstallAgentBrowser: "daBrowser.installAgentBrowser",
+  daBrowserSyncSkills: "daBrowser.syncSkills",
+  daBrowserCleanupSession: "daBrowser.cleanupSession",
 
   sourceControlLookupRepository: "sourceControl.lookupRepository",
   sourceControlCloneRepository: "sourceControl.cloneRepository",
@@ -1849,6 +1863,58 @@ const WsIntegrationsInstallRpc = Rpc.make(WS_METHODS.integrationsInstall, {
   payload: IntegrationInput,
   success: Schema.Struct({}),
   error: IntegrationRpcError,
+});
+
+const DaBrowserRpcError = Schema.Union([DaBrowserError, EnvironmentAuthorizationError]);
+
+/** Live da-browser diagnostics: install status, agent-browser version, CDP probe and active tabs. */
+const WsDaBrowserStatusRpc = Rpc.make(WS_METHODS.daBrowserStatus, {
+  payload: Schema.Struct({}),
+  success: DaBrowserStatus,
+  error: DaBrowserRpcError,
+});
+
+/** Pushes da-browser status updates whenever config, installs, or active thread tabs change. */
+const WsDaBrowserSubscribeRpc = Rpc.make(WS_METHODS.daBrowserSubscribe, {
+  payload: Schema.Struct({}),
+  success: DaBrowserStatus,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
+/** Updates da-browser backend mode, port, input mode, control banner, or local checkout path. */
+const WsDaBrowserUpdateConfigRpc = Rpc.make(WS_METHODS.daBrowserUpdateConfig, {
+  payload: DaBrowserConfigPatch,
+  success: DaBrowserStatus,
+  error: DaBrowserRpcError,
+});
+
+/** Installs or updates Clankmate's managed checkout of Jeecabs/da-browser. */
+const WsDaBrowserInstallRpc = Rpc.make(WS_METHODS.daBrowserInstall, {
+  payload: Schema.Struct({}),
+  success: DaBrowserStatus,
+  error: DaBrowserRpcError,
+});
+
+/** Installs or upgrades the global agent-browser CLI required by da-browser. */
+const WsDaBrowserInstallAgentBrowserRpc = Rpc.make(WS_METHODS.daBrowserInstallAgentBrowser, {
+  payload: Schema.Struct({}),
+  success: DaBrowserStatus,
+  error: DaBrowserRpcError,
+});
+
+/** Symlinks da-browser's bundled skills into ~/.agents/skills. */
+const WsDaBrowserSyncSkillsRpc = Rpc.make(WS_METHODS.daBrowserSyncSkills, {
+  payload: Schema.Struct({}),
+  success: DaBrowserSyncSkillsResult,
+  error: DaBrowserRpcError,
+});
+
+/** Stops captures and disconnects one thread's Controlled Tab session, or all of them. */
+const WsDaBrowserCleanupSessionRpc = Rpc.make(WS_METHODS.daBrowserCleanupSession, {
+  payload: DaBrowserCleanupInput,
+  success: DaBrowserStatus,
+  error: DaBrowserRpcError,
 });
 
 const WsSourceControlLookupRepositoryRpc = Rpc.make(WS_METHODS.sourceControlLookupRepository, {
@@ -2900,6 +2966,13 @@ export const WsRpcGroup = RpcGroup.make(
   WsIntegrationsRunOperateRpc,
   WsIntegrationsRunManageRpc,
   WsIntegrationsInstallRpc,
+  WsDaBrowserStatusRpc,
+  WsDaBrowserSubscribeRpc,
+  WsDaBrowserUpdateConfigRpc,
+  WsDaBrowserInstallRpc,
+  WsDaBrowserInstallAgentBrowserRpc,
+  WsDaBrowserSyncSkillsRpc,
+  WsDaBrowserCleanupSessionRpc,
   WsIssueTrackersBindProjectRpc,
   WsGuestShareCreateRpc,
   WsServerProbeRpc,

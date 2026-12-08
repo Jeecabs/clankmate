@@ -121,6 +121,7 @@ import { useSettingsScope } from "./SettingsScopeContext";
 import { BrowserImportWizard, type WizardTarget } from "./BrowserImportWizard";
 import type { ImportOutcome } from "./browserImportWizard.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { DaBrowserSettingsSection } from "../daBrowser/DaBrowserSettingsSection";
 
 const FILL_VALUE = "fill";
 const RESPONSIVE_VALUE = "responsive";
@@ -1680,6 +1681,7 @@ export function BrowserSettingsPanel() {
 
   return (
     <SettingsPageContainer>
+      <DaBrowserSettingsSection />
       <SettingsSection id="browser-agent-access" title={gt`Agent access`}>
         <AgentBrowserAccessSetting />
       </SettingsSection>

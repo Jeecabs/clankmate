@@ -24,6 +24,10 @@ Two are built in: Intercom, for the agent sessions on one machine ([agent-interc
 
 Every skill lives once in `~/.agents/skills` and all your agents load it from there. Settings has a Skills page for them, and `pnpm skills` opens a terminal UI that shows what each agent loads and fixes broken links, duplicates and drifted copies. It covers Claude Code, Codex, agy and Pi today, plus Gemini CLI and Antigravity when their folders exist. See [apps/skills](./apps/skills/README.md).
 
+### da browser
+
+Agents can work in your own signed-in Dia or Chromium through [da browser](https://github.com/Jeecabs/da-browser), each thread in its own pinned tab, instead of or next to the built-in preview. Clankmate installs and updates it, adds it to every agent that doesn't load it natively, and lists the tabs agents hold. Turn it on in Settings → Browser; see [da browser](./docs/user/da-browser.md).
+
 ### No telemetry
 
 <img src="./assets/readme/no-telemetry.png" alt="Product analytics, crash reporting, relay tracing and remote feedback are removed. Local diagnostics stay." />

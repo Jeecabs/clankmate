@@ -179,6 +179,8 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.integrationsGetItem]: AuthOrchestrationReadScope,
   [WS_METHODS.integrationsGetFrame]: AuthOrchestrationReadScope,
   [WS_METHODS.integrationsRunRead]: AuthOrchestrationReadScope,
+  [WS_METHODS.daBrowserStatus]: AuthOrchestrationReadScope,
+  [WS_METHODS.daBrowserSubscribe]: AuthOrchestrationReadScope,
   [WS_METHODS.issueTrackersConnect]: AuthSettingsWriteScope,
   [WS_METHODS.issueTrackersBindProject]: AuthSettingsWriteScope,
   [WS_METHODS.pullRequestsPreview]: AuthOrchestrationReadScope,

@@ -42,6 +42,7 @@ export * from "./issue.ts";
 export * from "./skills.ts";
 export * from "./mcpServers.ts";
 export * from "./integration.ts";
+export * from "./daBrowser.ts";
 export * from "./orchestrationDispatch.ts";
 export * from "./orchestrationProject.ts";
 export * from "./orchestrationV2.ts";

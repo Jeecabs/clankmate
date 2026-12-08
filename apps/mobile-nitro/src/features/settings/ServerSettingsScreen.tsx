@@ -50,6 +50,7 @@ import {
   uniformMobileSetting,
 } from "./scopedServerSettings.ts";
 import { SourceControlSections } from "./SourceControlScreens.tsx";
+import { DaBrowserSettingsSection } from "./DaBrowserSettingsSection.tsx";
 
 export const SERVER_SETTINGS_TITLES: Record<ServerSettingsPage, string | Msg> = {
   threads: msg({ context: "settings page title" })`Threads`,
@@ -708,6 +709,7 @@ export function ServerSettingsScreen() {
             {choices("defaultThreadEnvMode", m(msg("Default workspace")), WORKSPACE_CHOICES, true)}
             {choices("defaultRuntimeMode", m(msg("Default permissions")), RUNTIME_MODE_CHOICES)}
             {choices("responseStreamingMode", m(msg("Response streaming")), STREAMING_CHOICES)}
+            {projectSelected ? null : <DaBrowserSettingsSection environments={selectedTargets} />}
             <GroupedSection title={m(msg("Preview browser"))}>
               {toggle(
                 "enableAgentBrowserAccess",

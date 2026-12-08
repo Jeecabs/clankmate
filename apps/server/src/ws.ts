@@ -299,6 +299,7 @@ import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
 import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
+import * as DaBrowser from "./daBrowser/DaBrowser.ts";
 import * as PullRequestReviewGuideService from "./pullRequest/PullRequestReviewGuideService.ts";
 import { listLinkedPullRequestThreads } from "./pullRequest/linkedThreads.ts";
 import { pullRequestSyncKey } from "./pullRequest/pullRequestSyncKey.ts";
@@ -1951,6 +1952,7 @@ export const layerWsRpc = (
       const skills = yield* Skills.Skills;
       const mcpServers = yield* McpServers.McpServers;
       const integrations = yield* Integrations.Integrations;
+      const daBrowser = yield* DaBrowser.DaBrowser;
       const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
       const pullRequestSync = yield* PullRequestSyncReactor.PullRequestSyncReactor;
       const deviceService = yield* DeviceService.DeviceService;
@@ -2569,6 +2571,13 @@ export const layerWsRpc = (
         [WS_METHODS.integrationsRunManage]: (input) => integrations.run("manage", input),
         [WS_METHODS.integrationsInstall]: (input) =>
           integrations.install(input).pipe(Effect.as({})),
+        [WS_METHODS.daBrowserStatus]: () => daBrowser.status,
+        [WS_METHODS.daBrowserSubscribe]: () => daBrowser.changes,
+        [WS_METHODS.daBrowserUpdateConfig]: (patch) => daBrowser.updateConfig(patch),
+        [WS_METHODS.daBrowserInstall]: () => daBrowser.installRepo,
+        [WS_METHODS.daBrowserInstallAgentBrowser]: () => daBrowser.installAgentBrowser,
+        [WS_METHODS.daBrowserSyncSkills]: () => daBrowser.syncSkills,
+        [WS_METHODS.daBrowserCleanupSession]: (input) => daBrowser.cleanupSession(input),
         [ORCHESTRATION_V2_WS_METHODS.dispatchCommand]: (command) =>
           Effect.annotateCurrentSpan({
             "orchestration_v2.command_id": command.commandId,
@@ -4599,6 +4608,7 @@ export const layer = Layer.unwrap(
     const skills = yield* Skills.Skills;
     const mcpServers = yield* McpServers.McpServers;
     const integrations = yield* Integrations.Integrations;
+    const daBrowser = yield* DaBrowser.DaBrowser;
     const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
     const peerLinks = yield* PeerLinks.PeerLinks;
     const peerLinkRequests = yield* PeerLinkRequests.PeerLinkRequests;
@@ -4684,6 +4694,7 @@ export const layer = Layer.unwrap(
                   Layer.succeed(Skills.Skills, skills),
                   Layer.succeed(McpServers.McpServers, mcpServers),
                   Layer.succeed(Integrations.Integrations, integrations),
+                  Layer.succeed(DaBrowser.DaBrowser, daBrowser),
                 ),
               ),
               Layer.provide(OtlpEndpointCheck.layer),

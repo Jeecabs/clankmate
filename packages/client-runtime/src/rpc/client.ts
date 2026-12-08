@@ -83,6 +83,7 @@ export type EnvironmentSubscriptionRpcTag =
   | typeof WS_METHODS.subscribeDeviceState
   | typeof WS_METHODS.integrationsSubscribe
   | typeof WS_METHODS.integrationsSubscribeView
+  | typeof WS_METHODS.daBrowserSubscribe
   | typeof WS_METHODS.subscribeResourceTelemetry
   | typeof WS_METHODS.pullRequestsSubscribeRefreshes
   | typeof WS_METHODS.pullRequestsSubscribeLinkedThreadRefreshes

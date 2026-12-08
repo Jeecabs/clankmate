@@ -1,6 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off
 
 import {
+  DA_BROWSER_HTTP_PATH,
   type ChatAttachment,
   type MessageId,
   type ModelSelection,
@@ -1282,8 +1283,11 @@ export function acpMcpContext(
   // own bearer. Agents without HTTP MCP drop those, so they reach them through the stdio bridge.
   const gatewayPrefix = `${session.endpoint}/up/`;
   const sourceServers = session.tools?.servers ?? [];
+  // Clankmate's /mcp/da-browser takes the same bearer, so stdio-only agents bridge it too.
   const isRouted = (server: ResolvedMcpServer) =>
-    server.transport.type === "http" && server.transport.url.startsWith(gatewayPrefix);
+    server.transport.type === "http" &&
+    (server.transport.url.startsWith(gatewayPrefix) ||
+      server.transport.url.endsWith(DA_BROWSER_HTTP_PATH));
   const bridgedUserServers: ReadonlyArray<EffectAcpSchema.McpServer> = [
     ...acpUserMcpServers(
       sourceServers.filter((server) => !isRouted(server)),
@@ -11021,6 +11025,10 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             interactionMode: turnInput.runtimePolicy.interactionMode,
             hasT3Mcp: mcpSession !== undefined,
             hasDeviceTools: mcpSession?.capabilities?.has("device") === true,
+            // Upstream always sends preview guidance; only da browser in its place drops it.
+            hasBrowserTools:
+              mcpSession?.daBrowserToolsAvailable !== true || mcpSession.browserToolsAvailable,
+            hasDaBrowser: mcpSession?.daBrowserToolsAvailable === true,
             ...(toolExposure === undefined ? {} : { toolExposure }),
           } satisfies T3AcpInstructionState;
           const userText =

@@ -1,8 +1,25 @@
 import type { ProviderInteractionMode } from "@t3tools/contracts";
 import type { McpToolExposureMode } from "./mcpSession.ts";
 
+/** Clankmate: which browser the agent has. `"preview"` keeps upstream text byte for byte. */
+export type T3BrowserMode = "preview" | "da-browser" | "both";
+
+const PREVIEW_USAGE_BULLET = `- Never use \`preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only, no web fetch. Close a tab you opened before you reply, unless the user asked for it or uses it.`;
+
+const DA_BROWSER_USAGE_BULLET = `- Never use da-browser's \`browser_*\` tools unasked to verify or show your own edit. Use them when the current request asks for browser work or names a page or tab. Don't repeat browser calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then browser tools only, no web fetch.`;
+
+const browserUsageBullets = (mode: T3BrowserMode): string =>
+  mode === "preview"
+    ? PREVIEW_USAGE_BULLET
+    : mode === "da-browser"
+      ? DA_BROWSER_USAGE_BULLET
+      : `${DA_BROWSER_USAGE_BULLET} Use \`preview_*\` instead when the user asks for the built-in preview.`;
+
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
-export const t3CodeOrchestrationSections = (nativeSubagents = true): ReadonlyArray<string> => [
+export const t3CodeOrchestrationSections = (
+  nativeSubagents = true,
+  browserMode: T3BrowserMode = "preview",
+): ReadonlyArray<string> => [
   `## T3 Code orchestration
 
 Ordinary coding tasks need no T3 tools.
@@ -27,7 +44,7 @@ Ordinary coding tasks need no T3 tools.
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual the user asks for here: pass an HTML file path or inline HTML to \`html_preview\`, then \`html_render\`. A screenshot on disk or a text description doesn't show it. Never start a server for it. Page tools write only on user request. Never use them to show results. Asked for an image to post, send or use elsewhere: a \`.png\` file and its path, never \`html_render\`.
-- Never use \`preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only, no web fetch. Close a tab you opened before you reply, unless the user asked for it or uses it.`,
+${browserUsageBullets(browserMode)}`,
 ];
 
 export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = `
@@ -40,6 +57,14 @@ export const T3_CODE_BROWSER_TOOL_INSTRUCTIONS = `
 ## T3 Code browser
 
 When browser work was asked, \`preview_*\` is the browser you share with the user: \`preview_status\` first, then \`preview_open\` if no tab can be automated. Prefer snapshot locators over coordinates. Switch browsers only if the tools are absent or \`preview_open\` says unsupported, the user asks, or two preview calls fail on one step. Then quote the error and switch.
+`;
+
+/** Clankmate: da-browser's own MCP instructions cover refs, waits and tab_gone recovery. */
+export const T3_CODE_DA_BROWSER_TOOL_INSTRUCTIONS = `
+
+## da browser
+
+When browser work was asked, use da-browser's \`browser_*\` tools. They drive this thread's own pinned tab in the user's signed-in Dia or Chromium, next to tabs the user keeps using. \`browser_status\` first, \`browser_connect\` if it is not connected, then \`browser_open\`, \`browser_snapshot\`, \`browser_find\` or \`browser_click\`, and \`browser_checkpoint\` to look at the page. For quick signed-out checks of local or public pages, \`browser_connect({ engine: "obscura" })\`. Never run \`agent-browser --cdp\` or \`agent-browser connect\` from the shell; that bypasses the tab pin.
 `;
 
 const T3_CODE_DEVICE_TOOLS = ["device_list", "device_open", "device_screenshot", "device_close"];
@@ -81,7 +106,18 @@ export interface T3AcpInstructionState {
   readonly hasT3Mcp: boolean;
   readonly hasDeviceTools: boolean;
   readonly toolExposure?: McpToolExposureMode | undefined;
+  /** Built-in `preview_*` guidance; omitted means present. */
+  readonly hasBrowserTools?: boolean | undefined;
+  /** Clankmate: da-browser's `browser_*` guidance; omitted means absent. */
+  readonly hasDaBrowser?: boolean | undefined;
 }
+
+/** Clankmate: the browser mode a session's two browser flags describe. */
+export const t3BrowserMode = (input: {
+  readonly hasBrowserTools?: boolean | undefined;
+  readonly hasDaBrowser?: boolean | undefined;
+}): T3BrowserMode =>
+  input.hasDaBrowser !== true ? "preview" : input.hasBrowserTools === false ? "da-browser" : "both";
 
 /** ACP lacks system/developer fields; inject context on first prompt and tool/mode changes. */
 export function t3AcpPromptWithInstructions(input: {
@@ -95,7 +131,9 @@ export function t3AcpPromptWithInstructions(input: {
     input.previousState?.interactionMode === input.state.interactionMode &&
     input.previousState.hasT3Mcp === input.state.hasT3Mcp &&
     input.previousState.hasDeviceTools === input.state.hasDeviceTools &&
-    input.previousState.toolExposure === input.state.toolExposure
+    input.previousState.toolExposure === input.state.toolExposure &&
+    (input.previousState.hasBrowserTools !== false) === (input.state.hasBrowserTools !== false) &&
+    (input.previousState.hasDaBrowser === true) === (input.state.hasDaBrowser === true)
   ) {
     return input.prompt;
   }
@@ -105,9 +143,14 @@ export function t3AcpPromptWithInstructions(input: {
       : T3_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
     ...(input.state.hasT3Mcp
       ? [
-          T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
+          ...(input.state.hasBrowserTools === false
+            ? []
+            : [T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim()]),
+          ...(input.state.hasDaBrowser === true
+            ? [T3_CODE_DA_BROWSER_TOOL_INSTRUCTIONS.trim()]
+            : []),
           ...(input.state.hasDeviceTools ? [T3_CODE_DEVICE_TOOL_INSTRUCTIONS] : []),
-          T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),
+          t3CodeOrchestrationSections(true, t3BrowserMode(input.state)).join("\n\n"),
           ...(input.state.toolExposure === "deferred-proxy"
             ? [T3_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS]
             : []),
@@ -118,10 +161,20 @@ export function t3AcpPromptWithInstructions(input: {
   return `<t3_code_instructions>\n${instructions.join("\n\n")}\n</t3_code_instructions>\n\n<user_request>\n${input.prompt}\n</user_request>`;
 }
 
-const orchestrationInstructions = (hasDeviceTools: boolean) =>
-  hasDeviceTools
-    ? `${T3_CODE_ORCHESTRATION_INSTRUCTIONS}\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS}\n`
-    : T3_CODE_ORCHESTRATION_INSTRUCTIONS;
+const orchestrationInstructions = (
+  hasDeviceTools: boolean,
+  browserMode: T3BrowserMode = "preview",
+) => {
+  const base =
+    browserMode === "preview"
+      ? T3_CODE_ORCHESTRATION_INSTRUCTIONS
+      : `${T3_CODE_DA_BROWSER_TOOL_INSTRUCTIONS}\n${t3CodeOrchestrationSections(true, browserMode).join("\n\n")}\n`;
+  return hasDeviceTools ? `${base}\n${T3_CODE_DEVICE_TOOL_INSTRUCTIONS}\n` : base;
+};
+
+/** Clankmate: the orchestration block for a browser mode; `"preview"` is `T3_CODE_ORCHESTRATION_INSTRUCTIONS`. */
+export const t3OrchestrationInstructions = (browserMode: T3BrowserMode = "preview"): string =>
+  orchestrationInstructions(false, browserMode);
 
 function prependT3OrchestrationInstructions(prompt: string, instructions: string): string {
   return `<t3_code_orchestration_instructions>${instructions.trim()}</t3_code_orchestration_instructions>\n\n<user_request>\n${prompt}\n</user_request>`;
@@ -137,11 +190,13 @@ export function t3OrchestrationPrompt(input: {
   /** Guidance for this provider's own tools, sent until `providerInstructionsDelivered`. */
   readonly providerInstructions?: string;
   readonly providerInstructionsDelivered?: boolean;
+  /** Clankmate: omitted is `"preview"`. */
+  readonly browserMode?: T3BrowserMode;
 }): string {
   if (!input.hasT3Mcp) return input.prompt;
   const instructions = [
     !input.orchestrationDelivered
-      ? orchestrationInstructions(input.hasDeviceTools)
+      ? orchestrationInstructions(input.hasDeviceTools, input.browserMode)
       : input.hasDeviceTools && !input.deviceInstructionsDelivered
         ? T3_CODE_DEVICE_TOOL_INSTRUCTIONS
         : undefined,
@@ -155,6 +210,7 @@ export function t3OrchestrationPrompt(input: {
 export function t3OrchestrationSystemPrompt(
   hasT3Mcp: boolean,
   hasDeviceTools: boolean,
+  browserMode: T3BrowserMode = "preview",
 ): string | undefined {
-  return hasT3Mcp ? orchestrationInstructions(hasDeviceTools) : undefined;
+  return hasT3Mcp ? orchestrationInstructions(hasDeviceTools, browserMode) : undefined;
 }

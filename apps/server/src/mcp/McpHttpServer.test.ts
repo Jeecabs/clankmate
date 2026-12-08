@@ -1775,7 +1775,14 @@ it.effect(
 it.effect("lists optional tools to a deferring client only after tool_search loads them", () =>
   Effect.scoped(
     Effect.gen(function* () {
-      const scopeFor = (token: string): McpInvocationContext.McpThreadInvocationScope => ({
+      const scopeFor = (
+        token: string,
+        capabilities: ReadonlyArray<McpInvocationContext.McpCapability> = [
+          "orchestration",
+          "device",
+          "preview",
+        ],
+      ): McpInvocationContext.McpThreadInvocationScope => ({
         environmentId,
         requestNamespace: token,
         thread: {
@@ -1784,13 +1791,14 @@ it.effect("lists optional tools to a deferring client only after tool_search loa
           providerInstanceId: ProviderInstanceId.make("copilot"),
         },
         client: undefined,
-        capabilities: new Set(["orchestration", "device"]),
+        capabilities: new Set(capabilities),
         issuedAt: 1,
       });
       const scopes = new Map([
         ["deferringToken", scopeFor("deferringToken")],
         ["proxyToken", scopeFor("proxyToken")],
         ["otherToken", scopeFor("otherToken")],
+        ["noPreviewToken", scopeFor("noPreviewToken", ["orchestration", "device"])],
       ]);
       const tool = (name: string, description: string) =>
         Tool.make(name, {
@@ -1989,6 +1997,13 @@ it.effect("lists optional tools to a deferring client only after tool_search loa
         (yield* deferring.call("tool_search", { query: "browser" })).result?.structuredContent,
       ).toEqual({ tools: [{ name: "preview_open", description: "Opens a browser preview." }] });
       expect(yield* deferring.listed).toEqual(["delegate_task", "preview_open", "tool_search"]);
+
+      // Without the preview capability (da browser in its place), preview_* is never discovered.
+      const withoutPreview = yield* session("noPreviewToken", "deferred");
+      expect(
+        (yield* withoutPreview.call("tool_search", { query: "browser" })).result?.structuredContent,
+      ).toEqual({ tools: [] });
+      expect(yield* withoutPreview.listed).toEqual(["delegate_task", "tool_search"]);
 
       // Proxy deferred mode (Antigravity): returns inputSchema, skips disabled tools and list_changed, keeps fixed list.
       const proxySearchRaw = yield* proxying.callRaw("tool_search", { query: "browser" });

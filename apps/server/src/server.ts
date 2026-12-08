@@ -71,6 +71,8 @@ import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
 import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
+import * as DaBrowser from "./daBrowser/DaBrowser.ts";
+import * as DaBrowserHttp from "./daBrowser/DaBrowserHttp.ts";
 import * as IssueTrackerBindings from "./persistence/IssueTrackerBindings.ts";
 import * as IssueTrackerRegistry from "./issue/IssueTrackerRegistry.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
@@ -829,6 +831,7 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
       layerDevice,
       Integrations.layer.pipe(Layer.provide(ProcessRunner.layer)),
       McpServers.layer,
+      DaBrowser.layer.pipe(Layer.provide(ProcessRunner.layer)),
     ),
   ),
   Layer.provideMerge(layerPersistence),
@@ -971,6 +974,7 @@ const layerMakeRoutes = Layer.mergeAll(
       ),
     ),
   ),
+  DaBrowserHttp.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
   McpHttpServer.layer.pipe(
     Layer.provide(ProviderAdapterRegistry.layerFromProviderInstanceRegistry),
     Layer.provide(McpOAuth.layerMcpClientAuthenticator),

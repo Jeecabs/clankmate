@@ -3449,6 +3449,510 @@
   "83d4b58f3b272668": "음성 녹음은 5분으로 제한됩니다.",
   "e5dd1bc7e06d05c5": "마이크 오디오를 보낼 수 없습니다.",
   "2aa7bc5b038bc9b2": "실시간 받아쓰기를 마칠 수 없습니다.",
+  "5354f62fc15b89a6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Checked browser status",
+        "declined": "Declined to check browser status",
+        "failed": "Failed to check browser status",
+        "inProgress": "Checking browser status",
+        "other": "Checking browser status",
+        "stopped": "Stopped checking browser status"
+      }
+    ]
+  ],
+  "1a2451d59026e2a6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Connected to the browser",
+        "declined": "Declined to connect to the browser",
+        "failed": "Failed to connect to the browser",
+        "inProgress": "Connecting to the browser",
+        "other": "Connecting to the browser",
+        "stopped": "Stopped connecting to the browser"
+      }
+    ]
+  ],
+  "b2bf6dd8f64defdb": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Connected to ", ["target"]],
+        "declined": ["Declined to connect to ", ["target"]],
+        "failed": ["Failed to connect to ", ["target"]],
+        "inProgress": ["Connecting to ", ["target"]],
+        "other": ["Connecting to ", ["target"]],
+        "stopped": ["Stopped connecting to ", ["target"]]
+      }
+    ]
+  ],
+  "dc7e3d264cc2c285": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Opened a page",
+        "declined": "Declined to open a page",
+        "failed": "Failed to open a page",
+        "inProgress": "Opening a page",
+        "other": "Opening a page",
+        "stopped": "Stopped opening a page"
+      }
+    ]
+  ],
+  "ba5c08126ec3ba5b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Opened ", ["target"]],
+        "declined": ["Declined to open ", ["target"]],
+        "failed": ["Failed to open ", ["target"]],
+        "inProgress": ["Opening ", ["target"]],
+        "other": ["Opening ", ["target"]],
+        "stopped": ["Stopped opening ", ["target"]]
+      }
+    ]
+  ],
+  "ac4800f2dedea42c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Snapshotted the page",
+        "declined": "Declined to snapshot the page",
+        "failed": "Failed to snapshot the page",
+        "inProgress": "Snapshotting the page",
+        "other": "Snapshotting the page",
+        "stopped": "Stopped snapshotting the page"
+      }
+    ]
+  ],
+  "a70c94b5aedfaca4": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Read the page",
+        "declined": "Declined to read the page",
+        "failed": "Failed to read the page",
+        "inProgress": "Reading the page",
+        "other": "Reading the page",
+        "stopped": "Stopped reading the page"
+      }
+    ]
+  ],
+  "109b580bacf945d6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Read ", ["target"]],
+        "declined": ["Declined to read ", ["target"]],
+        "failed": ["Failed to read ", ["target"]],
+        "inProgress": ["Reading ", ["target"]],
+        "other": ["Reading ", ["target"]],
+        "stopped": ["Stopped reading ", ["target"]]
+      }
+    ]
+  ],
+  "98ddcf103098968e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Clicked an element",
+        "declined": "Declined to click an element",
+        "failed": "Failed to click an element",
+        "inProgress": "Clicking an element",
+        "other": "Clicking an element",
+        "stopped": "Stopped clicking an element"
+      }
+    ]
+  ],
+  "7554c18c1e444957": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Clicked ", ["target"]],
+        "declined": ["Declined to click ", ["target"]],
+        "failed": ["Failed to click ", ["target"]],
+        "inProgress": ["Clicking ", ["target"]],
+        "other": ["Clicking ", ["target"]],
+        "stopped": ["Stopped clicking ", ["target"]]
+      }
+    ]
+  ],
+  "f935d704e3e1603f": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Found an element",
+        "declined": "Declined to find an element",
+        "failed": "Failed to find an element",
+        "inProgress": "Finding an element",
+        "other": "Finding an element",
+        "stopped": "Stopped finding an element"
+      }
+    ]
+  ],
+  "1d2c0f8d263ec906": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Found ", ["target"]],
+        "declined": ["Declined to find ", ["target"]],
+        "failed": ["Failed to find ", ["target"]],
+        "inProgress": ["Finding ", ["target"]],
+        "other": ["Finding ", ["target"]],
+        "stopped": ["Stopped finding ", ["target"]]
+      }
+    ]
+  ],
+  "125b865bffe1f0cf": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Filled a field",
+        "declined": "Declined to fill a field",
+        "failed": "Failed to fill a field",
+        "inProgress": "Filling a field",
+        "other": "Filling a field",
+        "stopped": "Stopped filling a field"
+      }
+    ]
+  ],
+  "f80c35337f88c4f4": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Filled ", ["target"]],
+        "declined": ["Declined to fill ", ["target"]],
+        "failed": ["Failed to fill ", ["target"]],
+        "inProgress": ["Filling ", ["target"]],
+        "other": ["Filling ", ["target"]],
+        "stopped": ["Stopped filling ", ["target"]]
+      }
+    ]
+  ],
+  "044dd909777d0fea": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Selected an option",
+        "declined": "Declined to select an option",
+        "failed": "Failed to select an option",
+        "inProgress": "Selecting an option",
+        "other": "Selecting an option",
+        "stopped": "Stopped selecting an option"
+      }
+    ]
+  ],
+  "4d61437e2cd9293e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Selected ", ["target"]],
+        "declined": ["Declined to select ", ["target"]],
+        "failed": ["Failed to select ", ["target"]],
+        "inProgress": ["Selecting ", ["target"]],
+        "other": ["Selecting ", ["target"]],
+        "stopped": ["Stopped selecting ", ["target"]]
+      }
+    ]
+  ],
+  "34a31e158a9a0bc8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pressed a key",
+        "declined": "Declined to press a key",
+        "failed": "Failed to press a key",
+        "inProgress": "Pressing a key",
+        "other": "Pressing a key",
+        "stopped": "Stopped pressing a key"
+      }
+    ]
+  ],
+  "4f689df78550aad3": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Pressed ", ["target"]],
+        "declined": ["Declined to press ", ["target"]],
+        "failed": ["Failed to press ", ["target"]],
+        "inProgress": ["Pressing ", ["target"]],
+        "other": ["Pressing ", ["target"]],
+        "stopped": ["Stopped pressing ", ["target"]]
+      }
+    ]
+  ],
+  "76a2662ba7af7101": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Scrolled the page",
+        "declined": "Declined to scroll the page",
+        "failed": "Failed to scroll the page",
+        "inProgress": "Scrolling the page",
+        "other": "Scrolling the page",
+        "stopped": "Stopped scrolling the page"
+      }
+    ]
+  ],
+  "719b2065e6b0bab0": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Waited for the page",
+        "declined": "Declined to wait for the page",
+        "failed": "Failed to wait for the page",
+        "inProgress": "Waiting for the page",
+        "other": "Waiting for the page",
+        "stopped": "Stopped waiting for the page"
+      }
+    ]
+  ],
+  "5c40523e8512236b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Navigated the browser",
+        "declined": "Declined to navigate the browser",
+        "failed": "Failed to navigate the browser",
+        "inProgress": "Navigating the browser",
+        "other": "Navigating the browser",
+        "stopped": "Stopped navigating the browser"
+      }
+    ]
+  ],
+  "ebf91f8710abc3d3": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Read page details",
+        "declined": "Declined to read page details",
+        "failed": "Failed to read page details",
+        "inProgress": "Reading page details",
+        "other": "Reading page details",
+        "stopped": "Stopped reading page details"
+      }
+    ]
+  ],
+  "b4b03c20243d8a5a": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Inspected browser logs",
+        "declined": "Declined to inspect browser logs",
+        "failed": "Failed to inspect browser logs",
+        "inProgress": "Inspecting browser logs",
+        "other": "Inspecting browser logs",
+        "stopped": "Stopped inspecting browser logs"
+      }
+    ]
+  ],
+  "71f076812bbd07c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ran a browser command",
+        "declined": "Declined to run a browser command",
+        "failed": "Failed to run a browser command",
+        "inProgress": "Running a browser command",
+        "other": "Running a browser command",
+        "stopped": "Stopped running a browser command"
+      }
+    ]
+  ],
+  "c376280a9be59e65": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ran JavaScript in the browser",
+        "declined": "Declined to run JavaScript in the browser",
+        "failed": "Failed to run JavaScript in the browser",
+        "inProgress": "Running JavaScript in the browser",
+        "other": "Running JavaScript in the browser",
+        "stopped": "Stopped running JavaScript in the browser"
+      }
+    ]
+  ],
+  "56b27c894ba18b4c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Managed browser tabs",
+        "declined": "Declined to manage browser tabs",
+        "failed": "Failed to manage browser tabs",
+        "inProgress": "Managing browser tabs",
+        "other": "Managing browser tabs",
+        "stopped": "Stopped managing browser tabs"
+      }
+    ]
+  ],
+  "8f3b610bef1e4fc3": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Checked an element's state",
+        "declined": "Declined to check an element's state",
+        "failed": "Failed to check an element's state",
+        "inProgress": "Checking an element's state",
+        "other": "Checking an element's state",
+        "stopped": "Stopped checking an element's state"
+      }
+    ]
+  ],
+  "26fe07050d4b1c85": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Configured the browser",
+        "declined": "Declined to configure the browser",
+        "failed": "Failed to configure the browser",
+        "inProgress": "Configuring the browser",
+        "other": "Configuring the browser",
+        "stopped": "Stopped configuring the browser"
+      }
+    ]
+  ],
+  "f07f6c61bb507418": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Captured network traffic",
+        "declined": "Declined to capture network traffic",
+        "failed": "Failed to capture network traffic",
+        "inProgress": "Capturing network traffic",
+        "other": "Capturing network traffic",
+        "stopped": "Stopped capturing network traffic"
+      }
+    ]
+  ],
+  "0fc542f3e73d81f8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Exported cookies",
+        "declined": "Declined to export cookies",
+        "failed": "Failed to export cookies",
+        "inProgress": "Exporting cookies",
+        "other": "Exporting cookies",
+        "stopped": "Stopped exporting cookies"
+      }
+    ]
+  ],
+  "83a45b946f62b344": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Recorded the browser",
+        "declined": "Declined to record the browser",
+        "failed": "Failed to record the browser",
+        "inProgress": "Recording the browser",
+        "other": "Recording the browser",
+        "stopped": "Stopped recording the browser"
+      }
+    ]
+  ],
+  "7f304730d30aa48e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Traced the browser",
+        "declined": "Declined to trace the browser",
+        "failed": "Failed to trace the browser",
+        "inProgress": "Tracing the browser",
+        "other": "Tracing the browser",
+        "stopped": "Stopped tracing the browser"
+      }
+    ]
+  ],
+  "7b44b7ae34444c03": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Captured a checkpoint",
+        "declined": "Declined to capture a checkpoint",
+        "failed": "Failed to capture a checkpoint",
+        "inProgress": "Capturing a checkpoint",
+        "other": "Capturing a checkpoint",
+        "stopped": "Stopped capturing a checkpoint"
+      }
+    ]
+  ],
+  "2c3f4ae2f0fb1a75": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Inspected the React tree",
+        "declined": "Declined to inspect the React tree",
+        "failed": "Failed to inspect the React tree",
+        "inProgress": "Inspecting the React tree",
+        "other": "Inspecting the React tree",
+        "stopped": "Stopped inspecting the React tree"
+      }
+    ]
+  ],
+  "11c7cd2552f2aac3": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Audited accessibility",
+        "declined": "Declined to audit accessibility",
+        "failed": "Failed to audit accessibility",
+        "inProgress": "Auditing accessibility",
+        "other": "Auditing accessibility",
+        "stopped": "Stopped auditing accessibility"
+      }
+    ]
+  ],
+  "62f996fc762d4eba": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Measured web vitals",
+        "declined": "Declined to measure web vitals",
+        "failed": "Failed to measure web vitals",
+        "inProgress": "Measuring web vitals",
+        "other": "Measuring web vitals",
+        "stopped": "Stopped measuring web vitals"
+      }
+    ]
+  ],
   "35bce3e0c031e2f9": "컨텍스트 압축 실패",
   "e6f8df86f9a695b1": "컨텍스트 압축 중지됨",
   "9993eae2878cea04": "컨텍스트 압축 중",
@@ -11220,6 +11724,91 @@
   "923433741e1c10a2": "연결됨",
   "55deb73d09aefc3a": "승인 대기 중…",
   "54749e4dbf685fcb": "다시 연결하는 중…",
+  "3d57b5683489cf02": "Built-in preview",
+  "8d637f59f7c42d05": "da browser",
+  "b4949a7024aeaef2": "Both",
+  "f1d0fb2d9b8b87f2": "Human",
+  "1dd8b8b1e98f2694": "Smooth",
+  "f92135eb5c52c53e": "Instant",
+  "1f55f2f5f28ce8eb": "This server does not support da browser yet.",
+  "8127e60507db8948": "Could not save da browser settings",
+  "d92ec119074399ee": "Could not check da browser",
+  "f7e417ef71bc23df": "Could not install da browser",
+  "7f4fd44f787b98ac": "Updated da browser",
+  "c1a47e6dc8cf9fa6": "Installed da browser",
+  "83e6f771a7ac8621": "Could not install agent-browser",
+  "b64782caef041e79": "Upgraded agent-browser",
+  "725bb19ba6f7daa9": "Installed agent-browser",
+  "2660ecca3472f0dc": "Could not sync skills",
+  "d312b028d2378b56": "Synced da browser skills to ~/.agents/skills",
+  "6729a1f4ffcfebec": "Could not clean up",
+  "2685edfe51daa3be": "Lets agents drive their own pinned tab in your signed-in Arc, Dia, or Chromium. Built-in preview stays available as a fallback.",
+  "956b584550c2ebef": "Check da browser again",
+  "290ecb77b0a842cb": "Browser for agents",
+  "fa088ca07350c569": "Agents get da browser's browser tools and no longer see the built-in preview tools.",
+  "e061f6308c88fcb6": "Install da browser below to activate it. Agents fall back to built-in preview until then.",
+  "d3e6a7dba06f367c": "Agents get da browser's browser tools next to the built-in preview tools.",
+  "e27e6cf2a4076a80": "Agents use the built-in preview.",
+  "960523a9dcf0cff1": "Checkout",
+  "b01ac22b31804a28": ["Version ", ["version"], " at ", ["commit"]],
+  "f96bf17a3b24daf4": "Not installed. Clankmate keeps its own copy of Jeecabs/da-browser.",
+  "693ea2b78c273b2a": "Installed",
+  "0ff2465b58b32b0c": "설치되지 않음",
+  "7c16da895b8f6c2a": "업데이트",
+  "df0efc81cb7bcfa1": ["Version ", ["version"]],
+  "fc83ba89d887e0a3": [
+    "Version ",
+    ["version"],
+    " is older than the ",
+    ["required"],
+    " da browser needs."
+  ],
+  "4d10196987ab60cd": ["Not installed. da browser needs ", ["required"], " or newer."],
+  "5d91deb6e6c5cb88": "Ready",
+  "ab976ceff43cea22": "Outdated",
+  "be6dea34e50efaf5": "Upgrade",
+  "1114fb45e6246572": "Browser connection",
+  "fff1330e1ab04815": [["browser"], " on port ", ["port"], ", ", ["tabs"], " tabs open."],
+  "641fd927981b0b00": [
+    "Nothing is listening on port ",
+    ["port"],
+    ". Start your browser with remote debugging:"
+  ],
+  "1c4e8f979f5fe1f0": "수신 대기 중",
+  "754d2ac26e31bfb6": "Not listening",
+  "4364d1301580b0ba": "Native plugins",
+  "89bbb41fe8f0d392": "Claude Code and Pi load their own da browser, so Clankmate adds it only to other agents.",
+  "21ae1c7a0a5ff623": "Claude Code loads its own da browser, so Clankmate adds it only to other agents.",
+  "c3da58c51abd8fe7": "Pi loads its own da browser. Clankmate adds it to every other agent.",
+  "049854bb05cfc278": "Clankmate adds da browser to every agent except Pi, which needs its own package.",
+  "9836d98da6b55598": "Bundled skills",
+  "b3899d2b30443b26": "In ~/.agents/skills",
+  "5bbf2eac46cb9e21": "Not synced",
+  "368eb73a01ecd1b4": "Sync",
+  "78842725c18532b2": "Debugging port",
+  "e1bdbff8937033e2": "The port your browser was started with.",
+  "ede174b2e87372e2": "Pointer movement",
+  "6f9d4f655b775dcf": "How the agent's pointer moves between clicks.",
+  "eb77b75a2ee7191f": "Mark controlled tabs",
+  "328435231645c406": "A glow and a Clankmate icon on the tab an agent drives.",
+  "01c1999a6051c66f": "Agents use your own checkout. Clear it to go back to Clankmate's copy.",
+  "acec0479a6452350": "Point at your own da-browser checkout instead of Clankmate's copy.",
+  "3ec5fb24a1d31358": "Clear",
+  "66bd7bc67f575421": "Controlled tabs",
+  "9184030539fe19d5": "Clean up all",
+  "62e599f32cd2b35b": "Recording",
+  "0eb25ccefcef5cd8": "Tracing",
+  "13543b53b82b5288": "Capturing HAR",
+  "8ff45796457632f4": ["스레드 ", ["id"]],
+  "32cc6207fef15a95": [
+    "The tab closed while on ",
+    ["site"],
+    ". The agent reopens one when it next browses."
+  ],
+  "aeb768cc034536e8": "No page open.",
+  "95160674726394cc": "Your browser",
+  "2ea242f126c973d8": "Tab closed",
+  "81fbb3078984a73a": "Clean up",
   "98d972592024c01a": "링크를 열 수 없습니다",
   "66c2203e8ec53f5e": "백엔드를 추가할 수 없습니다",
   "54012076139dd46f": "백엔드를 추가하지 못했습니다.",
@@ -11418,7 +12007,6 @@
   "ad766ee78d4207ae": [["tool"], ": 버전 ", ["version"], ". 세부 정보 표시"],
   "31ad731a32e4dfe4": [["tool"], ": 설치되지 않음. 세부 정보 표시"],
   "95dc8e41958f66ae": [["tool"], ": 버전 알 수 없음. 세부 정보 표시"],
-  "0ff2465b58b32b0c": "설치되지 않음",
   "43958d41c4759e96": "버전 알 수 없음",
   "75fbeae8ec601c58": "버전 정보 없음",
   "43fcfd1dcb02d09d": "버전",
@@ -17901,7 +18489,6 @@
     ]
   ],
   "356a351409aa54b5": [["label"], " 서버"],
-  "7c16da895b8f6c2a": "업데이트",
   "36fe056f9e13d36f": [["label"], " 고정 해제"],
   "b71568956ab7ff02": [["label"], " 고정"],
   "b0c86b3130480d20": [["label"], " 끄기"],
@@ -17998,7 +18585,6 @@
   "5c31830a0107114a": ["\"", ["title"], "\"을(를) 삭제할까요?"],
   "916cac37cfe13e64": "이 작업은 되돌릴 수 없습니다.",
   "b0526919863fa87e": "예약된 작업을 업데이트할 수 없습니다",
-  "1c4e8f979f5fe1f0": "수신 대기 중",
   "ee29435a561b86a5": "예약되지 않음",
   "9eef6c4b1c023fee": [["title"], " 사용"],
   "8e922e5211799412": [["title"], " 작업"],
@@ -18027,7 +18613,6 @@
   "983199e7de9c8875": "웹후크 URL",
   "9d9564b7dc8eb3e2": "이 환경이 오프라인인 동안 최대 24시간 보관됩니다. ",
   "58fca99c5b0a5f3a": "실시간으로 전달됩니다. 이 환경이 오프라인이면 요청이 실패합니다. ",
-  "8ff45796457632f4": ["스레드 ", ["id"]],
   "9d1b5fc49478c312": "첫 실행에서 시작됨",
   "1855d5d0f7f62b9e": "실행할 때마다 아래 작업 영역과 모델로 새 스레드를 시작합니다.",
   "30cac4300861b79b": "첫 실행에서 아래 작업 영역과 모델로 스레드를 시작합니다. 이후 실행은 그 대화를 이어 갑니다.",
@@ -20536,6 +21121,7 @@
   "17705d2a5c2f4986": "새로 고침 가용성 버전 인증 상태 모델 백그라운드 검사 초 끔",
   "d0a704131bf21945": "도구 tools mcp 서버 추가 편집 삭제 로그인 로그아웃 oauth 게이트웨이 커넥터 토큰 해지",
   "152ac21fae301582": "가져오기 mcp 서버 claude codex grok cursor kiro antigravity 설정",
+  "404be38e4b365e52": "agent-browser dia chromium arc cdp remote debugging port pointer movement local checkout controlled tab obscura skills",
   "9218dce2812c9f0d": "허용 끄기 켜기 열기 조작 미리 보기 도구 세션 프로젝트 재정의",
   "81aca3de1b2118ca": "기기 호스트 ssh 원격 mac mini ID 키 연결 eas expo 클라우드 simlock 풀 게이트웨이 로컬 시뮬레이터",
   "13af20be1cca2a7e": "에이전트가 기기를 사용할 수 있음",

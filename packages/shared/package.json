@@ -7,6 +7,10 @@
       "types": "./src/clankmate-brand.ts",
       "import": "./src/clankmate-brand.ts"
     },
+    "./daBrowserToolPresentation": {
+      "types": "./src/daBrowserToolPresentation.ts",
+      "import": "./src/daBrowserToolPresentation.ts"
+    },
     "./read-aloud": "./src/readAloud.ts",
     "./formatBytes": {
       "types": "./src/formatBytes.ts",

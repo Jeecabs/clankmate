@@ -1202,6 +1202,16 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "da-browser",
+    title: msg("da browser"),
+    to: "/settings/browser",
+    searchTerms: [
+      msg(
+        "agent-browser dia chromium arc cdp remote debugging port pointer movement local checkout controlled tab obscura skills",
+      ),
+    ],
+  },
+  {
     id: "agent-browser-access",
     title: msg("Agent browser access"),
     to: "/settings/browser",

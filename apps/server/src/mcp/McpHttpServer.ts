@@ -1466,7 +1466,9 @@ const layerToolExposure = Layer.effect(
           name: tool.name,
           description: tool.description ?? "",
           inputSchema: tool.inputSchema,
-          isEnabled: () => isToolRegistrationEnabled(annotations),
+          isEnabled: () =>
+            isToolRegistrationEnabled(annotations) &&
+            !McpInvocationContext.previewToolHiddenInCurrentScope(tool.name),
         })),
       () => server.notifications["notifications/tools/list_changed"]({}),
     );
@@ -1615,6 +1617,7 @@ const layerDeferredListing = McpServer.visibility(
     return Effect.fnUntraced(function* ({ method, target, headers }: McpServer.MiddlewareOptions) {
       if (method !== "tools/list") return true;
       const scope = yield* Effect.serviceOption(McpInvocationContext.McpInvocationContext);
+      if (McpInvocationContext.hidesPreviewTool(Option.getOrUndefined(scope), target)) return false;
       const providerSessionId = Option.getOrUndefined(scope)?.thread?.providerSessionId;
       if (
         providerSessionId !== undefined &&

@@ -232,6 +232,24 @@ export const hiddenWithoutBackgroundWait = (): boolean => {
   );
 };
 
+/**
+ * Clankmate: a thread whose session withholds `preview` (browser access off, or da browser
+ * replacing the built-in preview) does not discover `preview_*` tools. Outside clients and
+ * unscoped listings are unchanged.
+ */
+export const hidesPreviewTool = (scope: McpInvocationScope | undefined, name: string): boolean =>
+  scope?.thread !== undefined &&
+  !scope.capabilities.has("preview") &&
+  /^(?:t3_)?preview_/.test(name);
+
+export const previewToolHiddenInCurrentScope = (name: string): boolean => {
+  const fiber = Fiber.getCurrent();
+  return hidesPreviewTool(
+    fiber && Context.getOrUndefined(fiber.context, McpInvocationContext),
+    name,
+  );
+};
+
 /** `McpSchema.EnabledWhen` for tools only a client outside a thread drives, such as the CLI. */
 export const hiddenFromThreads = (): boolean => {
   const fiber = Fiber.getCurrent();

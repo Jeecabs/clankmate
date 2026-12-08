@@ -73,6 +73,12 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   // Setting an integration up installs software on the machine, like installing a provider.
   [WS_METHODS.integrationsRunManage]: AuthProvidersManageScope,
   [WS_METHODS.integrationsInstall]: AuthProvidersManageScope,
+  // da-browser settings change how agents browse; installs and skill sync touch local tooling.
+  [WS_METHODS.daBrowserUpdateConfig]: AuthSettingsWriteScope,
+  [WS_METHODS.daBrowserInstall]: AuthProvidersManageScope,
+  [WS_METHODS.daBrowserInstallAgentBrowser]: AuthProvidersManageScope,
+  [WS_METHODS.daBrowserSyncSkills]: AuthProvidersManageScope,
+  [WS_METHODS.daBrowserCleanupSession]: AuthOrchestrationOperateScope,
   // Writing a guide runs a model on this environment's providers, which reading one does not.
   [WS_METHODS.pullRequestsGenerateReviewGuide]: AuthOrchestrationOperateScope,
   [WS_METHODS.projectsCreateFromThread]: AuthOrchestrationOperateScope,

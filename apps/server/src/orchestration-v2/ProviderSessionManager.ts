@@ -64,6 +64,7 @@ import {
 } from "@t3tools/provider-core/server/mcpSession";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as McpGateway from "../mcp/McpGateway.ts";
+import * as DaBrowser from "../daBrowser/DaBrowser.ts";
 import { agentTools, resolveAgentTools } from "../mcp/resolveAgentTools.ts";
 import {
   environmentReferenceNames,
@@ -703,6 +704,7 @@ export const layerWithOptions = (
       const isMcpCredentialReserved = (threadId: ThreadId, mcpCredentialId: string) =>
         (mcpCredentialReservations.get(mcpReservationKey(threadId, mcpCredentialId)) ?? 0) > 0;
       const mcpGateway = yield* Effect.serviceOption(McpGateway.McpGateway);
+      const daBrowser = yield* Effect.serviceOption(DaBrowser.DaBrowser);
       const mcpGatewayEnabled = Option.isNone(serverSettings)
         ? Effect.succeed(false)
         : serverSettings.value.getSettings.pipe(
@@ -755,10 +757,23 @@ export const layerWithOptions = (
               Effect.gen(function* () {
                 // Live providers build MCP clients once; reuse credentials across workspace handoffs.
                 const {
-                  browser: browserToolsAvailable,
+                  browser: browserAccess,
                   device: deviceToolsAvailable,
                   tools,
                 } = yield* agentAccessSettings(threadId);
+                // Clankmate: da browser may replace built-in preview for this agent.
+                const daBrowserPolicy =
+                  browserAccess && Option.isSome(daBrowser)
+                    ? yield* registry.get(providerInstanceId).pipe(
+                        Effect.option,
+                        Effect.flatMap((adapter) =>
+                          daBrowser.value.sessionPolicy({
+                            providerDriverKind: Option.getOrUndefined(adapter)?.driver,
+                          }),
+                        ),
+                      )
+                    : DaBrowser.NO_DA_BROWSER_POLICY;
+                const browserToolsAvailable = browserAccess && !daBrowserPolicy.suppressPreview;
                 const capabilities = new Set<
                   import("../mcp/McpInvocationContext.ts").McpCapability
                 >(["orchestration", "worktree", "pull-requests", "issues"]);
@@ -811,11 +826,11 @@ export const layerWithOptions = (
                       yield* mcpSessions.set({
                         ...existing,
                         ...gatewaySignInRequiredFor(threadId),
-                        tools: yield* routeThroughGateway(
-                          threadId,
-                          providerInstanceId,
+                        daBrowserToolsAvailable: daBrowserPolicy.daBrowserInstructions,
+                        tools: DaBrowser.withDaBrowserTools(
+                          yield* routeThroughGateway(threadId, providerInstanceId, existing, tools),
+                          daBrowserPolicy,
                           existing,
-                          tools,
                         ),
                       });
                     }).pipe(
@@ -851,11 +866,16 @@ export const layerWithOptions = (
                 yield* mcpSessions.set({
                   ...credential.config,
                   ...gatewaySignInRequiredFor(threadId),
-                  tools: yield* routeThroughGateway(
-                    threadId,
-                    providerInstanceId,
+                  daBrowserToolsAvailable: daBrowserPolicy.daBrowserInstructions,
+                  tools: DaBrowser.withDaBrowserTools(
+                    yield* routeThroughGateway(
+                      threadId,
+                      providerInstanceId,
+                      credential.config,
+                      tools,
+                    ),
+                    daBrowserPolicy,
                     credential.config,
-                    tools,
                   ),
                   hasPendingWake: projectionStore
                     .getThreadRecords(threadId, ["runs", "subagents"])

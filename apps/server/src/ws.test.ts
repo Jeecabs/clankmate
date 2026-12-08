@@ -171,6 +171,7 @@ import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as Skills from "./skills/Skills.ts";
 import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
+import * as DaBrowser from "./daBrowser/DaBrowser.ts";
 import * as PullRequestService from "./pullRequest/PullRequestService.ts";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
 import * as RelayClient from "@t3tools/shared/relayClient";
@@ -1669,6 +1670,7 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.mock(Skills.Skills)({}),
   Layer.mock(McpServers.McpServers)({}),
   Layer.mock(Integrations.Integrations)({}),
+  Layer.mock(DaBrowser.DaBrowser)({}),
   Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
   Layer.mock(RelayClient.RelayClient)({}),
   Layer.mock(RepositoryIdentityResolver.RepositoryIdentityResolver)({}),

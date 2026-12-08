@@ -208,6 +208,7 @@ import * as Workflows from "../src/workflows/Workflows.ts";
 import * as Skills from "../src/skills/Skills.ts";
 import * as McpServers from "../src/mcpServers/McpServers.ts";
 import * as Integrations from "../src/integrations/Integrations.ts";
+import * as DaBrowser from "../src/daBrowser/DaBrowser.ts";
 // oxlint-disable-next-line t3code/no-layout-command-approval-writes -- Test harness mounts Ws.layer which requires LayoutCommandApprovalWrites.
 import * as LayoutCommandApprovalWrites from "../src/workspace/LayoutCommandApprovalWrites.ts";
 import { ThreadWorktreeRestore } from "../src/workspace/restoreMissingWorktree.ts";
@@ -1325,6 +1326,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(Skills.Skills)({}),
         Layer.mock(McpServers.McpServers)({}),
         Layer.mock(Integrations.Integrations)({}),
+        Layer.mock(DaBrowser.DaBrowser)({}),
         Layer.mock(AntigravityInstallation.AntigravityInstallation)({
           managedDirectory: "/unused",
           supported: true,

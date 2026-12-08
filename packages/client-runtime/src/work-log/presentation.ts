@@ -20,6 +20,7 @@ import { classifyMarkdownImageSource } from "@t3tools/client-runtime/markdown-im
 import { resolveMediaSource } from "@t3tools/client-runtime/media-source";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
+import { extractDaBrowserImagePath } from "@t3tools/shared/daBrowserToolPresentation";
 import { formatTokens } from "@t3tools/shared/usageFormat";
 import {
   classifyToolActivity,
@@ -36,6 +37,7 @@ import {
 } from "@t3tools/client-runtime/t3ToolSummary";
 import { mFallback, msg, plural, part } from "gt-i18n";
 import { t3ToolSentence } from "./t3ToolSentences.ts";
+import { daBrowserToolPresentation } from "./daBrowserToolSentences.ts";
 import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -314,6 +316,17 @@ export function resolveWorkEntryToolPresentation(
   const output = workEntryToolOutput(entry);
   const failed = definition !== null && t3ToolResultIndicatesFailure(output);
   const status = entry.toolLifecycleStatus ?? fallbackStatus;
+  if (definition === null) {
+    // Clankmate: da-browser's browser_* calls read as browser rows.
+    return daBrowserToolPresentation(
+      {
+        name: workEntryToolName(entry),
+        input: workEntryToolInput(entry),
+        status: t3ToolResultIndicatesFailure(output) ? "failed" : status,
+      },
+      resolve,
+    );
+  }
   const presentation = resolveT3McpToolPresentation(
     definition,
     failed ? "failed" : status,
@@ -507,6 +520,9 @@ function viewedImagePathOf(entry: WorkLogPresentationEntry): string | null {
   return (
     viewedImagePreviewPath(entry.viewedImagePath) ??
     (toolGroupAction(entry) === "read" ? viewedImagePreviewPath(entry.detail) : undefined) ??
+    viewedImagePreviewPath(
+      extractDaBrowserImagePath(workEntryToolName(entry), workEntryToolOutput(entry)),
+    ) ??
     null
   );
 }

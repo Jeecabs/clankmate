@@ -464,6 +464,10 @@
       "types": "./src/state/integrationsLogic.ts",
       "default": "./src/state/integrationsLogic.ts"
     },
+    "./state/da-browser": {
+      "types": "./src/state/daBrowser.ts",
+      "default": "./src/state/daBrowser.ts"
+    },
     "./state/source-control": {
       "types": "./src/state/sourceControl.ts",
       "default": "./src/state/sourceControl.ts"
