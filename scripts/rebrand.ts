@@ -1,5 +1,5 @@
-// @effect-diagnostics nodeBuiltinImport:off - a one-shot maintenance script with no Effect runtime.
-// @effect-diagnostics globalConsole:off - prints a summary for the person running it.
+/* oxlint-disable effecttsgo/node-builtin-import -- a one-shot maintenance script with no Effect runtime. */
+/* oxlint-disable effecttsgo/global-console -- prints a summary for the person running it. */
 // Re-applies the fork's product name to interface copy. Run it after merging upstream.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";

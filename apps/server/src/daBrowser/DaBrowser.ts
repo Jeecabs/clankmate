@@ -1174,7 +1174,7 @@ const make = Effect.gen(function* () {
     const native = nativeProviders.some(
       (entry) => entry.provider === input.providerDriverKind && entry.detected,
     );
-    // Claude sessions switch the native plugin off when Clankmate serves them (ClaudeAdapterV2).
+    // Claude sessions switch the native plugin off when Clankmate serves them (ClaudeAdapter).
     // Pi takes no extra MCP servers, so only its own da-browser package can serve it.
     const inject = repoInstalled && input.providerDriverKind !== "pi";
     const available = native || inject;

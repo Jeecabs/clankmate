@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - writes a stand-in integration program into a fake home.
+/* oxlint-disable effecttsgo/node-builtin-import -- writes a stand-in integration program into a fake home. */
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 

@@ -465,8 +465,9 @@ async function renderChannelIcons() {
       'role="img"',
     );
     const smallIconPath = channel === "prod" ? "logo.svg" : "favicon.svg";
+    const macIcon = await makeIcon(palette, plate, shape);
     await Promise.all([
-      save(await makeIcon(palette, plate, shape), palette.macIcon),
+      save(macIcon, palette.macIcon),
       NodeFSP.writeFile(new URL("icon.json", project), composerProject(palette.base)),
       NodeFSP.writeFile(
         new URL("Assets/background.svg", project),

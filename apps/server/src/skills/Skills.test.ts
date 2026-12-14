@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - builds a fake home of skill folders and links on disk.
+/* oxlint-disable effecttsgo/node-builtin-import -- builds a fake home of skill folders and links on disk. */
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 

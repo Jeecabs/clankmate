@@ -2,7 +2,7 @@
  * One MCP server definition in a shape every tool's format maps to and from. It holds the real
  * values, secrets included, so it never leaves the server: `transportView` is the wire form.
  */
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- A synchronous digest inside pure config comparison.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside pure config comparison.
 import * as NodeCrypto from "node:crypto";
 
 import type { McpTransport } from "@t3tools/contracts";

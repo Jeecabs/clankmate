@@ -43,6 +43,7 @@ class CheckFailed extends Schema.TaggedError<CheckFailed>()("CheckFailed", {
   httpStatus: Schema.optional(Schema.Number),
   detail: Schema.optional(Schema.String),
   stderrTail: Schema.optional(Schema.String),
+  cause: Schema.optional(Schema.Defect()),
 }) {}
 
 class NeedsSignIn extends Schema.TaggedError<NeedsSignIn>()("NeedsSignIn", {}) {}
@@ -147,7 +148,7 @@ const checkStdio = Effect.fn("McpServerCheck.stdio")(function* (
     env: { ...env, ...definition.env },
     ...(definition.cwd === undefined ? {} : { cwd: definition.cwd }),
     handleRequest: () => Effect.undefined,
-  }).pipe(Effect.mapError(() => new CheckFailed({ reason: "spawn-failed" })));
+  }).pipe(Effect.mapError((cause) => new CheckFailed({ reason: "spawn-failed", cause })));
   const request: Request = (method, params) =>
     session
       .request(method, params, STDIO_TIMEOUT)

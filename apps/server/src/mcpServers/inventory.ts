@@ -1,5 +1,5 @@
 /** The inventory and the plans for changing it, worked out from files already read. */
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- A synchronous digest inside pure planning.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside pure planning.
 import * as NodeCrypto from "node:crypto";
 
 import {

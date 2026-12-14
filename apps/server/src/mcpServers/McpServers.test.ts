@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - builds a fake home of agent configs and serves a fixture MCP endpoint.
+/* oxlint-disable effecttsgo/node-builtin-import -- builds a fake home of agent configs and serves a fixture MCP endpoint. */
 import * as NodeFS from "node:fs";
 import * as NodeHttp from "node:http";
 import * as NodePath from "node:path";
