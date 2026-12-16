@@ -3,7 +3,7 @@ import {
   resolveDaBrowserToolId,
   type DaBrowserToolId,
 } from "@t3tools/shared/daBrowserToolPresentation";
-import { mFallback, msg, part, select, type M, type Msg } from "gt-i18n";
+import { mSource, msg, part, select, type M, type Msg } from "gt-i18n";
 
 type Status = "inProgress" | "completed" | "failed" | "declined" | "stopped" | "other";
 
@@ -521,7 +521,7 @@ export function daBrowserToolPresentation(
     readonly input: unknown;
     readonly status: string | undefined;
   },
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): { readonly displayName: string; readonly icon: "browser"; readonly action?: undefined } | null {
   const toolId = resolveDaBrowserToolId(input.name);
   if (toolId === null) return null;

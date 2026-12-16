@@ -1,8 +1,4 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentThemeFile,
-  ServerSettingsError,
-} from "@t3tools/contracts";
+import { EnvironmentThemeFile } from "@t3tools/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -34,9 +30,6 @@ const SHARED_THEME: EnvironmentThemeFile = {
   colors: { canvas: "#eff1f5", accent: "#1e66f5" },
 };
 
-/** The settings mock refuses to make this theme the default, as a managed policy can. */
-const REFUSED_THEME_ID = "refused";
-
 const withEnvironmentThemes = <A, E>(
   seeds: Readonly<Record<string, string>>,
   body: Effect.Effect<
@@ -52,7 +45,6 @@ const withEnvironmentThemes = <A, E>(
     /** Receives each theme and appearance the service makes the environment default. */
     selected?: Array<{ readonly theme?: string; readonly appearance?: string }>;
     defaultTheme?: string;
-    wrapFileSystem?: (fs: FileSystem.FileSystem) => FileSystem.FileSystem;
   } = {},
 ) =>
   Effect.gen(function* () {
@@ -65,36 +57,41 @@ const withEnvironmentThemes = <A, E>(
       yield* fs.writeFileString(path.join(themesDir, filename), contents);
     }
 
+    const initialSettings =
+      options.defaultTheme === undefined ? undefined : { defaultTheme: options.defaultTheme };
+    const layerSettings =
+      options.selected === undefined
+        ? ServerSettingsService.layerTest(initialSettings)
+        : Layer.effect(
+            ServerSettingsService,
+            Effect.map(ServerSettingsService, (settings) =>
+              ServerSettingsService.of({
+                ...settings,
+                updateSettings: (patch) =>
+                  settings.updateSettings(patch).pipe(
+                    Effect.tap(() =>
+                      Effect.sync(() => {
+                        options.selected?.push({
+                          ...(patch.defaultTheme === undefined
+                            ? {}
+                            : { theme: patch.defaultTheme }),
+                          ...(patch.defaultAppearance === undefined
+                            ? {}
+                            : { appearance: patch.defaultAppearance }),
+                        });
+                      }),
+                    ),
+                  ),
+              }),
+            ),
+          ).pipe(Layer.provide(ServerSettingsService.layerTest(initialSettings)));
+
     return yield* body.pipe(
       Effect.provide(
         EnvironmentTheme.layer.pipe(
           Layer.provideMerge(ServerConfig.layerTest(process.cwd(), baseDir)),
-          Layer.provideMerge(
-            Layer.mock(ServerSettingsService)({
-              getSettings: Effect.succeed({
-                ...DEFAULT_SERVER_SETTINGS,
-                defaultTheme: options.defaultTheme ?? DEFAULT_SERVER_SETTINGS.defaultTheme,
-              }),
-              updateSettings: (patch) =>
-                patch.defaultTheme === REFUSED_THEME_ID
-                  ? Effect.fail(
-                      new ServerSettingsError({
-                        settingsPath: "settings.json",
-                        operation: "write-managed-setting",
-                      }),
-                    )
-                  : Effect.sync(() => {
-                      options.selected?.push({
-                        ...(patch.defaultTheme === undefined ? {} : { theme: patch.defaultTheme }),
-                        ...(patch.defaultAppearance === undefined
-                          ? {}
-                          : { appearance: patch.defaultAppearance }),
-                      });
-                      return DEFAULT_SERVER_SETTINGS;
-                    }),
-            }),
-          ),
-          Layer.provide(Layer.succeed(FileSystem.FileSystem, options.wrapFileSystem?.(fs) ?? fs)),
+          Layer.provideMerge(layerSettings),
+          Layer.provide(Layer.succeed(FileSystem.FileSystem, fs)),
         ),
       ),
     );

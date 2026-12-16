@@ -1,7 +1,7 @@
 import type { SkillInventory, SkillRow } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import { m } from "../../i18n/messages";
+import { mSource as m } from "gt-react";
 import { cellLoads, cellPlace, filterSkillRows, issueText, stepText } from "./SkillsSettings.logic";
 
 const row = (name: string, description: string, attention: boolean): SkillRow => ({

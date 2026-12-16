@@ -18,6 +18,7 @@ export interface T3CodeToolAvailability {
   readonly nativeSubagents?: boolean;
   /** Clankmate: da-browser's `browser_*` tools are available. */
   readonly daBrowser?: boolean;
+  readonly homeWidgets?: boolean;
 }
 
 const normalizeAvailability = (
@@ -57,6 +58,7 @@ export function buildCodexAdditionalContext(
           hasBrowserTools: availability.browser,
           hasDaBrowser: availability.daBrowser,
         }),
+        widgetRouting: availability.homeWidgets === true,
       }).map((section, index) => [
         `t3_code_orchestration_${String(index + 1).padStart(2, "0")}`,
         { kind: "application" as const, value: section },

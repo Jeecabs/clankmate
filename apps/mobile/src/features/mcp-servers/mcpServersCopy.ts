@@ -19,9 +19,9 @@ import {
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
-import { msg, plural, part, type Msg } from "gt-react-native";
+import { mSource, msg, plural, part, type Msg } from "gt-react-native";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import { ENVIRONMENT_REQUEST_INTERRUPTED } from "../../state/query";
 
 /** What a change does, in the words its button and confirmation use. */
@@ -60,7 +60,7 @@ export function mcpRowSummary(row: McpServerRow, columns: ReadonlyArray<McpTool>
 
 export function mcpSummaryLabel(
   { on, off }: { readonly on: number; readonly off: number },
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   if (off === 0) {
     return resolve(
@@ -91,7 +91,7 @@ const ACTION_LABELS: Readonly<Record<McpChangeVerb, string | Msg>> = {
   "remove-everywhere": msg("Remove from every tool"),
 };
 
-export const mcpActionLabel = (verb: McpChangeVerb, resolve: MessageResolver = m) =>
+export const mcpActionLabel = (verb: McpChangeVerb, resolve: MessageResolver = mSource) =>
   resolve(ACTION_LABELS[verb]);
 
 /**
@@ -113,7 +113,7 @@ export function mcpToolActionLabel(
   tools: ReadonlyArray<McpTool>,
   row: McpServerRow,
   action: McpServerAction,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   return action.kind === "enable" && action.from !== undefined
     ? resolve(msg`Add from ${{ tool: mcpToolLabel(tools, action.from) }}`)
@@ -136,14 +136,14 @@ const DIFFERENCE_LABELS: Readonly<Record<McpTransportDifference, string | Msg>> 
 /** The name of one way a tool's copy differs from the usual one. */
 export const mcpDifferenceLabel = (
   difference: McpTransportDifference,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ) => resolve(DIFFERENCE_LABELS[difference]);
 
 export function mcpConfirmTitle(
   verb: McpChangeVerb,
   server: string,
   tool: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
   source?: string,
 ): string {
   switch (verb) {
@@ -166,7 +166,7 @@ export function mcpConfirmTitle(
 export function mcpPlanLines(
   plan: Extract<McpServerPreview, { kind: "plan" }>,
   tools: ReadonlyArray<McpTool>,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): ReadonlyArray<string> {
   const changes = plan.changes.map(({ change, configFile: file }) => {
     switch (change) {
@@ -194,7 +194,7 @@ export function mcpPlanLines(
 export function mcpRefusalMessage(
   reason: McpServerRefusal,
   tool: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   switch (reason) {
     case "transport-unsupported":
@@ -214,7 +214,7 @@ export function mcpAppliedMessage(
   verb: McpChangeVerb,
   server: string,
   tool: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   switch (verb) {
     case "add":
@@ -231,7 +231,10 @@ export function mcpAppliedMessage(
 }
 
 /** `change` is the server's own English title for the change. */
-export function mcpUndoMessage(result: McpServerUndoResult, resolve: MessageResolver = m): string {
+export function mcpUndoMessage(
+  result: McpServerUndoResult,
+  resolve: MessageResolver = mSource,
+): string {
   switch (result.kind) {
     case "undone":
       return resolve(msg`Undid ${{ change: result.title }}.`);
@@ -250,7 +253,7 @@ export const mcpCheckLimitSeconds = (transport: McpTransport | undefined) =>
 
 export function mcpCheckFailureMessage(
   result: Extract<McpServerCheckResult, { status: "failed" }>,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   switch (result.reason) {
     case "spawn-failed":
@@ -272,7 +275,7 @@ const isMcpServersError = Schema.is(McpServersError);
 const isAuthorizationError = Schema.is(EnvironmentAuthorizationError);
 
 /** What a known error from these calls means, or null for one this page does not know. */
-export function mcpErrorMessage(error: unknown, resolve: MessageResolver = m): string | null {
+export function mcpErrorMessage(error: unknown, resolve: MessageResolver = mSource): string | null {
   if (isAuthorizationError(error)) {
     return resolve(msg("This connection is not allowed to check or change MCP servers."));
   }
@@ -287,7 +290,7 @@ export function mcpErrorMessage(error: unknown, resolve: MessageResolver = m): s
 /** Why a call to the environment failed, for a command whose result was not a success. */
 export function mcpCallFailureMessage(
   cause: Cause.Cause<unknown>,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   if (Cause.hasInterruptsOnly(cause)) return resolve(ENVIRONMENT_REQUEST_INTERRUPTED);
   return (

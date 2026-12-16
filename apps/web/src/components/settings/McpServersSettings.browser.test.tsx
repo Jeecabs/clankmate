@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
-import { initializeI18n } from "~/i18n/initializeI18n";
+import "~/i18n/initializeI18n";
 import { render } from "../../../test/render";
 
 const environmentId = EnvironmentId.make("laptop");
@@ -75,7 +75,6 @@ const state = vi.hoisted(() => ({
 }));
 
 function setup() {
-  initializeI18n();
   state.preview.mockReset();
   state.apply.mockReset();
   state.check.mockReset();

@@ -104,6 +104,7 @@ T3 Code is an open-source control plane for coding agents. It gives the coding a
 - [Remote access](./remote-access.md) — T3 Connect, LAN/Tailscale pairing, desktop SSH, multi-route failover, load balancing, and linked environments.
 - [T3 Connect troubleshooting](./t3-connect-troubleshooting.md) — Diagnosing tunnel, port 7844, DNS, clock, and account errors.
 - [Mobile notifications](./mobile-notifications.md) — Push alerts, iOS Live Activities/widgets, and Android Live Updates.
+- [Home Screen widgets](./home-screen-widgets.md) — Phone widgets that agents build from your data, refreshed by scheduled tasks.
 - [Guest links](./guest-links.md) — Sharing a live thread with a teammate in their browser (no account needed).
 - [MCP servers](./mcp-servers.md) — Every MCP server in each agent tool's config, checks, and copying servers between tools.
 - [Integrations](./integrations.md) — Programs of your own that T3 Code runs and draws a page for, such as Intercom and Backchannel, and how to write one.
