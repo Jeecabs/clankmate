@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Clankmate integrations</title>
+    <title>Clankmate</title>
     <meta
       name="description"
-      content="An integration is a program of your own that Clankmate runs and draws a page for. See how one tool list becomes an inbox, lists, items and actions."
+      content="Download Clankmate for macOS and Linux, install the CLI server, and build stdio MCP integrations that Clankmate draws as native pages."
     />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <style>
@@ -883,6 +883,141 @@
         color: var(--lime);
       }
 
+      /* Downloads */
+      .dl-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px 32px;
+      }
+      .dl-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 16px;
+      }
+      .dl-tracks {
+        display: inline-flex;
+        border: 1px solid var(--line-2);
+        background: var(--ink-2);
+      }
+      .dl-tracks button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--soft);
+        font-family: var(--mono);
+        font-size: 13px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      .dl-tracks button + button {
+        border-left: 1px solid var(--line-2);
+      }
+      .dl-tracks button[aria-pressed="true"] {
+        background: var(--lime);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .dl-meta {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--soft);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 20px;
+      }
+      .dl-meta strong {
+        color: var(--ice);
+        font-weight: 600;
+      }
+      .dl-meta a {
+        color: var(--lime);
+        text-decoration: none;
+      }
+      .dl-meta a:hover {
+        text-decoration: underline;
+      }
+      .dl-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .dl-card.full {
+        grid-column: 1 / -1;
+      }
+      .dl-card {
+        border: 1px solid var(--line-2);
+        background: var(--ink-2);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .dl-card.featured {
+        border-color: var(--lime);
+      }
+      .dl-card h3 {
+        font-size: 22px;
+        font-weight: 620;
+      }
+      .dl-card p {
+        margin: 0;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .dl-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .dl-cmd {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        border: 1px solid var(--line-2);
+        background: var(--ink);
+        margin-top: 4px;
+      }
+      .dl-cmd code {
+        padding: 11px 12px;
+        font-size: 12.5px;
+        color: var(--ice);
+        overflow-x: auto;
+        white-space: nowrap;
+        background: transparent;
+      }
+      .dl-cmd button {
+        appearance: none;
+        border: 0;
+        border-left: 1px solid var(--line-2);
+        background: var(--ink-3);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        padding: 0 14px;
+        cursor: pointer;
+      }
+      .dl-cmd button:hover {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .dl-foot {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+      .dl-foot a {
+        color: var(--soft);
+      }
+
       footer.end {
         border-top: 1px solid var(--line);
         padding: 32px 0 56px;
@@ -930,6 +1065,9 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .built {
+          grid-template-columns: 1fr;
+        }
+        .dl-grid {
           grid-template-columns: 1fr;
         }
         .seq {
@@ -1020,6 +1158,7 @@
             </g>
           </svg>
         </a>
+        <a class="link" href="#download">Download</a>
         <a class="link wide" href="#parts">How a page is made</a>
         <a class="link wide" href="#add">Add one</a>
         <a class="link" href="https://github.com/Jeecabs/clankmate">GitHub</a>
@@ -1034,7 +1173,8 @@
             speaks MCP on stdio.
           </p>
           <div class="cta">
-            <a class="btn solid" href="#parts">See how a page is made</a>
+            <a class="btn solid" href="#download">Download Clankmate</a>
+            <a class="btn" href="#parts">See how a page is made</a>
             <a
               class="btn"
               href="https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md"
@@ -1045,6 +1185,104 @@
         <canvas class="dither" data-art="hero" width="150" height="120" aria-hidden="true"></canvas>
       </header>
     </div>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="dl-head">
+          <div>
+            <h2>Download Clankmate</h2>
+            <p class="lede">
+              Install the desktop app or standalone CLI on any machine. Signed builds update
+              themselves from GitHub Releases, and the CLI updates in place with
+              <code>t3 update</code>.
+            </p>
+          </div>
+          <div class="dl-controls">
+            <div class="dl-tracks" role="group" aria-label="Release track">
+              <button type="button" data-track="stable" aria-pressed="true">Stable</button>
+              <button type="button" data-track="nightly" aria-pressed="false">Nightly</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-meta" id="dl-meta">
+          <span id="dl-status">Checking latest GitHub release...</span>
+          <a href="https://github.com/Jeecabs/clankmate/releases" id="dl-all-link"
+            >All releases on GitHub</a
+          >
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card featured">
+            <h3>macOS (Apple Silicon)</h3>
+            <p>Desktop app with automatic in-app updates, bundled server and da-browser support.</p>
+            <div class="dl-actions">
+              <a
+                class="btn solid"
+                id="dl-mac-dmg"
+                href="https://github.com/Jeecabs/clankmate/releases/latest"
+                >Download DMG</a
+              >
+              <a
+                class="btn"
+                id="dl-mac-zip"
+                href="https://github.com/Jeecabs/clankmate/releases/latest"
+                >ZIP archive</a
+              >
+            </div>
+            <div class="dl-foot">
+              <span id="dl-mac-note">Apple Silicon (arm64)</span>
+              <a id="dl-checksums" href="https://github.com/Jeecabs/clankmate/releases/latest"
+                >SHA256SUMS</a
+              >
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <h3>Linux desktop</h3>
+            <p>
+              AppImage updates itself in place; Debian and Ubuntu packages are attached to every
+              release.
+            </p>
+            <div class="dl-actions">
+              <a
+                class="btn"
+                id="dl-linux-appimage"
+                href="https://github.com/Jeecabs/clankmate/releases/latest"
+                >Download AppImage</a
+              >
+              <a
+                class="btn"
+                id="dl-linux-deb"
+                href="https://github.com/Jeecabs/clankmate/releases/latest"
+                >Download deb</a
+              >
+            </div>
+            <div class="dl-foot">
+              <span id="dl-linux-note">Linux x64 desktop packages</span>
+            </div>
+          </article>
+
+          <article class="dl-card full">
+            <h3>CLI and remote server</h3>
+            <p>
+              Standalone server and CLI for macOS Apple Silicon, Linux x64 and Linux arm64. Needs no
+              Node, npm or compiler.
+            </p>
+            <div class="dl-cmd">
+              <code id="dl-cli-cmd"
+                >curl -fsSL https://jeecabs.github.io/clankmate/install.sh | sh</code
+              >
+              <button type="button" id="dl-copy-btn">Copy</button>
+            </div>
+            <div class="dl-foot">
+              <span>Update later with <code>t3 update</code></span>
+              <a href="./install.sh">View install.sh</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section>
       <div class="wrap">
@@ -1811,6 +2049,157 @@
           .join("");
 
       paintAll(document);
+
+      // ---- Downloads: resolve latest stable or nightly assets from Jeecabs/clankmate releases.
+      (function initDownloads() {
+        const REPO = "Jeecabs/clankmate";
+        const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
+        const INSTALL_URL = "https://jeecabs.github.io/clankmate/install.sh";
+
+        const statusEl = document.getElementById("dl-status");
+        const allLink = document.getElementById("dl-all-link");
+        const macDmg = document.getElementById("dl-mac-dmg");
+        const macZip = document.getElementById("dl-mac-zip");
+        const macNote = document.getElementById("dl-mac-note");
+        const checksumsLink = document.getElementById("dl-checksums");
+        const linuxAppImage = document.getElementById("dl-linux-appimage");
+        const linuxDeb = document.getElementById("dl-linux-deb");
+        const linuxNote = document.getElementById("dl-linux-note");
+        const cliCmd = document.getElementById("dl-cli-cmd");
+        const copyBtn = document.getElementById("dl-copy-btn");
+        const trackButtons = Array.from(document.querySelectorAll("[data-track]"));
+
+        const params = new URLSearchParams(window.location.search);
+        let activeTrack = params.get("channel") === "nightly" ? "nightly" : "stable";
+        let cachedReleases = null;
+
+        function formatBytes(bytes) {
+          if (!Number.isFinite(bytes) || bytes <= 0) return "";
+          const mb = bytes / (1024 * 1024);
+          return `${mb >= 100 ? mb.toFixed(0) : mb.toFixed(1)} MB`;
+        }
+
+        function formatDate(iso) {
+          if (!iso) return "";
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return "";
+          return d.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+        }
+
+        function updateCliCommand() {
+          cliCmd.textContent =
+            activeTrack === "nightly"
+              ? `curl -fsSL ${INSTALL_URL} | T3CODE_CHANNEL=nightly sh`
+              : `curl -fsSL ${INSTALL_URL} | sh`;
+        }
+
+        function setAssetLink(el, asset, fallbackUrl, label) {
+          if (asset) {
+            el.href = asset.browser_download_url;
+            const size = formatBytes(asset.size);
+            el.textContent = size ? `${label} (${size})` : label;
+          } else {
+            el.href = fallbackUrl;
+            el.textContent = label;
+          }
+        }
+
+        function renderRelease() {
+          trackButtons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", btn.dataset.track === activeTrack ? "true" : "false");
+          });
+          updateCliCommand();
+
+          if (!cachedReleases) return;
+          const visible = cachedReleases.filter(
+            (r) => !r.draft && r.tag_name && r.tag_name !== "update-feed",
+          );
+          const pick =
+            activeTrack === "nightly"
+              ? visible.find((r) => /-nightly\.\d{8}\.\d+$/.test(r.tag_name))
+              : visible.find((r) => !r.prerelease);
+
+          if (!pick) {
+            const label = activeTrack === "nightly" ? "nightly" : "stable";
+            statusEl.innerHTML = `No ${label} release published yet. Run the <code>Clankmate Release</code> workflow on GitHub to publish one.`;
+            allLink.href = RELEASES_PAGE;
+            setAssetLink(macDmg, null, RELEASES_PAGE, "Download DMG");
+            setAssetLink(macZip, null, RELEASES_PAGE, "ZIP archive");
+            setAssetLink(linuxAppImage, null, RELEASES_PAGE, "Download AppImage");
+            setAssetLink(linuxDeb, null, RELEASES_PAGE, "Download deb");
+            checksumsLink.href = RELEASES_PAGE;
+            macNote.textContent = "Apple Silicon (arm64)";
+            linuxNote.textContent = "Linux x64 desktop packages";
+            return;
+          }
+
+          const assets = Array.isArray(pick.assets) ? pick.assets : [];
+          const findAsset = (re) => assets.find((a) => re.test(a.name));
+          const dmg = findAsset(/\.dmg$/i);
+          const zip = findAsset(/mac.*\.zip$/i) || findAsset(/\.zip$/i);
+          const appImage = findAsset(/\.AppImage$/i);
+          const deb = findAsset(/\.deb$/i);
+          const sums = findAsset(/^SHA256SUMS$/);
+          const fallback = pick.html_url || RELEASES_PAGE;
+
+          const published = formatDate(pick.published_at || pick.created_at);
+          statusEl.innerHTML = published
+            ? `Latest ${activeTrack}: <strong>${pick.tag_name}</strong> (${published})`
+            : `Latest ${activeTrack}: <strong>${pick.tag_name}</strong>`;
+          allLink.href = fallback;
+          allLink.textContent = `Release notes for ${pick.tag_name}`;
+
+          setAssetLink(macDmg, dmg, fallback, "Download DMG");
+          setAssetLink(macZip, zip, fallback, "ZIP archive");
+          setAssetLink(linuxAppImage, appImage, fallback, "Download AppImage");
+          setAssetLink(linuxDeb, deb, fallback, "Download deb");
+          checksumsLink.href = sums ? sums.browser_download_url : fallback;
+          macNote.textContent = dmg ? dmg.name : "Apple Silicon (arm64)";
+          linuxNote.textContent = appImage ? appImage.name : "Linux x64 desktop packages";
+        }
+
+        trackButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTrack = btn.dataset.track === "nightly" ? "nightly" : "stable";
+            renderRelease();
+          });
+        });
+
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(cliCmd.textContent || "");
+            copyBtn.textContent = "Copied";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+            }, 1600);
+          } catch {
+            copyBtn.textContent = "Copy failed";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+            }, 1600);
+          }
+        });
+
+        updateCliCommand();
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, {
+          headers: { Accept: "application/vnd.github+json" },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then((releases) => {
+            cachedReleases = Array.isArray(releases) ? releases : [];
+            renderRelease();
+          })
+          .catch(() => {
+            statusEl.textContent = "Download the latest release directly from GitHub Releases.";
+          });
+      })();
     </script>
   </body>
 </html>
