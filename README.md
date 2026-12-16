@@ -45,7 +45,35 @@ pnpm dev             # server and web app
 pnpm skills          # skills manager
 ```
 
-Build the macOS app with `pnpm dist:desktop:dmg:arm64`; the installer lands in `release/`. The build has no update feed, so it never replaces itself with an upstream release. If the build stops at "Installing staged production dependencies", an older pnpm is first on your `PATH`: put the version from `packageManager` ahead of it.
+### Local macOS build (Apple Silicon)
+
+Install Xcode Command Line Tools, Rust, and [Vite+](https://viteplus.dev/guide/).
+Use the Node version pinned in `package.json` (`engines.node`). Make sure the pnpm on
+your PATH matches `packageManager` there and prints a clean version:
+
+```sh
+node --version
+pnpm --version
+command -v pnpm
+```
+
+From the repository root:
+
+```sh
+vp install --frozen-lockfile
+vp run dist:desktop:dmg:arm64
+```
+
+The installer lands in `release/`. This is an unsigned local build, not a
+notarized release, and has no update feed. For development, use `vp run dev:desktop`.
+
+If the build fails at "Installing staged production dependencies", check
+`command -v pnpm`: an older pnpm or a warning-producing shim on PATH can
+interfere. Put the pinned pnpm executable first on PATH and retry.
+
+For signed distribution, see the [release runbook](./docs/operations/03_release.md).
+Signing and notarization are separate; `--signed` alone does not prove Apple
+accepted the app. Verify the signature and notarization before distributing it.
 
 Clankmate keeps its data in `~/.t3`, the same folder as T3 Code, so the two share projects and threads. Run one at a time.
 
