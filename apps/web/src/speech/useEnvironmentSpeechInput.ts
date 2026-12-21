@@ -44,7 +44,7 @@ import { useIsClientHostEnvironment } from "../state/clientHostEnvironment";
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { environmentPresentations } from "../state/presentation";
 import { useEnvironmentScope, usePreparedConnection } from "../state/session";
-import { useAppleSpeechLocales } from "./appleSpeech";
+import { readAppleSpeechLocales, useAppleSpeechLocales } from "./appleSpeech";
 import { preferredSpeechLanguages } from "./preferredSpeechLanguages";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 import {
@@ -53,6 +53,11 @@ import {
   useAudioChoice,
   useRawAudioChoice,
 } from "./voiceConsent";
+import {
+  ensureVoiceDiagnosticSink,
+  reportSilentDictationFailure,
+  setLatestVoiceDiagnosticSnapshotReader,
+} from "./voiceDiagnostics";
 import {
   IDLE_VOICE_STATE,
   presentVoiceOwner,
@@ -598,12 +603,97 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     },
   );
 
+  const destinationReady =
+    grantId === null
+      ? Boolean(destination.localDefaultEnvironmentId) ||
+        (Boolean(destination.offerFirstRunSetup) && input.offerSetup !== false)
+      : onDevice ||
+        (prepared !== null &&
+          (cloudProvider !== undefined ||
+            (status?.prepared === prepared && status.value?.supported !== false)));
+  const available =
+    (rawAudio || destinationReady) &&
+    !busyElsewhere &&
+    typeof navigator !== "undefined" &&
+    Boolean(navigator.mediaDevices?.getUserMedia) &&
+    typeof AudioWorkletNode !== "undefined";
+
+  const readDiagnosticSnapshot = useStableCallback((): Readonly<Record<string, unknown>> => {
+    const current = latestRef.current;
+    const appleLocales = readAppleSpeechLocales();
+    return {
+      ownerKey: current.input.ownerKey,
+      environmentId: current.input.environmentId,
+      disabled: Boolean(current.input.disabled),
+      available,
+      destinationReady,
+      busyElsewhere,
+      rawAudio: current.rawAudio,
+      grantId,
+      onDevice,
+      deviceSelected: destination.device === true,
+      appleSpeechLocaleCount: appleLocales.length,
+      cloudProvider: cloudProvider ?? null,
+      cloudModel: cloudModel ?? null,
+      destinationEnvironmentId: destination.environmentId,
+      destinationLabel: destination.label,
+      localDefaultEnvironmentId: destination.localDefaultEnvironmentId ?? null,
+      offerFirstRunSetup: destination.offerFirstRunSetup === true,
+      offerSetup: current.input.offerSetup !== false,
+      hasPrepared: prepared !== null,
+      hasSession: current.session !== null,
+      hasDestinationSession: current.destinationSession !== null,
+      sessionPhase: current.session?.state.phase ?? null,
+      sessionErrorCode: current.session?.state.errorCode ?? null,
+      sessionOwnerKey: current.session?.ownerKey ?? null,
+      statusLoadedForPrepared: status?.prepared === prepared,
+      speechStatus: currentStatus
+        ? {
+            supported: currentStatus.supported,
+            state: currentStatus.supported ? currentStatus.state : null,
+            modelId: currentStatus.supported ? currentStatus.modelId : null,
+            reason: currentStatus.supported ? null : currentStatus.reason,
+          }
+        : null,
+      hasGetUserMedia:
+        typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia),
+      hasAudioWorklet: typeof AudioWorkletNode !== "undefined",
+      isDesktopBridge: typeof window !== "undefined" && Boolean(window.desktopBridge),
+      hasAppleSpeechBridge:
+        typeof window !== "undefined" && Boolean(window.desktopBridge?.appleSpeech),
+    };
+  });
+
   const start = useStableCallback(async () => {
-    if (latestRef.current.input.disabled || (session && voiceInputBlocksSubmission(session.state)))
+    ensureVoiceDiagnosticSink();
+    if (
+      latestRef.current.input.disabled ||
+      (session && voiceInputBlocksSubmission(session.state))
+    ) {
+      reportSilentDictationFailure({
+        reason: latestRef.current.input.disabled
+          ? "start-blocked-disabled"
+          : "start-blocked-active-session",
+        diagnosticNote: latestRef.current.input.disabled
+          ? "Voice input is disabled on this editor."
+          : `Voice input is already busy in phase "${session?.state.phase ?? "unknown"}".`,
+        source: "useEnvironmentSpeechInput.start",
+        context: readDiagnosticSnapshot(),
+      });
       return;
+    }
     if (session !== destinationSession && session?.state.phase === "error") session.cancel();
     if (rawAudio) {
       if (destinationSession) await destinationSession.start(createTarget());
+      else {
+        reportSilentDictationFailure({
+          reason: "raw-audio-no-destination-session",
+          diagnosticNote:
+            "Raw audio recording could not start because no voice session was retained.",
+          source: "useEnvironmentSpeechInput.start",
+          context: readDiagnosticSnapshot(),
+        });
+      }
       return;
     }
     if (setup.downloading) {
@@ -622,17 +712,41 @@ export function useEnvironmentSpeechInput(input: HookInput) {
           const press = { owner: latestRef.current.input.ownerKey, settle };
           grantedPressRef.current = press;
           window.setTimeout(() => {
-            if (grantedPressRef.current === press) dropGrantedPress();
+            if (grantedPressRef.current === press) {
+              reportSilentDictationFailure({
+                reason: "grant-resume-timeout",
+                diagnosticNote: `Timed out after ${GRANT_RESUME_WINDOW_MS}ms waiting for local voice destination (${environmentId}) to become ready after consent.`,
+                source: "useEnvironmentSpeechInput.start",
+                context: readDiagnosticSnapshot(),
+              });
+              dropGrantedPress();
+            }
           }, GRANT_RESUME_WINDOW_MS);
           chooseAudioDestination({ kind: "environment", environmentId });
         });
         return;
       }
-      if (destination.offerFirstRunSetup && latestRef.current.input.offerSetup !== false)
+      if (destination.offerFirstRunSetup && latestRef.current.input.offerSetup !== false) {
         await navigate({ to: "/settings/voice", hash: "voice-transcription-destination" });
+        return;
+      }
+      reportSilentDictationFailure({
+        reason: "no-audio-grant",
+        diagnosticNote: "No dictation destination is configured or authorised for this editor.",
+        source: "useEnvironmentSpeechInput.start",
+        context: readDiagnosticSnapshot(),
+      });
       return;
     }
-    if (!destinationSession) return;
+    if (!destinationSession) {
+      reportSilentDictationFailure({
+        reason: "no-destination-session",
+        diagnosticNote: "Dictation destination session was not initialised yet.",
+        source: "useEnvironmentSpeechInput.start",
+        context: readDiagnosticSnapshot(),
+      });
+      return;
+    }
     if (rawAudioChoice === null && input.acceptsAudio) {
       setRawAudioChoice(false);
       toastManager.add({
@@ -651,7 +765,15 @@ export function useEnvironmentSpeechInput(input: HookInput) {
       await destinationSession.start(createTarget());
       return;
     }
-    if (!prepared) return;
+    if (!prepared) {
+      reportSilentDictationFailure({
+        reason: "no-prepared-connection",
+        diagnosticNote: "Chosen dictation environment has no ready connection.",
+        source: "useEnvironmentSpeechInput.start",
+        context: readDiagnosticSnapshot(),
+      });
+      return;
+    }
     setSetup(INITIAL_SETUP);
     const stillCurrent = () =>
       request === startRequestRef.current &&
@@ -681,10 +803,12 @@ export function useEnvironmentSpeechInput(input: HookInput) {
         stillCurrent() && destinationSession.getSnapshot().target === target;
       const latestStatus = await probeSpeechStatus(prepared, true).catch((error: unknown) => {
         if (probeCurrent()) {
-          toastManager.add({
-            type: "error",
-            title: m(msg("Could not start voice input")),
-            description: error instanceof Error ? error.message : String(error),
+          reportSilentDictationFailure({
+            reason: "speech-status-probe-failed",
+            diagnosticNote: error instanceof Error ? error.message : String(error),
+            source: "useEnvironmentSpeechInput.probeSpeechStatus",
+            error,
+            context: readDiagnosticSnapshot(),
           });
         }
         return null;
@@ -700,6 +824,15 @@ export function useEnvironmentSpeechInput(input: HookInput) {
       (latestStatus) => void handleStatus(latestStatus),
     );
   });
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- exposes the active editor's dictation state snapshot for shortcut diagnostic dumps
+  useEffect(() => {
+    if (input.presented === false) return;
+    setLatestVoiceDiagnosticSnapshotReader(readDiagnosticSnapshot);
+    return () => {
+      setLatestVoiceDiagnosticSnapshotReader(null);
+    };
+  }, [input.presented, readDiagnosticSnapshot]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- continues the mic press that granted this machine as the destination once that grant's session and connection exist
   useEffect(() => {
@@ -726,22 +859,9 @@ export function useEnvironmentSpeechInput(input: HookInput) {
     start,
   ]);
 
-  const destinationReady =
-    grantId === null
-      ? Boolean(destination.localDefaultEnvironmentId) ||
-        (Boolean(destination.offerFirstRunSetup) && input.offerSetup !== false)
-      : onDevice ||
-        (prepared !== null &&
-          (cloudProvider !== undefined ||
-            (status?.prepared === prepared && status.value?.supported !== false)));
   const { inline: inlineSetup, ...setupState } = setup;
   return {
-    available:
-      (rawAudio || destinationReady) &&
-      !busyElsewhere &&
-      typeof navigator !== "undefined" &&
-      Boolean(navigator.mediaDevices?.getUserMedia) &&
-      typeof AudioWorkletNode !== "undefined",
+    available,
     status: currentStatus,
     transcriptionEnvironmentId: destination.environmentId,
     transcriptionEnvironmentLabel: destination.label,

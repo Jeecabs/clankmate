@@ -1,4 +1,20 @@
 export {
+  emitVoiceInputDiagnosticDump,
+  formatVoiceInputDiagnosticDump,
+  getLastVoiceInputDiagnosticDump,
+  getVoiceInputDiagnosticEvents,
+  recordVoiceInputDiagnostic,
+  registerVoiceInputDiagnosticSink,
+  resetVoiceInputDiagnosticsForTests,
+  serializeVoiceDiagnosticError,
+  subscribeVoiceInputDiagnosticDump,
+  type VoiceInputDiagnosticDump,
+  type VoiceInputDiagnosticDumpInput,
+  type VoiceInputDiagnosticEvent,
+  type VoiceInputDiagnosticKind,
+  type VoiceInputDiagnosticSink,
+} from "./diagnostics.ts";
+export {
   VoiceInputController,
   resolveVoiceInputState,
   MICROPHONE_PERMISSION_ERROR,

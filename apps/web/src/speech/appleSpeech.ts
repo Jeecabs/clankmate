@@ -1,3 +1,4 @@
+import { recordVoiceInputDiagnostic } from "@t3tools/client-runtime/voice-input";
 import { useSyncExternalStore } from "react";
 
 import { isMacPlatform } from "../lib/utils";
@@ -33,12 +34,24 @@ function probeLocales() {
   probe = window.desktopBridge.appleSpeech
     .supportedLocales()
     .then((value) => {
+      recordVoiceInputDiagnostic({
+        kind: "apple-speech",
+        source: "appleSpeech.probeLocales",
+        eventDetail: `supportedLocales returned ${value.length} locales`,
+        data: { count: value.length, sample: value.slice(0, 5) },
+      });
       if (value.length === 0) return;
       locales = value;
       window.removeEventListener("focus", probeLocales);
       listeners.forEach((notify) => notify());
     })
-    .catch(() => {})
+    .catch((error: unknown) => {
+      recordVoiceInputDiagnostic({
+        kind: "error",
+        source: "appleSpeech.probeLocales",
+        eventDetail: `supportedLocales failed: ${error instanceof Error ? error.message : String(error)}`,
+      });
+    })
     .finally(() => {
       probe = undefined;
     });

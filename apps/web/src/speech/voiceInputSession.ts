@@ -28,11 +28,17 @@ import { useEffect, useSyncExternalStore } from "react";
 
 import { toastManager } from "../components/ui/toast";
 import { chooseRecordingMicrophone } from "./browserMicrophones";
+import { getLastBrowserCaptureStats } from "./browserPcmCapture";
 import {
   createAppleSpeechVoiceInputPlatform,
   createBrowserVoiceInputPlatform,
 } from "./browserVoiceInput";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
+import {
+  ensureVoiceDiagnosticSink,
+  reportSilentDictationFailure,
+  showVoiceDiagnosticDumpToast,
+} from "./voiceDiagnostics";
 import {
   bindAudioGrant,
   readCleanupGrant,
@@ -150,6 +156,7 @@ export class VoiceInputSession {
   private onSpeechStatus: ((status: EnvironmentSpeechStatus) => void) | undefined;
 
   constructor(key: SessionKey) {
+    ensureVoiceDiagnosticSink();
     this.key = key;
     const hasAudioConsent = key.grantId ? bindAudioGrant(key.grantId) : () => false;
     let recordingPreferences:
@@ -302,6 +309,9 @@ export class VoiceInputSession {
           this.pendingSubmission.text = text;
         }
       },
+      onSilentNoop: (dump) => {
+        if (!this.disposed) showVoiceDiagnosticDumpToast(dump);
+      },
       onStateChange: (state) => {
         if (this.disposed) return;
         const recordingStartedAt =
@@ -318,6 +328,26 @@ export class VoiceInputSession {
         if (state.phase !== "recording" && state.phase !== "transcribing")
           this.publishActivity(SILENT_ACTIVITY);
         if (state.phase === "error") {
+          if (state.errorCode === "no-speech") {
+            const capture = getLastBrowserCaptureStats();
+            if (capture && (capture.totalSamples === 0 || capture.peakLevel < 0.0005)) {
+              reportSilentDictationFailure(
+                {
+                  reason: "no-speech-silent-capture",
+                  diagnosticNote:
+                    capture.totalSamples === 0
+                      ? "Microphone capture produced 0 audio samples."
+                      : `Microphone capture was silent (peakLevel=${capture.peakLevel}, samples=${capture.totalSamples}).`,
+                  source: "VoiceInputSession",
+                  context: {
+                    ownerKey: this.target?.ownerKey ?? null,
+                    ...capture,
+                  },
+                },
+                { titleKey: msg("No audio captured from microphone") },
+              );
+            }
+          }
           this.pendingSubmission = null;
           return;
         }
@@ -361,16 +391,36 @@ export class VoiceInputSession {
   /** The recording's levels so far, mutated in place as each one arrives. */
   readonly getLevelHistory = (): Float32Array => this.levelHistory;
 
-  /** Starts recording into `target`, or does nothing while another draft holds the microphone. */
+  /** Starts recording into `target`, or reports why it could not start. */
   start(
     target: VoiceInputTarget,
     onSpeechStatus?: (status: EnvironmentSpeechStatus) => void,
   ): Promise<void> {
-    if (this.disposed) return Promise.resolve();
+    if (this.disposed) {
+      reportSilentDictationFailure({
+        reason: "session-disposed",
+        diagnosticNote: "Voice input session was already disposed before start().",
+        source: "VoiceInputSession.start",
+        context: { ownerKey: target.ownerKey, phase: this.controller.currentState.phase },
+      });
+      return Promise.resolve();
+    }
     const busyElsewhere =
       voiceInputBlocksSubmission(this.controller.currentState) &&
       this.target?.ownerKey !== target.ownerKey;
-    if (busyElsewhere) return Promise.resolve();
+    if (busyElsewhere) {
+      reportSilentDictationFailure({
+        reason: "session-busy-elsewhere",
+        diagnosticNote: `Another draft (${this.target?.ownerKey ?? "unknown"}) is already in phase "${this.controller.currentState.phase}".`,
+        source: "VoiceInputSession.start",
+        context: {
+          requestedOwnerKey: target.ownerKey,
+          activeOwnerKey: this.target?.ownerKey ?? null,
+          phase: this.controller.currentState.phase,
+        },
+      });
+      return Promise.resolve();
+    }
     this.pendingSubmission = null;
     this.target = target;
     this.onSpeechStatus = onSpeechStatus;

@@ -13,6 +13,10 @@ import { resolveShortcutCommand, shortcutLabelForCommand } from "../keybindings"
 import { isElementOfAnyWindow, useOwnerWindow } from "../lib/ownerWindow";
 import { isPreviewFocused } from "../lib/previewFocus";
 import { getTerminalFocusOwner } from "../lib/terminalFocus";
+import {
+  readLatestVoiceDiagnosticSnapshot,
+  reportSilentDictationFailure,
+} from "./voiceDiagnostics";
 import { backgroundVoiceInput } from "./voiceInputSession";
 
 const HOLD_THRESHOLD_MS = 300;
@@ -239,10 +243,46 @@ export function useDictationShortcut(input: ShortcutInput) {
       });
       if (command !== "composer.dictation") return;
       const canStart = speech.state.phase === "idle" || speech.state.phase === "error";
-      if (canStart && (!speech.available || disabled)) return;
+      if (canStart && (!speech.available || disabled)) {
+        if (!event.repeat) {
+          reportSilentDictationFailure({
+            reason: disabled ? "shortcut-blocked-disabled" : "shortcut-blocked-unavailable",
+            diagnosticNote: disabled
+              ? "Dictation shortcut pressed while dictation is disabled."
+              : "Dictation shortcut pressed while voice input is unavailable.",
+            source: "useDictationShortcut",
+            context: {
+              key: event.key,
+              code: event.code,
+              disabled,
+              available: speech.available,
+              phase: speech.state.phase,
+              terminalOpen,
+              modelPickerOpen,
+              previewFocus,
+              ...readLatestVoiceDiagnosticSnapshot(),
+            },
+          });
+        }
+        return;
+      }
       event.preventDefault();
       event.stopPropagation();
-      if (event.repeat || (!canStart && speech.state.phase !== "recording")) return;
+      if (event.repeat) return;
+      if (!canStart && speech.state.phase !== "recording") {
+        reportSilentDictationFailure({
+          reason: "shortcut-blocked-busy-phase",
+          diagnosticNote: `Dictation shortcut pressed while stuck in phase "${speech.state.phase}".`,
+          source: "useDictationShortcut",
+          context: {
+            key: event.key,
+            code: event.code,
+            phase: speech.state.phase,
+            ...readLatestVoiceDiagnosticSnapshot(),
+          },
+        });
+        return;
+      }
       // macOS may omit the previous non-modifier keyup while Command is held.
       endHold();
       holdGeneration += 1;

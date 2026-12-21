@@ -1,5 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
+  emitVoiceInputDiagnosticDump,
+  registerVoiceInputDiagnosticSink,
   VoiceInputController,
   resolveVoiceInputState,
   VoiceTranscriptionError,
@@ -13,6 +15,15 @@ import {
   type VoiceRecorder,
   type VoiceTranscriber,
 } from "@t3tools/client-runtime/voice-input";
+
+let nitroVoiceDiagnosticSinkRegistered = false;
+function ensureNitroVoiceDiagnosticSink(): void {
+  if (nitroVoiceDiagnosticSinkRegistered) return;
+  nitroVoiceDiagnosticSinkRegistered = true;
+  registerVoiceInputDiagnosticSink((dump) => {
+    console.error(`[Clankmate dictation] ${dump.reason}: ${dump.diagnosticNote}\n${dump.text}`);
+  });
+}
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
@@ -215,10 +226,37 @@ class GlobalVoiceSession {
   }
 
   start(target: VoiceInputTarget): Promise<void> {
+    ensureNitroVoiceDiagnosticSink();
     const rawAudio = target.recordingHandler !== null;
-    if (!canStartVoice(rawAudio)) return Promise.resolve();
+    if (!canStartVoice(rawAudio)) {
+      emitVoiceInputDiagnosticDump({
+        reason: "mobile-nitro-start-blocked-can-start",
+        diagnosticNote: "Mobile dictation start blocked because canStartVoice() returned false.",
+        source: "mobile-nitro.GlobalVoiceSession.start",
+        context: {
+          ownerKey: target.ownerKey,
+          rawAudio,
+          phase: this.controller?.currentState.phase ?? "idle",
+          hasRoute: appAtomRegistry.get(voiceRouteAtom) !== null,
+          dictationEnabled: appAtomRegistry.get(dictationEnabledAtom),
+        },
+      });
+      return Promise.resolve();
+    }
     const controller = this.ensureController();
-    if (voiceInputBlocksSubmission(controller.currentState)) return Promise.resolve();
+    if (voiceInputBlocksSubmission(controller.currentState)) {
+      emitVoiceInputDiagnosticDump({
+        reason: "mobile-nitro-start-blocked-busy",
+        diagnosticNote: `Mobile dictation start ignored while controller is in phase "${controller.currentState.phase}".`,
+        source: "mobile-nitro.GlobalVoiceSession.start",
+        context: {
+          ownerKey: target.ownerKey,
+          activeOwnerKey: this.target?.ownerKey ?? null,
+          phase: controller.currentState.phase,
+        },
+      });
+      return Promise.resolve();
+    }
     this.target = target;
     this.setPendingSend(null);
     this.publish({ ...this.snapshot, rawAudio });

@@ -1,4 +1,5 @@
 import {
+  recordVoiceInputDiagnostic,
   VoiceTranscriptionError,
   type PreparedVoiceTranscription,
   type VoiceRecorder,
@@ -20,6 +21,22 @@ const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 
 /** A track can mute for a moment (a device renegotiating) and recover with the take intact. */
 const MUTE_GRACE_MS = 1_000;
+
+export interface BrowserCaptureStats {
+  readonly microphoneId: string;
+  readonly sampleRate: number | null;
+  readonly chunkCount: number;
+  readonly totalSamples: number;
+  readonly peakLevel: number;
+  readonly durationMs: number;
+  readonly usedStreaming: boolean;
+}
+
+let lastBrowserCaptureStats: BrowserCaptureStats | null = null;
+
+export function getLastBrowserCaptureStats(): BrowserCaptureStats | null {
+  return lastBrowserCaptureStats;
+}
 
 type PreparedBrowserTranscription = PreparedVoiceTranscription & {
   readonly streaming?: VoiceStreamingSession & { readonly feed: (pcm: Float32Array) => void };
@@ -51,6 +68,23 @@ export function createBrowserPcmCapture(
   let stopped:
     | { readonly resolve: () => void; readonly reject: (error: Error) => void }
     | undefined;
+  let captureMicrophoneId = "";
+  let captureSampleRate: number | null = null;
+  let captureChunkCount = 0;
+  let captureTotalSamples = 0;
+  let capturePeakLevel = 0;
+  let captureStartedAt = 0;
+  let captureUsedStreaming = false;
+
+  const snapshotCaptureStats = (): BrowserCaptureStats => ({
+    microphoneId: captureMicrophoneId || "system-default",
+    sampleRate: captureSampleRate,
+    chunkCount: captureChunkCount,
+    totalSamples: captureTotalSamples,
+    peakLevel: Math.round(capturePeakLevel * 10_000) / 10_000,
+    durationMs: captureStartedAt > 0 ? Math.max(0, Date.now() - captureStartedAt) : 0,
+    usedStreaming: captureUsedStreaming,
+  });
 
   const cleanupCapture = () => {
     clearTimeout(muteTimeout);
@@ -84,8 +118,22 @@ export function createBrowserPcmCapture(
       if (recordingUri) URL.revokeObjectURL(recordingUri);
       recordingUri = null;
       chunks = [];
+      captureMicrophoneId = "";
+      captureSampleRate = null;
+      captureChunkCount = 0;
+      captureTotalSamples = 0;
+      capturePeakLevel = 0;
+      captureStartedAt = 0;
+      captureUsedStreaming = false;
       const microphoneId = await input.getMicrophoneId();
+      captureMicrophoneId = microphoneId;
       captureSignal.throwIfAborted();
+      recordVoiceInputDiagnostic({
+        kind: "capture",
+        source: "browserPcmCapture",
+        eventDetail: "requesting microphone",
+        data: { microphoneId: microphoneId || "system-default" },
+      });
       const captured = await new Promise<MediaStream>((resolve, reject) => {
         const onAbort = () => reject(captureSignal.reason);
         const permission = requestMicrophone(microphoneId, captureSignal);
@@ -110,6 +158,7 @@ export function createBrowserPcmCapture(
       try {
         const context = new AudioContext();
         audioContext = context;
+        captureSampleRate = context.sampleRate;
         await context.audioWorklet.addModule(workletUrl);
         captureSignal.throwIfAborted();
         const node = new AudioWorkletNode(context, "t3-pcm-capture", { channelCount: 1 });
@@ -123,30 +172,49 @@ export function createBrowserPcmCapture(
             return;
           }
           if (typeof data === "number") {
+            if (data > capturePeakLevel) capturePeakLevel = data;
             input.onLevel(data);
             return;
           }
-          if (feed) feed(data);
-          else chunks.push(data);
+          captureChunkCount += 1;
+          captureTotalSamples += data.length;
+          if (feed) {
+            captureUsedStreaming = true;
+            feed(data);
+          } else {
+            chunks.push(data);
+          }
         };
         node.onprocessorerror = () => {
+          recordVoiceInputDiagnostic({
+            kind: "error",
+            source: "browserPcmCapture",
+            eventDetail: "AudioWorklet processor error",
+            data: { ...snapshotCaptureStats(), contextState: context.state },
+          });
           const error = translatableError(msg("Microphone processing failed."));
           stopped?.reject(error);
           input.onError({ ...messageFromError(error), code: "microphone-failed" });
         };
-        const onTrackSilenced = () => {
+        const onTrackSilenced = (eventName: string) => {
           clearTimeout(muteTimeout);
           muteTimeout = undefined;
+          recordVoiceInputDiagnostic({
+            kind: "error",
+            source: "browserPcmCapture",
+            eventDetail: `microphone track ${eventName}`,
+            data: { ...snapshotCaptureStats() },
+          });
           input.onError({
             ...translatableMessage(msg("The microphone disconnected.")),
             code: "microphone-disconnected",
           });
         };
         for (const track of captured.getTracks()) {
-          track.addEventListener("ended", onTrackSilenced, { once: true });
+          track.addEventListener("ended", () => onTrackSilenced("ended"), { once: true });
           // A muted track stays live but delivers only silence.
           track.addEventListener("mute", () => {
-            muteTimeout ??= setTimeout(onTrackSilenced, MUTE_GRACE_MS);
+            muteTimeout ??= setTimeout(() => onTrackSilenced("muted-timeout"), MUTE_GRACE_MS);
           });
           track.addEventListener("unmute", () => {
             clearTimeout(muteTimeout);
@@ -158,20 +226,48 @@ export function createBrowserPcmCapture(
         node.connect(context.destination);
         await context.resume();
         captureSignal.throwIfAborted();
+        recordVoiceInputDiagnostic({
+          kind: "capture",
+          source: "browserPcmCapture",
+          eventDetail: "audio graph running",
+          data: {
+            sampleRate: context.sampleRate,
+            contextState: context.state,
+            tracks: captured.getTracks().map((t) => ({
+              label: t.label,
+              readyState: t.readyState,
+              muted: t.muted,
+              enabled: t.enabled,
+            })),
+          },
+        });
         // Registered after resume so only a context that later leaves "running" is reported;
         // the identity check skips the "closed" change from our own cleanup.
         context.addEventListener("statechange", () => {
           if (audioContext !== context || context.state === "running") return;
+          recordVoiceInputDiagnostic({
+            kind: "error",
+            source: "browserPcmCapture",
+            eventDetail: `AudioContext left running state (${context.state})`,
+            data: { ...snapshotCaptureStats(), contextState: context.state },
+          });
           const error = translatableError(msg("Microphone processing failed."));
           stopped?.reject(error);
           input.onError({ ...messageFromError(error), code: "microphone-failed" });
         });
       } catch (error) {
+        recordVoiceInputDiagnostic({
+          kind: "error",
+          source: "browserPcmCapture",
+          eventDetail: `prepareToRecordAsync failed: ${error instanceof Error ? error.message : String(error)}`,
+          data: { ...snapshotCaptureStats() },
+        });
         cleanupCapture();
         throw error;
       }
     },
     record: () => {
+      captureStartedAt = Date.now();
       // oxlint-disable-next-line unicorn/require-post-message-target-origin -- AudioWorklet MessagePorts do not accept a target origin
       worklet?.port.postMessage("start");
       recordingStarted?.();
@@ -198,6 +294,14 @@ export function createBrowserPcmCapture(
           const blob = new Blob(chunks, { type: "application/octet-stream" });
           recordingUri = URL.createObjectURL(blob);
         }
+        const stats = snapshotCaptureStats();
+        lastBrowserCaptureStats = stats;
+        recordVoiceInputDiagnostic({
+          kind: "capture",
+          source: "browserPcmCapture",
+          eventDetail: "capture stopped",
+          data: { ...stats, hasRecordingUri: Boolean(recordingUri) },
+        });
       } finally {
         clearTimeout(timeout);
         cleanupCapture();

@@ -10,6 +10,7 @@ import {
 } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { encodeSpeechPcm16 } from "@t3tools/shared/speech";
+import { recordVoiceInputDiagnostic } from "./diagnostics.ts";
 
 const decodeEvent = Schema.decodeUnknownSync(Schema.fromJsonString(SpeechStreamEvent));
 
@@ -46,6 +47,8 @@ export function openSpeechStream(input: {
   let closed = false;
   let isReady = false;
   let revision = -1;
+  let chunksSent = 0;
+  let bytesSent = 0;
   let timer: ReturnType<typeof setTimeout>;
   const cleanup = () => {
     clearTimeout(timer);
@@ -82,6 +85,12 @@ export function openSpeechStream(input: {
   const fail = (error: Error, notify = true) => {
     if (closed) return;
     closed = true;
+    recordVoiceInputDiagnostic({
+      kind: notify ? "error" : "stream",
+      source: "openSpeechStream",
+      eventDetail: error.message,
+      data: { isReady, finishing, finishSent, chunksSent, bytesSent, pendingBytes, notify },
+    });
     cleanup();
     rejectFinal(error);
     socket.close();
@@ -101,6 +110,8 @@ export function openSpeechStream(input: {
     while (inFlight.length < 2 && pendingBytes > 0) {
       const chunk = takeChunk()!;
       inFlight.push(chunk.byteLength);
+      chunksSent += 1;
+      bytesSent += chunk.byteLength;
       socket.send(chunk);
       armTimeout();
     }
@@ -133,6 +144,12 @@ export function openSpeechStream(input: {
         case "ready":
           if (isReady) throw translatableError(msg("Unexpected speech stream response."));
           isReady = true;
+          recordVoiceInputDiagnostic({
+            kind: "stream",
+            source: "openSpeechStream",
+            eventDetail: "stream ready",
+            data: { audioEncoding: input.audioEncoding ?? "float32" },
+          });
           clearTimeout(timer);
           pump();
           break;
@@ -149,6 +166,12 @@ export function openSpeechStream(input: {
         case "finished":
           if (!finishSent) throw translatableError(msg("Unexpected speech stream response."));
           closed = true;
+          recordVoiceInputDiagnostic({
+            kind: "stream",
+            source: "openSpeechStream",
+            eventDetail: "stream finished",
+            data: { chunksSent, bytesSent, textLength: message.text.length },
+          });
           cleanup();
           resolveFinal(message.text);
           socket.close();
@@ -162,9 +185,15 @@ export function openSpeechStream(input: {
       );
     }
   });
-  socket.addEventListener("close", () =>
-    fail(translatableError(msg("The voice connection closed. Please record again."))),
-  );
+  socket.addEventListener("close", (event) => {
+    recordVoiceInputDiagnostic({
+      kind: "stream",
+      source: "openSpeechStream",
+      eventDetail: "socket closed",
+      data: { code: event.code, reason: event.reason, wasClean: event.wasClean },
+    });
+    fail(translatableError(msg("The voice connection closed. Please record again.")));
+  });
   socket.addEventListener("error", () =>
     fail(translatableError(msg("Could not connect to live transcription."))),
   );

@@ -12,6 +12,11 @@ import {
   type PreparedVoiceTranscription,
   type VoiceTranscriber,
 } from "./transcription.ts";
+import {
+  emitVoiceInputDiagnosticDump,
+  recordVoiceInputDiagnostic,
+  type VoiceInputDiagnosticDump,
+} from "./diagnostics.ts";
 import { msg, type M } from "gt-i18n";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
@@ -150,6 +155,8 @@ export type VoiceInputControllerDependencies = {
   ) => void;
   /** Fires before returning to idle, only after a recording or transcript reached the draft. */
   readonly onDraftCommitted?: () => void;
+  /** Fires when a start/stop request bails out silently without entering an error state. */
+  readonly onSilentNoop?: (dump: VoiceInputDiagnosticDump) => void;
   readonly onStateChange: (state: VoiceInputState) => void;
 };
 
@@ -402,6 +409,7 @@ export class VoiceInputController {
   private readonly ownedRecordingUris = new Set<string>();
   private recordingConfigured = false;
   private finishing = false;
+  private cancelledExplicitly = false;
   private retryRecording: {
     uri: string;
     ownerKey: string;
@@ -417,7 +425,15 @@ export class VoiceInputController {
   }
 
   async start(): Promise<void> {
-    if (this.state.phase !== "idle" && this.state.phase !== "error") return;
+    if (this.state.phase !== "idle" && this.state.phase !== "error") {
+      this.reportSilentNoop(
+        "controller-start-wrong-phase",
+        `Ignored start() while controller phase is "${this.state.phase}".`,
+        { phase: this.state.phase, finishing: this.finishing },
+      );
+      return;
+    }
+    this.cancelledExplicitly = false;
     const initiatingDraft = this.dependencies.readDraft();
     if (!initiatingDraft) {
       this.setError(msg("This draft is no longer available."), "retry", "draft-unavailable");
@@ -434,7 +450,10 @@ export class VoiceInputController {
         previousSession = activeSession
       ) {
         await previousSession.released;
-        if (!this.isCurrent(operationToken)) return;
+        if (!this.isCurrent(operationToken)) {
+          this.reportUnexpectedInvalidation("start:after-previous-session", operationToken);
+          return;
+        }
       }
       sessionToken = acquireSession();
       if (!sessionToken) {
@@ -472,8 +491,18 @@ export class VoiceInputController {
       }
 
       const permission = await this.dependencies.requestPermission();
-      if (!this.isCurrent(operationToken)) return;
-      if (this.dependencies.canStart?.() === false) return this.cancel();
+      if (!this.isCurrent(operationToken)) {
+        this.reportUnexpectedInvalidation("start:after-permission", operationToken);
+        return;
+      }
+      if (this.dependencies.canStart?.() === false) {
+        this.reportSilentNoop(
+          "controller-can-start-false-after-permission",
+          "Dictation start was cancelled because canStart() returned false after permission check.",
+          { ownerKey: initiatingDraft.ownerKey },
+        );
+        return this.cancel();
+      }
       if (!permission.granted) {
         this.setError(
           msg("Microphone access is required for voice input."),
@@ -489,17 +518,34 @@ export class VoiceInputController {
             transcriber.prepare({ signal: abortController.signal }),
           );
       } catch (error) {
-        if (this.isCurrent(operationToken)) this.setFailure(preparationFailure(error), "retry");
+        if (this.isCurrent(operationToken))
+          this.setFailure(preparationFailure(error), "retry", error);
         return;
       }
-      if (!this.isCurrent(operationToken)) return;
+      if (!this.isCurrent(operationToken)) {
+        this.reportUnexpectedInvalidation("start:after-transcriber-prepare", operationToken);
+        return;
+      }
 
       await this.dependencies.configureRecording();
       this.recordingConfigured = true;
-      if (!this.isCurrent(operationToken)) return;
+      if (!this.isCurrent(operationToken)) {
+        this.reportUnexpectedInvalidation("start:after-configure-recording", operationToken);
+        return;
+      }
       await this.dependencies.recorder.prepareToRecordAsync(abortController.signal);
-      if (!this.isCurrent(operationToken)) return;
-      if (this.dependencies.canStart?.() === false) return this.cancel();
+      if (!this.isCurrent(operationToken)) {
+        this.reportUnexpectedInvalidation("start:after-recorder-prepare", operationToken);
+        return;
+      }
+      if (this.dependencies.canStart?.() === false) {
+        this.reportSilentNoop(
+          "controller-can-start-false-after-recorder-prepare",
+          "Dictation start was cancelled because canStart() returned false after recorder preparation.",
+          { ownerKey: initiatingDraft.ownerKey },
+        );
+        return this.cancel();
+      }
       this.recordingUri = this.dependencies.recorder.uri;
       this.rememberRecordingUri(this.recordingUri);
 
@@ -518,7 +564,7 @@ export class VoiceInputController {
           (text) => ({ text }),
           (error: unknown) => {
             if (this.isCurrent(operationToken) && this.state.phase === "recording") {
-              void this.discardRecording(transcriptionFailure(error));
+              void this.discardRecording(transcriptionFailure(error), error);
             }
             return { error };
           },
@@ -529,10 +575,10 @@ export class VoiceInputController {
     } catch (error) {
       if (!this.isCurrent(operationToken)) return;
       if (isMicrophonePermissionError(error))
-        this.setError(MICROPHONE_PERMISSION_ERROR, "retry", "microphone-blocked");
+        this.setError(MICROPHONE_PERMISSION_ERROR, "retry", "microphone-blocked", error);
       else if (isMicrophoneNotFoundError(error))
-        this.setError(msg("No microphone found."), "settings", "microphone-missing");
-      else this.setError(msg("Could not start voice recording."), "retry", "start-failed");
+        this.setError(msg("No microphone found."), "settings", "microphone-missing", error);
+      else this.setError(msg("Could not start voice recording."), "retry", "start-failed", error);
     } finally {
       if (sessionToken && this.sessionToken === sessionToken) {
         // Idle here is a failed start cancelled from inside `onStateChange`.
@@ -549,11 +595,20 @@ export class VoiceInputController {
   }
 
   stop(): Promise<void> {
-    if (this.state.phase !== "recording") return Promise.resolve();
+    if (this.state.phase !== "recording") {
+      recordVoiceInputDiagnostic({
+        kind: "silent-noop",
+        source: "VoiceInputController",
+        eventDetail: `stop() ignored in phase "${this.state.phase}"`,
+        data: { phase: this.state.phase, finishing: this.finishing },
+      });
+      return Promise.resolve();
+    }
     return this.finishRecording(false, null);
   }
 
   cancel(): void {
+    this.cancelledExplicitly = true;
     switch (this.state.phase) {
       case "idle":
         return;
@@ -632,6 +687,7 @@ export class VoiceInputController {
   }
 
   dispose(): void {
+    this.cancelledExplicitly = true;
     switch (this.state.phase) {
       case "idle":
         return;
@@ -726,7 +782,7 @@ export class VoiceInputController {
               transcription,
             };
           }
-          this.setFailure(transcriptionFailure(error), "retry");
+          this.setFailure(transcriptionFailure(error), "retry", error);
         }
         return;
       }
@@ -786,7 +842,12 @@ export class VoiceInputController {
         return;
       }
       if (result.kind === "empty") {
-        this.setError(msg("No speech was detected."), "retry", "no-speech");
+        this.setError(msg("No speech was detected."), "retry", "no-speech", undefined, {
+          locale: transcription.locale,
+          usedStreaming: Boolean(transcription.streaming),
+          hasRecordingUri: Boolean(recordingUri),
+          rawTranscriptLength: transcript.length,
+        });
         return;
       }
 
@@ -799,10 +860,10 @@ export class VoiceInputController {
     } catch (error) {
       if (this.isCurrent(operationToken)) {
         if (this.recordingHandler && isVoiceTranscriptionError(error)) {
-          this.setFailure(transcriptionFailure(error), "retry");
+          this.setFailure(transcriptionFailure(error), "retry", error);
           return;
         }
-        this.setError(msg("Could not finish voice recording."), "retry", "finish-failed");
+        this.setError(msg("Could not finish voice recording."), "retry", "finish-failed", error);
       }
     } finally {
       this.finishing = false;
@@ -810,9 +871,12 @@ export class VoiceInputController {
     }
   }
 
-  private async discardRecording(failure: VoiceInputFailure | null): Promise<void> {
+  private async discardRecording(
+    failure: VoiceInputFailure | null,
+    rawError?: unknown,
+  ): Promise<void> {
     this.invalidateOperation();
-    if (failure?.message) this.setFailure(failure, "retry");
+    if (failure?.message) this.setFailure(failure, "retry", rawError);
     else this.setState(IDLE_STATE);
     await this.releaseResources();
   }
@@ -880,15 +944,77 @@ export class VoiceInputController {
     return operationToken === this.operationToken;
   }
 
+  private reportSilentNoop(
+    reason: string,
+    diagnosticNote: string,
+    context?: Readonly<Record<string, unknown>>,
+  ): void {
+    const dump = emitVoiceInputDiagnosticDump({
+      reason,
+      diagnosticNote,
+      source: "VoiceInputController",
+      ...(context === undefined ? {} : { context }),
+    });
+    this.dependencies.onSilentNoop?.(dump);
+  }
+
+  private reportUnexpectedInvalidation(stage: string, operationToken: number): void {
+    if (this.cancelledExplicitly) {
+      recordVoiceInputDiagnostic({
+        kind: "phase",
+        source: "VoiceInputController",
+        eventDetail: `Operation ${operationToken} stopped after explicit cancel at ${stage}`,
+      });
+      return;
+    }
+    this.reportSilentNoop(
+      "controller-operation-invalidated",
+      `Dictation operation was invalidated mid-flight at ${stage}.`,
+      {
+        stage,
+        operationToken,
+        currentOperationToken: this.operationToken,
+        phase: this.state.phase,
+      },
+    );
+  }
+
   private setError(
     error: string,
     errorAction: VoiceInputState["errorAction"],
     errorCode?: VoiceInputErrorCode,
+    rawError?: unknown,
+    context?: Readonly<Record<string, unknown>>,
   ): void {
-    this.setFailure({ ...translatableMessage(error), code: errorCode }, errorAction);
+    this.setFailure(
+      { ...translatableMessage(error), code: errorCode },
+      errorAction,
+      rawError,
+      context,
+    );
   }
 
-  private setFailure(failure: VoiceInputFailure, errorAction: VoiceInputState["errorAction"]) {
+  private setFailure(
+    failure: VoiceInputFailure,
+    errorAction: VoiceInputState["errorAction"],
+    rawError?: unknown,
+    context?: Readonly<Record<string, unknown>>,
+  ) {
+    emitVoiceInputDiagnosticDump({
+      reason: failure.code ?? "voice-input-error",
+      diagnosticNote: failure.message,
+      source: "VoiceInputController",
+      ...(rawError === undefined ? {} : { error: rawError }),
+      context: {
+        errorCode: failure.code ?? null,
+        errorAction,
+        previousPhase: this.state.phase,
+        hasRecordingUri: Boolean(this.recordingUri),
+        hasStreaming: Boolean(this.transcription?.streaming),
+        locale: this.transcription?.locale ?? null,
+        ...context,
+      },
+    });
     this.setState({
       phase: "error",
       error: failure.message,
@@ -899,6 +1025,18 @@ export class VoiceInputController {
   }
 
   private setState(state: VoiceInputState): void {
+    const previousPhase = this.state.phase;
+    if (previousPhase !== state.phase || state.phase === "error") {
+      recordVoiceInputDiagnostic({
+        kind: state.phase === "error" ? "error" : "phase",
+        source: "VoiceInputController",
+        eventDetail: `${previousPhase} -> ${state.phase}`,
+        data: {
+          ...(state.errorCode ? { errorCode: state.errorCode } : {}),
+          ...(state.error ? { error: state.error } : {}),
+        },
+      });
+    }
     if ((state.phase === "idle" || state.phase === "error") && this.sessionToken) {
       this.sessionToken.abandoned = true;
     }

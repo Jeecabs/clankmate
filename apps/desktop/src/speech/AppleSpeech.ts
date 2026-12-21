@@ -73,8 +73,10 @@ export class AppleSpeech extends Context.Service<
   }
 >()("@t3tools/desktop/speech/AppleSpeech") {}
 
-const unavailable: DesktopAppleSpeechResult = { ok: false, code: "unavailable" };
-const failed: DesktopAppleSpeechResult = { ok: false, code: "failed" };
+const unavailable = (detail?: string): DesktopAppleSpeechResult =>
+  detail ? { ok: false, code: "unavailable", detail } : { ok: false, code: "unavailable" };
+const failed = (detail?: string): DesktopAppleSpeechResult =>
+  detail ? { ok: false, code: "failed", detail } : { ok: false, code: "failed" };
 
 export const layer = Layer.effect(
   AppleSpeech,
@@ -86,8 +88,13 @@ export const layer = Layer.effect(
     const kernelRelease = yield* HostProcess.KernelRelease;
 
     let helper: string | undefined;
+    let helperUnavailableReason: string | undefined;
     // macOS 26 is Darwin 25, the helper's minimum deployment target.
-    if (environment.platform === "darwin" && Number.parseInt(kernelRelease, 10) >= 25) {
+    if (environment.platform !== "darwin") {
+      helperUnavailableReason = `Apple Speech requires darwin (platform=${environment.platform})`;
+    } else if (Number.parseInt(kernelRelease, 10) < 25) {
+      helperUnavailableReason = `Apple Speech requires Darwin >= 25 (kernelRelease=${kernelRelease})`;
+    } else {
       const candidate = environment.isPackaged
         ? environment.path.join(environment.resourcesPath, "apple-speech", "t3-apple-speech")
         : environment.path.join(
@@ -98,14 +105,17 @@ export const layer = Layer.effect(
             environment.processArch,
             "t3-apple-speech",
           );
-      if (yield* fileSystem.exists(candidate).pipe(Effect.orElseSucceed(() => false)))
+      if (yield* fileSystem.exists(candidate).pipe(Effect.orElseSucceed(() => false))) {
         helper = candidate;
+      } else {
+        helperUnavailableReason = `Apple Speech helper binary not found at ${candidate}`;
+      }
     }
 
     const run = (args: readonly string[], timeout: Duration.Input) =>
       Effect.scoped(
         Effect.gen(function* () {
-          if (helper === undefined) return unavailable;
+          if (helper === undefined) return unavailable(helperUnavailableReason);
           const handle = yield* spawner.spawn(
             ChildProcess.make(helper, args, { stdin: "ignore", env: hostEnvironment }),
           );
@@ -117,23 +127,38 @@ export const layer = Layer.effect(
             ],
             { concurrency: "unbounded" },
           );
+          const trimmedStderr = stderr.trim();
           switch (Number(exitCode)) {
             case 0:
               return { ok: true, value: (yield* decodeOutput(stdout)).value } as const;
             case 2:
               return { ok: false, code: "unsupported-locale" } as const;
             case 3:
-              return unavailable;
+              return unavailable(trimmedStderr || undefined);
             default:
               yield* Effect.logWarning("Apple Speech helper failed", { exitCode, stderr });
-              return failed;
+              return failed(
+                `t3-apple-speech ${args.join(" ")} exited with code ${exitCode}${trimmedStderr ? `: ${trimmedStderr}` : ""}`,
+              );
           }
         }),
       ).pipe(
         // Leaving the scope kills a helper that outlives its timeout.
-        Effect.timeoutOrElse({ duration: timeout, orElse: () => Effect.succeed(failed) }),
+        Effect.timeoutOrElse({
+          duration: timeout,
+          orElse: () =>
+            Effect.succeed(
+              failed(`t3-apple-speech ${args.join(" ")} timed out after ${String(timeout)}`),
+            ),
+        }),
         Effect.catch((cause) =>
-          Effect.logWarning("Apple Speech helper did not run", { cause }).pipe(Effect.as(failed)),
+          Effect.logWarning("Apple Speech helper did not run", { cause }).pipe(
+            Effect.as(
+              failed(
+                `t3-apple-speech ${args.join(" ")} failed to run: ${cause instanceof Error ? cause.message : String(cause)}`,
+              ),
+            ),
+          ),
         ),
       );
 
@@ -183,7 +208,7 @@ export const layer = Layer.effect(
       }),
       transcribe: Effect.fn("AppleSpeech.transcribe")(function* (locale, pcm) {
         if (pcm.byteLength === 0 || pcm.byteLength % Float32Array.BYTES_PER_ELEMENT !== 0)
-          return failed;
+          return failed(`Invalid PCM buffer length: ${pcm.byteLength} bytes`);
         return yield* Effect.scoped(
           Effect.gen(function* () {
             const file = yield* fileSystem.makeTempFileScoped({ suffix: ".wav" });
@@ -202,7 +227,15 @@ export const layer = Layer.effect(
             }
             return result;
           }),
-        ).pipe(Effect.orElseSucceed(() => failed));
+        ).pipe(
+          Effect.catch((cause) =>
+            Effect.succeed(
+              failed(
+                `Apple Speech transcribe setup failed: ${cause instanceof Error ? cause.message : String(cause)}`,
+              ),
+            ),
+          ),
+        );
       }),
     });
   }),

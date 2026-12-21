@@ -1115,6 +1115,7 @@ export const DesktopAppleSpeechResultSchema = Schema.Union([
   Schema.Struct({
     ok: Schema.Literal(false),
     code: Schema.Literals(["unavailable", "unsupported-locale", "failed"]),
+    detail: Schema.optionalKey(Schema.String),
   }),
 ]);
 export type DesktopAppleSpeechResult = typeof DesktopAppleSpeechResultSchema.Type;
@@ -1300,6 +1301,8 @@ export interface DesktopBridge {
     prepare: (locale: string) => Promise<DesktopAppleSpeechResult>;
     transcribe: (input: { locale: string; pcm: Uint8Array }) => Promise<DesktopAppleSpeechResult>;
   };
+  /** Persists a dictation diagnostic dump to the desktop logs directory and returns its file path. */
+  writeVoiceDiagnostic?: (dump: string) => Promise<string | null>;
 }
 
 /** Renderer callback invoked by Electron with a fresh user gesture before display-media capture. */

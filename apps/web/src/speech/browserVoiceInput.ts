@@ -4,6 +4,7 @@ import {
   encodeSpeechPcm16,
 } from "@t3tools/shared/speech";
 import {
+  recordVoiceInputDiagnostic,
   requireCloudSpeechKey,
   transcribeCloudPcm,
   getEnvironmentSpeechStatus,
@@ -200,7 +201,19 @@ export function createAppleSpeechVoiceInputPlatform(input: {
     );
     throwIfVoiceTranscriptionAborted(signal);
     if (!prepared.ok) {
-      if (prepared.code === "failed") throw new Error("Apple Speech could not prepare.");
+      recordVoiceInputDiagnostic({
+        kind: "apple-speech",
+        source: "createAppleSpeechVoiceInputPlatform",
+        eventDetail: `prepare failed (${prepared.code})${prepared.detail ? `: ${prepared.detail}` : ""}`,
+        data: { code: prepared.code, detail: prepared.detail ?? null, speechLanguage },
+      });
+      if (prepared.code === "failed") {
+        throw new Error(
+          prepared.detail
+            ? `Apple Speech could not prepare: ${prepared.detail}`
+            : "Apple Speech could not prepare.",
+        );
+      }
       throw new VoiceTranscriptionError({
         code: prepared.code,
         ...translatableMessage(
@@ -227,7 +240,30 @@ export function createAppleSpeechVoiceInputPlatform(input: {
           transcriptionSignal,
         );
         throwIfVoiceTranscriptionAborted(transcriptionSignal);
-        if (!result.ok) throw new Error("Apple Speech could not transcribe.");
+        if (!result.ok) {
+          recordVoiceInputDiagnostic({
+            kind: "apple-speech",
+            source: "createAppleSpeechVoiceInputPlatform",
+            eventDetail: `transcribe failed (${result.code})${result.detail ? `: ${result.detail}` : ""}`,
+            data: {
+              code: result.code,
+              detail: result.detail ?? null,
+              locale,
+              pcmBytes: pcm.byteLength,
+            },
+          });
+          throw new Error(
+            result.detail
+              ? `Apple Speech could not transcribe: ${result.detail}`
+              : "Apple Speech could not transcribe.",
+          );
+        }
+        recordVoiceInputDiagnostic({
+          kind: "apple-speech",
+          source: "createAppleSpeechVoiceInputPlatform",
+          eventDetail: "transcribe succeeded",
+          data: { locale, pcmBytes: pcm.byteLength, textLength: result.value.length },
+        });
         return result.value;
       },
     };

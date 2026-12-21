@@ -1,4 +1,6 @@
 import {
+  emitVoiceInputDiagnosticDump,
+  registerVoiceInputDiagnosticSink,
   VoiceInputController,
   voiceInputBlocksSubmission,
   type VoiceDraftSnapshot,
@@ -7,6 +9,15 @@ import {
   type VoiceInputPhase,
   type VoiceInputState,
 } from "@t3tools/client-runtime/voice-input";
+
+let mobileVoiceDiagnosticSinkRegistered = false;
+function ensureMobileVoiceDiagnosticSink(): void {
+  if (mobileVoiceDiagnosticSinkRegistered) return;
+  mobileVoiceDiagnosticSinkRegistered = true;
+  registerVoiceInputDiagnosticSink((dump) => {
+    console.error(`[Clankmate dictation] ${dump.reason}: ${dump.diagnosticNote}\n${dump.text}`);
+  });
+}
 
 import { normalizeVoiceInputDecibels, VOICE_WAVEFORM_SAMPLE_COUNT } from "./voiceInputMetering";
 import { resolvePendingDictationSend } from "./voiceInputPresentation";
@@ -260,9 +271,34 @@ export class VoiceInputSession {
   }
 
   start(target: VoiceInputTarget): Promise<void> {
+    ensureMobileVoiceDiagnosticSink();
     const rawAudio = Boolean(target.recordingHandler);
-    if (!this.dependencies.canStart(rawAudio)) return Promise.resolve();
-    if (voiceInputBlocksSubmission(this.controller.currentState)) return Promise.resolve();
+    if (!this.dependencies.canStart(rawAudio)) {
+      emitVoiceInputDiagnosticDump({
+        reason: "mobile-start-blocked-can-start",
+        diagnosticNote: "Mobile dictation start blocked because canStart() returned false.",
+        source: "mobile.VoiceInputSession.start",
+        context: {
+          ownerKey: target.ownerKey,
+          rawAudio,
+          phase: this.controller.currentState.phase,
+        },
+      });
+      return Promise.resolve();
+    }
+    if (voiceInputBlocksSubmission(this.controller.currentState)) {
+      emitVoiceInputDiagnosticDump({
+        reason: "mobile-start-blocked-busy",
+        diagnosticNote: `Mobile dictation start ignored while controller is in phase "${this.controller.currentState.phase}".`,
+        source: "mobile.VoiceInputSession.start",
+        context: {
+          ownerKey: target.ownerKey,
+          activeOwnerKey: this.target?.ownerKey ?? null,
+          phase: this.controller.currentState.phase,
+        },
+      });
+      return Promise.resolve();
+    }
     this.pendingSend = null;
     this.transcript = null;
     this.target = target;

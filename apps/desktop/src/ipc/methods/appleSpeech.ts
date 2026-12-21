@@ -3,8 +3,10 @@ import {
   DesktopAppleSpeechTranscribeInputSchema,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
+import * as DesktopEnvironment from "../../app/DesktopEnvironment.ts";
 import * as AppleSpeech from "../../speech/AppleSpeech.ts";
 import * as IpcChannels from "../channels.ts";
 import * as DesktopIpc from "../DesktopIpc.ts";
@@ -33,5 +35,28 @@ export const appleSpeechTranscribe = DesktopIpc.makeIpcMethod({
   result: DesktopAppleSpeechResultSchema,
   handler: Effect.fn("desktop.ipc.appleSpeech.transcribe")(function* ({ locale, pcm }) {
     return yield* (yield* AppleSpeech.AppleSpeech).transcribe(locale, pcm);
+  }),
+});
+
+const VOICE_DIAGNOSTIC_MAX_CHARS = 64 * 1024;
+
+export const writeVoiceDiagnostic = DesktopIpc.makeIpcMethod({
+  channel: IpcChannels.WRITE_VOICE_DIAGNOSTIC_CHANNEL,
+  payload: Schema.String.check(Schema.isMaxLength(VOICE_DIAGNOSTIC_MAX_CHARS)),
+  result: Schema.NullOr(Schema.String),
+  handler: Effect.fn("desktop.ipc.appleSpeech.writeVoiceDiagnostic")(function* (dump) {
+    const environment = yield* DesktopEnvironment.DesktopEnvironment;
+    const fileSystem = yield* FileSystem.FileSystem;
+    const logPath = environment.path.join(environment.logDir, "voice-diagnostics.log");
+    return yield* fileSystem.makeDirectory(environment.logDir, { recursive: true }).pipe(
+      Effect.andThen(fileSystem.writeFileString(logPath, `${dump}\n\n`, { flag: "a" })),
+      Effect.tap(() => Effect.logWarning("Dictation diagnostic dump written", { logPath })),
+      Effect.as(logPath),
+      Effect.catch((cause) =>
+        Effect.logWarning("Failed to write dictation diagnostic dump", { logPath, cause }).pipe(
+          Effect.as(null),
+        ),
+      ),
+    );
   }),
 });
