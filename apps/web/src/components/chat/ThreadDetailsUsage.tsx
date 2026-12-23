@@ -3,6 +3,7 @@ import {
   AuthProvidersManageScope,
   type EnvironmentId,
   type ProviderInstanceId,
+  type ScopedThreadRef,
   type ServerProvider,
   type ServerProviderUsageWindow,
   type UsageLimitSourceSnapshots,
@@ -27,8 +28,11 @@ import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { useClientSettings, usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
+import { batchboxEnvironment } from "../../state/batchbox";
+import { useEnvironmentQueryData } from "../../state/query";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
+import { batchboxUsageCopy, roundEstimate } from "@t3tools/client-runtime/batchbox";
 import type { ContextWindowSnapshot } from "@t3tools/client-runtime/state/context-window";
 import { resolveProvidersForCwd } from "@t3tools/client-runtime/providerSkills";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
@@ -346,7 +350,13 @@ function UsageAccessRow({
 }
 
 /** The thread's context window. The bar fills as context is used; the tick marks auto-compaction. */
-export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowSnapshot }) {
+export function ThreadDetailsContext({
+  thread,
+  usage,
+}: {
+  readonly thread: ScopedThreadRef;
+  readonly usage: ContextWindowSnapshot;
+}) {
   const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
   const used =
     maxTokens !== null && usage.usedPercentage !== null
@@ -414,8 +424,50 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
             </>
           }
         />
+        <KeptOutRow thread={thread} />
       </div>
     </ThreadDetailsSection>
+  );
+}
+
+/** What batchbox's scripts read since the thread last compacted that its context never held. */
+function KeptOutRow({ thread }: { readonly thread: ScopedThreadRef }) {
+  const gt = useGT();
+  const m = useMessages();
+  const locale = useFormattingLocale();
+  const savings = useEnvironmentQueryData(
+    batchboxEnvironment.savings({
+      environmentId: thread.environmentId,
+      input: { threadId: thread.threadId },
+    }),
+  );
+  if (savings === null || savings.keptOutTokens <= 0) return null;
+  const tokens = formatContextWindowTokens(roundEstimate(savings.keptOutTokens), locale);
+  const details = batchboxUsageCopy(savings, m, locale).figures.filter(
+    ({ key }) => key !== "kept-out",
+  );
+  return (
+    <UsageRow
+      label={gt({ context: "context window row label" })`Kept out`}
+      fill={null}
+      tone={null}
+      value={gt`about ${{ tokens }} tokens`}
+      tooltip={
+        <>
+          <span className="text-foreground">
+            {gt`batchbox kept about ${{ tokens }} tokens out of the context window`}
+          </span>
+          {details.map(({ key, label, value }) => (
+            <span key={key} className="text-muted-foreground">
+              {gt`${{ label }}: ${{ value }}`}
+            </span>
+          ))}
+          <span className="text-muted-foreground">
+            {gt`An estimate, less what batchbox itself takes up.`}
+          </span>
+        </>
+      }
+    />
   );
 }
 

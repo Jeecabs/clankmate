@@ -32,6 +32,10 @@ Every skill lives once in `~/.agents/skills` and all your agents load it from th
 
 Agents can work in your own signed-in Dia or Chromium through [da browser](https://github.com/Jeecabs/da-browser), each thread in its own pinned tab, instead of or next to the built-in preview. Clankmate installs and updates it, adds it to every agent that doesn't load it natively, and lists the tabs agents hold. Turn it on in Settings → Browser; see [da browser](./docs/user/da-browser.md).
 
+### batchbox
+
+With [batchbox](https://github.com/Jeecabs/batchbox), an agent can make many tool calls in one script, and only what the script prints reaches the thread. Clankmate installs it, runs it for every agent that has no script tool of its own, shows what each script did, and estimates how much it kept out of context. Turn it on in Settings → Tools; see [batchbox](./docs/user/batchbox.md).
+
 ### No telemetry
 
 <img src="./assets/readme/no-telemetry.png" alt="It doesn't phone home." />

@@ -41,8 +41,10 @@ export interface McpServerInfo {
 }
 
 export interface McpStdioSession {
+  readonly pid: number;
   /** The MCP handshake, to run before any other request. Answers the server's `serverInfo`. */
   readonly initialize: Effect.Effect<McpServerInfo, McpStdioError>;
+  /** Interrupting it, or running out of time, tells the process to stop that work. */
   readonly request: (
     method: string,
     params: unknown,
@@ -187,11 +189,24 @@ export const open = Effect.fn("McpStdioSession.open")(function* (options: McpStd
       const reply = yield* Deferred.make<unknown, McpStdioError>();
       pending.set(id, reply);
       yield* send({ jsonrpc: "2.0", id, method, params });
+      // MCP forbids cancelling the handshake.
+      const cancel =
+        method === "initialize"
+          ? Effect.void
+          : send({
+              jsonrpc: "2.0",
+              method: "notifications/cancelled",
+              params: { requestId: id },
+            });
       return yield* Deferred.await(reply).pipe(
         Effect.timeoutOrElse({
           duration: timeout,
-          orElse: () => Effect.fail(new McpStdioError({ reason: "timed-out", method })),
+          orElse: () =>
+            cancel.pipe(
+              Effect.andThen(Effect.fail(new McpStdioError({ reason: "timed-out", method }))),
+            ),
         }),
+        Effect.onInterrupt(() => cancel),
         Effect.mapError((error) =>
           error.method === undefined ? new McpStdioError({ ...error, method }) : error,
         ),
@@ -221,6 +236,7 @@ export const open = Effect.fn("McpStdioSession.open")(function* (options: McpStd
   });
 
   return {
+    pid: Number(child.pid),
     initialize,
     request,
     notifications: Stream.fromQueue(notifications),

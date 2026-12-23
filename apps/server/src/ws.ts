@@ -312,6 +312,7 @@ import * as Skills from "./skills/Skills.ts";
 import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
 import * as DaBrowser from "./daBrowser/DaBrowser.ts";
+import * as Batchbox from "./batchbox/Batchbox.ts";
 import * as PullRequestReviewGuideService from "./pullRequest/PullRequestReviewGuideService.ts";
 import { listLinkedPullRequestThreads } from "./pullRequest/linkedThreads.ts";
 import { pullRequestSyncKey } from "./pullRequest/pullRequestSyncKey.ts";
@@ -3287,6 +3288,7 @@ const layerWsRpc = (
         const mcpServers = yield* McpServers.McpServers;
         const integrations = yield* Integrations.Integrations;
         const daBrowser = yield* DaBrowser.DaBrowser;
+        const batchbox = yield* Batchbox.Batchbox;
         const issueTrackers = yield* IssueTrackerConnections.IssueTrackerConnections;
         const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
         const pullRequestSync = yield* PullRequestSyncReactor.PullRequestSyncReactor;
@@ -3560,6 +3562,9 @@ const layerWsRpc = (
           [WS_METHODS.daBrowserInstallAgentBrowser]: () => daBrowser.installAgentBrowser,
           [WS_METHODS.daBrowserSyncSkills]: () => daBrowser.syncSkills,
           [WS_METHODS.daBrowserCleanupSession]: (input) => daBrowser.cleanupSession(input),
+          [WS_METHODS.batchboxStatus]: () => batchbox.status,
+          [WS_METHODS.batchboxInstall]: () => batchbox.install,
+          [WS_METHODS.batchboxSavings]: (input) => batchbox.savings(input),
           [ORCHESTRATION_V2_WS_METHODS.stopWorkflow]: (input) =>
             threadManagement.stopWorkflow(input),
           [ORCHESTRATION_V2_WS_METHODS.forceStopThread]: (input) =>
@@ -5086,6 +5091,7 @@ export const layer = Layer.unwrap(
     const mcpServers = yield* McpServers.McpServers;
     const integrations = yield* Integrations.Integrations;
     const daBrowser = yield* DaBrowser.DaBrowser;
+    const batchbox = yield* Batchbox.Batchbox;
     const reviewGuides = yield* PullRequestReviewGuideService.PullRequestReviewGuideService;
     const peerLinks = yield* PeerLinks.PeerLinks;
     const peerLinkRequests = yield* PeerLinkRequests.PeerLinkRequests;
@@ -5135,6 +5141,7 @@ export const layer = Layer.unwrap(
                   Layer.succeed(McpServers.McpServers, mcpServers),
                   Layer.succeed(Integrations.Integrations, integrations),
                   Layer.succeed(DaBrowser.DaBrowser, daBrowser),
+                  Layer.succeed(Batchbox.Batchbox, batchbox),
                 ),
               ),
               Layer.provide(OtlpEndpointCheck.layer),

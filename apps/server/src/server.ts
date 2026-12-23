@@ -82,6 +82,8 @@ import * as McpServers from "./mcpServers/McpServers.ts";
 import * as Integrations from "./integrations/Integrations.ts";
 import * as DaBrowser from "./daBrowser/DaBrowser.ts";
 import * as DaBrowserHttp from "./daBrowser/DaBrowserHttp.ts";
+import * as Batchbox from "./batchbox/Batchbox.ts";
+import * as BatchboxHttp from "./batchbox/BatchboxHttp.ts";
 import * as IssueTrackerBindings from "./persistence/IssueTrackerBindings.ts";
 import * as IssueTrackerRegistry from "./issue/IssueTrackerRegistry.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
@@ -883,8 +885,22 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   ),
   Layer.provideMerge(SecretCheck.layer),
   Layer.provideMerge(SecretResolver.layer),
-  // Above the settings it writes when a theme is applied.
-  Layer.provideMerge(Layer.merge(EnvironmentTheme.layer, HomeWidgets.layer)),
+  // Above the settings they read and write.
+  Layer.provideMerge(
+    Layer.mergeAll(
+      EnvironmentTheme.layer,
+      HomeWidgets.layer,
+      Batchbox.layer.pipe(
+        Layer.provide(
+          Layer.mergeAll(
+            RuntimeLayer.layerRuntimePolicyProvided,
+            ProjectionStoreV2.layer,
+            ProcessRunner.layer,
+          ),
+        ),
+      ),
+    ),
+  ),
   Layer.provideMerge(layerServerSettings),
   Layer.provideMerge(layerSourceControlProviderRegistry),
   Layer.provideMerge(layerGit),
@@ -1041,6 +1057,7 @@ const layerMakeRoutes = Layer.mergeAll(
     ),
   ),
   DaBrowserHttp.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
+  BatchboxHttp.layer,
   McpHttpServer.layer.pipe(
     Layer.provide(ProviderAdapterRegistry.layerFromProviderInstanceRegistry),
     Layer.provide(McpOAuth.layerMcpClientAuthenticator),

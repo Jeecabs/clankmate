@@ -425,6 +425,7 @@ function settingsSections(input: {
                 disabled: noServer,
                 terms: [
                   "mcp",
+                  "batchbox",
                   msg({ context: "settings search keyword" })`MCP servers`,
                   msg({ context: "settings search keyword" })`sign in`,
                   msg({ context: "settings search keyword" })`sign out`,

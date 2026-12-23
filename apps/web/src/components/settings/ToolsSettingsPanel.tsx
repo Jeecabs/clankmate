@@ -13,6 +13,12 @@ import {
   type ServerSettings,
 } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
+import {
+  batchboxFailureText,
+  batchboxOfferAction,
+  batchboxOfferCopy,
+} from "@t3tools/client-runtime/batchbox";
+import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@t3tools/client-runtime/state/shared-settings";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
@@ -27,6 +33,7 @@ import { resolveThreadOpenRoute } from "../../lib/sideChatPane";
 import { readThreadShell } from "../../state/entities";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { cn } from "../../lib/utils";
+import { batchboxEnvironment } from "../../state/batchbox";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
@@ -86,8 +93,8 @@ const SUBGRID_ROW =
 
 /**
  * Settings → Tools: the environment's own MCP servers, which every agent there gets, the sign-ins
- * T3 holds for them, and the servers agents load from their own configs, ready to add. With a
- * project selected, the servers that project adds come first.
+ * T3 holds for them, batchbox until it is set up, and the servers agents load from their own
+ * configs, ready to add. With a project selected, the servers that project adds come first.
  */
 export function ToolsSettingsPanel() {
   const gt = useGT();
@@ -336,6 +343,13 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
           ) : null
         }
       />
+      {canManage && !projectScoped ? (
+        <BatchboxOffer
+          environmentId={environmentId}
+          lockedReason={addLockedReason}
+          disabledReason={writeDisabledReason}
+        />
+      ) : null}
       {canManage ? (
         <AgentMcpServerRows
           environmentId={environmentId}
@@ -623,6 +637,64 @@ function McpServerRows({
         </div>
       </div>
     </>,
+  );
+}
+
+/** Installs, adds or updates batchbox; gone once there is nothing left to do. */
+function BatchboxOffer({
+  environmentId,
+  lockedReason,
+  disabledReason,
+}: {
+  readonly environmentId: EnvironmentId;
+  readonly lockedReason: string | undefined;
+  readonly disabledReason: string | undefined;
+}) {
+  const gt = useGT();
+  const m = useMessages();
+  const status = useEnvironmentQuery(
+    batchboxEnvironment.status({ environmentId, input: {} }),
+    m,
+  ).data;
+  const install = useAtomCommand(batchboxEnvironment.install, { reportFailure: false });
+  const [installing, setInstalling] = useState(false);
+  const action = batchboxOfferAction(status);
+  if (status === null || action === null) return null;
+  const copy = batchboxOfferCopy(action, status, m);
+  const run = async () => {
+    setInstalling(true);
+    const result = await install({ environmentId, input: {} });
+    setInstalling(false);
+    toastManager.add(
+      result._tag === "Failure"
+        ? {
+            type: "error",
+            title: copy.failed,
+            description: batchboxFailureText(squashAtomCommandFailure(result), m),
+          }
+        : { type: "success", title: copy.done },
+    );
+  };
+  return (
+    <SettingsSection id="batchbox" title={gt`Suggested`}>
+      <SettingsRow
+        title="batchbox"
+        description={copy.description}
+        control={
+          <EditControl lockedReason={lockedReason} disabledReason={disabledReason}>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={installing || lockedReason !== undefined || disabledReason !== undefined}
+              aria-busy={installing}
+              onClick={() => void run()}
+            >
+              {installing ? copy.pending : copy.action}
+            </Button>
+          </EditControl>
+        }
+      />
+    </SettingsSection>
   );
 }
 

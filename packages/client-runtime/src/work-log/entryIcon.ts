@@ -47,6 +47,8 @@ export function toolGroupSummaryIconName(kind: ToolGroupSummaryKind): WorkEntryI
       return "square-pen";
     case "command":
       return "terminal";
+    case "script":
+      return "code";
     case "thread-create":
       return "t3-code";
     case "browser":
@@ -119,8 +121,8 @@ export function workEntryIconName(entry: WorkLogPresentationEntry): WorkEntryIco
   if (entry.itemType === "todo_list") return "list-todo";
   if (entry.toolSurface) return entry.toolSurface;
   if (payload?.type === "dynamic_tool" && isJavaScriptReplTool(payload.toolName)) return "code";
-  const toolPresentation = resolveWorkEntryToolPresentation(entry);
-  if (toolPresentation) return toolPresentation.icon;
+  const toolIcon = resolveWorkEntryToolPresentation(entry)?.icon;
+  if (toolIcon) return toolIcon;
   const action = toolGroupAction(entry);
   if (action !== "other") return toolGroupSummaryIconName(action);
   switch (entry.itemType) {

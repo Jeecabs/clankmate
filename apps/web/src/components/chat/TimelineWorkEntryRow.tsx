@@ -22,6 +22,7 @@ import {
   workEntryViewedImagePath,
 } from "@t3tools/client-runtime/work-log/presentation";
 import { t3ToolResultIndicatesFailure } from "@t3tools/client-runtime/t3ToolSummary";
+import { toolItemScript, toolScriptFacts } from "@t3tools/client-runtime/work-log/tool-script";
 import {
   threadReadTarget,
   turnItemDetailRevision,
@@ -67,6 +68,7 @@ import { useTurnItemDetail } from "../../state/queries";
 import { workEntryDisplayLabel, workEntryReadOutput } from "./MessagesTimeline.logic";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
 import type { MessageResolver } from "~/i18n/messages";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { FetchedToolOutput, TurnItemDetailStatus, V2ItemInspector } from "./V2ItemInspector";
@@ -84,6 +86,7 @@ import {
   toolIconAcceptsTint,
   ToolActivityIconView,
 } from "./TimelineToolActivityIcon";
+import { ToolScriptRowFacts } from "./ToolScript";
 import {
   workToneIconClassName,
   workEntryRawCommand,
@@ -415,6 +418,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const serverIcon = useMcpServerIcon(workEntry.toolSource?.key);
   const gt = useGT();
   const m = useMessages();
+  const locale = useFormattingLocale();
   const { threadRef, onImageExpand, timestampFormat } = ctx;
   const { retryableWorkspacePreparationRunIds, onRetryWorkspacePreparation } = ctx;
   const threadTarget = useThreadReadTarget(
@@ -700,9 +704,11 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         ? "text-secondary-label"
         : "text-foreground/80";
   const threadLabel = isReasoning ? null : threadReadLabel(previewText, workEntry, threadTarget, m);
-  const accessiblePreview = [threadLabel?.text ?? previewText, answerPreview]
-    .filter(Boolean)
-    .join(": ");
+  const scriptFacts = toolScriptFacts(toolItemScript(payload), m, locale);
+  const accessiblePreview = [
+    [threadLabel?.text ?? previewText, answerPreview].filter(Boolean).join(": "),
+    ...(scriptFacts ? [scriptFacts.calls, ...scriptFacts.more] : []),
+  ].join(", ");
   const accessibleDisplayText = showFailedIndicator
     ? gt`${{ label: accessiblePreview }}, tool call failed`
     : accessiblePreview;
@@ -827,6 +833,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
               className="leading-6"
             />
           ) : null}
+          {scriptFacts ? <ToolScriptRowFacts facts={scriptFacts} /> : null}
           {createdThread ? (
             <button
               type="button"

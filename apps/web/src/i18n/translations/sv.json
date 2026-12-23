@@ -1,4 +1,9 @@
 {
+  "acd49a5fcf4a0057": [
+    "Agenter med full åtkomst kan göra flera verktygsanrop i ett skript, och bara dess resultat når tråden. Installerar version ",
+    ["version"],
+    " från GitHub."
+  ],
   "a412efdadf33bfca": "Den här modellen stöder ljud. Du kan aktivera originalljud i röstinställningarna.",
   "86e2b95d33827ca8": "Röstinställningar",
   "fb3692e31c480e22": "Spela in ljud",
@@ -3725,6 +3730,9 @@
   "ffe2543835965fb9": ["Uppdaterar ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Uppdaterar ", ["count"], " leverantörer…"],
   "c0c720add533e30c": "Uppdaterar…",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " är klart. Nya trådar använder det."],
+  "71251f3e37f6b0a9": "Kunde inte uppdatera batchbox",
+  "366cf92a2355d153": "Installationen pågår redan.",
   "8f1d27e2eb919df2": ["Uppdaterar ", ["environment"], "…"],
   "08450a53b35a1bec": ["Uppdaterar ", ["count"], " miljöer…"],
   "e47bff1f4fec4e62": ["Versionshanteringsåtgärden ”", ["operation"], "” är inte tillgänglig."],
@@ -3855,6 +3863,16 @@
       {
         "one": ["Körde ", ["count"], " kommando"],
         "other": ["Körde ", ["count"], " kommandon"]
+      }
+    ]
+  ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Körde ", ["count"], " skript"],
+        "other": ["Körde ", ["count"], " skript"]
       }
     ]
   ],
@@ -5558,6 +5576,54 @@
   "fa8fc2599c4baea4": ["Avböjde ", ["program"]],
   "9381c8db61c7b0d4": ["Stoppade ", ["program"]],
   "2916e741be39d31d": ["Körde ", ["program"]],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Körde ett skript",
+        "declined": "Avböjde att köra ett skript",
+        "failed": "Skriptet misslyckades",
+        "other": "Kör ett skript",
+        "stopped": "Stoppade ett skript"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Körde ett skript: ", ["summary"]],
+        "declined": ["Avböjde att köra ett skript: ", ["summary"]],
+        "failed": ["Skriptet misslyckades: ", ["summary"]],
+        "other": ["Kör ett skript: ", ["summary"]],
+        "stopped": ["Stoppade ett skript: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " anrop"],
+        "other": [["count"], " anrop"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " lästa"],
+  "ad04a23093999caa": [["size"], " returnerade"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " anrop till"],
+        "other": [["count"], " anrop till"]
+      }
+    ]
+  ],
   "49b406b255637447": "Förhandsvisning är begränsad till filer under 50 MB.",
   "ad271893f311ae30": "Det här arkivet innehåller fler än 2 048 poster.",
   "81cddad25a0e45f4": "En sökväg i arkivet är för lång för att förhandsvisas.",
@@ -8935,6 +9001,13 @@
   "7a679c7892b828b7": "Kunde inte kopiera felrapporten till urklipp.",
   "207c38a9d85f6d9a": "Ett oväntat routerfel uppstod.",
   "8e4277cf7192b12d": "Något gick fel.",
+  "4d64f0e1b4987ff0": "Token utanför kontexten",
+  "8c4392a9c5771173": ["ungefär ", ["tokens"]],
+  "82696f472f8391f5": "Skript",
+  "440820085bb53e60": "Anrop i skripten",
+  "05cadacc8e6cf1c0": "Läst",
+  "d9d226a71ce92424": "Returnerat",
+  "01207e3bc70654ef": "Token utanför kontexten är en uppskattning, minus det som batchbox självt tar upp i varje tråd som har det.",
   "8aaa4a65ac8ecb40": "Kopiera fel",
   "f08afb1daf7281d0": "Sidan hittades inte",
   "7cc75baa727b5891": [
@@ -10551,6 +10624,7 @@
   "cc79e9adf707d227": ["Från ", ["sources"]],
   "bdcef6cf8a531442": [["label"], ": ", ["left"], " % kvar över ", ["accounts"], " konton"],
   "fb9a968239b0bfc2": [["label"], ": ", ["value"]],
+  "fb1df851191f2029": "En uppskattning, minus det som batchbox självt tar upp.",
   "3484ce88f43275a5": "Urklipps-API:t är inte tillgängligt vid kopiering av administratörsbegäran.",
   "2009fe299751c846": "Kunde inte kopiera administratörsbegäran till urklipp.",
   "3dcd23340601462b": "Begäran kopierades",
@@ -10922,6 +10996,7 @@
     }
   ],
   "e9b38212eb281365": "Komprimerar…",
+  "99ff5bcbdbaf6f1a": "Anrop som skriptet gjorde",
   "a78b9776c0784943": "Agent",
   "4a6f2a7f22f6edd4": "Ansträngning",
   "2021121537d174f1": "Resonemangsnivå",
@@ -11684,6 +11759,15 @@
   "8ac7383058617d75": "Tillgänglig",
   "4e2581faaf504db5": "Kontrollerar reläets status",
   "26f1c8878ff5e122": "Lägger till…",
+  "1e44a96bef5d491a": "Kunde inte lägga till batchbox",
+  "9b6270295aed9be3": ["Version ", ["version"], " är tillgänglig."],
+  "a389bf7e116e426a": [
+    "Version ",
+    ["version"],
+    " är tillgänglig. Den här datorn har ",
+    ["installed"],
+    "."
+  ],
   "b7839c9072cf0aa7": "Lägg till rutt",
   "b807c0ec8ad11835": "Lägg till",
   "c246e33dafd359cc": "Lägg till",
@@ -11890,6 +11974,10 @@
   "aef0117743a4cfda": "Aktivera enhetshubben",
   "3e49cb6102c735e1": "Låt agenter styra enheter",
   "bb13948928f4ce11": "Installerar…",
+  "e464e9174140e67e": "batchbox är klart. Nya trådar med full åtkomst kan använda det.",
+  "87c48a745dc9978c": "Kunde inte installera batchbox",
+  "23b6ae9ffb7f5f29": "Agenter med full åtkomst kan göra flera verktygsanrop i ett skript, och bara dess resultat når tråden. batchbox finns redan på den här datorn.",
+  "a29e60164e6b6d57": "Lägg till",
   "f2a8281b4b9a0ea7": "Installerar enhetshubben…",
   "6167b12a3a0fa3de": "Startar enhetshubben…",
   "ddca2d2d63ab2f5e": "Uppdaterar enhetshubben…",
@@ -20274,6 +20362,7 @@
   "e3dc3aec2178d44a": "Starta med varje Claude-session",
   "a9a28873cfcc18bd": "De här servrarna gäller hela miljön. Välj Alla projekt för att ändra dem.",
   "87fb3f6be3f8e816": ["Återkalla godkännandet för ", ["tool"]],
+  "e7c5095532619ab5": "Föreslaget",
   "f0636125267e255b": ["Kunde inte logga ut från ", ["server"]],
   "7f29049c25857579": ["Utloggad från ", ["server"]],
   "50c4ca8304c74866": ["Det gick inte att ta bort ", ["server"]],
@@ -20859,6 +20948,7 @@
   "17705d2a5c2f4986": "uppdatera tillgänglighet versioner autentiseringsstatus modeller bakgrundskontroller sekunder av",
   "d0a704131bf21945": "verktyg tools mcp server lägg till redigera ta bort logga in logga ut oauth gateway koppling token återkalla",
   "152ac21fae301582": "importera mcp servrar claude codex grok cursor kiro antigravity konfiguration",
+  "1c4127fc423da83f": "batchbox installera uppdatera skript verktygsanrop samla kontext token",
   "9218dce2812c9f0d": "tillåt inaktivera aktivera öppna styr förhandsvisning verktyg sessioner projekt åsidosätt",
   "81aca3de1b2118ca": "enhetsvärdar ssh fjärr mac mini identitet nyckel anslutning eas expo moln simlock pool gateway lokala simulatorer",
   "13af20be1cca2a7e": "Agenter kan använda enheter",
@@ -22976,6 +23066,9 @@
   "f706aecb14cff5d5": ["Indata: ", ["tokens"], ", ", ["cached"], " cachade"],
   "4dfea773d58f15a8": ["Indata: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Utdata: ", ["tokens"]],
+  "3b3fe6cc7980752b": "Utanför kontexten",
+  "6d526d822078d912": ["ungefär ", ["tokens"], " token"],
+  "d40f75cd8b451e9c": ["batchbox höll ungefär ", ["tokens"], " token utanför kontextfönstret"],
   "eaf3beb8101eccd9": "Inget valt",
   "6a1d62b29c4562f0": "Labs-funktioner är inte stabila",
   "d35a2f7b216acf35": "Allt i Labs är fortfarande under utveckling. Funktionerna här kan ändras, sluta fungera eller försvinna i vilken uppdatering som helst, och vissa påverkar dina trådar och datorer.",

@@ -1,8 +1,14 @@
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ChatGptUsageSummary } from "./ChatGptUsageSummary";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
-import { EnvironmentId, USAGE_CONTRACT_VERSION, type UsageProviderKind } from "@t3tools/contracts";
+import {
+  type BatchboxSavings,
+  EnvironmentId,
+  USAGE_CONTRACT_VERSION,
+  type UsageProviderKind,
+} from "@t3tools/contracts";
 import { type RouteProp, useIsFocused, useRoute } from "@react-navigation/native";
+import { batchboxUsageCopy } from "@t3tools/client-runtime/batchbox";
 import { toggleUsageProvider } from "@t3tools/client-runtime/state/usage";
 import {
   updatingProvidersLabel,
@@ -166,7 +172,7 @@ function UsageScreen(props: {
   const [hiddenProviders, setHiddenProviders] = useState<ReadonlySet<UsageProviderKind>>(
     () => new Set(),
   );
-  const { merged, environments, selectedEnvironments, isPending, refresh } = useUsage(
+  const { merged, batchbox, environments, selectedEnvironments, isPending, refresh } = useUsage(
     window,
     selectedEnvironmentIds,
     hiddenProviders,
@@ -451,6 +457,12 @@ function UsageScreen(props: {
                           isPast24Hours={isPast24Hours}
                           columns={width >= 900 ? 6 : wide ? 3 : 2}
                         />
+                        {batchbox !== null ? (
+                          <BatchboxSection
+                            savings={batchbox}
+                            columns={width >= 900 ? 5 : wide ? 3 : 2}
+                          />
+                        ) : null}
                         <BreakdownSection merged={merged} metric={metric} wide={wide} />
                         {merged.models.length > 0 ? (
                           <SettingsSection title={gt`By model`}>
@@ -810,6 +822,26 @@ function TotalsSection(props: {
             context: "detail under a percentage of usage records that have no known price",
           })`of records, excluded from cost`}
         />
+      </View>
+    </SettingsSection>
+  );
+}
+
+function BatchboxSection(props: { readonly savings: BatchboxSavings; readonly columns: number }) {
+  const { figures, note } = batchboxUsageCopy(props.savings, useMessages(), useFormattingLocale());
+  return (
+    <SettingsSection title="batchbox" footer={note}>
+      <View className="flex-row flex-wrap gap-y-5 px-2 py-4">
+        {figures.map(({ key, label, value }) => (
+          <MetricCell
+            key={key}
+            // In two columns the figure that matters leads, and the rest fall into pairs.
+            columns={key === "kept-out" && props.columns === 2 ? 1 : props.columns}
+            label={label}
+            value={value}
+            detail={null}
+          />
+        ))}
       </View>
     </SettingsSection>
   );

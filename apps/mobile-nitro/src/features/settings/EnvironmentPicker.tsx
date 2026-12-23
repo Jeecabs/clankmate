@@ -242,10 +242,8 @@ export function useSettingsEnvironmentMenu(): {
 
   return {
     noServerTargets: selectedTargets.length === 0,
-    // As on web, Tools shows once an environment has MCP servers or the Labs gateway on.
-    hasToolsSettings: selectedTargets.some((target) =>
-      hasToolsSettings(target.serverConfig.settings),
-    ),
+    // As on web, Tools shows where an environment has something to set up there.
+    hasToolsSettings: selectedTargets.some((target) => hasToolsSettings(target.serverConfig)),
     filters:
       items.length === 0
         ? null

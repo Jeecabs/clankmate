@@ -42,7 +42,6 @@ import {
   type DaBrowserStatus,
   type DaBrowserSyncSkillsResult,
   type ProviderDriverKind,
-  type ResolvedMcpServer,
   ThreadId,
 } from "@t3tools/contracts";
 import type { McpProviderSessionTools } from "@t3tools/provider-core/server/mcpSession";
@@ -51,6 +50,7 @@ import { CommandResolutionCache, resolveCommandPath } from "@t3tools/shared/shel
 
 import * as ServerConfig from "../config.ts";
 import * as McpStdioSession from "../integrations/McpStdioSession.ts";
+import * as HostedMcp from "../mcp/hostedMcp.ts";
 import { isPlaceholderThreadTitle } from "../orchestration-v2/placeholderThreadTitle.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { CLANKMATE_CONTROLLED_TAB_FAVICON_HREF } from "./clankmateFavicon.ts";
@@ -86,43 +86,20 @@ export const NO_DA_BROWSER_POLICY: DaBrowserSessionPolicy = {
 export function withDaBrowserTools(
   tools: McpProviderSessionTools,
   policy: DaBrowserSessionPolicy,
-  credential: {
-    readonly providerSessionId: string;
-    readonly endpoint: string;
-    readonly authorizationHeader: string;
-  },
+  credential: HostedMcp.HostedMcpCredential,
 ): McpProviderSessionTools {
-  if (
-    !policy.inject ||
-    tools.servers.some((server) => server.name === DA_BROWSER_MCP_SERVER_NAME)
-  ) {
-    return tools;
-  }
-  const server: ResolvedMcpServer = {
-    name: DA_BROWSER_MCP_SERVER_NAME,
-    transport: {
-      type: "http",
-      url: `${credential.endpoint.replace(/\/mcp\/?$/, "")}${DA_BROWSER_HTTP_PATH}`,
-      headers: [{ name: "Authorization", value: credential.authorizationHeader, sensitive: true }],
+  if (!policy.inject) return tools;
+  return HostedMcp.withHostedMcpServer(
+    tools,
+    {
+      name: DA_BROWSER_MCP_SERVER_NAME,
+      path: DA_BROWSER_HTTP_PATH,
+      // Past the limit here, so the agent hears why a call ended.
+      toolTimeoutMs: Duration.toMillis(Duration.sum(TOOL_CALL_TIMEOUT, Duration.seconds(30))),
     },
-  };
-  return {
-    servers: [...tools.servers, server].toSorted((left, right) =>
-      left.name.localeCompare(right.name),
-    ),
-    disabledSkills: tools.disabledSkills,
-    // Never the bearer: the credential id is enough to restart a process holding an old one.
-    fingerprint: JSON.stringify([
-      tools.fingerprint,
-      DA_BROWSER_HTTP_PATH,
-      credential.providerSessionId,
-    ]),
-  };
+    credential,
+  );
 }
-
-export type DaBrowserMcpReply =
-  | { readonly result: unknown }
-  | { readonly error: { readonly code: number; readonly message: string } };
 
 export interface DaBrowserMcpRequestInput {
   readonly threadId: ThreadId;
@@ -153,7 +130,7 @@ export class DaBrowser extends Context.Service<
     /** Forwards one JSON-RPC request to the thread's da-browser worker, starting it if needed. */
     readonly handleMcpRequest: (
       input: DaBrowserMcpRequestInput,
-    ) => Effect.Effect<DaBrowserMcpReply, DaBrowserError>;
+    ) => Effect.Effect<HostedMcp.HostedMcpReply, DaBrowserError>;
   }
 >()("t3/daBrowser/DaBrowser") {}
 
@@ -1188,29 +1165,14 @@ const make = Effect.gen(function* () {
 
   const handleMcpRequest = Effect.fn("DaBrowser.handleMcpRequest")(function* (
     input: DaBrowserMcpRequestInput,
-  ): Effect.fn.Return<DaBrowserMcpReply, DaBrowserError> {
+  ): Effect.fn.Return<HostedMcp.HostedMcpReply, DaBrowserError> {
     const worker = yield* getOrStartWorker(input.threadId, input.cwd);
     const timeout = input.method === "tools/call" ? TOOL_CALL_TIMEOUT : CONTROL_CALL_TIMEOUT;
     return yield* worker.session.request(input.method, input.params ?? {}, timeout).pipe(
-      Effect.map((result): DaBrowserMcpReply => ({ result })),
-      Effect.catchTags({
-        McpStdioError: (cause) => {
-          // The worker's own JSON-RPC errors (unknown method, bad params) go back to the agent.
-          if (cause.reason === "rpc-error") {
-            const rpcMessage = asRecord(cause.cause)?.message;
-            return Effect.succeed<DaBrowserMcpReply>({
-              error: {
-                code: cause.code ?? -32603,
-                message:
-                  typeof rpcMessage === "string" ? rpcMessage.slice(0, 2_000) : cause.message,
-              },
-            });
-          }
-          return Effect.fail(
-            new DaBrowserError({ operation: "mcp-request", reason: "failed", cause }),
-          );
-        },
-      }),
+      HostedMcp.asHostedMcpReply,
+      Effect.mapError(
+        (cause) => new DaBrowserError({ operation: "mcp-request", reason: "failed", cause }),
+      ),
     );
   });
   const isEnabled = Effect.fn("DaBrowser.isEnabled")(function* () {

@@ -4546,6 +4546,37 @@
   "4cdb2df34a972b7a": "Ramener le dernier tour de ce fil dans sa source",
   "2a91e070e09c10f2": "Commit, branches, dépôts",
   "0bd50ddaa62021e1": "Commit, fichiers, branches",
+  "acd49a5fcf4a0057": [
+    "Les agents en accès complet peuvent faire plusieurs appels d’outils dans un seul script, et seul son résultat arrive dans le fil. Installe la version ",
+    ["version"],
+    " depuis GitHub."
+  ],
+  "00170ec99e166656": "Installer",
+  "bb13948928f4ce11": "Installation…",
+  "e464e9174140e67e": "batchbox est prêt. Les nouveaux fils en accès complet peuvent l’utiliser.",
+  "87c48a745dc9978c": "Impossible d’installer batchbox",
+  "23b6ae9ffb7f5f29": "Les agents en accès complet peuvent faire plusieurs appels d’outils dans un seul script, et seul son résultat arrive dans le fil. batchbox est déjà sur cette machine.",
+  "a29e60164e6b6d57": "Ajouter",
+  "1e44a96bef5d491a": "Impossible d’ajouter batchbox",
+  "a389bf7e116e426a": [
+    "La version ",
+    ["version"],
+    " est disponible. Cette machine a la ",
+    ["installed"],
+    "."
+  ],
+  "b54d5742ca89d371": "Mettre à jour",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " est prêt. Les nouveaux fils l’utiliseront."],
+  "71251f3e37f6b0a9": "Impossible de mettre à jour batchbox",
+  "366cf92a2355d153": "L’installation est déjà en cours.",
+  "8e4277cf7192b12d": "Une erreur s’est produite.",
+  "4d64f0e1b4987ff0": "Tokens hors contexte",
+  "8c4392a9c5771173": ["environ ", ["tokens"]],
+  "82696f472f8391f5": "Scripts",
+  "440820085bb53e60": "Appels dans ces scripts",
+  "05cadacc8e6cf1c0": "Lu",
+  "d9d226a71ce92424": "Renvoyé",
+  "01207e3bc70654ef": "Les tokens hors contexte sont une estimation, déduction faite de ce que batchbox occupe lui-même dans chaque fil où il est disponible.",
   "ee478f4526b4ca8f": "Fil",
   "e059497cb4d3306a": ["Fil sur ", ["machine"]],
   "921d084f1108785b": "Machine",
@@ -8454,6 +8485,16 @@
       }
     ]
   ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " script exécuté"],
+        "other": [["count"], " scripts exécutés"]
+      }
+    ]
+  ],
   "77c48c3c35e9fdd6": [
     [
       "count",
@@ -10174,6 +10215,54 @@
   "fa8fc2599c4baea4": [["program"], " refusé"],
   "9381c8db61c7b0d4": [["program"], " arrêté"],
   "2916e741be39d31d": [["program"], " exécuté"],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Script exécuté",
+        "declined": "Script refusé",
+        "failed": "Échec du script",
+        "other": "Exécution d’un script",
+        "stopped": "Script arrêté"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Script exécuté : ", ["summary"]],
+        "declined": ["Script refusé : ", ["summary"]],
+        "failed": ["Échec du script : ", ["summary"]],
+        "other": ["Exécution d’un script : ", ["summary"]],
+        "stopped": ["Script arrêté : ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " appel"],
+        "other": [["count"], " appels"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " lus"],
+  "ad04a23093999caa": [["size"], " renvoyés"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " autre appel"],
+        "other": [["count"], " autres appels"]
+      }
+    ]
+  ],
   "49b406b255637447": "Aperçu limité aux fichiers de moins de 50 Mo.",
   "ad271893f311ae30": "Cette archive contient plus de 2 048 entrées.",
   "81cddad25a0e45f4": "Un chemin de l’archive est trop long pour l’aperçu.",
@@ -12319,6 +12408,7 @@
   "a9a28873cfcc18bd": "Ces serveurs s'appliquent à tout l'environnement. Sélectionnez Tous les projets pour les modifier.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
   "737cf82c622fa96f": "Démarrer à chaque session Claude",
+  "e7c5095532619ab5": "Suggéré",
   "ed16b7112186fcee": "Trouvés dans vos agents",
   "8459848bb2b3b3ec": "Vérification de vos serveurs MCP…",
   "01d3bf21b276a7dc": "Impossible de vérifier vos serveurs MCP",

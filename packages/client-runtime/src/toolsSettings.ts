@@ -8,6 +8,7 @@ import {
   type McpServerConfig,
   type McpServerTransport,
   type ProjectId,
+  type ServerConfig,
   type ServerSettings,
 } from "@t3tools/contracts";
 import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
@@ -41,11 +42,14 @@ export interface GroupedMcpServers {
   readonly servers: ReadonlyArray<McpGatewayServer>;
 }
 
-/** Whether Settings → Tools has anything to show for an environment's settings. */
-export function hasToolsSettings(
-  settings: Pick<ServerSettings, "mcpGatewayEnabled" | "disabledAgentMcpServers" | "mcpServers">,
-): boolean {
+/** Whether Settings → Tools has anything to show for an environment. */
+export function hasToolsSettings({
+  environment,
+  settings,
+}: Pick<ServerConfig, "environment" | "settings">): boolean {
   return (
+    // It offers to install batchbox, which has no Windows version.
+    environment.platform.os !== "windows" ||
     settings.mcpGatewayEnabled ||
     settings.disabledAgentMcpServers.length > 0 ||
     Object.keys(settings.mcpServers).length > 0

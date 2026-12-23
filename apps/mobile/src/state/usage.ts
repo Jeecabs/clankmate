@@ -2,6 +2,7 @@ import {
   AuthProvidersManageScope,
   AuthDiagnosticsReadScope,
   USAGE_CONTRACT_VERSION,
+  type BatchboxSavings,
   type EnvironmentId,
   type UsageAccessRequest,
   type UsageProviderKind,
@@ -25,6 +26,7 @@ import { use, useCallback, useMemo } from "react";
 import { useAtomValueWhileVisible } from "../features/home/home-route-visibility";
 import { NativeWorkspaceTabActivityContext } from "../native/v5-workspace-context";
 import { appAtomRegistry } from "./atom-registry";
+import { batchboxEnvironment } from "./batchbox";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "./session";
@@ -117,6 +119,7 @@ const usageEnvironmentsAtom = Atom.make((get): readonly EnvironmentUsageStatus[]
 
 export interface UsageView {
   readonly merged: MergedUsage;
+  readonly batchbox: BatchboxSavings | null;
   readonly environments: readonly EnvironmentUsageStatus[];
   readonly selectedEnvironments: readonly EnvironmentUsageStatus[];
 
@@ -155,9 +158,10 @@ export function useUsage(
   const messages = useMessages();
   // Reads each environment's config, which every provider check rewrites; a retained, hidden
   // Usage tab holds its last value until shown.
+  const visible = use(NativeWorkspaceTabActivityContext)?.active ?? true;
   const markedEnvironments = useAtomValueWhileVisible(
     load ? usageByWindowAtom(windowKey) : usageEnvironmentsAtom,
-    use(NativeWorkspaceTabActivityContext)?.active ?? true,
+    visible,
   );
   const environments = useMemo(
     () =>
@@ -178,10 +182,22 @@ export function useUsage(
       ),
     [environments, selectedEnvironmentIds, hiddenProviders],
   );
+  const batchboxAtom = useCallback(
+    (window: UsageSummaryInput) =>
+      batchboxEnvironment.usageSavings({
+        environments: selectedEnvironments,
+        hiddenProviders,
+        window,
+      }),
+    [selectedEnvironments, hiddenProviders],
+  );
+  const batchbox = useAtomValueWhileVisible(batchboxAtom(input), visible);
 
   const refresh = useCallback(
-    (nextInput?: UsageSummaryInput) =>
-      refreshUsage({
+    (nextInput?: UsageSummaryInput) => {
+      const window = nextInput ?? (JSON.parse(windowKey) as UsageSummaryInput);
+      appAtomRegistry.refresh(batchboxAtom(window));
+      return refreshUsage({
         registry: appAtomRegistry,
         server: serverEnvironment,
         presentations: environmentPresentations,
@@ -193,9 +209,10 @@ export function useUsage(
               readEnvironmentScope(environment.environmentId, AuthDiagnosticsReadScope),
           )
           .map(({ environmentId }) => environmentId),
-        input: nextInput ?? (JSON.parse(windowKey) as UsageSummaryInput),
-      }),
-    [selectedEnvironments, windowKey],
+        input: window,
+      });
+    },
+    [batchboxAtom, selectedEnvironments, windowKey],
   );
 
   const merged = useMemo(() => {
@@ -222,6 +239,7 @@ export function useUsage(
 
   return {
     merged,
+    batchbox,
     environments,
     selectedEnvironments,
     isPending: answeredCount === 0 && stillReporting > 0,

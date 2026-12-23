@@ -8,6 +8,7 @@ import { resolveUsageAccess } from "@t3tools/client-runtime/state/usage-access";
 import {
   AuthDiagnosticsReadScope,
   USAGE_CONTRACT_VERSION,
+  type BatchboxSavings,
   type EnvironmentId,
   type UsageProviderKind,
   type UsageSummary,
@@ -19,6 +20,7 @@ import { mSource, msg } from "gt-i18n";
 import { useMemo } from "react";
 
 import { useMessages } from "../i18n/messages.ts";
+import { batchboxEnvironment } from "./batchbox.ts";
 import { environmentPresentations } from "./environments.ts";
 import { appAtomRegistry } from "./registry.ts";
 import { environmentSession, readEnvironmentScope, serverEnvironment } from "./server.ts";
@@ -79,6 +81,7 @@ const usageByWindowAtom = Atom.family((windowKey: string) =>
 
 export interface UsageView {
   readonly merged: MergedUsage;
+  readonly batchbox: BatchboxSavings | null;
   readonly environments: readonly EnvironmentUsageStatus[];
   readonly selectedEnvironments: readonly EnvironmentUsageStatus[];
   readonly isPending: boolean;
@@ -102,6 +105,7 @@ const usageEnvironmentsOnlyAtom = Atom.make((get): readonly EnvironmentUsageStat
 }).pipe(Atom.withLabel("nitro:usage:environments-only"));
 
 const EMPTY_MERGED_USAGE = mergeUsage([], USAGE_CONTRACT_VERSION);
+const NO_SAVINGS_ATOM = Atom.make(null).pipe(Atom.withLabel("nitro:usage:no-savings"));
 
 /** Usage for `input` from every selected environment, merged like the other clients. */
 export function useUsage(
@@ -159,10 +163,18 @@ export function useUsage(
     );
     return mergeUsage(answered, USAGE_CONTRACT_VERSION);
   }, [active, selectedEnvironments]);
+  const batchboxAtom = (window: UsageSummaryInput) =>
+    batchboxEnvironment.usageSavings({
+      environments: selectedEnvironments,
+      hiddenProviders,
+      window,
+    });
+  const batchbox = useAtomValue(input === null ? NO_SAVINGS_ATOM : batchboxAtom(input));
 
   const refresh = (nextInput?: UsageSummaryInput) => {
     const resolved = nextInput ?? input;
     if (resolved === null) return Promise.resolve();
+    appAtomRegistry.refresh(batchboxAtom(resolved));
     return refreshUsage({
       registry: appAtomRegistry,
       server: serverEnvironment,
@@ -184,6 +196,7 @@ export function useUsage(
   );
   return {
     merged,
+    batchbox,
     environments,
     selectedEnvironments,
     isPending: !answered && stillReporting,

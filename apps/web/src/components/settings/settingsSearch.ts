@@ -188,7 +188,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
 
 /**
  * Sidebar groups. Secrets shows only when some environment's server enables secret providers, and
- * Tools when an environment has MCP servers to manage or the Labs gateway on.
+ * Tools when an environment can install batchbox, has MCP servers to manage or the Labs gateway on.
  */
 export function settingsNavGroups(
   hasSecretProvidersEnvironment: boolean,
@@ -1318,6 +1318,7 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [
       msg("tools mcp server add edit remove sign in sign out oauth gateway connector token revoke"),
       msg("import mcp servers claude codex grok cursor kiro antigravity config"),
+      msg("batchbox install update scripts tool calls batch context tokens"),
     ],
   },
   {
@@ -1751,7 +1752,7 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
-    id: "mcp-servers",
+    id: "mcp-server-configs",
     title: msg("MCP servers"),
     to: "/settings/mcp-servers",
     searchTerms: [

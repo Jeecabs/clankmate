@@ -96,6 +96,10 @@
       "types": "./src/toolsSettings.ts",
       "default": "./src/toolsSettings.ts"
     },
+    "./batchbox": {
+      "types": "./src/batchbox.ts",
+      "default": "./src/batchbox.ts"
+    },
     "./workflows": {
       "types": "./src/workflows.ts",
       "default": "./src/workflows.ts"
@@ -556,6 +560,10 @@
       "types": "./src/state/daBrowser.ts",
       "default": "./src/state/daBrowser.ts"
     },
+    "./state/batchbox": {
+      "types": "./src/state/batchbox.ts",
+      "default": "./src/state/batchbox.ts"
+    },
     "./state/source-control": {
       "types": "./src/state/sourceControl.ts",
       "default": "./src/state/sourceControl.ts"
@@ -731,6 +739,10 @@
     "./work-log/tool-presentation": {
       "types": "./src/work-log/toolPresentation.ts",
       "default": "./src/work-log/toolPresentation.ts"
+    },
+    "./work-log/tool-script": {
+      "types": "./src/work-log/toolScript.ts",
+      "default": "./src/work-log/toolScript.ts"
     },
     "./work-log/command-label": {
       "types": "./src/work-log/commandLabel.ts",

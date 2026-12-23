@@ -140,6 +140,7 @@ export const OpenCode2ProviderCapabilities = {
     supportsMcpTools: false,
     supportsDynamicToolCallbacks: false,
     supportsBackgroundWait: true,
+    scriptsItsOwnTools: true,
   },
   approvals: {
     supportsCommandApproval: true,

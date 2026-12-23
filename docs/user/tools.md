@@ -8,7 +8,8 @@ never into settings.json. You can also edit the environment's `<t3-home>/userdat
 Agent sessions get the change when they next start.
 
 The mobile app's Settings → Tools lists the same servers: sign in or out, turn a server back on, or
-remove it there. Adding or editing a server is on web and desktop.
+remove it there. Adding or editing a server is on web and desktop, except that every app can install
+[batchbox](./batchbox.md), which lets agents make many tool calls in one script.
 
 **Found in your agents** in Settings → Tools lists the servers Claude, Codex, Grok Build, Kiro,
 Antigravity and fx load from their own config files on that environment. **Add** copies one
@@ -107,7 +108,8 @@ edits. Claude, Codex, Grok Build, OpenCode and the ACP agents (such as Kiro and 
 them. An ACP agent that doesn't support URL servers gets only the command ones, plus the servers
 T3 Code signed in to through the MCP gateway. OpenCode 1.x gets
 them only when T3 Code starts the OpenCode server, not on one set by URL. Muse Code and Pi aren't
-supported yet.
+supported yet. Codex doesn't get batchbox, because it has
+[a script tool of its own](./batchbox.md#which-threads-use-it).
 
 ## Skills
 

@@ -160,6 +160,8 @@ export type ThreadToolOverrides = typeof ThreadToolOverrides.Type;
 export interface ResolvedMcpServer {
   readonly name: McpServerName;
   readonly transport: McpServerTransport;
+  /** How long one call may take, for a server that knows its own limit; else the agent's default. */
+  readonly toolTimeoutMs?: number;
 }
 
 /** Variables as a provider needs them; a redacted value that never materialized is dropped. */

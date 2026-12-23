@@ -1367,6 +1367,9 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
                         type: "remote",
                         url: server.transport.url,
                         headers: mcpServerVariableRecord(server.transport.headers),
+                        ...(server.toolTimeoutMs === undefined
+                          ? {}
+                          : { timeout: server.toolTimeoutMs }),
                       },
               }),
             ).pipe(

@@ -1,5 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
+  batchboxFailureText,
+  batchboxOfferAction,
+  batchboxOfferCopy,
+} from "@t3tools/client-runtime/batchbox";
+import {
   classifyMcpServerGroup,
   formatAgentSourcesCompact,
   GATEWAY_OFF_MESSAGES,
@@ -39,6 +44,7 @@ import { AppText as Text } from "../../components/ui/AppText";
 import * as Dialog from "../../components/ui/Dialog";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
+import { batchboxEnvironment } from "../../state/batchbox";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
@@ -51,8 +57,8 @@ import { useSettingsEnvironmentFilter, type SettingsTarget } from "./settings-en
 
 /**
  * Settings → Tools, as on web: each environment's own MCP servers with the sign-ins T3 holds for
- * them, and the servers its agents load from their own configs. Adding and editing a server stay
- * on web and desktop.
+ * them, batchbox until it is set up, and the servers its agents load from their own configs.
+ * Adding and editing any other server stay on web and desktop.
  */
 export function SettingsToolsRouteScreen() {
   const gt = useGT();
@@ -120,6 +126,7 @@ function EnvironmentTools(props: {
   const agentServersLockedReason = isManagedSettingPath(policy, "disabledAgentMcpServers")
     ? managed
     : undefined;
+  const addLockedReason = policy?.lockedSettings.includes("mcpServers") ? managed : undefined;
   const update = useAtomCommand(serverEnvironment.updateSettings);
   const alertFailure = useFailureAlert();
   const startup: RenderStartup = (name, server) => {
@@ -160,6 +167,14 @@ function EnvironmentTools(props: {
         editDisabledReason={editDisabledReason}
         lockedReason={lockedReason}
       />
+      {canManage && !props.projectScoped ? (
+        <BatchboxOffer
+          environmentId={environmentId}
+          title={titled(gt`Suggested`)}
+          canInstall={canEdit && addLockedReason === undefined}
+          lockedReason={addLockedReason}
+        />
+      ) : null}
       {canManage ? (
         <AgentMcpServerSection
           environmentId={environmentId}
@@ -173,6 +188,48 @@ function EnvironmentTools(props: {
         />
       ) : null}
     </>
+  );
+}
+
+/** Installs, adds or updates batchbox; gone once there is nothing left to do. */
+function BatchboxOffer(props: {
+  readonly environmentId: SettingsTarget["environmentId"];
+  readonly title: string;
+  readonly canInstall: boolean;
+  readonly lockedReason: string | undefined;
+}) {
+  const m = useMessages();
+  const { environmentId } = props;
+  const status = useEnvironmentQuery(batchboxEnvironment.status({ environmentId, input: {} })).data;
+  const install = useAtomCommand(batchboxEnvironment.install, { reportFailure: false });
+  const [installing, setInstalling] = useState(false);
+  const action = batchboxOfferAction(status);
+  if (status === null || action === null) return null;
+  const copy = batchboxOfferCopy(action, status, m);
+  const run = async () => {
+    setInstalling(true);
+    const result = await install({ environmentId, input: {} });
+    setInstalling(false);
+    if (result._tag === "Success") Dialog.alert(copy.done);
+    else if (!isAtomCommandInterrupted(result)) {
+      Dialog.alert(copy.failed, batchboxFailureText(squashAtomCommandFailure(result), m));
+    }
+  };
+  return (
+    <SettingsSection title={props.title}>
+      <ToolRow
+        title="batchbox"
+        note={copy.description}
+        locked={props.lockedReason}
+        actions={
+          <RowAction
+            label={installing ? copy.pending : copy.action}
+            disabled={installing || !props.canInstall}
+            onPress={() => void run()}
+          />
+        }
+      />
+    </SettingsSection>
   );
 }
 

@@ -4505,6 +4505,37 @@
   "4cdb2df34a972b7a": "Die neueste Runde dieses Threads in seine Quelle übernehmen",
   "2a91e070e09c10f2": "Commit, Branches, Repositorys",
   "0bd50ddaa62021e1": "Commit, Dateien, Branches",
+  "acd49a5fcf4a0057": [
+    "Agenten mit Vollzugriff können mehrere Tool-Aufrufe in einem Skript ausführen, und nur dessen Ergebnis gelangt in den Thread. Installiert Version ",
+    ["version"],
+    " von GitHub."
+  ],
+  "00170ec99e166656": "Installieren",
+  "bb13948928f4ce11": "Wird installiert…",
+  "e464e9174140e67e": "batchbox ist bereit. Neue Threads mit Vollzugriff können es verwenden.",
+  "87c48a745dc9978c": "batchbox konnte nicht installiert werden",
+  "23b6ae9ffb7f5f29": "Agenten mit Vollzugriff können mehrere Tool-Aufrufe in einem Skript ausführen, und nur dessen Ergebnis gelangt in den Thread. batchbox ist bereits auf diesem Rechner.",
+  "a29e60164e6b6d57": "Hinzufügen",
+  "1e44a96bef5d491a": "batchbox konnte nicht hinzugefügt werden",
+  "a389bf7e116e426a": [
+    "Version ",
+    ["version"],
+    " ist verfügbar. Auf diesem Rechner ist ",
+    ["installed"],
+    " installiert."
+  ],
+  "b54d5742ca89d371": "Aktualisieren",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " ist bereit. Neue Threads verwenden es."],
+  "71251f3e37f6b0a9": "batchbox konnte nicht aktualisiert werden",
+  "366cf92a2355d153": "Die Installation läuft bereits.",
+  "8e4277cf7192b12d": "Etwas ist schiefgelaufen.",
+  "4d64f0e1b4987ff0": "Herausgehaltene Tokens",
+  "8c4392a9c5771173": ["etwa ", ["tokens"]],
+  "82696f472f8391f5": "Skripte",
+  "440820085bb53e60": "Aufrufe darin",
+  "05cadacc8e6cf1c0": "Gelesen",
+  "d9d226a71ce92424": "Zurückgegeben",
+  "01207e3bc70654ef": "Herausgehaltene Tokens sind geschätzt, abzüglich dessen, was batchbox selbst in jedem Thread belegt, in dem es verfügbar ist.",
   "ee478f4526b4ca8f": "Thread",
   "e059497cb4d3306a": ["Thread auf ", ["machine"]],
   "921d084f1108785b": "Rechner",
@@ -8414,6 +8445,16 @@
       }
     ]
   ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Skript ausgeführt"],
+        "other": [["count"], " Skripte ausgeführt"]
+      }
+    ]
+  ],
   "77c48c3c35e9fdd6": [
     [
       "count",
@@ -10158,6 +10199,54 @@
   "fa8fc2599c4baea4": [["program"], " abgelehnt"],
   "9381c8db61c7b0d4": [["program"], " gestoppt"],
   "2916e741be39d31d": [["program"], " ausgeführt"],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Skript ausgeführt",
+        "declined": "Skript abgelehnt",
+        "failed": "Skript fehlgeschlagen",
+        "other": "Skript läuft",
+        "stopped": "Skript gestoppt"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Skript ausgeführt: ", ["summary"]],
+        "declined": ["Skript abgelehnt: ", ["summary"]],
+        "failed": ["Skript fehlgeschlagen: ", ["summary"]],
+        "other": ["Skript läuft: ", ["summary"]],
+        "stopped": ["Skript gestoppt: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " Aufruf"],
+        "other": [["count"], " Aufrufe"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " gelesen"],
+  "ad04a23093999caa": [["size"], " zurückgegeben"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " weiterer Aufruf"],
+        "other": [["count"], " weitere Aufrufe"]
+      }
+    ]
+  ],
   "49b406b255637447": "Vorschau nur für Dateien unter 50 MB.",
   "ad271893f311ae30": "Dieses Archiv enthält mehr als 2.048 Einträge.",
   "81cddad25a0e45f4": "Ein Pfad im Archiv ist zu lang für die Vorschau.",
@@ -12282,6 +12371,7 @@
   "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
   "737cf82c622fa96f": "Mit jeder Claude-Sitzung starten",
+  "e7c5095532619ab5": "Vorgeschlagen",
   "ed16b7112186fcee": "In deinen Agenten gefunden",
   "8459848bb2b3b3ec": "MCP-Server werden geprüft …",
   "01d3bf21b276a7dc": "MCP-Server konnten nicht geprüft werden",

@@ -1,6 +1,7 @@
 import { makeVoiceDecoder, hasM4aHeader } from "@t3tools/shared/m4a";
 import { encodeSpeechWav } from "@t3tools/shared/speech";
 import {
+  BATCHBOX_HTTP_PATH,
   DA_BROWSER_HTTP_PATH,
   type ChatAttachment,
   type MessageId,
@@ -1279,8 +1280,18 @@ function acpUserMcpServers(
   );
 }
 
-function isGatewayRoutedHttpMcpServer(server: ResolvedMcpServer, endpoint: string): boolean {
-  return server.transport.type === "http" && server.transport.url.startsWith(`${endpoint}/up/`);
+/**
+ * True for a server this environment serves with the session's own bearer: one the MCP gateway
+ * routes at `<endpoint>/up/<name>`, da-browser or batchbox. The stdio bridge can reach them all.
+ */
+function isServedWithSessionBearer({ transport }: ResolvedMcpServer, endpoint: string): boolean {
+  if (transport.type !== "http") return false;
+  const origin = endpoint.replace(/\/mcp\/?$/, "");
+  return (
+    transport.url.startsWith(`${endpoint}/up/`) ||
+    transport.url === `${origin}${DA_BROWSER_HTTP_PATH}` ||
+    transport.url === `${origin}${BATCHBOX_HTTP_PATH}`
+  );
 }
 
 function acpMcpProcessEnvironment(
@@ -1318,13 +1329,11 @@ export function acpMcpContext(
   // Both lists carry them: an agent that takes T3's server over ACP or HTTP
   // gets only that list, so the user's servers would otherwise be lost.
   const userServers = acpUserMcpServers(session.tools?.servers ?? [], resolveCommand);
-  // The MCP gateway serves servers T3 signed in to at `<endpoint>/up/<name>`, with the session's
-  // own bearer. Agents without HTTP MCP drop those, so they reach them through the stdio bridge.
+  // Agents without HTTP MCP would drop the servers this environment serves itself, so they reach
+  // them through the stdio bridge.
   const sourceServers = session.tools?.servers ?? [];
-  // Clankmate's /mcp/da-browser takes the same bearer, so stdio-only agents bridge it too.
   const isRouted = (server: ResolvedMcpServer) =>
-    isGatewayRoutedHttpMcpServer(server, session.endpoint) ||
-    (server.transport.type === "http" && server.transport.url.endsWith(DA_BROWSER_HTTP_PATH));
+    isServedWithSessionBearer(server, session.endpoint);
   const bridgedUserServers: ReadonlyArray<EffectAcpSchema.McpServer> = [
     ...acpUserMcpServers(
       sourceServers.filter((server) => !isRouted(server)),
@@ -7555,7 +7564,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   .filter(
                     (server) =>
                       server.transport.type === "http" &&
-                      !isGatewayRoutedHttpMcpServer(server, session.endpoint),
+                      !isServedWithSessionBearer(server, session.endpoint),
                   )
                   .map((server) => server.name);
           const key = names.join("\n");

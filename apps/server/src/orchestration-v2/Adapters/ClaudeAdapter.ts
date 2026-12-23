@@ -3226,7 +3226,10 @@ function claudeUserMcpServers(
             args: [...server.transport.args],
             env: mcpServerVariableRecord(server.transport.env),
           }
-        : claudeHttpMcpServer(server.transport),
+        : {
+            ...claudeHttpMcpServer(server.transport),
+            ...(server.toolTimeoutMs === undefined ? {} : { timeout: server.toolTimeoutMs }),
+          },
     ]),
   );
 }

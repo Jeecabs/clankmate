@@ -1,7 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
+import { batchboxUsageCopy } from "@t3tools/client-runtime/batchbox";
 import { toggleUsageProvider } from "@t3tools/client-runtime/state/usage";
 import { usageProgress } from "@t3tools/client-runtime/state/usage-progress";
-import { type EnvironmentId, type UsageProviderKind } from "@t3tools/contracts";
+import {
+  type BatchboxSavings,
+  type EnvironmentId,
+  type UsageProviderKind,
+} from "@t3tools/contracts";
 import {
   enumerateDays,
   enumerateHourStarts,
@@ -121,7 +126,7 @@ export function UsageScreen() {
   const [hiddenProviders, setHiddenProviders] = useState<ReadonlySet<UsageProviderKind>>(
     () => new Set(),
   );
-  const { merged, environments, selectedEnvironments, isPending, refresh } = useUsage(
+  const { merged, batchbox, environments, selectedEnvironments, isPending, refresh } = useUsage(
     window,
     selectedEnvironmentIds,
     hiddenProviders,
@@ -374,6 +379,7 @@ export function UsageScreen() {
         ),
       );
       add("totals", dim(<TotalsSection merged={merged} isPast24Hours={isPast24Hours} />));
+      if (batchbox !== null) add("batchbox", dim(<BatchboxSection savings={batchbox} />));
       if (metric === "cost" ? merged.costUsd > 0 : merged.totalTokens > 0) {
         add("breakdown", dim(<BreakdownSection merged={merged} metric={metric} />));
       }
@@ -451,7 +457,11 @@ export function UsageScreen() {
   );
 }
 
-function SectionCard(props: { readonly title?: string; readonly children: ReactNode }) {
+function SectionCard(props: {
+  readonly title?: string;
+  readonly footer?: string;
+  readonly children: ReactNode;
+}) {
   const theme = useTheme();
   return (
     <View layout={{ gap: 8, paddingTop: 12 }}>
@@ -466,6 +476,16 @@ function SectionCard(props: { readonly title?: string; readonly children: ReactN
       >
         {props.children}
       </View>
+      {props.footer === undefined ? null : (
+        <Text
+          fontSize={12}
+          color={theme.secondary}
+          numberOfLines={0}
+          layout={{ paddingLeft: 20, paddingRight: 20 }}
+        >
+          {props.footer}
+        </Text>
+      )}
     </View>
   );
 }
@@ -812,6 +832,27 @@ function TotalsSection(props: { readonly merged: MergedUsage; readonly isPast24H
           <View key={pair[0]!.label} layout={{ flexDirection: "row" }}>
             {pair.map((cell) => (
               <MetricCell key={cell.label} {...cell} />
+            ))}
+          </View>
+        ))}
+      </View>
+    </SectionCard>
+  );
+}
+
+function BatchboxSection(props: { readonly savings: BatchboxSavings }) {
+  const { figures, note } = batchboxUsageCopy(props.savings, useMessages(), useFormattingLocale());
+  // The figure that matters leads, and the rest fall into pairs.
+  const rows = [figures.slice(0, 1), figures.slice(1, 3), figures.slice(3)];
+  return (
+    <SectionCard title="batchbox" footer={note}>
+      <View
+        layout={{ gap: 20, paddingTop: 16, paddingBottom: 16, paddingLeft: 8, paddingRight: 8 }}
+      >
+        {rows.map((row) => (
+          <View key={row.at(0)?.key} layout={{ flexDirection: "row" }}>
+            {row.map(({ key, label, value }) => (
+              <MetricCell key={key} label={label} value={value} detail={null} />
             ))}
           </View>
         ))}

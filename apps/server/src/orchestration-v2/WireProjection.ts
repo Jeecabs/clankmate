@@ -509,13 +509,17 @@ function projectTurnItemForWireBase(item: OrchestrationV2TurnItem): Orchestratio
         result: item.result === null ? null : (truncateDetail(item.result) ?? null),
       };
     case "dynamic_tool": {
-      const { output: rawOutput, ...projected } = item;
+      const { output: rawOutput, script, ...projected } = item;
       const output = compactDynamicToolOutput(rawOutput, item.toolName);
+      const { steps, ...scriptTotals } = script ?? {};
       return {
         ...projected,
         input: summarizeDynamicValue(item.input),
         ...(output === undefined ? {} : { output }),
         ...(hasDynamicValue(rawOutput) ? { outputOmitted: true } : {}),
+        ...(script === undefined
+          ? {}
+          : { script: steps === undefined ? script : { ...scriptTotals, stepsOmitted: true } }),
       };
     }
     default:

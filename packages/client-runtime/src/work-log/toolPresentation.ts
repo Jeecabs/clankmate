@@ -112,7 +112,9 @@ export function extractToolActivityPresentation(
   payloadValue: unknown,
 ): ExtractedToolActivityPresentation {
   const payload = asRecord(payloadValue);
-  const retainedSource = activitySource(payload?.toolSource);
+  // A script's row says what it did, not which server ran it.
+  const retainedSource =
+    payload?.script === undefined ? activitySource(payload?.toolSource) : undefined;
   const toolSurface =
     payload?.toolSurface === "browser" || payload?.toolSurface === "computer"
       ? payload.toolSurface

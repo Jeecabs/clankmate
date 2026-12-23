@@ -272,8 +272,8 @@ function useSettingsIndexSections(): SettingsListSection[] {
         page("SettingsScheduledTasks", "clock", gt`Scheduled tasks`),
         page("SettingsIntegrations", "square.grid.2x2", gt`Integrations`),
         page("SettingsMcpServers", "server.rack", gt`MCP servers`),
-        // As on web, only once an environment has MCP servers or the Labs gateway on.
-        ...(selectedTargets.some((target) => hasToolsSettings(target.serverConfig.settings))
+        // As on web, only where an environment has something to set up there.
+        ...(selectedTargets.some((target) => hasToolsSettings(target.serverConfig))
           ? [serverPage("SettingsTools", "wrench.and.screwdriver", gt`Tools`)]
           : []),
       ],

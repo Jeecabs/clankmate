@@ -116,7 +116,7 @@ export function McpServersSettingsPanel() {
           environmentId={environment.environmentId}
         />
       ) : (
-        <SettingsSection {...setting("mcp-servers")}>
+        <SettingsSection {...setting("mcp-server-configs")}>
           <p className="px-4 py-3 text-sm text-muted-foreground">
             {environment
               ? gt`${{ environment: environment.label }} is not connected. Its MCP servers show here once it is.`
@@ -289,7 +289,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
 
   if (inventory === null && query.isPending) {
     return (
-      <SettingsSection {...setting("mcp-servers")}>
+      <SettingsSection {...setting("mcp-server-configs")}>
         <div className="grid gap-3 px-4 py-3">
           <Skeleton className="h-4 w-48" />
           <Skeleton className="h-40 w-full" />
@@ -299,7 +299,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
   }
   if (inventory === null) {
     return (
-      <SettingsSection {...setting("mcp-servers")}>
+      <SettingsSection {...setting("mcp-server-configs")}>
         <SettingsRow
           title={gt`Could not read the MCP server configs`}
           description={query.error ?? gt`This server may be too old to list MCP servers.`}
@@ -343,7 +343,7 @@ function EnvironmentMcpServers({ environmentId }: { readonly environmentId: Envi
   return (
     <>
       <SettingsSection
-        {...setting("mcp-servers")}
+        {...setting("mcp-server-configs")}
         headerAction={
           <div className="flex items-center gap-1.5">
             <Button
