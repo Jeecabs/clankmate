@@ -4487,6 +4487,37 @@
   "4cdb2df34a972b7a": "För in trådens senaste omgång i dess källa",
   "2a91e070e09c10f2": "Commit, grenar, repon",
   "0bd50ddaa62021e1": "Commit, filer, grenar",
+  "acd49a5fcf4a0057": [
+    "Agenter med full åtkomst kan göra flera verktygsanrop i ett skript, och bara dess resultat når tråden. Installerar version ",
+    ["version"],
+    " från GitHub."
+  ],
+  "00170ec99e166656": "Installera",
+  "bb13948928f4ce11": "Installerar…",
+  "e464e9174140e67e": "batchbox är klart. Nya trådar med full åtkomst kan använda det.",
+  "87c48a745dc9978c": "Kunde inte installera batchbox",
+  "23b6ae9ffb7f5f29": "Agenter med full åtkomst kan göra flera verktygsanrop i ett skript, och bara dess resultat når tråden. batchbox finns redan på den här datorn.",
+  "a29e60164e6b6d57": "Lägg till",
+  "1e44a96bef5d491a": "Kunde inte lägga till batchbox",
+  "a389bf7e116e426a": [
+    "Version ",
+    ["version"],
+    " är tillgänglig. Den här datorn har ",
+    ["installed"],
+    "."
+  ],
+  "b54d5742ca89d371": "Uppdatera",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " är klart. Nya trådar använder det."],
+  "71251f3e37f6b0a9": "Kunde inte uppdatera batchbox",
+  "366cf92a2355d153": "Installationen pågår redan.",
+  "8e4277cf7192b12d": "Något gick fel.",
+  "4d64f0e1b4987ff0": "Token utanför kontexten",
+  "8c4392a9c5771173": ["ungefär ", ["tokens"]],
+  "82696f472f8391f5": "Skript",
+  "440820085bb53e60": "Anrop i skripten",
+  "05cadacc8e6cf1c0": "Läst",
+  "d9d226a71ce92424": "Returnerat",
+  "01207e3bc70654ef": "Token utanför kontexten är en uppskattning, minus det som batchbox självt tar upp i varje tråd som har det.",
   "ee478f4526b4ca8f": "Tråd",
   "e059497cb4d3306a": ["Tråd på ", ["machine"]],
   "921d084f1108785b": "Dator",
@@ -8337,6 +8368,16 @@
       }
     ]
   ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Körde ", ["count"], " skript"],
+        "other": ["Körde ", ["count"], " skript"]
+      }
+    ]
+  ],
   "77c48c3c35e9fdd6": [
     [
       "count",
@@ -10057,6 +10098,54 @@
   "fa8fc2599c4baea4": ["Avböjde ", ["program"]],
   "9381c8db61c7b0d4": ["Stoppade ", ["program"]],
   "2916e741be39d31d": ["Körde ", ["program"]],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Körde ett skript",
+        "declined": "Avböjde att köra ett skript",
+        "failed": "Skriptet misslyckades",
+        "other": "Kör ett skript",
+        "stopped": "Stoppade ett skript"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Körde ett skript: ", ["summary"]],
+        "declined": ["Avböjde att köra ett skript: ", ["summary"]],
+        "failed": ["Skriptet misslyckades: ", ["summary"]],
+        "other": ["Kör ett skript: ", ["summary"]],
+        "stopped": ["Stoppade ett skript: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " anrop"],
+        "other": [["count"], " anrop"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " lästa"],
+  "ad04a23093999caa": [["size"], " returnerade"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " anrop till"],
+        "other": [["count"], " anrop till"]
+      }
+    ]
+  ],
   "49b406b255637447": "Förhandsvisning är begränsad till filer under 50 MB.",
   "ad271893f311ae30": "Det här arkivet innehåller fler än 2 048 poster.",
   "81cddad25a0e45f4": "En sökväg i arkivet är för lång för att förhandsvisas.",
@@ -12154,6 +12243,7 @@
   "a9a28873cfcc18bd": "De här servrarna gäller hela miljön. Välj Alla projekt för att ändra dem.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
   "737cf82c622fa96f": "Starta med varje Claude-session",
+  "e7c5095532619ab5": "Föreslaget",
   "ed16b7112186fcee": "Hittade i dina agenter",
   "8459848bb2b3b3ec": "Kontrollerar dina MCP-servrar …",
   "01d3bf21b276a7dc": "Kunde inte kontrollera dina MCP-servrar",

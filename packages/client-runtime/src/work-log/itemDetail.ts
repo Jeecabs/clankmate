@@ -149,7 +149,7 @@ export function toolArgumentLanguage(
   argument: ToolArgument,
   tool?: Pick<
     Extract<OrchestrationV2TurnItem, { type: "dynamic_tool" }>,
-    "toolName" | "nativeItemRef"
+    "toolName" | "nativeItemRef" | "script"
   >,
 ): "html" | "typescript" | "json" | null {
   const { key, inlineJson } = argument;
@@ -157,7 +157,8 @@ export function toolArgumentLanguage(
   if (key === "html") return "html";
   if (
     key === "code" &&
-    (isJavaScriptReplTool(tool?.toolName) ||
+    (tool?.script !== undefined ||
+      isJavaScriptReplTool(tool?.toolName) ||
       (tool?.toolName === "execute" && tool.nativeItemRef?.driver === "opencode"))
   ) {
     return "typescript";
@@ -336,7 +337,11 @@ export function turnItemNeedsDetailFetch(item: OrchestrationV2TurnItem): boolean
     case "command_execution":
       return item.outputOmitted === true;
     case "dynamic_tool":
-      return item.outputOmitted === true || isSummarizedValue(item.input);
+      return (
+        item.outputOmitted === true ||
+        item.script?.stepsOmitted === true ||
+        isSummarizedValue(item.input)
+      );
     case "notification":
       return (
         item.detailTruncated === true ||

@@ -1,4 +1,9 @@
 {
+  "acd49a5fcf4a0057": [
+    "Agenten mit Vollzugriff können mehrere Tool-Aufrufe in einem Skript ausführen, und nur dessen Ergebnis gelangt in den Thread. Installiert Version ",
+    ["version"],
+    " von GitHub."
+  ],
   "a412efdadf33bfca": "Dieses Modell unterstützt Audio. Du kannst Originalaudio in den Spracheinstellungen aktivieren.",
   "86e2b95d33827ca8": "Spracheinstellungen",
   "fb3692e31c480e22": "Audio aufnehmen",
@@ -3784,6 +3789,9 @@
   "ffe2543835965fb9": [["provider"], " wird aktualisiert…"],
   "5bf4e4a7d3901fc7": [["count"], " Anbieter werden aktualisiert…"],
   "c0c720add533e30c": "Wird aktualisiert…",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " ist bereit. Neue Threads verwenden es."],
+  "71251f3e37f6b0a9": "batchbox konnte nicht aktualisiert werden",
+  "366cf92a2355d153": "Die Installation läuft bereits.",
   "8f1d27e2eb919df2": [["environment"], " wird aktualisiert…"],
   "08450a53b35a1bec": [["count"], " Umgebungen werden aktualisiert…"],
   "e47bff1f4fec4e62": ["Der Versionskontrollvorgang „", ["operation"], "“ ist nicht verfügbar."],
@@ -3914,6 +3922,16 @@
       {
         "one": [["count"], " Befehl ausgeführt"],
         "other": [["count"], " Befehle ausgeführt"]
+      }
+    ]
+  ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Skript ausgeführt"],
+        "other": [["count"], " Skripte ausgeführt"]
       }
     ]
   ],
@@ -5641,6 +5659,54 @@
   "fa8fc2599c4baea4": [["program"], " abgelehnt"],
   "9381c8db61c7b0d4": [["program"], " gestoppt"],
   "2916e741be39d31d": [["program"], " ausgeführt"],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Skript ausgeführt",
+        "declined": "Skript abgelehnt",
+        "failed": "Skript fehlgeschlagen",
+        "other": "Skript läuft",
+        "stopped": "Skript gestoppt"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Skript ausgeführt: ", ["summary"]],
+        "declined": ["Skript abgelehnt: ", ["summary"]],
+        "failed": ["Skript fehlgeschlagen: ", ["summary"]],
+        "other": ["Skript läuft: ", ["summary"]],
+        "stopped": ["Skript gestoppt: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " Aufruf"],
+        "other": [["count"], " Aufrufe"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " gelesen"],
+  "ad04a23093999caa": [["size"], " zurückgegeben"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " weiterer Aufruf"],
+        "other": [["count"], " weitere Aufrufe"]
+      }
+    ]
+  ],
   "49b406b255637447": "Vorschau nur für Dateien unter 50 MB.",
   "ad271893f311ae30": "Dieses Archiv enthält mehr als 2.048 Einträge.",
   "81cddad25a0e45f4": "Ein Pfad im Archiv ist zu lang für die Vorschau.",
@@ -9058,6 +9124,13 @@
   "7a679c7892b828b7": "Der Fehlerbericht konnte nicht in die Zwischenablage kopiert werden.",
   "207c38a9d85f6d9a": "Ein unerwarteter Router-Fehler ist aufgetreten.",
   "8e4277cf7192b12d": "Etwas ist schiefgelaufen.",
+  "4d64f0e1b4987ff0": "Herausgehaltene Tokens",
+  "8c4392a9c5771173": ["etwa ", ["tokens"]],
+  "82696f472f8391f5": "Skripte",
+  "440820085bb53e60": "Aufrufe darin",
+  "05cadacc8e6cf1c0": "Gelesen",
+  "d9d226a71ce92424": "Zurückgegeben",
+  "01207e3bc70654ef": "Herausgehaltene Tokens sind geschätzt, abzüglich dessen, was batchbox selbst in jedem Thread belegt, in dem es verfügbar ist.",
   "8aaa4a65ac8ecb40": "Fehler kopieren",
   "f08afb1daf7281d0": "Seite nicht gefunden",
   "7cc75baa727b5891": [
@@ -10710,6 +10783,7 @@
   "cc79e9adf707d227": ["Von ", ["sources"]],
   "bdcef6cf8a531442": [["label"], ": ", ["left"], " % übrig über ", ["accounts"], " Konten"],
   "fb9a968239b0bfc2": [["label"], ": ", ["value"]],
+  "fb1df851191f2029": "Eine Schätzung, abzüglich dessen, was batchbox selbst belegt.",
   "3484ce88f43275a5": "Die Zwischenablage-API ist beim Kopieren der Admin-Anfrage nicht verfügbar.",
   "2009fe299751c846": "Die Admin-Anfrage konnte nicht in die Zwischenablage kopiert werden.",
   "3dcd23340601462b": "Anfrage kopiert",
@@ -11081,6 +11155,7 @@
     }
   ],
   "e9b38212eb281365": "Wird komprimiert…",
+  "99ff5bcbdbaf6f1a": "Aufrufe des Skripts",
   "a78b9776c0784943": "Agent",
   "4a6f2a7f22f6edd4": "Aufwand",
   "2021121537d174f1": "Denkaufwand",
@@ -11849,6 +11924,15 @@
   "8ac7383058617d75": "Verfügbar",
   "4e2581faaf504db5": "Relay-Status wird geprüft",
   "26f1c8878ff5e122": "Wird hinzugefügt…",
+  "1e44a96bef5d491a": "batchbox konnte nicht hinzugefügt werden",
+  "9b6270295aed9be3": ["Version ", ["version"], " ist verfügbar."],
+  "a389bf7e116e426a": [
+    "Version ",
+    ["version"],
+    " ist verfügbar. Auf diesem Rechner ist ",
+    ["installed"],
+    " installiert."
+  ],
   "b7839c9072cf0aa7": "Route hinzufügen",
   "b807c0ec8ad11835": "Hinzufügen",
   "c246e33dafd359cc": "Hinzufügen",
@@ -12060,6 +12144,10 @@
   "aef0117743a4cfda": "Geräte-Hub aktivieren",
   "3e49cb6102c735e1": "Agenten die Steuerung von Geräten erlauben",
   "bb13948928f4ce11": "Wird installiert…",
+  "e464e9174140e67e": "batchbox ist bereit. Neue Threads mit Vollzugriff können es verwenden.",
+  "87c48a745dc9978c": "batchbox konnte nicht installiert werden",
+  "23b6ae9ffb7f5f29": "Agenten mit Vollzugriff können mehrere Tool-Aufrufe in einem Skript ausführen, und nur dessen Ergebnis gelangt in den Thread. batchbox ist bereits auf diesem Rechner.",
+  "a29e60164e6b6d57": "Hinzufügen",
   "f2a8281b4b9a0ea7": "Geräte-Hub wird installiert…",
   "6167b12a3a0fa3de": "Geräte-Hub wird gestartet…",
   "ddca2d2d63ab2f5e": "Geräte-Hub wird aktualisiert…",
@@ -20429,6 +20517,7 @@
   "e3dc3aec2178d44a": "Mit jeder Claude-Sitzung starten",
   "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
   "87fb3f6be3f8e816": ["Genehmigung für ", ["tool"], " widerrufen"],
+  "e7c5095532619ab5": "Vorgeschlagen",
   "f0636125267e255b": ["Abmelden fehlgeschlagen: ", ["server"]],
   "7f29049c25857579": ["Abgemeldet von ", ["server"]],
   "50c4ca8304c74866": [["server"], " konnte nicht entfernt werden"],
@@ -21023,6 +21112,7 @@
   "17705d2a5c2f4986": "aktualisieren verfügbarkeit versionen anmeldestatus modelle hintergrund prüfungen sekunden aus",
   "d0a704131bf21945": "werkzeuge tools mcp server hinzufügen bearbeiten entfernen anmelden abmelden oauth gateway connector token widerrufen",
   "152ac21fae301582": "importieren übernehmen mcp server claude codex grok cursor kiro antigravity konfiguration",
+  "1c4127fc423da83f": "batchbox installieren aktualisieren skripte tool-aufrufe bündeln kontext tokens",
   "9218dce2812c9f0d": "erlauben deaktivieren aktivieren öffnen steuern vorschau tools sitzungen projekt überschreiben",
   "81aca3de1b2118ca": "gerät hosts ssh remote mac mini identität schlüssel verbindung eas expo cloud simlock pool gateway lokale simulatoren",
   "13af20be1cca2a7e": "Agenten können Geräte nutzen",
@@ -23181,6 +23271,13 @@
   "f706aecb14cff5d5": ["Eingabe: ", ["tokens"], ", ", ["cached"], " im Cache"],
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
+  "3b3fe6cc7980752b": "Herausgehalten",
+  "6d526d822078d912": ["etwa ", ["tokens"], " Tokens"],
+  "d40f75cd8b451e9c": [
+    "batchbox hat etwa ",
+    ["tokens"],
+    " Tokens aus dem Kontextfenster herausgehalten"
+  ],
   "eaf3beb8101eccd9": "Nichts ausgewählt",
   "6a1d62b29c4562f0": "Labs-Funktionen sind nicht stabil",
   "d35a2f7b216acf35": "Alles in Labs ist noch in Arbeit. Die Funktionen hier können sich mit jedem Update ändern, kaputtgehen oder verschwinden, und manche wirken sich auf deine Threads und Rechner aus.",

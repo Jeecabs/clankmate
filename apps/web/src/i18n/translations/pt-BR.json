@@ -1,4 +1,9 @@
 {
+  "acd49a5fcf4a0057": [
+    "Agentes com acesso total podem fazer várias chamadas de ferramentas em um só script, e apenas o resultado dele chega à thread. Instala a versão ",
+    ["version"],
+    " do GitHub."
+  ],
   "a412efdadf33bfca": "Este modelo aceita áudio. Você pode ativar o áudio original nas configurações de voz.",
   "86e2b95d33827ca8": "Configurações de voz",
   "fb3692e31c480e22": "Gravar áudio",
@@ -3756,6 +3761,9 @@
   "ffe2543835965fb9": ["Atualizando ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Atualizando ", ["count"], " provedores…"],
   "c0c720add533e30c": "Atualizando…",
+  "04c1ba942c9ad997": ["O batchbox ", ["version"], " está pronto. Novas threads vão usá-lo."],
+  "71251f3e37f6b0a9": "Não foi possível atualizar o batchbox",
+  "366cf92a2355d153": "A instalação já está em andamento.",
   "8f1d27e2eb919df2": ["Atualizando ", ["environment"], "…"],
   "08450a53b35a1bec": ["Atualizando ", ["count"], " ambientes…"],
   "e47bff1f4fec4e62": [
@@ -3890,6 +3898,16 @@
       {
         "one": ["Executou ", ["count"], " comando"],
         "other": ["Executou ", ["count"], " comandos"]
+      }
+    ]
+  ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Executou ", ["count"], " script"],
+        "other": ["Executou ", ["count"], " scripts"]
       }
     ]
   ],
@@ -5593,6 +5611,54 @@
   "fa8fc2599c4baea4": [["program"], " recusado"],
   "9381c8db61c7b0d4": [["program"], " interrompido"],
   "2916e741be39d31d": ["Executou ", ["program"]],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Script executado",
+        "declined": "Script recusado",
+        "failed": "Falha no script",
+        "other": "Executando um script",
+        "stopped": "Script interrompido"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Script executado: ", ["summary"]],
+        "declined": ["Script recusado: ", ["summary"]],
+        "failed": ["Falha no script: ", ["summary"]],
+        "other": ["Executando um script: ", ["summary"]],
+        "stopped": ["Script interrompido: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " chamada"],
+        "other": [["count"], " chamadas"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " lidos"],
+  "ad04a23093999caa": [["size"], " retornados"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": ["Mais ", ["count"], " chamada"],
+        "other": ["Mais ", ["count"], " chamadas"]
+      }
+    ]
+  ],
   "49b406b255637447": "Pré-visualização limitada a arquivos com menos de 50 MB.",
   "ad271893f311ae30": "Este arquivo compactado contém mais de 2.048 entradas.",
   "81cddad25a0e45f4": "Um caminho do arquivo compactado é longo demais para pré-visualizar.",
@@ -9019,6 +9085,13 @@
   "7a679c7892b828b7": "Falha ao copiar o relatório de erro para a área de transferência.",
   "207c38a9d85f6d9a": "Ocorreu um erro inesperado no roteador.",
   "8e4277cf7192b12d": "Algo deu errado.",
+  "4d64f0e1b4987ff0": "Tokens fora do contexto",
+  "8c4392a9c5771173": ["cerca de ", ["tokens"]],
+  "82696f472f8391f5": "Scripts",
+  "440820085bb53e60": "Chamadas nos scripts",
+  "05cadacc8e6cf1c0": "Lido",
+  "d9d226a71ce92424": "Retornado",
+  "01207e3bc70654ef": "Os tokens fora do contexto são uma estimativa, já descontado o que o próprio batchbox ocupa em cada thread que o tem.",
   "8aaa4a65ac8ecb40": "Copiar erro",
   "f08afb1daf7281d0": "Página não encontrada",
   "7cc75baa727b5891": [
@@ -10626,6 +10699,7 @@
   "cc79e9adf707d227": ["De ", ["sources"]],
   "bdcef6cf8a531442": [["label"], ": ", ["left"], "% restante em ", ["accounts"], " contas"],
   "fb9a968239b0bfc2": [["label"], ": ", ["value"]],
+  "fb1df851191f2029": "Uma estimativa, já descontado o que o próprio batchbox ocupa.",
   "3484ce88f43275a5": "A API da área de transferência não está disponível ao copiar o pedido para o administrador.",
   "2009fe299751c846": "Falha ao copiar o pedido para o administrador para a área de transferência.",
   "3dcd23340601462b": "Pedido copiado",
@@ -10997,6 +11071,7 @@
     }
   ],
   "e9b38212eb281365": "Compactando…",
+  "99ff5bcbdbaf6f1a": "Chamadas feitas pelo script",
   "a78b9776c0784943": "Agente",
   "4a6f2a7f22f6edd4": "Esforço",
   "2021121537d174f1": "Esforço de raciocínio",
@@ -11768,6 +11843,15 @@
   "8ac7383058617d75": "Disponível",
   "4e2581faaf504db5": "Verificando o status do relay",
   "26f1c8878ff5e122": "Adicionando…",
+  "1e44a96bef5d491a": "Não foi possível adicionar o batchbox",
+  "9b6270295aed9be3": ["A versão ", ["version"], " está disponível."],
+  "a389bf7e116e426a": [
+    "A versão ",
+    ["version"],
+    " está disponível. Esta máquina tem a ",
+    ["installed"],
+    "."
+  ],
   "b7839c9072cf0aa7": "Adicionar rota",
   "b807c0ec8ad11835": "Adicionar",
   "c246e33dafd359cc": "Adicionar",
@@ -11978,6 +12062,10 @@
   "aef0117743a4cfda": "Ativar o device hub",
   "3e49cb6102c735e1": "Permitir que os agentes controlem dispositivos",
   "bb13948928f4ce11": "Instalando…",
+  "e464e9174140e67e": "O batchbox está pronto. Novas threads com acesso total podem usá-lo.",
+  "87c48a745dc9978c": "Não foi possível instalar o batchbox",
+  "23b6ae9ffb7f5f29": "Agentes com acesso total podem fazer várias chamadas de ferramentas em um só script, e apenas o resultado dele chega à thread. O batchbox já está nesta máquina.",
+  "a29e60164e6b6d57": "Adicionar",
   "f2a8281b4b9a0ea7": "Instalando o device hub…",
   "6167b12a3a0fa3de": "Iniciando o device hub…",
   "ddca2d2d63ab2f5e": "Atualizando o device hub…",
@@ -20386,6 +20474,7 @@
   "e3dc3aec2178d44a": "Iniciar a cada sessão do Claude",
   "a9a28873cfcc18bd": "Estes servidores se aplicam a todo o ambiente. Selecione Todos os projetos para alterá-los.",
   "87fb3f6be3f8e816": ["Revogar a aprovação de ", ["tool"]],
+  "e7c5095532619ab5": "Sugerido",
   "f0636125267e255b": ["Não foi possível sair de ", ["server"]],
   "7f29049c25857579": ["Você saiu de ", ["server"]],
   "50c4ca8304c74866": ["Não foi possível remover ", ["server"]],
@@ -20980,6 +21069,7 @@
   "17705d2a5c2f4986": "atualizar disponibilidade versões estado de autenticação modelos verificações em segundo plano segundos desativado",
   "d0a704131bf21945": "ferramentas tools mcp servidor adicionar editar remover entrar sair oauth gateway conector token revogar",
   "152ac21fae301582": "importar mcp servidores claude codex grok cursor kiro antigravity configuração",
+  "1c4127fc423da83f": "batchbox instalar atualizar scripts chamadas de ferramentas lote contexto tokens",
   "9218dce2812c9f0d": "permitir desativar ativar abrir controlar ferramentas de pré-visualização sessões substituição por projeto",
   "81aca3de1b2118ca": "dispositivo hosts ssh remoto mac mini identidade chave conexão eas expo nuvem simlock pool gateway simuladores locais",
   "13af20be1cca2a7e": "Agentes podem usar dispositivos",
@@ -23130,6 +23220,13 @@
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " em cache"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Saída: ", ["tokens"]],
+  "3b3fe6cc7980752b": "Fora do contexto",
+  "6d526d822078d912": ["cerca de ", ["tokens"], " tokens"],
+  "d40f75cd8b451e9c": [
+    "O batchbox manteve cerca de ",
+    ["tokens"],
+    " tokens fora da janela de contexto"
+  ],
   "eaf3beb8101eccd9": "Nenhuma opção selecionada",
   "6a1d62b29c4562f0": "Os recursos do Labs não são estáveis",
   "d35a2f7b216acf35": "Tudo no Labs ainda está em desenvolvimento. Estes recursos podem mudar, quebrar ou sumir em qualquer atualização, e alguns agem sobre suas threads e máquinas.",

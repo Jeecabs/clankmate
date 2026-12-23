@@ -4658,6 +4658,37 @@
   "4cdb2df34a972b7a": "Przenieś najnowszą wymianę tego wątku do jej źródła",
   "2a91e070e09c10f2": "Commit, gałęzie, repozytoria",
   "0bd50ddaa62021e1": "Commit, pliki, gałęzie",
+  "acd49a5fcf4a0057": [
+    "Agenci z pełnym dostępem mogą wykonać kilka wywołań narzędzi w jednym skrypcie, a do wątku trafia tylko jego wynik. Instaluje wersję ",
+    ["version"],
+    " z GitHuba."
+  ],
+  "00170ec99e166656": "Zainstaluj",
+  "bb13948928f4ce11": "Instalowanie…",
+  "e464e9174140e67e": "batchbox jest gotowy. Nowe wątki z pełnym dostępem mogą go używać.",
+  "87c48a745dc9978c": "Nie udało się zainstalować batchbox",
+  "23b6ae9ffb7f5f29": "Agenci z pełnym dostępem mogą wykonać kilka wywołań narzędzi w jednym skrypcie, a do wątku trafia tylko jego wynik. batchbox jest już na tym komputerze.",
+  "a29e60164e6b6d57": "Dodaj",
+  "1e44a96bef5d491a": "Nie udało się dodać batchbox",
+  "a389bf7e116e426a": [
+    "Dostępna jest wersja ",
+    ["version"],
+    ". Na tym komputerze jest ",
+    ["installed"],
+    "."
+  ],
+  "b54d5742ca89d371": "Aktualizuj",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " jest gotowy. Nowe wątki będą go używać."],
+  "71251f3e37f6b0a9": "Nie udało się zaktualizować batchbox",
+  "366cf92a2355d153": "Instalacja już trwa.",
+  "8e4277cf7192b12d": "Coś poszło nie tak.",
+  "4d64f0e1b4987ff0": "Tokeny poza kontekstem",
+  "8c4392a9c5771173": ["około ", ["tokens"]],
+  "82696f472f8391f5": "Skrypty",
+  "440820085bb53e60": "Wywołania w skryptach",
+  "05cadacc8e6cf1c0": "Odczytano",
+  "d9d226a71ce92424": "Zwrócono",
+  "01207e3bc70654ef": "Tokeny poza kontekstem to szacunek pomniejszony o to, co sam batchbox zajmuje w każdym wątku, który go ma.",
   "ee478f4526b4ca8f": "Wątek",
   "e059497cb4d3306a": ["Wątek na ", ["machine"]],
   "921d084f1108785b": "Maszyna",
@@ -9169,6 +9200,18 @@
       }
     ]
   ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Wykonano ", ["count"], " skrypty"],
+        "many": ["Wykonano ", ["count"], " skryptów"],
+        "one": ["Wykonano ", ["count"], " skrypt"],
+        "other": ["Wykonano ", ["count"], " skryptów"]
+      }
+    ]
+  ],
   "77c48c3c35e9fdd6": [
     [
       "count",
@@ -10905,6 +10948,58 @@
   "fa8fc2599c4baea4": ["Odrzucone ", ["program"]],
   "9381c8db61c7b0d4": ["Zatrzymane ", ["program"]],
   "2916e741be39d31d": ["Wykonano ", ["program"]],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wykonano skrypt",
+        "declined": "Odrzucono skrypt",
+        "failed": "Skrypt nie powiódł się",
+        "other": "Wykonywanie skryptu",
+        "stopped": "Zatrzymano skrypt"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Wykonano skrypt: ", ["summary"]],
+        "declined": ["Odrzucono skrypt: ", ["summary"]],
+        "failed": ["Skrypt nie powiódł się: ", ["summary"]],
+        "other": ["Wykonywanie skryptu: ", ["summary"]],
+        "stopped": ["Zatrzymano skrypt: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "few": [["count"], " wywołania"],
+        "many": [["count"], " wywołań"],
+        "one": [["count"], " wywołanie"],
+        "other": [["count"], " wywołań"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": ["odczytano ", ["size"]],
+  "ad04a23093999caa": ["zwrócono ", ["size"]],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "few": ["Jeszcze ", ["count"], " wywołania"],
+        "many": ["Jeszcze ", ["count"], " wywołań"],
+        "one": ["Jeszcze ", ["count"], " wywołanie"],
+        "other": ["Jeszcze ", ["count"], " wywołań"]
+      }
+    ]
+  ],
   "49b406b255637447": "Podgląd ograniczony do plików poniżej 50 MB.",
   "ad271893f311ae30": "To archiwum zawiera więcej niż 2048 wpisów.",
   "81cddad25a0e45f4": "Ścieżka w archiwum jest za długa do podglądu.",
@@ -13278,6 +13373,7 @@
   "a9a28873cfcc18bd": "Te serwery dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
   "737cf82c622fa96f": "Uruchamiaj z każdą sesją Claude",
+  "e7c5095532619ab5": "Sugerowane",
   "ed16b7112186fcee": "Znalezione u Twoich agentów",
   "8459848bb2b3b3ec": "Sprawdzanie serwerów MCP…",
   "01d3bf21b276a7dc": "Nie udało się sprawdzić serwerów MCP",

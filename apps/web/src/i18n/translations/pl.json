@@ -1,4 +1,9 @@
 {
+  "acd49a5fcf4a0057": [
+    "Agenci z pełnym dostępem mogą wykonać kilka wywołań narzędzi w jednym skrypcie, a do wątku trafia tylko jego wynik. Instaluje wersję ",
+    ["version"],
+    " z GitHuba."
+  ],
   "a412efdadf33bfca": "Ten model obsługuje dźwięk. W ustawieniach głosu możesz włączyć oryginalne audio.",
   "86e2b95d33827ca8": "Ustawienia głosu",
   "fb3692e31c480e22": "Nagraj dźwięk",
@@ -4436,6 +4441,9 @@
   "ffe2543835965fb9": ["Aktualizowanie ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Aktualizowanie ", ["count"], " dostawców…"],
   "c0c720add533e30c": "Aktualizowanie…",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " jest gotowy. Nowe wątki będą go używać."],
+  "71251f3e37f6b0a9": "Nie udało się zaktualizować batchbox",
+  "366cf92a2355d153": "Instalacja już trwa.",
   "8f1d27e2eb919df2": ["Aktualizowanie ", ["environment"], "…"],
   "08450a53b35a1bec": ["Aktualizowanie ", ["count"], " środowisk…"],
   "e47bff1f4fec4e62": ["Operacja kontroli wersji '", ["operation"], "' jest niedostępna."],
@@ -4572,6 +4580,18 @@
         "many": ["Wykonano ", ["count"], " poleceń"],
         "one": ["Wykonano ", ["count"], " polecenie"],
         "other": ["Wykonano ", ["count"], " poleceń"]
+      }
+    ]
+  ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Wykonano ", ["count"], " skrypty"],
+        "many": ["Wykonano ", ["count"], " skryptów"],
+        "one": ["Wykonano ", ["count"], " skrypt"],
+        "other": ["Wykonano ", ["count"], " skryptów"]
       }
     ]
   ],
@@ -6292,6 +6312,58 @@
   "fa8fc2599c4baea4": ["Odrzucono ", ["program"]],
   "9381c8db61c7b0d4": ["Zatrzymano ", ["program"]],
   "2916e741be39d31d": ["Uruchomiono ", ["program"]],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wykonano skrypt",
+        "declined": "Odrzucono skrypt",
+        "failed": "Skrypt nie powiódł się",
+        "other": "Wykonywanie skryptu",
+        "stopped": "Zatrzymano skrypt"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Wykonano skrypt: ", ["summary"]],
+        "declined": ["Odrzucono skrypt: ", ["summary"]],
+        "failed": ["Skrypt nie powiódł się: ", ["summary"]],
+        "other": ["Wykonywanie skryptu: ", ["summary"]],
+        "stopped": ["Zatrzymano skrypt: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "few": [["count"], " wywołania"],
+        "many": [["count"], " wywołań"],
+        "one": [["count"], " wywołanie"],
+        "other": [["count"], " wywołań"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": ["odczytano ", ["size"]],
+  "ad04a23093999caa": ["zwrócono ", ["size"]],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "few": ["Jeszcze ", ["count"], " wywołania"],
+        "many": ["Jeszcze ", ["count"], " wywołań"],
+        "one": ["Jeszcze ", ["count"], " wywołanie"],
+        "other": ["Jeszcze ", ["count"], " wywołań"]
+      }
+    ]
+  ],
   "49b406b255637447": "Podgląd ograniczony do plików poniżej 50 MB.",
   "ad271893f311ae30": "To archiwum zawiera więcej niż 2048 wpisów.",
   "81cddad25a0e45f4": "Ścieżka w archiwum jest za długa do podglądu.",
@@ -9955,6 +10027,13 @@
   "7a679c7892b828b7": "Nie udało się skopiować raportu o błędach do schowka.",
   "207c38a9d85f6d9a": "Wystąpił nieoczekiwany błąd routera.",
   "8e4277cf7192b12d": "Coś poszło nie tak.",
+  "4d64f0e1b4987ff0": "Tokeny poza kontekstem",
+  "8c4392a9c5771173": ["około ", ["tokens"]],
+  "82696f472f8391f5": "Skrypty",
+  "440820085bb53e60": "Wywołania w skryptach",
+  "05cadacc8e6cf1c0": "Odczytano",
+  "d9d226a71ce92424": "Zwrócono",
+  "01207e3bc70654ef": "Tokeny poza kontekstem to szacunek pomniejszony o to, co sam batchbox zajmuje w każdym wątku, który go ma.",
   "8aaa4a65ac8ecb40": "Kopiuj błąd",
   "f08afb1daf7281d0": "Nie znaleziono strony",
   "7cc75baa727b5891": [
@@ -11604,6 +11683,7 @@
   "cc79e9adf707d227": ["Źródła: ", ["sources"]],
   "bdcef6cf8a531442": [["label"], ": pozostało ", ["left"], "% na ", ["accounts"], " kontach"],
   "fb9a968239b0bfc2": [["label"], ": ", ["value"]],
+  "fb1df851191f2029": "Szacunek pomniejszony o to, co zajmuje sam batchbox.",
   "3484ce88f43275a5": "Clipboard API jest niedostępne podczas kopiowania żądania do administratora.",
   "2009fe299751c846": "Nie udało się skopiować żądania dla administratora do schowka.",
   "3dcd23340601462b": "Skopiowano żądanie",
@@ -11979,6 +12059,7 @@
     }
   ],
   "e9b38212eb281365": "Kompaktowanie…",
+  "99ff5bcbdbaf6f1a": "Wywołania wykonane przez skrypt",
   "a78b9776c0784943": "Agent",
   "4a6f2a7f22f6edd4": "Wysiłek",
   "2021121537d174f1": "Wysiłek rozumowania",
@@ -12804,6 +12885,15 @@
   "8ac7383058617d75": "Dostępne",
   "4e2581faaf504db5": "Sprawdzanie statusu Relay",
   "26f1c8878ff5e122": "Dodawanie…",
+  "1e44a96bef5d491a": "Nie udało się dodać batchbox",
+  "9b6270295aed9be3": ["Dostępna jest wersja ", ["version"], "."],
+  "a389bf7e116e426a": [
+    "Dostępna jest wersja ",
+    ["version"],
+    ". Na tym komputerze jest ",
+    ["installed"],
+    "."
+  ],
   "b7839c9072cf0aa7": "Dodaj trasę",
   "b807c0ec8ad11835": "Dodaj",
   "c246e33dafd359cc": "Dodaj",
@@ -13013,6 +13103,10 @@
   "aef0117743a4cfda": "Włącz centrum urządzeń",
   "3e49cb6102c735e1": "Zezwól agentom na sterowanie urządzeniami",
   "bb13948928f4ce11": "Instalowanie…",
+  "e464e9174140e67e": "batchbox jest gotowy. Nowe wątki z pełnym dostępem mogą go używać.",
+  "87c48a745dc9978c": "Nie udało się zainstalować batchbox",
+  "23b6ae9ffb7f5f29": "Agenci z pełnym dostępem mogą wykonać kilka wywołań narzędzi w jednym skrypcie, a do wątku trafia tylko jego wynik. batchbox jest już na tym komputerze.",
+  "a29e60164e6b6d57": "Dodaj",
   "f2a8281b4b9a0ea7": "Instalowanie centrum urządzeń…",
   "6167b12a3a0fa3de": "Uruchamianie centrum urządzeń…",
   "ddca2d2d63ab2f5e": "Aktualizowanie centrum urządzeń…",
@@ -21884,6 +21978,7 @@
   "e3dc3aec2178d44a": "Uruchamiaj z każdą sesją Claude",
   "a9a28873cfcc18bd": "Te serwery dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "87fb3f6be3f8e816": ["Cofnij zgodę na użycie ", ["tool"]],
+  "e7c5095532619ab5": "Sugerowane",
   "f0636125267e255b": ["Nie udało się wylogować z ", ["server"]],
   "7f29049c25857579": ["Wylogowano z ", ["server"]],
   "50c4ca8304c74866": ["Nie udało się usunąć ", ["server"]],
@@ -22486,6 +22581,7 @@
   "17705d2a5c2f4986": "odśwież dostępność wersje stan uwierzytelniania modele sondy w tle sekundy wyłączone",
   "d0a704131bf21945": "narzędzia tools mcp serwer dodaj edytuj usuń zaloguj wyloguj oauth brama konektor token unieważnij",
   "152ac21fae301582": "importuj mcp serwery claude codex grok cursor kiro antigravity konfiguracja",
+  "1c4127fc423da83f": "batchbox zainstaluj zaktualizuj skrypty wywołania narzędzi zbiorczo kontekst tokeny",
   "9218dce2812c9f0d": "zezwól wyłącz włącz otwórz steruj podgląd narzędzia sesje nadpisanie projektu",
   "81aca3de1b2118ca": "hosty urządzeń ssh zdalny mac mini tożsamość klucz połączenie eas expo cloud simlock pula brama lokalne symulatory",
   "13af20be1cca2a7e": "Agenci mogą używać urządzeń",
@@ -24794,6 +24890,9 @@
   "f706aecb14cff5d5": ["Wejście: ", ["tokens"], ", ", ["cached"], " z pamięci podręcznej"],
   "4dfea773d58f15a8": ["Wejście: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]],
+  "3b3fe6cc7980752b": "Poza kontekstem",
+  "6d526d822078d912": ["około ", ["tokens"], " tokenów"],
+  "d40f75cd8b451e9c": ["batchbox utrzymał około ", ["tokens"], " tokenów poza oknem kontekstu"],
   "eaf3beb8101eccd9": "Nic nie wybrano",
   "6a1d62b29c4562f0": "Funkcje Labs nie są stabilne",
   "d35a2f7b216acf35": "Wszystko w Labs jest wciąż w budowie. Te funkcje mogą się zmienić, przestać działać lub zniknąć w dowolnej aktualizacji, a niektóre działają na Twoich wątkach i maszynach.",

@@ -257,6 +257,7 @@ describe("DaBrowser", () => {
           url: "http://127.0.0.1:3773/mcp/da-browser",
           headers: [{ name: "Authorization", value: "Bearer secret-token", sensitive: true }],
         },
+        toolTimeoutMs: 330_000,
       },
     ]);
     assert.notInclude(tools.fingerprint, "secret-token");

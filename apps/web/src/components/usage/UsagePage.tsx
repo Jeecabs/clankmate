@@ -6,6 +6,7 @@ import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { Atom } from "effect/reactivity";
 import {
   USAGE_CONTRACT_VERSION,
+  type BatchboxSavings,
   type EnvironmentId,
   type UsageProviderKind,
   type UsageSummaryInput,
@@ -13,6 +14,7 @@ import {
 import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
 import { T, useGT, useLocale, useMessages, Var, plural, part } from "gt-react";
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
+import { batchboxUsageCopy } from "@t3tools/client-runtime/batchbox";
 import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
@@ -580,6 +582,7 @@ export function UsagePage() {
             ) : (
               <UsageOverview
                 merged={merged}
+                batchbox={shown.batchbox}
                 shownWindow={shownWindow}
                 hour12={hour12}
                 days={days}
@@ -628,6 +631,7 @@ export function UsagePage() {
 
 function UsageOverview({
   merged,
+  batchbox,
   shownWindow,
   hour12,
   days,
@@ -641,6 +645,7 @@ function UsageOverview({
   onSelectModel,
 }: {
   readonly merged: MergedUsage;
+  readonly batchbox: BatchboxSavings | null;
   readonly shownWindow: UsageSummaryInput;
   readonly hour12: boolean;
   readonly days: readonly string[];
@@ -887,6 +892,8 @@ function UsageOverview({
           />
         </dl>
       </section>
+
+      {batchbox !== null ? <BatchboxTotals savings={batchbox} loading={loadingPartial} /> : null}
 
       {merged.totalTokens > 0 ? (
         <section
@@ -1161,6 +1168,29 @@ function Metric({
         {value}
       </dd>
     </div>
+  );
+}
+
+function BatchboxTotals({
+  savings,
+  loading,
+}: {
+  readonly savings: BatchboxSavings;
+  readonly loading: boolean;
+}) {
+  const locale = useLocale();
+  const { figures, note } = batchboxUsageCopy(savings, useMessages(), locale);
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-sm font-medium text-foreground">batchbox</h2>
+      {/* In two columns the figure that matters leads, and the rest fall into pairs. */}
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-1 *:first:col-span-2 md:grid-cols-5 md:*:first:col-span-1">
+        {figures.map(({ key, label, value }) => (
+          <Metric key={key} loading={loading} label={label} value={value} />
+        ))}
+      </dl>
+      <p className="text-xs text-muted-foreground">{note}</p>
+    </section>
   );
 }
 

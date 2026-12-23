@@ -40,6 +40,7 @@ import {
 import { mSource, msg, plural, part } from "gt-i18n";
 import { t3ToolSentence } from "./t3ToolSentences.ts";
 import { daBrowserToolPresentation } from "./daBrowserToolSentences.ts";
+import { toolItemScript, toolScriptPresentation } from "./toolScript.ts";
 import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -200,6 +201,7 @@ export type ToolGroupAction =
   | "read"
   | "edit"
   | "command"
+  | "script"
   | "thread-create"
   | "browser"
   | "device"
@@ -405,6 +407,10 @@ export function resolveWorkEntryToolPresentation(
   fallbackStatus?: "inProgress" | "completed",
   resolve: M = mSource,
 ) {
+  const script = toolItemScript(entry.structuredPayload);
+  if (script !== undefined) {
+    return toolScriptPresentation(script, entry.toolLifecycleStatus ?? fallbackStatus, resolve);
+  }
   const definition = resolveT3McpToolDefinition(
     workEntryToolName(entry),
     workEntryToolInput(entry),
@@ -838,6 +844,16 @@ function toolGroupActionLabel(action: ToolGroupAction, count: number, resolve: M
           },
         )}`,
       );
+    case "script":
+      return resolve(
+        msg`${plural(
+          { count },
+          {
+            one: part`Ran ${{ count }} script`,
+            other: part`Ran ${{ count }} scripts`,
+          },
+        )}`,
+      );
     case "thread-create":
       return resolve(
         msg`${plural(
@@ -938,6 +954,7 @@ function t3ToolSummaryCall(entry: WorkLogPresentationEntry): T3ToolSummaryCall {
 function summaryActionPriority(action: ToolGroupAction | T3McpToolSummaryAction): number {
   switch (action) {
     case "command":
+    case "script":
     case "edit":
     case "delegate":
     case "task-cancel":

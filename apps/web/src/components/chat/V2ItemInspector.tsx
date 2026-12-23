@@ -42,6 +42,7 @@ import { resolveExternalWebLinkHref } from "./externalLinkContextMenu";
 import type { ExpandedImagePreview } from "./ExpandedImagePreview";
 import { ShellCommandBlock } from "./ShellCommandBlock";
 import type { TurnItemSource } from "./timelineRowContext";
+import { ToolScriptDetails } from "./ToolScript";
 import {
   fileChangeInspectorPaths,
   fileReadNotFoundText,
@@ -358,6 +359,7 @@ function ToolCallBody(
         </div>
       ) : null}
       {call.argsText ? <StructuredValue value={call.argsText} highlightJson /> : null}
+      {props.tool.script ? <ToolScriptDetails script={props.tool.script} /> : null}
       <ToolOutput {...props} />
     </div>
   );

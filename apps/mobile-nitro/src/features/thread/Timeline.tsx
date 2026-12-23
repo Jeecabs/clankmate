@@ -27,6 +27,11 @@ import {
   turnItemOutputText,
 } from "@t3tools/client-runtime/work-log/item-detail";
 import {
+  toolItemScript,
+  toolScriptCalls,
+  toolScriptFacts,
+} from "@t3tools/client-runtime/work-log/tool-script";
+import {
   formatItemFullDetail,
   formatLiveThoughtPreview,
   isContextCompactionActivityGroup,
@@ -52,6 +57,7 @@ import {
   isThreadMoveMessage,
   MessageId,
   type OrchestrationV2ProjectedTurnItem,
+  type OrchestrationV2ToolScript,
   type ReviewCommentContextRecord,
   type RunId,
   type ScopedThreadRef,
@@ -74,7 +80,7 @@ import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
 import type { View as NativeView } from "nitro-ui-renderer/hybrids";
 
-import { m as mNow, useMessages } from "../../i18n/messages.ts";
+import { m as mNow, useFormattingLocale, useMessages } from "../../i18n/messages.ts";
 import { openScheduledTask } from "../../navigation/rootNavigation.ts";
 import { copyText, openUrl } from "../../platform/native.ts";
 import type { DetailRoutes } from "../../routes.ts";
@@ -252,6 +258,8 @@ function summarySymbol(kind: ToolGroupSummaryKind): string {
       return "bubble.left";
     case "command":
       return "terminal";
+    case "script":
+      return "chevron.left.forwardslash.chevron.right";
     case "device":
       return "iphone";
     case "browser":
@@ -1285,6 +1293,31 @@ function DetailText(props: {
   );
 }
 
+/** Each call a script made, under the figures its row had no room for. */
+function ScriptDetail({ script }: { readonly script: OrchestrationV2ToolScript }) {
+  const m = useMessages();
+  const locale = useFormattingLocale();
+  const facts = toolScriptFacts(script, m, locale);
+  const { calls, more } = toolScriptCalls(script, m, { locale, limit: OUTPUT_TAIL_LINES - 1 });
+  const lines = calls.map(({ tool, target, outcome }) =>
+    [tool, target, outcome].filter(Boolean).join(" "),
+  );
+  return (
+    <>
+      {facts ? (
+        <View layout={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
+          {facts.more.map((fact) => (
+            <DetailText key={fact} text={fact} />
+          ))}
+        </View>
+      ) : null}
+      {lines.length > 0 ? (
+        <DetailText text={[...lines, ...(more ? [more] : [])].join("\n")} tone="foreground" />
+      ) : null}
+    </>
+  );
+}
+
 type DetailResult = ReturnType<typeof detailTarget> extends Atom.Atom<infer R> ? R : never;
 
 /** Reads the row's settled detail from the server while it is open. */
@@ -1399,6 +1432,7 @@ function WorkRowDetail(props: {
               ? m(msg("Output is no longer available."))
               : m(msg("Loading output…"))
             : null;
+  const script = toolItemScript(shown);
   const exitCode =
     call && shown.type === "command_execution" && shown.exitCode ? shown.exitCode : null;
   const lines = call
@@ -1416,6 +1450,7 @@ function WorkRowDetail(props: {
         <DetailText key={line} text={line} tone="foreground" />
       ))}
       {fullDetail ? <DetailText text={fullDetail} /> : null}
+      {script ? <ScriptDetail script={script} /> : null}
       {output ? <DetailText text={output} /> : null}
       {exitCode === null ? null : <DetailText text={`exit ${exitCode}`} tone="danger" />}
     </View>
@@ -1522,6 +1557,7 @@ const WorkRow = memo(function WorkRow(props: {
 }) {
   const theme = useTheme();
   const m = useMessages();
+  const locale = useFormattingLocale();
   const { copyWorkRow, toggleRow, threadRef } = useActions();
   const { row, expanded } = props;
   const [copiedRowId, setCopiedRowId] = useState<string | null>(null);
@@ -1585,6 +1621,7 @@ const WorkRow = memo(function WorkRow(props: {
   // A sign-in notice opens its sheet instead; signed in or turned off, it is an ordinary row again.
   const opensMcpSignIn = mcpSignIn !== null && !mcpSignIn.signedIn && !mcpSignIn.turnedOff;
   const canExpand = row.canExpand && notifiedThreadId === undefined && !opensMcpSignIn;
+  const scriptFacts = toolScriptFacts(toolItemScript(item), m, locale);
   const header = (
     <Pressable
       onPress={() => {
@@ -1701,6 +1738,10 @@ const WorkRow = memo(function WorkRow(props: {
             : mcpSignIn.turnedOff
               ? m(msg("Turned off"))
               : m(msg("Sign in"))}
+        </Text>
+      ) : scriptFacts ? (
+        <Text fontSize={12} color={theme.muted}>
+          {scriptFacts.calls}
         </Text>
       ) : null}
       {failed ? <Icon name="xmark" size={11} color={`${theme.danger}66`} /> : null}

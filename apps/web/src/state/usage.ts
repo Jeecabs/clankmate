@@ -2,6 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   AuthProvidersManageScope,
   AuthDiagnosticsReadScope,
+  type BatchboxSavings,
   type EnvironmentId,
   type UsageProviderKind,
   type UsageSummaryInput,
@@ -21,6 +22,7 @@ import {
   type EnvironmentUsageStatus,
 } from "@t3tools/client-runtime/state/usage-selection";
 import { appAtomRegistry } from "../rpc/atomRegistry";
+import { batchboxEnvironment } from "./batchbox";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "./session";
@@ -95,6 +97,7 @@ export interface UsageView {
   readonly shown: {
     readonly window: UsageSummaryInput;
     readonly merged: MergedUsage;
+    readonly batchbox: BatchboxSavings | null;
     readonly environments: readonly EnvironmentUsageStatus[];
   } | null;
   readonly isPartial: boolean;
@@ -153,9 +156,17 @@ export function useUsage(
     setDerived(current);
   }
   const { environments, selectedEnvironments, merged } = current;
+  const batchboxAtom = (window: UsageSummaryInput) =>
+    batchboxEnvironment.usageSavings({
+      environments: selectedEnvironments,
+      hiddenProviders,
+      window,
+    });
+  const batchbox = useAtomValue(batchboxAtom(input));
 
-  const refresh = (nextInput?: UsageSummaryInput) =>
-    refreshUsage({
+  const refresh = (nextInput?: UsageSummaryInput) => {
+    appAtomRegistry.refresh(batchboxAtom(nextInput ?? input));
+    return refreshUsage({
       registry: appAtomRegistry,
       server: serverEnvironment,
       presentations: environmentPresentations,
@@ -168,6 +179,7 @@ export function useUsage(
         .map(({ environmentId }) => environmentId),
       input: nextInput ?? (JSON.parse(windowKey) as UsageSummaryInput),
     });
+  };
 
   const answeredCount = selectedEnvironments.filter(
     (environment) => environment.summary !== null,
@@ -187,6 +199,7 @@ export function useUsage(
   if (
     answeredCount > 0 &&
     (lastAnswered?.merged !== merged ||
+      lastAnswered.batchbox !== batchbox ||
       lastAnswered.window !== input ||
       !sameSet(lastAnswered.selection, selectedEnvironmentIds) ||
       !sameSet(lastAnswered.hidden, hiddenProviders))
@@ -194,6 +207,7 @@ export function useUsage(
     setLastAnswered({
       window: input,
       merged,
+      batchbox,
       environments: selectedEnvironments,
       selection: selectedEnvironmentIds,
       hidden: hiddenProviders,
@@ -205,7 +219,7 @@ export function useUsage(
     sameSet(lastAnswered.hidden, hiddenProviders)
       ? lastAnswered
       : null;
-  const fresh = { window: input, merged, environments: selectedEnvironments };
+  const fresh = { window: input, merged, batchbox, environments: selectedEnvironments };
   const shown = isPending ? kept : fresh;
 
   return {

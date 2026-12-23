@@ -1,4 +1,9 @@
 {
+  "acd49a5fcf4a0057": [
+    "Les agents en accès complet peuvent faire plusieurs appels d’outils dans un seul script, et seul son résultat arrive dans le fil. Installe la version ",
+    ["version"],
+    " depuis GitHub."
+  ],
   "a412efdadf33bfca": "Ce modèle accepte les fichiers audio. Vous pouvez activer l’audio brut dans les paramètres vocaux.",
   "86e2b95d33827ca8": "Paramètres vocaux",
   "fb3692e31c480e22": "Enregistrer un son",
@@ -3779,6 +3784,9 @@
   "ffe2543835965fb9": ["Mise à jour de ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Mise à jour de ", ["count"], " fournisseurs…"],
   "c0c720add533e30c": "Mise à jour…",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " est prêt. Les nouveaux fils l’utiliseront."],
+  "71251f3e37f6b0a9": "Impossible de mettre à jour batchbox",
+  "366cf92a2355d153": "L’installation est déjà en cours.",
   "8f1d27e2eb919df2": ["Mise à jour de ", ["environment"], "…"],
   "08450a53b35a1bec": ["Mise à jour de ", ["count"], " environnements…"],
   "e47bff1f4fec4e62": [
@@ -3913,6 +3921,16 @@
       {
         "one": [["count"], " commande exécutée"],
         "other": [["count"], " commandes exécutées"]
+      }
+    ]
+  ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " script exécuté"],
+        "other": [["count"], " scripts exécutés"]
       }
     ]
   ],
@@ -5616,6 +5634,54 @@
   "fa8fc2599c4baea4": [["program"], " refusé"],
   "9381c8db61c7b0d4": [["program"], " arrêté"],
   "2916e741be39d31d": [["program"], " exécuté"],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Script exécuté",
+        "declined": "Script refusé",
+        "failed": "Échec du script",
+        "other": "Exécution d’un script",
+        "stopped": "Script arrêté"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Script exécuté : ", ["summary"]],
+        "declined": ["Script refusé : ", ["summary"]],
+        "failed": ["Échec du script : ", ["summary"]],
+        "other": ["Exécution d’un script : ", ["summary"]],
+        "stopped": ["Script arrêté : ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " appel"],
+        "other": [["count"], " appels"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " lus"],
+  "ad04a23093999caa": [["size"], " renvoyés"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " autre appel"],
+        "other": [["count"], " autres appels"]
+      }
+    ]
+  ],
   "49b406b255637447": "Aperçu limité aux fichiers de moins de 50 Mo.",
   "ad271893f311ae30": "Cette archive contient plus de 2 048 entrées.",
   "81cddad25a0e45f4": "Un chemin de l’archive est trop long pour l’aperçu.",
@@ -9038,6 +9104,13 @@
   "7a679c7892b828b7": "Impossible de copier le rapport d’erreur dans le presse-papiers.",
   "207c38a9d85f6d9a": "Une erreur de routage inattendue s’est produite.",
   "8e4277cf7192b12d": "Une erreur s’est produite.",
+  "4d64f0e1b4987ff0": "Tokens hors contexte",
+  "8c4392a9c5771173": ["environ ", ["tokens"]],
+  "82696f472f8391f5": "Scripts",
+  "440820085bb53e60": "Appels dans ces scripts",
+  "05cadacc8e6cf1c0": "Lu",
+  "d9d226a71ce92424": "Renvoyé",
+  "01207e3bc70654ef": "Les tokens hors contexte sont une estimation, déduction faite de ce que batchbox occupe lui-même dans chaque fil où il est disponible.",
   "8aaa4a65ac8ecb40": "Copier l’erreur",
   "f08afb1daf7281d0": "Page introuvable",
   "7cc75baa727b5891": [
@@ -10663,6 +10736,7 @@
   "cc79e9adf707d227": ["Depuis ", ["sources"]],
   "bdcef6cf8a531442": [["label"], " : ", ["left"], " % restants sur ", ["accounts"], " comptes"],
   "fb9a968239b0bfc2": [["label"], " : ", ["value"]],
+  "fb1df851191f2029": "Une estimation, déduction faite de ce que batchbox occupe lui-même.",
   "3484ce88f43275a5": "L’API Presse-papiers n’est pas disponible pour copier la demande à l’administrateur.",
   "2009fe299751c846": "Impossible de copier la demande à l’administrateur dans le presse-papiers.",
   "3dcd23340601462b": "Demande copiée",
@@ -11034,6 +11108,7 @@
     }
   ],
   "e9b38212eb281365": "Compactage…",
+  "99ff5bcbdbaf6f1a": "Appels effectués par le script",
   "a78b9776c0784943": "Agent",
   "4a6f2a7f22f6edd4": "Effort",
   "2021121537d174f1": "Effort de raisonnement",
@@ -11812,6 +11887,15 @@
   "8ac7383058617d75": "Disponible",
   "4e2581faaf504db5": "Vérification de l’état du relais",
   "26f1c8878ff5e122": "Ajout…",
+  "1e44a96bef5d491a": "Impossible d’ajouter batchbox",
+  "9b6270295aed9be3": ["La version ", ["version"], " est disponible."],
+  "a389bf7e116e426a": [
+    "La version ",
+    ["version"],
+    " est disponible. Cette machine a la ",
+    ["installed"],
+    "."
+  ],
   "b7839c9072cf0aa7": "Ajouter une route",
   "b807c0ec8ad11835": "Ajouter",
   "c246e33dafd359cc": "Ajouter",
@@ -12024,6 +12108,10 @@
   "aef0117743a4cfda": "Activer le hub d’appareils",
   "3e49cb6102c735e1": "Autoriser les agents à contrôler les appareils",
   "bb13948928f4ce11": "Installation…",
+  "e464e9174140e67e": "batchbox est prêt. Les nouveaux fils en accès complet peuvent l’utiliser.",
+  "87c48a745dc9978c": "Impossible d’installer batchbox",
+  "23b6ae9ffb7f5f29": "Les agents en accès complet peuvent faire plusieurs appels d’outils dans un seul script, et seul son résultat arrive dans le fil. batchbox est déjà sur cette machine.",
+  "a29e60164e6b6d57": "Ajouter",
   "f2a8281b4b9a0ea7": "Installation du hub d’appareils…",
   "6167b12a3a0fa3de": "Démarrage du hub d’appareils…",
   "ddca2d2d63ab2f5e": "Mise à jour du hub d’appareils…",
@@ -20480,6 +20568,7 @@
   "e3dc3aec2178d44a": "Démarrer à chaque session Claude",
   "a9a28873cfcc18bd": "Ces serveurs s'appliquent à tout l'environnement. Sélectionnez Tous les projets pour les modifier.",
   "87fb3f6be3f8e816": ["Révoquer l’autorisation de ", ["tool"]],
+  "e7c5095532619ab5": "Suggéré",
   "f0636125267e255b": ["Impossible de se déconnecter de ", ["server"]],
   "7f29049c25857579": ["Déconnecté de ", ["server"]],
   "50c4ca8304c74866": ["Impossible de retirer ", ["server"]],
@@ -21076,6 +21165,7 @@
   "17705d2a5c2f4986": "actualiser disponibilité versions état d’authentification modèles sondes en arrière-plan secondes désactivé",
   "d0a704131bf21945": "outils tools mcp serveur ajouter modifier retirer connexion déconnexion oauth passerelle connecteur jeton révoquer",
   "152ac21fae301582": "importer mcp serveurs claude codex grok cursor kiro antigravity configuration",
+  "1c4127fc423da83f": "batchbox installer mettre à jour scripts appels d’outils lot contexte tokens",
   "9218dce2812c9f0d": "autoriser désactiver activer ouvrir piloter aperçu outils sessions remplacement par projet",
   "81aca3de1b2118ca": "appareil hôtes ssh distant mac mini identité clé connexion eas expo cloud simlock pool passerelle simulateurs locaux",
   "13af20be1cca2a7e": "Les agents peuvent utiliser les appareils",
@@ -23229,6 +23319,13 @@
   "f706aecb14cff5d5": ["Entrée : ", ["tokens"], ", ", ["cached"], " en cache"],
   "4dfea773d58f15a8": ["Entrée : ", ["tokens"]],
   "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]],
+  "3b3fe6cc7980752b": "Hors contexte",
+  "6d526d822078d912": ["environ ", ["tokens"], " tokens"],
+  "d40f75cd8b451e9c": [
+    "batchbox a gardé environ ",
+    ["tokens"],
+    " tokens hors de la fenêtre de contexte"
+  ],
   "eaf3beb8101eccd9": "Aucune sélection",
   "6a1d62b29c4562f0": "Les fonctionnalités Labs ne sont pas stables",
   "d35a2f7b216acf35": "Tout ce qui se trouve dans Labs est encore en cours de développement. Ces fonctionnalités peuvent changer, cesser de fonctionner ou disparaître à chaque mise à jour, et certaines agissent sur vos fils et vos machines.",

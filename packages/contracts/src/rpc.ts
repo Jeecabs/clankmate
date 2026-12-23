@@ -118,6 +118,12 @@ import {
   DaBrowserStatus,
   DaBrowserSyncSkillsResult,
 } from "./daBrowser.ts";
+import {
+  BatchboxError,
+  BatchboxSavings,
+  BatchboxSavingsInput,
+  BatchboxStatus,
+} from "./batchbox.ts";
 
 import {
   AcpRegistryAcceptUrlAuthInput,
@@ -853,6 +859,9 @@ export const WS_METHODS = {
   daBrowserInstallAgentBrowser: "daBrowser.installAgentBrowser",
   daBrowserSyncSkills: "daBrowser.syncSkills",
   daBrowserCleanupSession: "daBrowser.cleanupSession",
+  batchboxStatus: "batchbox.status",
+  batchboxInstall: "batchbox.install",
+  batchboxSavings: "batchbox.savings",
 
   sourceControlLookupRepository: "sourceControl.lookupRepository",
   sourceControlCloneRepository: "sourceControl.cloneRepository",
@@ -1969,6 +1978,29 @@ const WsDaBrowserCleanupSessionRpc = Rpc.make(WS_METHODS.daBrowserCleanupSession
   error: DaBrowserRpcError,
 });
 
+const BatchboxRpcError = Schema.Union([BatchboxError, EnvironmentAuthorizationError]);
+
+/** Whether batchbox is installed on this environment, up to date, and in Settings → Tools. */
+const WsBatchboxStatusRpc = Rpc.make(WS_METHODS.batchboxStatus, {
+  payload: Schema.Struct({}),
+  success: BatchboxStatus,
+  error: BatchboxRpcError,
+});
+
+/** Installs or updates batchbox when it needs it, and adds it to Settings → Tools. */
+const WsBatchboxInstallRpc = Rpc.make(WS_METHODS.batchboxInstall, {
+  payload: Schema.Struct({}),
+  success: BatchboxStatus,
+  error: BatchboxRpcError,
+});
+
+/** What scripts did and kept out of context, for one thread or a range of days. */
+const WsBatchboxSavingsRpc = Rpc.make(WS_METHODS.batchboxSavings, {
+  payload: BatchboxSavingsInput,
+  success: BatchboxSavings,
+  error: BatchboxRpcError,
+});
+
 const WsSourceControlLookupRepositoryRpc = Rpc.make(WS_METHODS.sourceControlLookupRepository, {
   payload: SourceControlRepositoryLookupInput,
   success: SourceControlRepositoryInfo,
@@ -3063,6 +3095,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsDaBrowserInstallAgentBrowserRpc,
   WsDaBrowserSyncSkillsRpc,
   WsDaBrowserCleanupSessionRpc,
+  WsBatchboxStatusRpc,
+  WsBatchboxInstallRpc,
+  WsBatchboxSavingsRpc,
   WsIssueTrackersBindProjectRpc,
   WsGuestShareCreateRpc,
   WsServerProbeRpc,

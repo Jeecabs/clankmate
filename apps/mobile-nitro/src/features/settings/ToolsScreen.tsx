@@ -1,6 +1,12 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import {
+  batchboxFailureText,
+  batchboxOfferAction,
+  batchboxOfferCopy,
+} from "@t3tools/client-runtime/batchbox";
+import {
   type AtomCommandResult,
+  isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
@@ -37,6 +43,7 @@ import { type ReactNode, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
+import { batchboxEnvironment } from "../../state/batchbox.ts";
 import { formatQueryError } from "../../state/forge.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
@@ -44,7 +51,7 @@ import { GroupedSection } from "../../ui/Grouped.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { useTheme } from "../../ui/theme.ts";
-import { confirmAlert } from "../../ui/uikit.ts";
+import { alert, confirmAlert } from "../../ui/uikit.ts";
 import { openMcpSignInSheet } from "../thread/McpSignInSheet.tsx";
 import { Note, SETTINGS_SECTION_GAP, SettingsPage, ToggleRow } from "./controls.tsx";
 import {
@@ -78,8 +85,8 @@ const quiet = { reportFailure: false, reportDefect: false } as const;
 
 /**
  * apps/mobile's Settings → Tools, as on web: each environment's own MCP servers with the sign-ins
- * T3 holds for them, and the servers its agents load from their own configs. Adding and editing a
- * server stay on web and desktop.
+ * T3 holds for them, batchbox until it is set up, and the servers its agents load from their own
+ * configs. Adding and editing any other server stay on web and desktop.
  */
 export function ToolsScreen() {
   const m = useMessages();
@@ -148,6 +155,7 @@ function EnvironmentTools(props: {
   const agentServersLockedReason = isManagedSettingPath(policy, "disabledAgentMcpServers")
     ? managed
     : undefined;
+  const addLockedReason = policy?.lockedSettings.includes("mcpServers") ? managed : undefined;
   const titled = (title: string) =>
     props.labelled ? m(msg`${{ title }} · ${{ label: props.target.label }}`) : title;
   const [error, setError] = useState<string | null>(null);
@@ -194,6 +202,14 @@ function EnvironmentTools(props: {
         lockedReason={lockedReason}
         run={run}
       />
+      {canManage && !props.projectScoped ? (
+        <BatchboxOffer
+          environmentId={environmentId}
+          title={titled(m(msg("Suggested")))}
+          canInstall={canEdit && addLockedReason === undefined}
+          lockedReason={addLockedReason}
+        />
+      ) : null}
       {canManage ? (
         <AgentMcpServerSection
           environmentId={environmentId}
@@ -208,6 +224,52 @@ function EnvironmentTools(props: {
         />
       ) : null}
     </View>
+  );
+}
+
+/** Installs, adds or updates batchbox; gone once there is nothing left to do. */
+function BatchboxOffer(props: {
+  readonly environmentId: EnvironmentId;
+  readonly title: string;
+  readonly canInstall: boolean;
+  readonly lockedReason: string | undefined;
+}) {
+  const m = useMessages();
+  const { environmentId } = props;
+  const status = useQuery(batchboxEnvironment.status({ environmentId, input: {} })).data;
+  const [installing, setInstalling] = useState(false);
+  const action = batchboxOfferAction(status);
+  if (status === null || action === null) return null;
+  const copy = batchboxOfferCopy(action, status, m);
+  const run = async () => {
+    setInstalling(true);
+    const result = await runAtomCommand(
+      appAtomRegistry,
+      batchboxEnvironment.install,
+      { environmentId, input: {} },
+      quiet,
+    );
+    setInstalling(false);
+    if (result._tag === "Success") alert(copy.done, "");
+    else if (!isAtomCommandInterrupted(result)) {
+      alert(copy.failed, batchboxFailureText(squashAtomCommandFailure(result), m));
+    }
+  };
+  return (
+    <GroupedSection title={props.title}>
+      <ToolRow
+        title="batchbox"
+        notes={[copy.description, props.lockedReason]}
+        actions={[
+          <RowAction
+            key="install"
+            label={installing ? copy.pending : copy.action}
+            disabled={installing || !props.canInstall}
+            onPress={() => void run()}
+          />,
+        ]}
+      />
+    </GroupedSection>
   );
 }
 

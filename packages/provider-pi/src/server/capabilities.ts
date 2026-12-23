@@ -44,6 +44,7 @@ export const PiProviderCapabilities = {
     emitsToolOutput: true,
     supportsMcpTools: true,
     supportsDynamicToolCallbacks: false,
+    scriptsItsOwnTools: true,
   },
   approvals: {
     supportsCommandApproval: true,

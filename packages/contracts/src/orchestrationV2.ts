@@ -23,6 +23,7 @@ import {
   MessageId,
   EnvironmentId,
   NodeId,
+  ForwardCompatibleArray,
   ForwardCompatibleUnion,
   ForwardCompatibleUnionArray,
   hasUnknownUnionTag,
@@ -417,6 +418,8 @@ export const OrchestrationV2ToolCapabilities = Schema.Struct({
   supportsDynamicToolCallbacks: Schema.Boolean,
   /** The agent can mark background work it resumes from, so the thread holds as waiting. */
   supportsBackgroundWait: Schema.optional(Schema.Boolean),
+  /** The agent has a script tool of its own, so batchbox would be a script inside a script. */
+  scriptsItsOwnTools: Schema.optional(Schema.Boolean),
 });
 export type OrchestrationV2ToolCapabilities = typeof OrchestrationV2ToolCapabilities.Type;
 
@@ -2187,6 +2190,38 @@ const OrchestrationV2LegacyFeedbackRequestFields = {
   feedbackStatus: Schema.Unknown,
 } as const;
 
+/** One tool call a script made. */
+export const OrchestrationV2ToolScriptStep = Schema.Struct({
+  tool: TrimmedNonEmptyString,
+  status: Schema.Literals(["ok", "error", "cancelled"]),
+  /** The path it touched or the start of its command, never file contents or output. */
+  target: Schema.optional(TrimmedNonEmptyString),
+  durationMs: Schema.optional(NonNegativeInt),
+});
+export type OrchestrationV2ToolScriptStep = typeof OrchestrationV2ToolScriptStep.Type;
+
+/** What a script of tool calls did, as the tool that ran it reports. */
+export const OrchestrationV2ToolScript = Schema.Struct({
+  /** The comment the script opens with. */
+  summary: Schema.optional(TrimmedNonEmptyString),
+  /** Absent until the script ends, and for good when its tool reported none. */
+  totals: Schema.optional(
+    Schema.Struct({
+      calls: NonNegativeInt,
+      failedCalls: NonNegativeInt,
+      /** What the calls read, against what the script itself took and gave back. */
+      readBytes: NonNegativeInt,
+      returnedBytes: NonNegativeInt,
+      scriptBytes: NonNegativeInt,
+    }),
+  ),
+  /** The first calls in the order they started; `totals.calls` counts the rest too. */
+  steps: Schema.optional(ForwardCompatibleArray(OrchestrationV2ToolScriptStep)),
+  /** Set on the wire when `steps` were withheld; fetch them with getTurnItem. */
+  stepsOmitted: Schema.optional(Schema.Boolean),
+});
+export type OrchestrationV2ToolScript = typeof OrchestrationV2ToolScript.Type;
+
 // Cached previews need the same omission markers as live items to fetch the full body.
 function turnItemSchema<T extends Schema.DateTimeUtc | Schema.DateTimeUtcFromString>(timestamp: T) {
   const base = {
@@ -2442,6 +2477,8 @@ function turnItemSchema<T extends Schema.DateTimeUtc | Schema.DateTimeUtcFromStr
       output: Schema.optional(Schema.Unknown),
       /** Set on the wire when output was withheld; fetch it with getTurnItem. */
       outputOmitted: Schema.optional(Schema.Boolean),
+      /** Set when the call ran a script of other tool calls. */
+      script: Schema.optional(OrchestrationV2ToolScript),
     }),
   ]);
 }

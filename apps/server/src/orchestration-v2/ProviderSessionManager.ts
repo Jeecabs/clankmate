@@ -66,7 +66,9 @@ import {
 } from "@t3tools/provider-core/server/mcpSession";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as McpGateway from "../mcp/McpGateway.ts";
+import * as Batchbox from "../batchbox/Batchbox.ts";
 import * as DaBrowser from "../daBrowser/DaBrowser.ts";
+import type { HostedMcpCredential } from "../mcp/hostedMcp.ts";
 import { agentTools, resolveAgentTools } from "../mcp/resolveAgentTools.ts";
 import {
   environmentReferenceNames,
@@ -798,6 +800,7 @@ export const layerWithOptions = (
         (mcpCredentialReservations.get(mcpReservationKey(threadId, mcpCredentialId)) ?? 0) > 0;
       const mcpGateway = yield* Effect.serviceOption(McpGateway.McpGateway);
       const daBrowser = yield* Effect.serviceOption(DaBrowser.DaBrowser);
+      const batchbox = yield* Effect.serviceOption(Batchbox.Batchbox);
       const mcpGatewayEnabled = Option.isNone(serverSettings)
         ? Effect.succeed(false)
         : serverSettings.value.getSettings.pipe(
@@ -809,11 +812,7 @@ export const layerWithOptions = (
         function* (
           threadId: ThreadId,
           providerInstanceId: ProviderInstanceId,
-          credential: {
-            readonly providerSessionId: string;
-            readonly endpoint: string;
-            readonly authorizationHeader: string;
-          },
+          credential: HostedMcpCredential,
           tools: McpProviderSessionTools,
         ) {
           if (Option.isNone(mcpGateway)) return tools;
@@ -828,6 +827,73 @@ export const layerWithOptions = (
           });
         },
       );
+      /** The user's servers as this session reaches them, with the ones Clankmate runs itself. */
+      const sessionTools = Effect.fn("ProviderSessionManagerV2.sessionTools")(function* (input: {
+        readonly threadId: ThreadId;
+        readonly providerInstanceId: ProviderInstanceId;
+        readonly credential: HostedMcpCredential;
+        readonly tools: McpProviderSessionTools;
+        readonly runsScripts: boolean;
+        readonly daBrowserPolicy: DaBrowser.DaBrowserSessionPolicy;
+      }) {
+        const { threadId, providerInstanceId, credential } = input;
+        const split = Batchbox.takeBatchbox(input.tools);
+        const routed = yield* routeThroughGateway(
+          threadId,
+          providerInstanceId,
+          credential,
+          split.tools,
+        );
+        const tools =
+          input.runsScripts && split.batchbox !== undefined && Option.isSome(batchbox)
+            ? yield* batchbox.value.serve({
+                batchbox: split.batchbox,
+                tools: routed,
+                credential,
+                threadId,
+                providerInstanceId,
+              })
+            : routed;
+        return DaBrowser.withDaBrowserTools(tools, input.daBrowserPolicy, credential);
+      });
+      /** Ends what this server relays or runs for a session's tools. */
+      const endCredentialTools = (mcpCredentialId: string) =>
+        Effect.all(
+          [
+            Option.isSome(mcpGateway)
+              ? mcpGateway.value.revokeCredential(mcpCredentialId)
+              : Effect.void,
+            Option.isSome(batchbox) ? batchbox.value.endSession(mcpCredentialId) : Effect.void,
+          ],
+          { discard: true },
+        );
+      const endThreadTools = (threadId: ThreadId) =>
+        Effect.all(
+          [
+            Option.isSome(mcpGateway) ? mcpGateway.value.forgetThread(threadId) : Effect.void,
+            Option.isSome(batchbox) ? batchbox.value.endThreadSessions(threadId) : Effect.void,
+          ],
+          { discard: true },
+        );
+      const stopScripts = (threadId: ThreadId | null) =>
+        threadId !== null && Option.isSome(batchbox)
+          ? batchbox.value.stopThreadScripts(threadId)
+          : Effect.void;
+      /** Adds what a script did to its row, which agents never report themselves. */
+      const describeScript = (
+        event: ProviderAdapter.ProviderAdapterEvent,
+        providerSessionId: ProviderSessionId,
+      ): ProviderAdapter.ProviderAdapterEvent => {
+        if (event.type !== "turn_item.updated" || event.turnItem.type !== "dynamic_tool")
+          return event;
+        if (Option.isNone(batchbox)) return event;
+        const entry = Ref.getUnsafe(sessions).get(sessionKey(providerSessionId));
+        const turnItem = batchbox.value.describeRow(
+          event.turnItem,
+          entry?.attachedThreadIds ?? new Set(),
+        );
+        return turnItem === event.turnItem ? event : { ...event, turnItem };
+      };
       const gatewaySignInRequiredFor = (threadId: ThreadId) =>
         Option.isNone(mcpGateway)
           ? {}
@@ -872,14 +938,29 @@ export const layerWithOptions = (
             ]);
             if (browserToolsAvailable) capabilities.add("preview");
             if (deviceToolsAvailable) capabilities.add("device");
-            const backgroundWait = yield* registry.get(providerInstanceId).pipe(
+            const toolCapabilities = yield* registry.get(providerInstanceId).pipe(
               Effect.flatMap((adapter) => adapter.getCapabilities()),
-              Effect.map((adapter) => adapter.tools.supportsBackgroundWait === true),
+              Effect.map((adapter) => adapter.tools),
               Effect.option,
+            );
+            const backgroundWait = Option.map(
+              toolCapabilities,
+              (declared) => declared.supportsBackgroundWait === true,
             );
             if (Option.getOrElse(backgroundWait, () => false)) {
               capabilities.add("background-wait");
             }
+            const toolsReachedWith = (credential: HostedMcpCredential) =>
+              sessionTools({
+                threadId,
+                providerInstanceId,
+                credential,
+                tools,
+                runsScripts:
+                  Option.isSome(toolCapabilities) &&
+                  toolCapabilities.value.scriptsItsOwnTools !== true,
+                daBrowserPolicy,
+              });
             const subagent = yield* projectionStore.getThread(threadId).pipe(
               Effect.map((thread) => thread.lineage.relationshipToParent === "subagent"),
               Effect.orElseSucceed(() => false),
@@ -921,11 +1002,7 @@ export const layerWithOptions = (
                     mcpProject,
                     ...gatewaySignInRequiredFor(threadId),
                     daBrowserToolsAvailable: daBrowserPolicy.daBrowserInstructions,
-                    tools: DaBrowser.withDaBrowserTools(
-                      yield* routeThroughGateway(threadId, providerInstanceId, existing, tools),
-                      daBrowserPolicy,
-                      existing,
-                    ),
+                    tools: yield* toolsReachedWith(existing),
                   });
                 }).pipe(
                   Effect.onInterrupt(() =>
@@ -942,12 +1019,7 @@ export const layerWithOptions = (
             // interrupted, so its open relays don't outlive the revocation.
             yield* mcpSessionRegistry
               .revokeThread(threadId)
-              .pipe(
-                Effect.andThen(
-                  Option.isSome(mcpGateway) ? mcpGateway.value.forgetThread(threadId) : Effect.void,
-                ),
-                Effect.uninterruptible,
-              );
+              .pipe(Effect.andThen(endThreadTools(threadId)), Effect.uninterruptible);
             const credential = yield* mcpSessionRegistry.issue({
               threadId,
               providerInstanceId,
@@ -961,11 +1033,7 @@ export const layerWithOptions = (
               mcpProject,
               ...gatewaySignInRequiredFor(threadId),
               daBrowserToolsAvailable: daBrowserPolicy.daBrowserInstructions,
-              tools: DaBrowser.withDaBrowserTools(
-                yield* routeThroughGateway(threadId, providerInstanceId, credential.config, tools),
-                daBrowserPolicy,
-                credential.config,
-              ),
+              tools: yield* toolsReachedWith(credential.config),
               hasPendingWake: projectionStore
                 .getThreadRecords(threadId, ["runs", "subagents"])
                 .pipe(
@@ -981,16 +1049,10 @@ export const layerWithOptions = (
         mcpCredentialId === undefined
           ? mcpSessionRegistry.revokeThread(threadId).pipe(
               Effect.tap(() => mcpSessions.clear(threadId)),
-              Effect.tap(() =>
-                Option.isSome(mcpGateway) ? mcpGateway.value.forgetThread(threadId) : Effect.void,
-              ),
+              Effect.tap(() => endThreadTools(threadId)),
             )
           : mcpSessionRegistry.revokeProviderSession(mcpCredentialId).pipe(
-              Effect.tap(() =>
-                Option.isSome(mcpGateway)
-                  ? mcpGateway.value.revokeCredential(mcpCredentialId)
-                  : Effect.void,
-              ),
+              Effect.tap(() => endCredentialTools(mcpCredentialId)),
               Effect.tap(() =>
                 Effect.gen(function* () {
                   if ((yield* mcpSessions.read(threadId))?.providerSessionId === mcpCredentialId) {
@@ -2338,9 +2400,7 @@ export const layerWithOptions = (
                   return [true, updated] as const;
                 });
                 // Detached while preparing: its detach found no credential to end, so this does.
-                if (!recorded && Option.isSome(mcpGateway)) {
-                  yield* mcpGateway.value.revokeCredential(mcpCredentialId);
-                }
+                if (!recorded) yield* endCredentialTools(mcpCredentialId);
               }
               const entry = (yield* Ref.get(sessions)).get(sessionKey(input.providerSessionId));
               if (entry !== undefined) {
@@ -2384,9 +2444,9 @@ export const layerWithOptions = (
                             // A reused credential stays for the processes holding it, but the
                             // gateway route this attempt restored ends: the provider kept running
                             // could otherwise reach upstream servers for a thread it no longer has.
-                            return mcpCredentialId !== undefined && Option.isSome(mcpGateway)
-                              ? mcpGateway.value.revokeCredential(mcpCredentialId)
-                              : Effect.void;
+                            return mcpCredentialId === undefined
+                              ? Effect.void
+                              : endCredentialTools(mcpCredentialId);
                           }),
                         );
                       }),
@@ -3183,20 +3243,27 @@ export const layerWithOptions = (
           interruptTurn: (input) =>
             observeActivity(providerSessionId, touchActivity(providerSessionId)).pipe(
               Effect.andThen(
-                runtime.interruptTurn(input).pipe(
-                  Effect.timeoutOrElse({
-                    duration: PROVIDER_INTERRUPT_TIMEOUT_MS,
-                    orElse: () =>
-                      Effect.fail(
-                        new ProviderAdapter.ProviderAdapterInterruptTimeoutError({
-                          driver: runtime.driver,
-                          providerThreadId: input.providerThread.id,
-                          providerTurnId: input.providerTurnId,
-                          timeoutMs: PROVIDER_INTERRUPT_TIMEOUT_MS,
-                        }),
-                      ),
-                  }),
-                  turnMetrics("interrupt"),
+                Effect.all(
+                  [
+                    runtime.interruptTurn(input).pipe(
+                      Effect.timeoutOrElse({
+                        duration: PROVIDER_INTERRUPT_TIMEOUT_MS,
+                        orElse: () =>
+                          Effect.fail(
+                            new ProviderAdapter.ProviderAdapterInterruptTimeoutError({
+                              driver: runtime.driver,
+                              providerThreadId: input.providerThread.id,
+                              providerTurnId: input.providerTurnId,
+                              timeoutMs: PROVIDER_INTERRUPT_TIMEOUT_MS,
+                            }),
+                          ),
+                      }),
+                      turnMetrics("interrupt"),
+                    ),
+                    // Not every agent passes a stop on to its tools, and some wait for them first.
+                    stopScripts(input.providerThread.appThreadId),
+                  ],
+                  { concurrency: "unbounded", discard: true },
                 ),
               ),
             ),
@@ -3488,7 +3555,9 @@ export const layerWithOptions = (
                 return next;
               });
             }
-            const tracked = retryStalls.track(nativeEvent);
+            const tracked = retryStalls.track(
+              describeScript(nativeEvent, entry.runtime.providerSessionId),
+            );
             const event = tracked.event;
             const armRetryStall = retryStalls.update(tracked);
             const releaseLiveOutput =
@@ -4202,9 +4271,7 @@ export const layerWithOptions = (
               result: Option.Option<{ readonly mcpCredentialId: string | undefined }>,
             ) => {
               const credential = Option.getOrUndefined(result)?.mcpCredentialId;
-              return Option.isSome(mcpGateway) && credential !== undefined
-                ? mcpGateway.value.revokeCredential(credential)
-                : Effect.void;
+              return credential === undefined ? Effect.void : endCredentialTools(credential);
             };
             const detachResult = yield* Ref.modify(sessions, (current) => {
               const entry = current.get(key);

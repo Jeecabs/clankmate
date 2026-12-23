@@ -81,6 +81,8 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.daBrowserInstallAgentBrowser]: AuthProvidersManageScope,
   [WS_METHODS.daBrowserSyncSkills]: AuthProvidersManageScope,
   [WS_METHODS.daBrowserCleanupSession]: AuthOrchestrationOperateScope,
+  // Installs a program and gives it to every agent, as installing an integration does.
+  [WS_METHODS.batchboxInstall]: AuthProvidersManageScope,
   // Writing a guide runs a model on this environment's providers, which reading one does not.
   [WS_METHODS.pullRequestsGenerateReviewGuide]: AuthOrchestrationOperateScope,
   [WS_METHODS.projectsCreateFromThread]: AuthOrchestrationOperateScope,

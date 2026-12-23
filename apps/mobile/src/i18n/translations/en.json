@@ -4459,6 +4459,37 @@
   "4cdb2df34a972b7a": "Bring this thread's latest turn into its source",
   "2a91e070e09c10f2": "Commit, branches, repositories",
   "0bd50ddaa62021e1": "Commit, files, branches",
+  "acd49a5fcf4a0057": [
+    "Agents with full access can make several tool calls in one script, and only its result reaches the thread. Installs version ",
+    ["version"],
+    " from GitHub."
+  ],
+  "00170ec99e166656": "Install",
+  "bb13948928f4ce11": "Installing…",
+  "e464e9174140e67e": "batchbox is ready. New threads with full access can use it.",
+  "87c48a745dc9978c": "Couldn't install batchbox",
+  "23b6ae9ffb7f5f29": "Agents with full access can make several tool calls in one script, and only its result reaches the thread. It's already on this machine.",
+  "a29e60164e6b6d57": "Add",
+  "1e44a96bef5d491a": "Couldn't add batchbox",
+  "a389bf7e116e426a": [
+    "Version ",
+    ["version"],
+    " is available. This machine has ",
+    ["installed"],
+    "."
+  ],
+  "b54d5742ca89d371": "Update",
+  "04c1ba942c9ad997": ["batchbox ", ["version"], " is ready. New threads will use it."],
+  "71251f3e37f6b0a9": "Couldn't update batchbox",
+  "366cf92a2355d153": "It's already being installed.",
+  "8e4277cf7192b12d": "Something went wrong.",
+  "4d64f0e1b4987ff0": "Tokens kept out",
+  "8c4392a9c5771173": ["about ", ["tokens"]],
+  "82696f472f8391f5": "Scripts",
+  "440820085bb53e60": "Calls inside them",
+  "05cadacc8e6cf1c0": "Read",
+  "d9d226a71ce92424": "Returned",
+  "01207e3bc70654ef": "Tokens kept out is an estimate, less what batchbox itself takes up in each thread that has it.",
   "ee478f4526b4ca8f": "Thread",
   "e059497cb4d3306a": ["Thread on ", ["machine"]],
   "921d084f1108785b": "Machine",
@@ -8243,6 +8274,16 @@
       }
     ]
   ],
+  "ce93da242bcd479d": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Ran ", ["count"], " script"],
+        "other": ["Ran ", ["count"], " scripts"]
+      }
+    ]
+  ],
   "77c48c3c35e9fdd6": [
     [
       "count",
@@ -9963,6 +10004,54 @@
   "fa8fc2599c4baea4": ["Declined ", ["program"]],
   "9381c8db61c7b0d4": ["Stopped ", ["program"]],
   "2916e741be39d31d": ["Ran ", ["program"]],
+  "e3438ecf1aa631ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ran a script",
+        "declined": "Declined to run a script",
+        "failed": "Script failed",
+        "other": "Running a script",
+        "stopped": "Stopped a script"
+      }
+    ]
+  ],
+  "f16f4ec5a092c3c1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Ran a script: ", ["summary"]],
+        "declined": ["Declined to run a script: ", ["summary"]],
+        "failed": ["Script failed: ", ["summary"]],
+        "other": ["Running a script: ", ["summary"]],
+        "stopped": ["Stopped a script: ", ["summary"]]
+      }
+    ]
+  ],
+  "38268aa010064f90": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " call"],
+        "other": [["count"], " calls"]
+      }
+    ]
+  ],
+  "3d414b85c5d4fc7e": [["size"], " read"],
+  "ad04a23093999caa": [["size"], " returned"],
+  "e2116ce7bafee90a": [
+    [
+      "calls",
+      "plural",
+      {
+        "one": [["count"], " more call"],
+        "other": [["count"], " more calls"]
+      }
+    ]
+  ],
   "49b406b255637447": "Preview limited to files under 50 MB.",
   "ad271893f311ae30": "This archive contains more than 2,048 entries.",
   "81cddad25a0e45f4": "An archive path is too long to preview.",
@@ -12063,6 +12152,7 @@
   "a9a28873cfcc18bd": "These servers apply to the whole environment. Select All projects to change them.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
   "737cf82c622fa96f": "Start with every Claude session",
+  "e7c5095532619ab5": "Suggested",
   "ed16b7112186fcee": "Found in your agents",
   "8459848bb2b3b3ec": "Checking your MCP servers…",
   "01d3bf21b276a7dc": "Couldn't check your MCP servers",

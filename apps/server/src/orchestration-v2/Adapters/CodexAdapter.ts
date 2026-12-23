@@ -2059,6 +2059,9 @@ function codexUserMcpServers(
           }
         : {
             url: server.transport.url,
+            ...(server.toolTimeoutMs === undefined
+              ? {}
+              : { tool_timeout_sec: Math.ceil(server.toolTimeoutMs / 1_000) }),
             http_headers: mcpServerVariableRecord(server.transport.headers),
             ...(server.transport.oauth === undefined
               ? {}

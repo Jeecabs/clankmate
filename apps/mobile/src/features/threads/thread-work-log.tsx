@@ -78,6 +78,7 @@ import { AppText as Text, type AppTextProps } from "../../components/ui/AppText"
 import { T3Wordmark } from "../../components/T3Wordmark";
 import { BrowserAppIcon } from "./BrowserAppIcon";
 import { useAppActive, useReduceMotionEnabled } from "../../lib/appState";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { cn } from "../../lib/cn";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { THREAD_WORK_ROW_MIN_HEIGHT, type deriveThreadWorkLogSizing } from "../../lib/layout";
@@ -97,6 +98,7 @@ import {
   turnItemOutputImages,
   turnItemOutputText,
 } from "@t3tools/client-runtime/work-log/item-detail";
+import { toolItemScript, toolScriptFacts } from "@t3tools/client-runtime/work-log/tool-script";
 import { useTurnItemDetail } from "../../state/queries";
 import {
   resolveThreadWorkGroupInitialScroll,
@@ -113,6 +115,7 @@ import type { MarkdownImageRenderer } from "../../native/SelectableMarkdownText"
 import type { FilePreviewSource } from "../../components/ui/FilePreviewModal";
 import { FilePreviewGallery } from "../../components/ui/FilePreviewGallery";
 import { ThreadMarkdownImage } from "./ThreadMarkdownImage";
+import { ToolScriptDetails } from "./ToolScriptDetails";
 import Animated, {
   FadeIn,
   FadeOut,
@@ -1045,6 +1048,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
   const { row, expanded } = props;
   const gt = useGT();
   const messages = useMessages();
+  const locale = useFormattingLocale();
   const serverIcon = useMcpServerIcon(row.workEntry.toolSource?.key);
   const openLinkedThread = useOpenLinkedThread();
   const readTarget = threadReadTarget(row.projectedItem.item, props.environmentId);
@@ -1311,9 +1315,12 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
   const displayText =
     readTitle ?? row.groupStandIn?.label ?? workEntryRowLabel(workEntry, expanded, messages);
   const expandedRetry = expanded && notice.type === "error" && notice.retry !== undefined;
-  const accessiblePreview = [previewText, expandedRetry ? displayText : answerPreview]
-    .filter(Boolean)
-    .join(": ");
+  const scriptFacts = toolScriptFacts(toolItemScript(notice), messages, locale);
+  const shownScript = expanded ? toolItemScript(shownItem) : undefined;
+  const accessiblePreview = [
+    [previewText, expandedRetry ? displayText : answerPreview].filter(Boolean).join(": "),
+    ...(scriptFacts ? [scriptFacts.calls, ...scriptFacts.more] : []),
+  ].join(", ");
   const commandNotice =
     notice.type === "notification" && notice.summary === displayText
       ? commandNotificationLabel(notice)
@@ -1507,6 +1514,8 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
             >
               {mcpSignedIn ? <T>Signed in</T> : mcpTurnedOff ? <T>Turned off</T> : <T>Sign in</T>}
             </Text>
+          ) : scriptFacts ? (
+            <Text className="pr-1 text-xs text-foreground-muted">{scriptFacts.calls}</Text>
           ) : null}
           {failed && toolIcon !== undefined ? (
             <View
@@ -1666,6 +1675,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
                 )}
               </Text>
             ) : null}
+            {shownScript ? <ToolScriptDetails script={shownScript} /> : null}
             {fetchedOutput ? (
               <Text
                 selectable
@@ -2010,6 +2020,8 @@ function toolGroupSummarySymbolName(kind: ToolGroupSummaryKind): AppSymbolName {
       return { ios: "bubble.left", android: "chat" };
     case "command":
       return { ios: "terminal", android: "terminal" };
+    case "script":
+      return "chevron.left.forwardslash.chevron.right";
     case "device":
       return { ios: "iphone", android: "smartphone" };
     case "browser":
