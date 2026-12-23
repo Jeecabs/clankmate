@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="./assets/readme/hero.png" alt="Clankmate. Your agents, on the tools." />
+  <a href="https://jeecabs.github.io/clankmate/"><img src="./assets/readme/hero.png" alt="Clankmate. Your agents, on the tools." /></a>
 </p>
+
+**[See what it does and download it at jeecabs.github.io/clankmate](https://jeecabs.github.io/clankmate/)**
 
 Clankmate is a desktop, web and mobile app for running coding agents. It is a personal fork of T3 Code that adds integrations you can write yourself, one place to manage agent skills, and no telemetry. Everything else follows upstream, which this fork merges regularly.
 
