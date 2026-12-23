@@ -1,0 +1,451 @@
+{
+  "vertexBytes": 12,
+  "parts": {
+    "halfElectric": {
+      "vertex": 0,
+      "vertices": 1844,
+      "index": 0,
+      "indices": 10704,
+      "scale": 2.7200000286102295,
+      "min": [-2.72, -1.653837, -0.595],
+      "max": [1.853837, 2.52, 0.6715],
+      "glow": [
+        { "vertex": 412, "vertices": 126, "signal": 1, "strength": 1 },
+        { "vertex": 916, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1036, "vertices": 112, "signal": 1, "strength": 3 },
+        { "vertex": 1148, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1268, "vertices": 112, "signal": 1, "strength": 3 },
+        { "vertex": 1380, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1500, "vertices": 112, "signal": 1, "strength": 3 },
+        { "vertex": 1612, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1732, "vertices": 112, "signal": 1, "strength": 3 }
+      ]
+    },
+    "halfViolet": {
+      "vertex": 1844,
+      "vertices": 1844,
+      "index": 10704,
+      "indices": 10704,
+      "scale": 2.7200000286102295,
+      "min": [-1.853837, -2.52, -0.595],
+      "max": [2.72, 1.653837, 0.6715],
+      "glow": [
+        { "vertex": 412, "vertices": 126, "signal": 1, "strength": 1 },
+        { "vertex": 916, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1036, "vertices": 112, "signal": 1, "strength": 3 },
+        { "vertex": 1148, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1268, "vertices": 112, "signal": 1, "strength": 3 },
+        { "vertex": 1380, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1500, "vertices": 112, "signal": 1, "strength": 3 },
+        { "vertex": 1612, "vertices": 120, "signal": 1, "strength": 1.95 },
+        { "vertex": 1732, "vertices": 112, "signal": 1, "strength": 3 }
+      ]
+    },
+    "chassis": {
+      "vertex": 3688,
+      "vertices": 5702,
+      "index": 21408,
+      "indices": 29064,
+      "scale": 2.7799999713897705,
+      "min": [-2.78, -1.85, -0.755],
+      "max": [2.78, 1.9365, 0.497],
+      "glow": [
+        { "vertex": 3782, "vertices": 112, "signal": 3, "strength": 2.44 },
+        { "vertex": 3894, "vertices": 114, "signal": 3, "strength": 2.23 },
+        { "vertex": 4008, "vertices": 112, "signal": 3, "strength": 2.02 },
+        { "vertex": 4120, "vertices": 112, "signal": 3, "strength": 1.81 },
+        { "vertex": 4232, "vertices": 112, "signal": 3, "strength": 1.6 },
+        { "vertex": 4344, "vertices": 128, "signal": 4, "strength": 0.34 },
+        { "vertex": 4472, "vertices": 123, "signal": 4, "strength": 0.63 },
+        { "vertex": 4595, "vertices": 123, "signal": 4, "strength": 0.68728 },
+        { "vertex": 4718, "vertices": 123, "signal": 4, "strength": 0.8161 },
+        { "vertex": 4841, "vertices": 123, "signal": 4, "strength": 1.00077 },
+        { "vertex": 4964, "vertices": 123, "signal": 4, "strength": 1.23465 },
+        { "vertex": 5087, "vertices": 123, "signal": 4, "strength": 1.51358 },
+        { "vertex": 5210, "vertices": 123, "signal": 4, "strength": 1.83464 },
+        { "vertex": 5333, "vertices": 123, "signal": 4, "strength": 2.19555 },
+        { "vertex": 5456, "vertices": 123, "signal": 4, "strength": 2.5945 },
+        { "vertex": 5579, "vertices": 123, "signal": 4, "strength": 3.03 }
+      ]
+    },
+    "cartridge": {
+      "vertex": 9390,
+      "vertices": 3880,
+      "index": 50472,
+      "indices": 22260,
+      "scale": 1.774999976158142,
+      "min": [-1.775, -1.06, -0.41],
+      "max": [1.775, 1.107, 0.41],
+      "glow": [
+        { "vertex": 136, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 256, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 376, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 496, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 616, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 736, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 856, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 976, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 1096, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 1216, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 1336, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 1456, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 1576, "vertices": 120, "signal": 13, "strength": 1.2 },
+        { "vertex": 1832, "vertices": 120, "signal": 2, "strength": 0.18 },
+        { "vertex": 3768, "vertices": 112, "signal": 2, "strength": 1.73 }
+      ]
+    },
+    "hub": {
+      "vertex": 13270,
+      "vertices": 880,
+      "index": 72732,
+      "indices": 5196,
+      "scale": 0.8758378028869629,
+      "min": [-0.875838, -0.875838, -0.585],
+      "max": [0.875838, 0.875838, 0.86],
+      "glow": [
+        { "vertex": 128, "vertices": 128, "signal": 2, "strength": 1.25 },
+        { "vertex": 512, "vertices": 128, "signal": 2, "strength": 2.93 },
+        { "vertex": 768, "vertices": 112, "signal": 2, "strength": 2.26 }
+      ]
+    },
+    "hammer": {
+      "vertex": 14150,
+      "vertices": 1718,
+      "index": 77928,
+      "indices": 9120,
+      "scale": 3.2200000286102295,
+      "min": [0.825, -1.239, -0.514601],
+      "max": [3.22, 1.422847, 0.514601],
+      "glow": [{ "vertex": 240, "vertices": 128, "signal": 2, "strength": 0.42 }]
+    },
+    "jaw": {
+      "vertex": 15868,
+      "vertices": 920,
+      "index": 87048,
+      "indices": 5412,
+      "scale": 3.1700000762939453,
+      "min": [0.825, -0.91, -0.514601],
+      "max": [3.17, 0.91, 0.514601],
+      "glow": [{ "vertex": 240, "vertices": 128, "signal": 2, "strength": 0.42 }]
+    },
+    "ring": {
+      "vertex": 16788,
+      "vertices": 1008,
+      "index": 92460,
+      "indices": 5904,
+      "scale": 3.177570343017578,
+      "min": [0.825, -0.77757, -0.514601],
+      "max": [3.17757, 0.77757, 0.514601],
+      "glow": [{ "vertex": 240, "vertices": 128, "signal": 2, "strength": 0.42 }]
+    },
+    "cutter": {
+      "vertex": 17796,
+      "vertices": 2484,
+      "index": 98364,
+      "indices": 14640,
+      "scale": 3.318601131439209,
+      "min": [0.825, -0.888601, -0.514601],
+      "max": [3.318601, 0.888601, 0.525],
+      "glow": [{ "vertex": 240, "vertices": 128, "signal": 2, "strength": 0.42 }]
+    },
+    "window": {
+      "vertex": 20280,
+      "vertices": 4166,
+      "index": 113004,
+      "indices": 22620,
+      "scale": 4.0,
+      "min": [-4.0, -2.5, -0.712],
+      "max": [4.0, 2.645, 0.4885],
+      "glow": [
+        { "vertex": 280, "vertices": 112, "signal": 1, "strength": 1.53 },
+        { "vertex": 734, "vertices": 128, "signal": 5, "strength": 2.21 },
+        { "vertex": 1086, "vertices": 224, "signal": 6, "strength": 1.062 },
+        { "vertex": 2910, "vertices": 116, "signal": 14, "strength": 1.55 },
+        { "vertex": 3026, "vertices": 116, "signal": 14, "strength": 1.55 },
+        { "vertex": 3358, "vertices": 116, "signal": 14, "strength": 1.55 },
+        { "vertex": 3474, "vertices": 116, "signal": 14, "strength": 1.55 },
+        { "vertex": 3934, "vertices": 116, "signal": 14, "strength": 1.55 },
+        { "vertex": 4050, "vertices": 116, "signal": 14, "strength": 1.55 }
+      ]
+    },
+    "tab": {
+      "vertex": 24446,
+      "vertices": 920,
+      "index": 135624,
+      "indices": 5280,
+      "scale": 0.9398972988128662,
+      "min": [-0.939897, -0.0165, -0.395],
+      "max": [0.939897, 0.915, 0.515],
+      "glow": [
+        { "vertex": 104, "vertices": 96, "signal": 7, "strength": 2.56 },
+        { "vertex": 808, "vertices": 112, "signal": 2, "strength": 2.2 }
+      ]
+    },
+    "bolt": {
+      "vertex": 25366,
+      "vertices": 2642,
+      "index": 140904,
+      "indices": 15432,
+      "scale": 1.3199999332427979,
+      "min": [-0.501, -0.501, -1.32],
+      "max": [0.501, 0.501, 0.44],
+      "glow": [{ "vertex": 1956, "vertices": 256, "signal": 2, "strength": 2.82 }]
+    },
+    "cursor": {
+      "vertex": 28008,
+      "vertices": 100,
+      "index": 156336,
+      "indices": 576,
+      "scale": 1.235196590423584,
+      "min": [0.0, -1.235197, -0.0125],
+      "max": [0.777353, -0.002776, 0.0125],
+      "glow": [{ "vertex": 0, "vertices": 100, "signal": 8, "strength": 2.89 }]
+    },
+    "vault": {
+      "vertex": 28108,
+      "vertices": 5536,
+      "index": 156912,
+      "indices": 25296,
+      "scale": 2.572000026702881,
+      "min": [-2.28, -2.28, -1.5425],
+      "max": [2.572, 2.28, 1.4925],
+      "glow": [
+        { "vertex": 288, "vertices": 128, "signal": 9, "strength": 0.81 },
+        { "vertex": 4096, "vertices": 592, "signal": 2, "strength": 1.48 }
+      ]
+    },
+    "dial": {
+      "vertex": 33644,
+      "vertices": 1184,
+      "index": 182208,
+      "indices": 6444,
+      "scale": 1.2350000143051147,
+      "min": [-1.235, -1.235, -0.0735],
+      "max": [1.235, 1.235, 0.387],
+      "glow": []
+    },
+    "shutter": {
+      "vertex": 34828,
+      "vertices": 800,
+      "index": 188652,
+      "indices": 4716,
+      "scale": 0.7870000004768372,
+      "min": [-0.787, -0.7735, -0.085],
+      "max": [0.787, 0.7735, 0.101],
+      "glow": [{ "vertex": 688, "vertices": 112, "signal": 14, "strength": 0.32 }]
+    },
+    "ferrule": {
+      "vertex": 35628,
+      "vertices": 1496,
+      "index": 193368,
+      "indices": 8904,
+      "scale": 1.1104999780654907,
+      "min": [-0.619, -0.619, -0.427],
+      "max": [0.619, 0.619, 1.1105],
+      "glow": [{ "vertex": 728, "vertices": 256, "signal": 10, "strength": 2.5 }]
+    },
+    "link": {
+      "vertex": 37124,
+      "vertices": 392,
+      "index": 202272,
+      "indices": 2280,
+      "scale": 0.3409999907016754,
+      "min": [-0.341, -0.341, -0.11],
+      "max": [0.341, 0.341, 0.11],
+      "glow": [{ "vertex": 0, "vertices": 200, "signal": 10, "strength": 3.0 }]
+    },
+    "block": {
+      "vertex": 37516,
+      "vertices": 1408,
+      "index": 204552,
+      "indices": 5772,
+      "scale": 1.0,
+      "min": [-1.0, -0.5, -0.31],
+      "max": [1.0, 0.5, 0.3175],
+      "glow": [{ "vertex": 336, "vertices": 96, "signal": 11, "strength": 1.8 }]
+    },
+    "letter0": {
+      "vertex": 38924,
+      "vertices": 456,
+      "index": 210324,
+      "indices": 852,
+      "scale": 2.0,
+      "min": [-0.789474, 0.0, -0.35],
+      "max": [0.789474, 2.0, 0.35],
+      "glow": [{ "vertex": 384, "vertices": 72, "signal": 12, "strength": 2 }],
+      "x": -6.0526316
+    },
+    "letter1": {
+      "vertex": 39380,
+      "vertices": 216,
+      "index": 211176,
+      "indices": 468,
+      "scale": 2.0,
+      "min": [-0.315789, 0.0, -0.35],
+      "max": [0.315789, 2.0, 0.35],
+      "glow": [{ "vertex": 184, "vertices": 32, "signal": 12, "strength": 2 }],
+      "x": -4.7631579
+    },
+    "letter2": {
+      "vertex": 39596,
+      "vertices": 636,
+      "index": 211644,
+      "indices": 1200,
+      "scale": 1.4736841917037964,
+      "min": [-0.697368, 0.0, -0.35],
+      "max": [0.697368, 1.473684, 0.35],
+      "glow": [{ "vertex": 536, "vertices": 100, "signal": 12, "strength": 2 }],
+      "x": -3.5657895
+    },
+    "letter3": {
+      "vertex": 40232,
+      "vertices": 344,
+      "index": 212844,
+      "indices": 660,
+      "scale": 1.4736841917037964,
+      "min": [-0.710526, 0.0, -0.35],
+      "max": [0.710526, 1.473684, 0.35],
+      "glow": [{ "vertex": 288, "vertices": 56, "signal": 12, "strength": 2 }],
+      "x": -2.0
+    },
+    "letter4": {
+      "vertex": 40576,
+      "vertices": 321,
+      "index": 213504,
+      "indices": 660,
+      "scale": 2.0,
+      "min": [-0.723684, 0.0, -0.35],
+      "max": [0.723684, 2.0, 0.35],
+      "glow": [{ "vertex": 269, "vertices": 52, "signal": 12, "strength": 2 }],
+      "x": -0.3815789
+    },
+    "letter5": {
+      "vertex": 40897,
+      "vertices": 572,
+      "index": 214164,
+      "indices": 1092,
+      "scale": 1.4736841917037964,
+      "min": [-1.013158, 0.0, -0.35],
+      "max": [1.013158, 1.473684, 0.35],
+      "glow": [{ "vertex": 480, "vertices": 92, "signal": 12, "strength": 2 }],
+      "x": 1.5131579
+    },
+    "letter6": {
+      "vertex": 41469,
+      "vertices": 636,
+      "index": 215256,
+      "indices": 1200,
+      "scale": 1.4736841917037964,
+      "min": [-0.697368, 0.0, -0.35],
+      "max": [0.697368, 1.473684, 0.35],
+      "glow": [{ "vertex": 536, "vertices": 100, "signal": 12, "strength": 2 }],
+      "x": 3.4078947
+    },
+    "letter7": {
+      "vertex": 42105,
+      "vertices": 392,
+      "index": 216456,
+      "indices": 756,
+      "scale": 1.7894736528396606,
+      "min": [-0.526316, 0.0, -0.35],
+      "max": [0.526316, 1.789474, 0.35],
+      "glow": [{ "vertex": 328, "vertices": 64, "signal": 12, "strength": 2 }],
+      "x": 4.7631579
+    },
+    "letter8": {
+      "vertex": 42497,
+      "vertices": 536,
+      "index": 217212,
+      "indices": 1008,
+      "scale": 1.4736841917037964,
+      "min": [-0.697368, 0.0, -0.35],
+      "max": [0.697368, 1.473684, 0.35],
+      "glow": [{ "vertex": 452, "vertices": 84, "signal": 12, "strength": 2 }],
+      "x": 6.1447368
+    }
+  },
+  "rest": {
+    "mark": {
+      "parts": {
+        "halfElectric": {
+          "parent": null,
+          "position": [0.0, 0.0, 0.0],
+          "rotation": [0.0, -0.0, 0.0]
+        },
+        "halfViolet": { "parent": null, "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 0.0] }
+      },
+      "travel": { "halfElectric": [-0.87, 0.53, 0], "halfViolet": [0.87, -0.53, 0] }
+    },
+    "plug": {
+      "parts": {
+        "chassis": { "parent": null, "position": [0.0, -0.34, 0.0], "rotation": [0.0, -0.0, 0.0] },
+        "cartridge": {
+          "parent": "chassis",
+          "position": [0.0, 1.95, 0.0],
+          "rotation": [0.0, -0.0, 0.0]
+        }
+      },
+      "travel": { "cartridge": [0, 2.02, 0] }
+    },
+    "skills": {
+      "parts": {
+        "hub": { "parent": null, "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 45.0] },
+        "hammer": { "parent": "hub", "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 0.0] },
+        "jaw": { "parent": "hub", "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 90.0] },
+        "ring": { "parent": "hub", "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, -180.0] },
+        "cutter": { "parent": "hub", "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, -90.0] }
+      },
+      "travel": { "arm": [1.38, 0, 0] }
+    },
+    "pinned": {
+      "parts": {
+        "window": { "parent": null, "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 0.0] },
+        "tab": {
+          "parent": "window",
+          "position": [0.9675, 1.73, 0.0],
+          "rotation": [0.0, -0.0, 0.0]
+        },
+        "bolt": { "parent": "tab", "position": [0.11, 0.338, 0.54], "rotation": [0.0, -0.0, 12.0] },
+        "cursor": {
+          "parent": "window",
+          "position": [-0.2692, -0.03, 0.248],
+          "rotation": [0.0, -0.0, 0.0]
+        }
+      },
+      "travel": {
+        "tab": [0, 0.72, 0],
+        "bolt": [0, 0, 2.55],
+        "boltTurn": 275.4,
+        "boltDrop": 0.42,
+        "boltDegreesPerUnit": 108
+      }
+    },
+    "sealed": {
+      "parts": {
+        "vault": { "parent": null, "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 0.0] },
+        "dial": { "parent": "vault", "position": [0.0, 0.0, 1.51], "rotation": [0.0, -0.0, 0.0] },
+        "port": {
+          "parent": "vault",
+          "position": [2.28, -0.48, -0.185],
+          "rotation": [-0.0, 90.0, 0.0]
+        },
+        "shutter": {
+          "parent": "port",
+          "position": [0.0, 0.0, 0.223],
+          "rotation": [0.0, -0.0, 0.0]
+        },
+        "ferrule": { "parent": "port", "position": [0.0, 0.0, 0.0], "rotation": [0.0, -0.0, 0.0] },
+        "link": { "parent": "ferrule", "position": [-0.0, 0.0, 1.14], "rotation": [0.0, -0.0, 0.0] }
+      },
+      "travel": {
+        "dialTurn": 45,
+        "shutter": [0, 1.392, 0],
+        "ferrule": [0, 0, 1.48],
+        "fall": [0, -5.9, 0.23],
+        "fallTurn": 35,
+        "linkPitch": 0.182,
+        "links": 35
+      }
+    }
+  }
+}

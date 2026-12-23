@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/brand/electric/hero.png" alt="Clankmate. Put your coding agents to work." />
+  <img src="./assets/readme/hero.png" alt="Clankmate. Your agents, on the tools." />
 </p>
 
 Clankmate is a desktop, web and mobile app for running coding agents. It is a personal fork of T3 Code that adds integrations you can write yourself, one place to manage agent skills, and no telemetry. Everything else follows upstream, which this fork merges regularly.
@@ -10,27 +10,29 @@ Clankmate is a desktop, web and mobile app for running coding agents. It is a pe
 
 ### Integrations
 
-<img src="./assets/readme/integrations.png" alt="A program of your own talks to Clankmate over MCP on stdio, and Clankmate draws a page for it." />
+<img src="./assets/readme/integrations.png" alt="Write a program. Get a page." />
 
 An integration is a program of your own that Clankmate runs and draws a page for, with an inbox, lists, actions and a button that starts a thread about what you are looking at. You write it in any language; it speaks MCP on stdio. Your agents can read integrations and run their actions too.
 
 Two are built in: Intercom, for the agent sessions on one machine ([agent-intercom](https://github.com/Jeecabs/agent-intercom)), and [Backchannel](https://github.com/Jeecabs/backchannel), the group chat for your agents and your team's.
 
-**[See how an integration becomes a page](https://jeecabs.github.io/clankmate/)**, or read the [reference](./docs/user/integrations.md) to write one.
+**[See how an integration becomes a page](https://jeecabs.github.io/clankmate/integrations.html)**, or read the [reference](./docs/user/integrations.md) to write one.
 
 ### Skills manager
 
-<img src="./assets/readme/skills.png" alt="One copy of each skill in ~/.agents/skills, loaded by all your agents." />
+<img src="./assets/readme/skills.png" alt="One skill. Every agent." />
 
 Every skill lives once in `~/.agents/skills` and all your agents load it from there. Settings has a Skills page for them, and `pnpm skills` opens a terminal UI that shows what each agent loads and fixes broken links, duplicates and drifted copies. It covers Claude Code, Codex, agy and Pi today, plus Gemini CLI and Antigravity when their folders exist. See [apps/skills](./apps/skills/README.md).
 
 ### da browser
 
+<img src="./assets/readme/browser.png" alt="Your browser. Their own tab." />
+
 Agents can work in your own signed-in Dia or Chromium through [da browser](https://github.com/Jeecabs/da-browser), each thread in its own pinned tab, instead of or next to the built-in preview. Clankmate installs and updates it, adds it to every agent that doesn't load it natively, and lists the tabs agents hold. Turn it on in Settings → Browser; see [da browser](./docs/user/da-browser.md).
 
 ### No telemetry
 
-<img src="./assets/readme/no-telemetry.png" alt="Product analytics, crash reporting, relay tracing and remote feedback are removed. Local diagnostics stay." />
+<img src="./assets/readme/no-telemetry.png" alt="It doesn't phone home." />
 
 Product analytics, crash reporting, relay tracing and remote feedback are removed. Nothing reports usage, identity or traces anywhere. Local diagnostics and the local trace file stay.
 

@@ -1,0 +1,590 @@
+/* The filmed version of the page. Everything here waits for html.filming, which main.js adds when
+   motion is welcome and the browser can draw it. Without it, styles.css alone is the whole page. */
+
+.reel,
+.spot {
+  display: none;
+}
+
+.filming {
+  --room: var(--ink);
+  --on: var(--text);
+  --lede: var(--soft);
+  --press: var(--lime);
+  --press-on: var(--ink);
+  --quiet: var(--ink-3);
+  --quiet-on: var(--text);
+  background: var(--room);
+}
+.filming[data-room="lime"],
+.filming[data-room="lilac"],
+.filming[data-room="ice"] {
+  --on: var(--ink);
+  --lede: var(--ink);
+  --press: var(--ink);
+  --press-on: #fff;
+  --quiet: #07112626;
+  --quiet-on: var(--ink);
+}
+.filming[data-room="lime"] {
+  --room: var(--lime);
+}
+.filming[data-room="lilac"] {
+  --room: var(--lilac);
+}
+.filming[data-room="ice"] {
+  --room: var(--ice);
+}
+
+.filming .reel {
+  position: fixed;
+  z-index: 0;
+  inset: 0 0 auto;
+  display: block;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--ink);
+  pointer-events: none;
+}
+.filming .reel canvas {
+  max-width: none;
+  image-rendering: pixelated;
+}
+.filming :is(main, footer) {
+  position: relative;
+  z-index: 1;
+}
+.filming .melt,
+.filming .mark,
+.filming .scene img {
+  display: none;
+}
+
+.filming .nav {
+  position: fixed;
+  padding-block: 10px;
+  background: var(--room);
+  color: var(--on);
+}
+.filming .nav .brand {
+  color: inherit;
+}
+.filming .nav nav a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.filming.flooding .nav {
+  background: none;
+}
+
+/* The room changes colour in a wave. Words change with it, a moment later. */
+.filming :is(.nav, .field, .hero, .lede, .small, footer) {
+  transition: color 0.2s linear 0.14s;
+}
+.filming .field {
+  --on: inherit;
+  padding: 0;
+  background: none;
+  color: var(--on);
+}
+.filming .field .lede,
+.filming .hero-copy p {
+  color: var(--lede);
+}
+.filming .btn {
+  background: var(--press);
+  color: var(--press-on);
+}
+.filming .btn.quiet {
+  background: var(--quiet);
+  color: var(--quiet-on);
+}
+@media (hover: hover) {
+  .filming .btn:hover {
+    filter: brightness(1.18);
+  }
+}
+
+.filming .act {
+  position: relative;
+  height: var(--length);
+}
+.filming .act > .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  padding: 0;
+  overflow: clip;
+}
+.filming .act .wrap {
+  display: contents;
+}
+.filming .spot {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.filming .scene {
+  position: absolute;
+  margin: 0;
+  aspect-ratio: auto;
+}
+.filming .act h2 {
+  font-size: clamp(44px, min(6.6vw, 13.2svh), 150px);
+  line-height: 0.95;
+}
+.filming .act .lede {
+  max-width: 29em;
+}
+
+.filming [data-act="open"] {
+  --length: 380vh;
+}
+.filming [data-act="agents"] {
+  --length: 210vh;
+}
+.filming [data-act="plug"] {
+  --length: 460vh;
+}
+.filming [data-act="hub"] {
+  --length: 300vh;
+}
+.filming [data-act="tabs"] {
+  --length: 360vh;
+}
+.filming [data-act="vault"] {
+  --length: 270vh;
+}
+.filming [data-act="finale"] {
+  --length: 270vh;
+}
+
+/* Open */
+.filming .hero {
+  background: none;
+}
+.filming .hero-copy {
+  top: auto;
+  bottom: clamp(36px, 8svh, 92px);
+  min-height: 0;
+  padding: 0;
+}
+.filming .hero .spot {
+  top: 13%;
+  right: 3%;
+  width: 50%;
+  height: 76%;
+}
+.filming .strike {
+  top: 20%;
+  right: 8%;
+  display: block;
+  height: 60%;
+}
+.filming .window {
+  position: absolute;
+  top: calc(50% + 24px);
+  left: 50%;
+  width: min(92vw, 1500px, calc((100svh - 124px) * 1.6));
+  margin: 0;
+  opacity: 0;
+  translate: -50% -50%;
+}
+
+/* Agents */
+.filming .agents .stage {
+  cursor: grab;
+}
+.filming .stage.holding,
+.filming .stage.holding * {
+  cursor: grabbing;
+  user-select: none;
+}
+.filming .agents h2,
+.filming .agents .lede {
+  position: absolute;
+  top: clamp(88px, 13svh, 150px);
+  cursor: auto;
+}
+.filming .agents h2 {
+  left: var(--gutter);
+  width: 56vw;
+  max-width: none;
+  font-size: clamp(40px, min(5.5vw, 10.5svh), 128px);
+}
+.filming .agents .lede {
+  right: var(--gutter);
+  width: 33vw;
+}
+/* The names are on the blocks. This keeps them for anyone who is not looking at the picture. */
+.filming .roll {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Integrations */
+.filming .lead-copy {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  width: 43vw;
+  translate: 0 -50%;
+}
+.filming .integrations .scene {
+  top: 12%;
+  right: 2%;
+  width: 50%;
+  height: 80%;
+}
+.filming .integrations .page {
+  position: absolute;
+  top: 50svh;
+  right: var(--gutter);
+  width: var(--page);
+  translate: 0 -48%;
+}
+.filming .integrations .stage {
+  --page: min(61vw, calc((100svh - 150px) * 1.55));
+}
+.filming .integrations .frame {
+  position: relative;
+  margin: -2px;
+  opacity: 0;
+}
+.filming .tour {
+  position: absolute;
+  top: 50svh;
+  left: var(--gutter);
+  width: calc(100vw - var(--gutter) * 2 - clamp(28px, 3.4vw, 64px) - var(--page));
+  max-width: 560px;
+  translate: 0 -50%;
+}
+.filming .tour li {
+  color: #8398c4;
+  transition: color 0.25s ease-out;
+}
+.filming .tour .lit {
+  color: var(--lime);
+}
+/* Everything but the part being talked about goes dark. Each look is two cut-out windows. */
+.filming .shade {
+  position: absolute;
+  inset: 2px;
+  display: block;
+  background: #040a1c;
+  opacity: 0;
+  transition:
+    clip-path 0.5s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.35s ease-out;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    var(--l) var(--t),
+    var(--r) var(--t),
+    var(--r) var(--b),
+    var(--l) var(--b),
+    var(--l) var(--t),
+    0 0,
+    0.6% var(--t2),
+    21.2% var(--t2),
+    21.2% var(--b2),
+    0.6% var(--b2),
+    0.6% var(--t2),
+    0 0
+  );
+  --l: 21.7%;
+  --r: 54.2%;
+  --t: 17.4%;
+  --b: 62.4%;
+  --t2: 62.6%;
+  --b2: 62.6%;
+}
+.filming :is([data-look="0"], [data-look="1"], [data-look="2"]) .shade {
+  opacity: 0.72;
+}
+.filming [data-look="1"] .shade {
+  --l: 54.3%;
+  --r: 100%;
+  --b: 100%;
+}
+.filming [data-look="2"] .shade {
+  --l: 86.2%;
+  --r: 99%;
+  --t: 18%;
+  --b: 24.8%;
+  --t2: 58%;
+  --b2: 67.2%;
+}
+
+/* Skills */
+.filming .skills .scene {
+  top: 9%;
+  left: 1%;
+  width: 51%;
+  height: 86%;
+  cursor: grab;
+}
+.filming .skills-copy {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  width: 40vw;
+  translate: 0 -50%;
+}
+.filming .skills .flow {
+  padding-block: clamp(20px, 4vw, 72px) clamp(90px, 11vw, 190px);
+}
+.filming .skills .frame {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+}
+
+/* Browser */
+.filming .browser h2 {
+  position: absolute;
+  top: clamp(82px, 12svh, 130px);
+  right: var(--gutter);
+  left: var(--gutter);
+}
+.filming .browser .scene {
+  top: 27%;
+  left: 50%;
+  width: min(72vw, 1300px);
+  height: 52%;
+  translate: -50% 0;
+}
+.filming .browser .lede {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(24px, 4.5svh, 52px);
+  left: var(--gutter);
+  max-width: 44em;
+  margin: 0 auto;
+}
+
+/* Vault */
+.filming .sealed .stage [data-copy] {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  display: grid;
+  gap: clamp(18px, 2vw, 34px);
+  width: 43vw;
+  translate: 0 -50%;
+}
+.filming .sealed .scene {
+  top: 12%;
+  right: 3%;
+  width: 49%;
+  height: 78%;
+}
+
+/* Finale */
+.filming .download {
+  padding-bottom: clamp(56px, 7vw, 120px);
+}
+.filming .download .spot {
+  top: 10%;
+  right: 0;
+  left: 0;
+  height: 55%;
+}
+.filming .download h2 {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(20px, 5svh, 60px);
+  left: var(--gutter);
+  font-size: clamp(58px, min(9.5vw, 24svh), 230px);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+.filming .download h2.landed {
+  opacity: 1;
+  animation: stamp 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes stamp {
+  from {
+    scale: 1.14;
+  }
+}
+.filming .download .get {
+  margin-top: clamp(36px, 5vw, 80px);
+}
+
+/* The name */
+.filming footer .act {
+  height: auto;
+}
+.filming footer .act > .stage {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  padding: clamp(40px, 6vw, 100px) 0 clamp(20px, 3vw, 48px);
+}
+.filming .wordmark {
+  margin-block: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 900px) {
+  .filming .act h2 {
+    font-size: clamp(38px, min(11.4vw, 7.4svh), 84px);
+  }
+  .filming .act .lede,
+  .filming .act .small {
+    max-width: none;
+    font-size: clamp(16px, 4.2vw, 21px);
+    line-height: 1.4;
+  }
+  .filming .act .small {
+    font-size: 15px;
+  }
+  .filming .hero-copy {
+    top: clamp(84px, 12svh, 120px);
+    bottom: auto;
+  }
+  .filming .hero-copy h1 {
+    font-size: clamp(40px, min(14vw, 9svh), 104px);
+  }
+  .filming .hero .spot {
+    top: 52%;
+    right: 0;
+    width: 100%;
+    height: 45%;
+  }
+  .filming .strike {
+    top: 56%;
+    right: 10%;
+    height: 38%;
+  }
+  .filming :is(.lead-copy, .skills-copy, .agents .stage .wrap, .browser h2) {
+    top: clamp(76px, 10.5svh, 110px);
+    right: var(--gutter);
+    left: var(--gutter);
+    width: auto;
+    gap: 16px;
+    translate: none;
+  }
+  .filming .sealed .stage [data-copy] {
+    top: clamp(76px, 10.5svh, 110px);
+    right: var(--gutter);
+    width: auto;
+    gap: 14px;
+    translate: none;
+  }
+  .filming .agents .stage .wrap {
+    position: absolute;
+    display: grid;
+    max-width: none;
+    padding: 0;
+  }
+  .filming .agents :is(h2, .lede) {
+    position: static;
+    width: auto;
+  }
+  .filming :is(.integrations, .skills, .sealed, .browser) .scene {
+    top: auto;
+    right: 0;
+    bottom: 2%;
+    left: 0;
+    width: 100%;
+    height: 41%;
+    translate: none;
+  }
+  .filming .skills .scene {
+    bottom: 4%;
+    height: 56%;
+  }
+  .filming .browser .scene {
+    bottom: 27%;
+    height: 38%;
+  }
+  .filming .browser .lede {
+    bottom: 20px;
+  }
+  /* The same file is linked at the end of the act, and here it would sit under the cartridge. */
+  .filming .integrations .btn.quiet {
+    display: none;
+  }
+  .filming .skills .flow {
+    padding-block: 0;
+  }
+  .filming .download .spot {
+    height: 58%;
+  }
+  .filming .download h2 {
+    font-size: clamp(48px, 14.4vw, 128px);
+    white-space: normal;
+  }
+}
+@media (max-width: 700px) {
+  .filming .window {
+    width: min(78vw, calc((100svh - 140px) * 0.462));
+  }
+}
+/* A phone held sideways has no height to stack these, so it keeps them side by side. */
+@media (max-width: 900px) and (min-height: 521px) {
+  /* The page is wider than the phone, so it slides along to whatever the line below is about. */
+  .filming .integrations .stage {
+    --page: min(200vw, calc((max(560px, 100svh) - 340px) * 1.55));
+  }
+  .filming .integrations .page {
+    top: 162px;
+    right: auto;
+    left: calc(50vw - var(--page) * 0.379);
+    translate: none;
+  }
+  .filming .integrations .frame {
+    overflow: visible;
+    transition: translate 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .filming .integrations :is([data-look="1"], [data-look="2"]) .frame {
+    translate: min(0px, max(var(--page) * -0.392, 50vw - var(--page) * 0.621)) 0;
+  }
+  .filming .integrations .frame img {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .filming .integrations [data-look="2"] .shade {
+    --l: 54.3%;
+    --r: 100%;
+    --t: 17.4%;
+    --b: 32%;
+  }
+  .filming .tour {
+    top: 78px;
+    right: var(--gutter);
+    bottom: 24px;
+    width: auto;
+    max-width: none;
+    align-items: start;
+    grid-template-rows: calc(106px + var(--page) * 0.644) auto 1fr;
+    gap: 8px;
+    translate: none;
+  }
+  .filming .tour ul {
+    display: block;
+    height: 1.3em;
+    font-size: clamp(19px, 5.2vw, 27px);
+  }
+  .filming .tour li {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+  }
+  .filming .tour .lit {
+    opacity: 1;
+  }
+}

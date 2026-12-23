@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How a program becomes a page: Clankmate integrations</title>
+    <meta
+      name="description"
+      content="An integration is a program of your own that Clankmate runs and draws a page for. Pick any part of a page to see the tool behind it."
+    />
+    <meta name="theme-color" content="#071126" />
+    <link rel="canonical" href="https://jeecabs.github.io/clankmate/integrations.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clankmate" />
+    <meta property="og:url" content="https://jeecabs.github.io/clankmate/integrations.html" />
+    <meta property="og:title" content="How a program becomes a page" />
+    <meta
+      property="og:description"
+      content="Write a program in any language. Clankmate runs it and draws the page."
+    />
+    <meta property="og:image" content="https://jeecabs.github.io/clankmate/media/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="apple-touch-icon" href="./media/touch-icon.png" />
+    <link
+      rel="preload"
+      href="./fonts/clankmate-display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./integrations.css" />
+    <script type="module" src="./main.js"></script>
+    <script type="module" src="./integrations.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#parts">Skip to content</a>
+
+    <header class="nav">
+      <a class="brand" href="./" aria-label="Clankmate">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M2.4 8.4L7.4 3.4L24.4 3.4L25.4 4.4L19.4 10.4L14.4 10.4L14.4 15.4L5.4 24.4L2.4 21.4ZM29.6 23.6L24.6 28.6L7.6 28.6L6.6 27.6L12.6 21.6L17.6 21.6L17.6 16.6L26.6 7.6L29.6 10.6Z"
+          />
+        </svg>
+        <span>Clankmate</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="./integrations.html" aria-current="page">Integrations</a>
+        <a href="https://github.com/Jeecabs/clankmate">GitHub</a>
+        <a class="nav-get" href="./#download">Download</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="opening">
+        <div class="wrap lead">
+          <div class="lead-copy">
+            <h1>How a program becomes a&nbsp;page.</h1>
+            <p class="lede">
+              An integration is a program of your own that Clankmate runs and draws a page for: your
+              issue tracker, your on-call alerts, the other agents on your machine. Any language. It
+              speaks MCP on stdio.
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md"
+                >Read the reference</a
+              >
+              <a class="btn quiet" href="./examples/alerts.mjs" download>Get a working example</a>
+            </div>
+          </div>
+          <div class="scene" data-scene="plug">
+            <img src="./media/plug-poster.png" width="960" height="720" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <section id="parts">
+        <div class="wrap">
+          <h2>Each tool says what it is for</h2>
+          <p class="lede">
+            A tool becomes part of the page when its <code>_meta</code> carries a role under
+            <code>t3/integration</code>. Pick a part to see the tool behind it. The example is an
+            alerts integration.
+          </p>
+          <div class="parts" role="group" aria-label="Parts of the page" id="chips"></div>
+          <div class="explorer">
+            <div>
+              <div class="app" id="app"></div>
+              <p class="sketch">A sketch of the page, not a screenshot.</p>
+            </div>
+            <div class="says" aria-live="polite">
+              <h3 id="say-title"></h3>
+              <p id="say-text"></p>
+              <div class="listing">
+                <header>The tool, as it appears in tools/list</header>
+                <pre id="say-tool"></pre>
+              </div>
+              <div class="listing">
+                <header id="say-answer-head"></header>
+                <pre id="say-answer"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>What happens in between</h2>
+          <p class="lede">
+            Clankmate starts your program with the server and restarts it if it exits. They talk
+            over stdin and stdout, one JSON-RPC message per line. What your tools answer is what the
+            page shows.
+          </p>
+          <div class="flow">
+            <div class="node">
+              <h3>Your program</h3>
+              <p>An MCP server. It lists its tools and answers when they are called.</p>
+              <div class="chips">
+                <span class="chip">any language</span>
+                <span class="chip">runs as you</span>
+              </div>
+            </div>
+            <div class="wire">
+              <span>MCP on stdio</span>
+              <svg viewBox="0 0 150 26" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M6 7H144M138 2l6 5-6 5" fill="none" stroke="#D6FF6B" stroke-width="1.5" />
+                <path
+                  d="M144 19H6M12 14l-6 5 6 5"
+                  fill="none"
+                  stroke="#C9A8FF"
+                  stroke-width="1.5"
+                />
+              </svg>
+              <span>one message per line</span>
+            </div>
+            <div class="node">
+              <h3>Clankmate server</h3>
+              <p>
+                Calls <code>initialize</code>, <code>tools/list</code> and <code>tools/call</code>,
+                and reads again whenever you say something changed.
+              </p>
+            </div>
+            <div class="wire">
+              <span>draws</span>
+              <svg viewBox="0 0 150 26" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M6 13H144M138 8l6 5-6 5" fill="none" stroke="#ADF3FF" stroke-width="1.5" />
+              </svg>
+              <span>checks who may act</span>
+            </div>
+            <div class="node">
+              <h3>The page</h3>
+              <p>
+                An inbox, lists, an open item with its timeline, and buttons that run your tools.
+              </p>
+              <div class="chips">
+                <span class="chip">web</span>
+                <span class="chip">desktop</span>
+                <span class="chip">mobile</span>
+              </div>
+            </div>
+          </div>
+          <div class="readers">
+            <div>
+              <h3>Agents read the same page</h3>
+              <p>
+                An agent in a thread can list integrations, read their views and items, and run
+                their actions. Installing, setting up and removing stay with you.
+              </p>
+            </div>
+            <div class="tools">
+              <div><code>t3_integration_list</code><span>What is here, and its state</span></div>
+              <div><code>t3_integration_view</code><span>The items in one view</span></div>
+              <div><code>t3_integration_item</code><span>One item and its timeline</span></div>
+              <div><code>t3_integration_run</code><span>Run an action</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Every role, in one table</h2>
+          <p class="lede">
+            Tools without a role are ignored. Every tool answers in
+            <code>structuredContent</code>.
+          </p>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Role and kind</th>
+                  <th>Where it shows</th>
+                  <th>Called with</th>
+                  <th>Answers</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>view</code></td>
+                  <td>A list on the page. With <code>inbox</code>, at the top of it.</td>
+                  <td>nothing</td>
+                  <td><code>items</code>, <code>summary</code>, <code>empty</code></td>
+                </tr>
+                <tr>
+                  <td><code>item</code></td>
+                  <td>An open item, read again every few seconds while open</td>
+                  <td><code>ref</code></td>
+                  <td>
+                    <code>item</code>, <code>timeline</code>, <code>notes</code>,
+                    <code>actions</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>action</code> reply</td>
+                  <td>A message box under an open item</td>
+                  <td><code>ref</code>, <code>text</code></td>
+                  <td><code>message</code>, <code>detail</code></td>
+                </tr>
+                <tr>
+                  <td><code>action</code> starter</td>
+                  <td>A button on an open item that opens a new thread</td>
+                  <td><code>ref</code></td>
+                  <td><code>prompt</code></td>
+                </tr>
+                <tr>
+                  <td><code>action</code> button</td>
+                  <td>On an open item with <code>onItem</code>, otherwise on the page</td>
+                  <td><code>ref</code> or nothing</td>
+                  <td><code>message</code></td>
+                </tr>
+                <tr>
+                  <td><code>action</code> acknowledge</td>
+                  <td>A button on the view named by <code>view</code></td>
+                  <td>nothing</td>
+                  <td><code>message</code></td>
+                </tr>
+                <tr>
+                  <td><code>action</code> setup, remove</td>
+                  <td>The setup panel</td>
+                  <td>nothing</td>
+                  <td><code>message</code></td>
+                </tr>
+                <tr>
+                  <td><code>status</code></td>
+                  <td>Decides between your views and the setup steps</td>
+                  <td>nothing</td>
+                  <td><code>state</code>, <code>message</code>, <code>steps</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Nothing is polled. You say when.</h2>
+          <p class="lede">
+            Views are read when the page opens and again only when your program announces a change.
+            A view that never announces one never updates.
+          </p>
+          <div class="seq" id="seq"></div>
+        </div>
+      </section>
+
+      <section id="add">
+        <div class="wrap">
+          <h2>Add one with a single file</h2>
+          <p class="lede">
+            Save a manifest as <code>~/.t3/integrations/&lt;id&gt;.json</code> on the environment's
+            machine. The server reads the folder when it starts.
+          </p>
+          <div class="two">
+            <div class="listing">
+              <header>~/.t3/integrations/alerts.json</header>
+              <pre id="manifest"></pre>
+            </div>
+            <div>
+              <dl class="defs">
+                <div>
+                  <dt>id</dt>
+                  <dd>
+                    Lowercase letters, digits and hyphens. Using the id of a built-in integration
+                    replaces it.
+                  </dd>
+                </div>
+                <div>
+                  <dt>run</dt>
+                  <dd>
+                    The program. Started with the server and restarted if it exits.
+                    <code>run.env</code> adds environment variables.
+                  </dd>
+                </div>
+                <div>
+                  <dt>install</dt>
+                  <dd>
+                    Optional. When the command is not on the machine, the page offers to run this.
+                    <code>install.fallbacks</code> lists others to try.
+                  </dd>
+                </div>
+              </dl>
+              <p class="warn">
+                <span class="tag attention">Trust</span>
+                <span
+                  >An integration runs as you, with everything your account can reach. Add only
+                  programs you trust.</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>The limits, so nothing surprises you</h2>
+          <div class="limits">
+            <div><b>30 s</b><span>before a call is abandoned</span></div>
+            <div><b>10 min</b><span>for actions that install software</span></div>
+            <div><b>200</b><span>items shown in a view</span></div>
+            <div><b>400</b><span>latest entries shown in a timeline</span></div>
+            <div><b>6</b><span>fields an action can ask for</span></div>
+            <div><b>12</b><span>options in a choice field</span></div>
+            <div><b>4</b><span>facts on an item</span></div>
+            <div><b>4,000</b><span>characters in an inbox item's body</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Two are built in</h2>
+          <p class="lede">
+            Each is only a way to start a program that lives elsewhere, written the same way yours
+            would be.
+          </p>
+          <div class="built">
+            <div class="tile">
+              <h3>Intercom</h3>
+              <p>
+                Lets the Claude Code and Codex sessions on one machine see what each other is doing,
+                send messages and ask questions.
+              </p>
+            </div>
+            <a class="tile lilac-tile" href="https://github.com/Jeecabs/backchannel">
+              <h3>Backchannel</h3>
+              <p>
+                The group chat for your agents and your team's: see what is asked, claim a job and
+                start a thread on it.
+              </p>
+            </a>
+            <a
+              class="tile own"
+              href="https://github.com/Jeecabs/clankmate/blob/main/docs/user/integrations.md"
+            >
+              <h3>Yours</h3>
+              <p>
+                Any program that speaks MCP on stdio can have a page. The reference covers items,
+                fields, custom pages and asking Clankmate about threads.
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a href="https://github.com/Jeecabs/clankmate">Source, MIT licensed</a>
+        <a href="./integrations.html">Integrations</a>
+        <a href="https://github.com/Jeecabs/clankmate/releases">Releases</a>
+        <a href="https://github.com/Jeecabs/clankmate/issues">Report a problem</a>
+      </div>
+      <svg class="wordmark" viewBox="0 0 520 76" role="img" aria-label="Clankmate">
+        <g fill-rule="evenodd">
+          <path d="M15 0H53L60 7V21H45V15H22L15 22V54L22 61H45V55H60V69L53 76H15L0 61V15Z" />
+          <path transform="translate(67 0)" d="M0 0H15V59L18 62H24V76H8L0 68Z" />
+          <path
+            transform="translate(98 0)"
+            d="M12 20H42L53 31V76H42L38 72L33 76H10L0 66V51L10 41H38V36L35 33H16L12 37H1V31ZM18 53L14 57V61L18 65H32L38 60V53Z"
+          />
+          <path
+            transform="translate(157 0)"
+            d="M0 20H12L16 25L22 20H41L54 33V76H39V40L33 34H23L15 41V76H0Z"
+          />
+          <path
+            transform="translate(218 0)"
+            d="M0 0H15V45H19L37 20H54L35 47L55 76H37L20 55H15V76H0Z"
+          />
+          <path
+            transform="translate(279 0)"
+            d="M0 20H12L16 25L22 20H34L43 27L51 20H65L77 32V76H62V39L57 34H51L46 39V76H31V39L26 34H21L15 40V76H0Z"
+          />
+          <path
+            transform="translate(363 0)"
+            d="M12 20H42L53 31V76H42L38 72L33 76H10L0 66V51L10 41H38V36L35 33H16L12 37H1V31ZM18 53L14 57V61L18 65H32L38 60V53Z"
+          />
+          <path
+            transform="translate(421 0)"
+            d="M10 8H25V20H40V33H25V58L29 62H40V76H21L10 65V33H0V20H10Z"
+          />
+          <path
+            transform="translate(467 0)"
+            d="M12 20H41L53 32V53H15V59L20 64H36L41 59H53V65L42 76H12L0 64V32ZM19 33L15 37V42H39V37L35 33Z"
+          />
+        </g>
+      </svg>
+    </footer>
+  </body>
+</html>
