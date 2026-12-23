@@ -682,11 +682,14 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      # An artifact collected from release/ and release-cli/ keeps both folders, but a release is flat.
       - name: Generate SHA256SUMS
         shell: bash
         run: |
           set -euo pipefail
           cd release-assets
+          find . -mindepth 2 -type f -exec mv -n -t . {} +
+          find . -mindepth 1 -type d -empty -delete
           rm -f builder-debug.yml SHA256SUMS
           sha256sum -- * > SHA256SUMS
           cat SHA256SUMS
