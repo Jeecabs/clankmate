@@ -18,7 +18,7 @@ Codex, Pi and OpenCode 2.x have a script tool of their own, so Clankmate doesn't
 
 ## In the thread
 
-A script shows as one row that says how many calls it made, how much they read and how much came back. Open the row for the script and its result.
+A script shows as one row that says how many calls it made, how much they read and how much came back. Open the row for the script, the calls it made and its result.
 
 Stopping the thread stops the script and any command it is running. Calls that already ran are not undone.
 

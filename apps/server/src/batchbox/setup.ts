@@ -23,7 +23,7 @@ import * as ProcessRunner from "../processRunner.ts";
 import * as ServerSettings from "../serverSettings.ts";
 
 /** The release an install fetches. Its installer checks the download against its checksums. */
-const AVAILABLE_VERSION = "0.3.0";
+const AVAILABLE_VERSION = "0.4.0";
 const INSTALLER_URL = `https://github.com/Jeecabs/batchbox/releases/download/v${AVAILABLE_VERSION}/install.sh`;
 
 const VERSION_TIMEOUT = Duration.seconds(5);
