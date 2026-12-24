@@ -325,9 +325,6 @@ async function startDownloads() {
   }
   const appImage = find(/\.AppImage$/);
   const deb = find(/\.deb$/);
-  if (find(/linux-(x64|arm64)\.tar\.gz$/)) {
-    document.getElementById("cli-note").textContent = "For Apple silicon Macs and Linux.";
-  }
   if (appImage || deb) {
     const links = [
       appImage && link(appImage.browser_download_url, `AppImage (${size(appImage)})`),
