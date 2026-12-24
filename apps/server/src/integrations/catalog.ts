@@ -1,4 +1,4 @@
-import type { IntegrationManifest } from "@t3tools/contracts";
+import type { IntegrationManifest } from "@t3tools/contracts/integration";
 
 /**
  * Integrations every install knows about without a manifest file. Each is only a way to start a

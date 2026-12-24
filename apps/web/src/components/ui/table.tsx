@@ -4,9 +4,12 @@ import { cn } from "~/lib/utils";
 
 function Table({
   className,
+  layout = "auto",
   scroll = "self",
   ...props
 }: React.ComponentProps<"table"> & {
+  /** "fixed" sizes columns by `colgroup`, and scrolls below the parent's `--table-min-width`. */
+  layout?: "auto" | "fixed";
   /**
    * `page` leaves scrolling to the page, so a sticky header sticks to the page's scroll area. The
    * table must then fit its width: anything wider is clipped.
@@ -20,7 +23,11 @@ function Table({
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-xs", className)}
+        className={cn(
+          "w-full caption-bottom text-xs",
+          layout === "fixed" && "min-w-(--table-min-width) table-fixed",
+          className,
+        )}
         {...props}
       />
     </div>

@@ -2,15 +2,13 @@
  * What a batchbox script did: read from the result batchbox gives, and put on the row the agent
  * reports for the call. Agents never pass `_meta` on, so the two are matched by the script itself.
  */
-import {
-  BATCHBOX_NAME,
-  NonNegativeInt,
-  type OrchestrationV2ToolScript,
-  type OrchestrationV2ToolScriptStep,
-  type OrchestrationV2TurnItem,
-  type ThreadId,
-  type TurnItemId,
-} from "@t3tools/contracts";
+import { BATCHBOX_NAME } from "@t3tools/contracts/batchbox";
+import { NonNegativeInt, type ThreadId, type TurnItemId } from "@t3tools/contracts/baseSchemas";
+import type {
+  OrchestrationV2ToolScript,
+  OrchestrationV2ToolScriptStep,
+  OrchestrationV2TurnItem,
+} from "@t3tools/contracts/orchestrationV2";
 import { graphemePrefix } from "@t3tools/shared/graphemes";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";

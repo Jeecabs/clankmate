@@ -5,13 +5,13 @@ import {
   mcpTransportDifferences,
   mcpTransportLabel,
 } from "@t3tools/client-runtime/state/mcp-servers-logic";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   McpServerAction,
   McpServerInventory,
   McpServerRow,
   McpTool,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

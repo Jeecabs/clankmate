@@ -3,8 +3,8 @@ import {
   mcpCopySources,
   type McpTransportDifference,
 } from "@t3tools/client-runtime/state/mcp-servers-logic";
+import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import {
-  EnvironmentAuthorizationError,
   McpServersError,
   type McpServerAction,
   type McpServerCheckResult,
@@ -16,7 +16,7 @@ import {
   type McpTool,
   type McpToolId,
   type McpTransport,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { mSource, msg, plural, part, type Msg } from "gt-react-native";

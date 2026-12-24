@@ -1,7 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
-  emitVoiceInputDiagnosticDump,
-  registerVoiceInputDiagnosticSink,
   VoiceInputController,
   resolveVoiceInputState,
   VoiceTranscriptionError,
@@ -14,17 +12,10 @@ import {
   type VoiceInputState,
   type VoiceRecorder,
   type VoiceTranscriber,
+  emitVoiceInputDiagnosticDump,
+  registerVoiceInputDiagnosticSink,
 } from "@t3tools/client-runtime/voice-input";
-
-let nitroVoiceDiagnosticSinkRegistered = false;
-function ensureNitroVoiceDiagnosticSink(): void {
-  if (nitroVoiceDiagnosticSinkRegistered) return;
-  nitroVoiceDiagnosticSinkRegistered = true;
-  registerVoiceInputDiagnosticSink((dump) => {
-    console.error(`[Clankmate dictation] ${dump.reason}: ${dump.diagnosticNote}\n${dump.text}`);
-  });
-}
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
@@ -52,6 +43,15 @@ const NOISE_FLOOR_DECIBELS = -60;
 const IDLE_STATE: VoiceInputState = { phase: "idle", error: null, errorAction: null };
 const SILENT_LEVELS: ReadonlyArray<number> = Array<number>(LEVEL_COUNT).fill(0);
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
+
+let nitroVoiceDiagnosticSinkRegistered = false;
+function ensureNitroVoiceDiagnosticSink(): void {
+  if (nitroVoiceDiagnosticSinkRegistered) return;
+  nitroVoiceDiagnosticSinkRegistered = true;
+  registerVoiceInputDiagnosticSink((dump) => {
+    console.error(`[Clankmate dictation] ${dump.reason}: ${dump.diagnosticNote}\n${dump.text}`);
+  });
+}
 
 export function deviceMicrophoneOrder(
   saved?: ReadonlyArray<MicrophoneEntry>,
@@ -342,6 +342,7 @@ class GlobalVoiceSession {
       }
     });
     this.controller = new VoiceInputController({
+      retryFailedRecording: true,
       recorder: this.recorder,
       recordingDurationMillis: () => getNativeVoice().sampleRecording()?.durationMillis,
       canStart: () => canStartVoice(this.snapshot.rawAudio),

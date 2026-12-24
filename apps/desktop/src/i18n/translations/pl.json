@@ -1,21 +1,11 @@
 {
   "eb7a98801da6a8d7": "Ten katalog domowy T3 jest niedostępny",
   "a296e790f9a214aa": ["Przełączyć na ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Przełączenie zamknie ",
-    ["runningApp"],
-    ". Polecenia w lokalnych terminalach zostaną zatrzymane, a uruchomieni agenci mogą zostać przerwani."
-  ],
+  "0ce4afa127b42905": ["Przełączenie zamknie ", ["runningApp"], ". Polecenia w lokalnych terminalach zostaną zatrzymane, a uruchomieni agenci mogą zostać przerwani."],
   "ca6445ddae9080f7": ["Przełącz na ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Nie można przełączyć na ", ["requestedApp"]],
   "e596d72661bcd5cc": "Sprawdź, czy aplikacja jest nadal zainstalowana i czy masz uprawnienia do jej otwarcia.",
-  "bc6141a0927f0417": [
-    "Po tym komunikacie nastąpi zamknięcie ",
-    ["runningApp"],
-    ". Aby kontynuować, otwórz ",
-    ["requestedApp"],
-    " samodzielnie."
-  ],
+  "bc6141a0927f0417": ["Po tym komunikacie nastąpi zamknięcie ", ["runningApp"], ". Aby kontynuować, otwórz ", ["requestedApp"], " samodzielnie."],
   "be9c862bf6362cf6": "Podaj pełną ścieżkę do folderu kompilacji z plikiem index.html.",
   "2fcf62b16083c240": "Nie udało się zapisać wyboru interfejsu",
   "e65bbe9fcd576a10": "OK",
@@ -29,6 +19,7 @@
   "2a1bb6d6e945a5e9": "Skopiuj szczegóły",
   "36376190a4b2e0fa": "Zakończ",
   "8ac85f6f6b935f15": "Serwer nie zwrócił żadnych komunikatów.",
+  "7ac6c5e098aabe51": "Upłynął limit czasu oczekiwania programu wslpath na odpowiedź WSL.",
   "4b99117c06a10209": ["Wersja ", ["version"], ". Dzienniki: ", ["logDir"]],
   "4f12f349194f1c68": "Backend WSL nadal jest niedostępny",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
@@ -83,17 +74,7 @@
   "2a756fa33474e953": "Uruchom ponownie",
   "ff98238d55935e08": "Nie udało się sprawdzić aktualizacji",
   "fd5639b545281ae6": "Nie można sprawdzić aktualizacji.",
-  "e370358afa225f8f": [
-    "Ta kompilacja ",
-    ["build"],
-    " nie może samodzielnie zaktualizować się z kanału ",
-    ["saved"],
-    ". Przełącz kanał aktualizacji z powrotem na ",
-    ["build"],
-    " albo użyj opcji Przejrzyj obok ustawienia Kanał aktualizacji, aby ponowić przełączenie na ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["Ta kompilacja ", ["build"], " nie może samodzielnie zaktualizować się z kanału ", ["saved"], ". Przełącz kanał aktualizacji z powrotem na ", ["build"], " albo użyj opcji Przejrzyj obok ustawienia Kanał aktualizacji, aby ponowić przełączenie na ", ["saved"], "."],
   "1f5f812f6dfbddce": "Wystąpił nieznany błąd. Spróbuj ponownie później.",
   "21f3082feec7a4a3": "Aktualizacje niedostępne",
   "f50c240922fc42a6": "Automatyczne aktualizacje są obecnie niedostępne.",
@@ -164,12 +145,7 @@
   "5f52b92384a7fcc6": "Nie udało się uruchomić Clankmate",
   "c4ebe13a069e3825": "Podaj główny adres URL działającego serwera deweloperskiego Clankmate na tym urządzeniu, w sieci LAN lub w sieci Tailscale.",
   "fe99eb511663e387": "Zarządzana zasada Twojej organizacji zablokowała uruchomienie Clankmate. Przekaż poniższe szczegóły administratorowi IT.",
-  "9214f309dab54409": [
-    "Wersja ",
-    ["version"],
-    ". Clankmate spróbuje ponownie w tle. Dzienniki: ",
-    ["logDir"]
-  ],
+  "9214f309dab54409": ["Wersja ", ["version"], ". Clankmate spróbuje ponownie w tle. Dzienniki: ", ["logDir"]],
   "73c5508e5317cd71": "Nie udało się uruchomić Clankmate",
   "3b18f1607e7cb644": "Ta wersja Clankmate nie obsługuje historii migracji bazy danych. Użyj wersji, która ostatnio zapisała dane w tej bazie, lub zainstaluj zgodną aktualizację.",
   "9e40a9220600fa1f": "Przy tym uruchomieniu Clankmate użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
@@ -180,26 +156,8 @@
     ["flag"],
     "`. Następnie otwórz Clankmate ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
   ],
-  "0ea5f76240e79d75": [
-    "Usługa w tle Clankmate korzysta z tego katalogu domowego T3 (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", wersja ",
-    ["version"],
-    "). Zatrzymaj ją poleceniem `",
-    ["command"],
-    "`, a następnie otwórz Clankmate ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
-  ],
-  "2475d5af744adf58": [
-    "Usługa w tle Clankmate korzysta z tego katalogu domowego T3 (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Zatrzymaj ją poleceniem `",
-    ["command"],
-    "`, a następnie otwórz Clankmate ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."
-  ],
+  "0ea5f76240e79d75": ["Usługa w tle Clankmate korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], ", wersja ", ["version"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz Clankmate ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."],
+  "2475d5af744adf58": ["Usługa w tle Clankmate korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz Clankmate ponownie. Możesz też ustawić oddzielne T3CODE_HOME i sparować się z uruchomionym serwerem."],
   "41c602d4c37f745e": [
     "Inny serwer Clankmate (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],

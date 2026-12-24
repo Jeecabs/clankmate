@@ -1,12 +1,13 @@
 // /mcp/da-browser: stateless Streamable HTTP MCP endpoint backed by per-thread da-browser
 // host workers. Authenticates with the thread's own T3 MCP bearer token (same as /mcp and
 // /mcp/up/*) and rejects browser Origins per the MCP spec.
-import { DA_BROWSER_HTTP_PATH, type ProjectId, type ThreadId } from "@t3tools/contracts";
+import { DA_BROWSER_HTTP_PATH } from "@t3tools/contracts/daBrowser";
+import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { HttpServerResponse } from "effect/http";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import * as HostedMcp from "../mcp/hostedMcp.ts";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";

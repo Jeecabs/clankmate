@@ -5,7 +5,7 @@ import type {
   McpTool,
   McpToolId,
   McpTransport,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
 
 /**
  * The tools worth a column: those whose config file exists or that hold one of the servers. The

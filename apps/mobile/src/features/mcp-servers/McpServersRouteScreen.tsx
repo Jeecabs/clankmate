@@ -4,12 +4,8 @@ import {
   mcpServerColumns,
   mcpTransportLabel,
 } from "@t3tools/client-runtime/state/mcp-servers-logic";
-import {
-  resolveEnvironmentMachineKind,
-  type McpServerInventory,
-  type McpServerRow,
-  type McpTool,
-} from "@t3tools/contracts";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import type { McpServerInventory, McpServerRow, McpTool } from "@t3tools/contracts/mcpServers";
 import { useGT, useMessages } from "gt-react-native";
 import { useContext } from "react";
 import { Platform, View } from "react-native";

@@ -5,7 +5,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside pure config comparison.
 import * as NodeCrypto from "node:crypto";
 
-import type { McpTransport } from "@t3tools/contracts";
+import type { McpTransport } from "@t3tools/contracts/mcpServers";
 import { tildify } from "@t3tools/skills/providers";
 
 export type Definition =

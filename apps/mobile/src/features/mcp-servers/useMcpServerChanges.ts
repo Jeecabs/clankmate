@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   McpServerAction,
   McpServerInventory,
   McpServerPreview,
   McpServerRow,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 

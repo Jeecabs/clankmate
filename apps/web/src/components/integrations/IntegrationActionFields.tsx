@@ -2,7 +2,7 @@ import {
   initialIntegrationValues,
   integrationValuesReady,
 } from "@t3tools/client-runtime/state/integrations-logic";
-import type { IntegrationAction, IntegrationActionField } from "@t3tools/contracts";
+import type { IntegrationAction, IntegrationActionField } from "@t3tools/contracts/integration";
 import { T } from "gt-react";
 import { useId, useState } from "react";
 

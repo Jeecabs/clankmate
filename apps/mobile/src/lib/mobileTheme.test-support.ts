@@ -1,11 +1,11 @@
 import * as NodeFS from "node:fs";
 
 import {
-  DEFAULT_MOBILE_THEME_ID,
-  getMobileThemeVariables,
   type MobileThemeVariable,
   type MobileThemeAppearance,
   type MobileThemeVariables,
+  DEFAULT_MOBILE_THEME_ID,
+  getMobileThemeVariables,
 } from "./mobileTheme";
 
 const MOBILE_THEME_VARIABLE_NAMES = Object.keys(

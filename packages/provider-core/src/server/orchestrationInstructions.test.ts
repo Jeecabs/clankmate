@@ -3,14 +3,14 @@ import { assert, describe, it } from "@effect/vitest";
 import {
   stripT3PromptInstructions,
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  T3_CODE_DA_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
   T3_CODE_ORCHESTRATION_INSTRUCTIONS,
   t3AcpPromptWithInstructions,
-  t3BrowserMode,
-  t3CodeOrchestrationSections,
   t3OrchestrationPrompt,
   t3OrchestrationSystemPrompt,
+  T3_CODE_DA_BROWSER_TOOL_INSTRUCTIONS,
+  t3BrowserMode,
+  t3CodeOrchestrationSections,
 } from "./orchestrationInstructions.ts";
 import { buildRuntimeInstructions } from "./runtimeInstructions.ts";
 

@@ -5,7 +5,7 @@ import type {
   SkillRow,
   SkillStep,
   SkillToolId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/skills";
 import { msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

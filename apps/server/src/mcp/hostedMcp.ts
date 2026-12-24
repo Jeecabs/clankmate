@@ -2,7 +2,7 @@
  * What the MCP servers Clankmate runs itself have in common: how each joins a session's tools,
  * and how its route checks and reads a request. All of them sign in with the session's own bearer.
  */
-import type { ResolvedMcpServer } from "@t3tools/contracts";
+import type { ResolvedMcpServer } from "@t3tools/contracts/agentTools";
 import type {
   McpProviderSessionConfig,
   McpProviderSessionTools,
@@ -13,7 +13,9 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
+import * as HttpRouter from "effect/http/HttpRouter";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import { parseBearerToken } from "../auth/EnvironmentAuth.ts";
 import type { McpStdioError } from "../integrations/McpStdioSession.ts";

@@ -2,10 +2,10 @@ import { useAtomValue } from "@effect/atom-react";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import {
   IntegrationError,
-  type EnvironmentId,
   type IntegrationAction,
   type IntegrationActionResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
 import { useState } from "react";

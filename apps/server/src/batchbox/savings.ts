@@ -8,8 +8,8 @@ import {
   type BatchboxSavings,
   type BatchboxSavingsInput,
   type BatchboxSavingsWindow,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/batchbox";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";

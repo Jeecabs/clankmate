@@ -1,4 +1,4 @@
-import type { SkillInventory, SkillRow } from "@t3tools/contracts";
+import type { SkillInventory, SkillRow } from "@t3tools/contracts/skills";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mSource as m } from "gt-react";

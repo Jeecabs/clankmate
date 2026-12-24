@@ -1,11 +1,11 @@
 import {
-  recordVoiceInputDiagnostic,
   VoiceTranscriptionError,
   type PreparedVoiceTranscription,
   type VoiceRecorder,
   type VoiceStreamingSession,
   type VoiceInputFailure,
   type VoiceTranscriptionOptions,
+  recordVoiceInputDiagnostic,
 } from "@t3tools/client-runtime/voice-input";
 import * as Schema from "effect/Schema";
 import { requestMicrophone } from "./requestMicrophone";
@@ -156,6 +156,30 @@ export function createBrowserPcmCapture(
       }
       stream = captured;
       try {
+        const onTrackSilenced = () => {
+          clearTimeout(muteTimeout);
+          muteTimeout = undefined;
+          if (captureSignal.aborted) return;
+          input.onError({
+            ...translatableMessage(msg("The microphone disconnected.")),
+            code: "microphone-disconnected",
+          });
+        };
+        const onTrackMuted = () => {
+          muteTimeout ??= setTimeout(onTrackSilenced, MUTE_GRACE_MS);
+        };
+        for (const track of captured.getTracks()) {
+          track.addEventListener("ended", onTrackSilenced, { once: true });
+          // A muted track stays live but delivers only silence.
+          track.addEventListener("mute", onTrackMuted);
+          track.addEventListener("unmute", () => {
+            clearTimeout(muteTimeout);
+            muteTimeout = undefined;
+          });
+          // No event fires for a state the track already had when the stream arrived.
+          if (track.readyState === "ended") onTrackSilenced();
+          else if (track.muted) onTrackMuted();
+        }
         const context = new AudioContext();
         audioContext = context;
         captureSampleRate = context.sampleRate;
@@ -196,31 +220,6 @@ export function createBrowserPcmCapture(
           stopped?.reject(error);
           input.onError({ ...messageFromError(error), code: "microphone-failed" });
         };
-        const onTrackSilenced = (eventName: string) => {
-          clearTimeout(muteTimeout);
-          muteTimeout = undefined;
-          recordVoiceInputDiagnostic({
-            kind: "error",
-            source: "browserPcmCapture",
-            eventDetail: `microphone track ${eventName}`,
-            data: { ...snapshotCaptureStats() },
-          });
-          input.onError({
-            ...translatableMessage(msg("The microphone disconnected.")),
-            code: "microphone-disconnected",
-          });
-        };
-        for (const track of captured.getTracks()) {
-          track.addEventListener("ended", () => onTrackSilenced("ended"), { once: true });
-          // A muted track stays live but delivers only silence.
-          track.addEventListener("mute", () => {
-            muteTimeout ??= setTimeout(() => onTrackSilenced("muted-timeout"), MUTE_GRACE_MS);
-          });
-          track.addEventListener("unmute", () => {
-            clearTimeout(muteTimeout);
-            muteTimeout = undefined;
-          });
-        }
         context.createMediaStreamSource(captured).connect(node);
         // The processor emits silence, keeping the graph active without microphone playback.
         node.connect(context.destination);

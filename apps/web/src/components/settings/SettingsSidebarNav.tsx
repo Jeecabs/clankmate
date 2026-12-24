@@ -12,8 +12,8 @@ import {
   CircleAlertIcon,
   ArchiveIcon,
   FlaskConicalIcon,
-  BookOpenIcon,
   BotIcon,
+  PlugIcon,
   createLucideIcon,
   CalendarClockIcon,
   FileDiffIcon,
@@ -24,7 +24,6 @@ import {
   MessageSquareTextIcon,
   MessagesSquareIcon,
   PanelsTopLeftIcon,
-  PlugIcon,
   KeyboardIcon,
   KeyRoundIcon,
   MicIcon,
@@ -36,6 +35,7 @@ import {
   SmartphoneIcon,
   WrenchIcon,
   XIcon,
+  BookOpenIcon,
 } from "lucide-react";
 import { resolveEventKeys } from "@t3tools/shared/keybindings";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -70,7 +70,6 @@ import {
 } from "./settingsSearch";
 import {
   useAvailableSettingsSearchItems,
-  useHasMcpGatewayEnvironment,
   useHasSecretProvidersEnvironment,
 } from "./useAvailableSettingsSearchItems";
 import { handleSettingsSectionKeyDown } from "./settingsSectionNavigation";
@@ -163,10 +162,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
   const [scrollActiveResult, setScrollActiveResult] = useState(true);
   const mcpIssues = useAtomValue(mcpFailuresByEnvironmentAtom);
   const searchableItems = useAvailableSettingsSearchItems();
-  const navGroups = settingsNavGroups(
-    useHasSecretProvidersEnvironment(),
-    useHasMcpGatewayEnvironment(),
-  );
+  const navGroups = settingsNavGroups(useHasSecretProvidersEnvironment());
   const results = searchSettings(query, searchableItems, m);
   const isSearching = query.trim().length > 0;
   const hasResults = results.length > 0;

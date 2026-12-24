@@ -6,18 +6,19 @@ import {
   T3_CODE_DARK_THEME_COLORS,
   T3_CODE_LIGHT_THEME_COLORS,
 } from "@t3tools/shared/themePalettes";
+
 import indexHtml from "../index.html?raw";
 import { readAppearanceModePreference, readThemePreference } from "./hooks/useTheme";
 import {
   CUSTOM_THEMES_STORAGE_KEY,
   getThemeColorsForMode,
   invalidateCustomThemes,
-  parseThemeHalves,
   resolveThemeAppearance,
   THEME_APPEARANCE_MODE_STORAGE_KEY,
   THEME_FOLLOW_SYSTEM_STORAGE_KEY,
-  THEME_HALVES_STORAGE_KEY,
   toCanonicalThemeColor,
+  parseThemeHalves,
+  THEME_HALVES_STORAGE_KEY,
 } from "./themePalette";
 
 const THEME_STORAGE_KEY = "t3code:theme";

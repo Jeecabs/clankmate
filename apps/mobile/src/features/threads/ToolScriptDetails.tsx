@@ -1,4 +1,4 @@
-import type { OrchestrationV2ToolScript } from "@t3tools/contracts";
+import type { OrchestrationV2ToolScript } from "@t3tools/contracts/orchestrationV2";
 import { toolScriptCalls, toolScriptFacts } from "@t3tools/client-runtime/work-log/tool-script";
 import { useMessages } from "gt-react-native";
 import { View } from "react-native";

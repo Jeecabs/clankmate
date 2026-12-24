@@ -20,7 +20,7 @@ import {
   type SkillSourceContents,
   type SkillSourceInput,
   type SkillUndoResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/skills";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { applyAction, inspectSource, planAction, undoLastChange } from "@t3tools/skills/actions";
 import { PlanError } from "@t3tools/skills/plan";

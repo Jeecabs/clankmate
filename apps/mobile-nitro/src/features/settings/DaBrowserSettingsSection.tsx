@@ -9,9 +9,9 @@ import type {
   DaBrowserBackendMode,
   DaBrowserConfigPatch,
   DaBrowserStatus,
-  EnvironmentId,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@t3tools/contracts/daBrowser";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, type Msg } from "gt-i18n";
 import { useState } from "react";
 

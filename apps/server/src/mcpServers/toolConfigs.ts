@@ -4,7 +4,7 @@
  * docs/user/mcp-servers.md.
  */
 import type * as Path from "effect/Path";
-import type { McpToolId, McpTransportKind } from "@t3tools/contracts";
+import type { McpToolId, McpTransportKind } from "@t3tools/contracts/mcpServers";
 import { expandHome } from "@t3tools/skills/providers";
 
 import type { Definition } from "./definition.ts";

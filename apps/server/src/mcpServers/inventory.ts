@@ -11,7 +11,7 @@ import {
   type McpServerRow,
   McpToolId,
   type McpToolIssue,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
 import { tildify } from "@t3tools/skills/providers";
 import * as Schema from "effect/Schema";
 

@@ -11,7 +11,6 @@ import {
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import {
   McpServersError,
-  type EnvironmentId,
   type McpServerAction,
   type McpServerCheckResult,
   type McpServerInventory,
@@ -21,7 +20,8 @@ import {
   type McpTool,
   type McpToolId,
   type McpTransport,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 import { useGT, useLocale, useMessages, plural, part } from "gt-react";
 import {

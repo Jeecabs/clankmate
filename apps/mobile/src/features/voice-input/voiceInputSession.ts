@@ -1,6 +1,4 @@
 import {
-  emitVoiceInputDiagnosticDump,
-  registerVoiceInputDiagnosticSink,
   VoiceInputController,
   voiceInputBlocksSubmission,
   type VoiceDraftSnapshot,
@@ -8,6 +6,8 @@ import {
   type VoiceRecordingHandler,
   type VoiceInputPhase,
   type VoiceInputState,
+  emitVoiceInputDiagnosticDump,
+  registerVoiceInputDiagnosticSink,
 } from "@t3tools/client-runtime/voice-input";
 
 let mobileVoiceDiagnosticSinkRegistered = false;
@@ -138,6 +138,7 @@ export class VoiceInputSession {
     this.dependencies = dependencies;
     this.controller = new VoiceInputController({
       ...dependencies,
+      retryFailedRecording: true,
       canStart: () => dependencies.canStart(this.snapshot.rawAudio),
       getRecordingHandler: () => this.target?.recordingHandler ?? null,
       onStateChange: (state) => this.handleStateChange(state),

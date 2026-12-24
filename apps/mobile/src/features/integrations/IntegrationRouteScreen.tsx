@@ -5,13 +5,13 @@ import {
   placeIntegrationActions,
   type IntegrationItemGroup,
 } from "@t3tools/client-runtime/state/integrations-logic";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IntegrationAction,
   IntegrationItem,
   IntegrationSummary,
   IntegrationView,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
 import { T, useGT } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

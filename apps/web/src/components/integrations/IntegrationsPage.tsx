@@ -1,10 +1,10 @@
-import {
-  EnvironmentId,
-  type IntegrationAction,
-  type IntegrationItem,
-  type IntegrationSummary,
-  type IntegrationView,
-} from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type {
+  IntegrationAction,
+  IntegrationItem,
+  IntegrationSummary,
+  IntegrationView,
+} from "@t3tools/contracts/integration";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import {

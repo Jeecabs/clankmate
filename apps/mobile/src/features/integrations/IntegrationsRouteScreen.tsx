@@ -1,5 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

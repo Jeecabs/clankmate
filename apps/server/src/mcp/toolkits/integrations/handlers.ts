@@ -1,4 +1,5 @@
-import { type IntegrationError, OrchestratorMcpFailure } from "@t3tools/contracts";
+import type { IntegrationError } from "@t3tools/contracts/integration";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import * as Integrations from "../../../integrations/Integrations.ts";

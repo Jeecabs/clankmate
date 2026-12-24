@@ -8,12 +8,12 @@ import type {
   DaBrowserBackendMode,
   DaBrowserConfigPatch,
   DaBrowserStatus,
-  EnvironmentId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/daBrowser";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { msg, useGT, useMessages, type Msg } from "gt-react-native";
 import { useState } from "react";
 import { Alert } from "react-native";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { ListChoiceRow } from "../../components/ui/ListChoiceRow";

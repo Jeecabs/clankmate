@@ -6,8 +6,8 @@ import {
   type DaBrowserActiveSession,
   type DaBrowserConfigPatch,
   type DaBrowserStatus,
-  type EnvironmentId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/daBrowser";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 import { CopyIcon } from "lucide-react";

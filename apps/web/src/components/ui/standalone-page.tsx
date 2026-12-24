@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import { ClankmateWordmark } from "../T3Wordmark";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {

@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IntegrationAction,
   IntegrationSetupStep,
   IntegrationSummary,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
 import { T, Var } from "gt-react";
 import { CheckIcon, CircleDashedIcon, CircleXIcon, MinusIcon } from "lucide-react";
 import { useState } from "react";

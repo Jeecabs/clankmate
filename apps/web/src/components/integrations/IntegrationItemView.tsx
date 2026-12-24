@@ -1,12 +1,12 @@
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IntegrationAction,
   IntegrationItem,
   IntegrationItemDetail,
   IntegrationSummary,
   IntegrationTimelineEntry,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, plural, part } from "gt-react";
 import { ArrowLeftIcon, ArrowUpIcon, ChevronRightIcon, MessagesSquareIcon } from "lucide-react";

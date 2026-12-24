@@ -1,9 +1,5 @@
-import {
-  EnvironmentAuthorizationError,
-  McpServersError,
-  type McpServerRow,
-  type McpTool,
-} from "@t3tools/contracts";
+import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
+import { McpServersError, type McpServerRow, type McpTool } from "@t3tools/contracts/mcpServers";
 import * as Cause from "effect/Cause";
 import { describe, expect, it } from "vite-plus/test";
 

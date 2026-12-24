@@ -1,4 +1,4 @@
-import type { IntegrationAction, IntegrationSummary } from "@t3tools/contracts";
+import type { IntegrationAction, IntegrationSummary } from "@t3tools/contracts/integration";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

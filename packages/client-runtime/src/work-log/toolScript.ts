@@ -1,4 +1,7 @@
-import type { OrchestrationV2ToolScript, OrchestrationV2TurnItem } from "@t3tools/contracts";
+import type {
+  OrchestrationV2ToolScript,
+  OrchestrationV2TurnItem,
+} from "@t3tools/contracts/orchestrationV2";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import { mSource, msg, part, plural, select, type M } from "gt-i18n";
 

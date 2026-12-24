@@ -8,7 +8,6 @@ import {
   IntegrationActionKind,
   IntegrationActionScope,
   IntegrationTone,
-  ThreadId,
   type IntegrationAction,
   type IntegrationActionField,
   type IntegrationActionResult,
@@ -19,7 +18,8 @@ import {
   type IntegrationTimelineEntry,
   type IntegrationView,
   type IntegrationViewPage,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 
 const TITLE_MAX = 200;

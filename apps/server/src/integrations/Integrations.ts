@@ -38,7 +38,7 @@ import {
   type IntegrationViewInput,
   type IntegrationViewPage,
   type IntegrationsSnapshot,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { CommandResolutionCache, resolveCommandPath } from "@t3tools/shared/shell";
 

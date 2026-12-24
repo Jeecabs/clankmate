@@ -1,14 +1,15 @@
 import { msg, useGT, useMessages } from "gt-react";
 import {
+  type VoiceInputErrorCode,
   getLastVoiceInputDiagnosticDump,
   subscribeVoiceInputDiagnosticDump,
-  type VoiceInputErrorCode,
 } from "@t3tools/client-runtime/voice-input";
 import { useNavigate } from "@tanstack/react-router";
-import { CircleAlertIcon, CopyIcon, XIcon } from "lucide-react";
+import { CircleAlertIcon, XIcon, CopyIcon } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 import { copyVoiceDiagnosticDump } from "~/speech/voiceDiagnostics";
+
 import { Button } from "../ui/button";
 import { VoiceInputPill } from "./VoiceInputPill";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

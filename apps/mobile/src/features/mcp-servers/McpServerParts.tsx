@@ -1,4 +1,4 @@
-import type { McpServerInventory, McpTool, McpTransport } from "@t3tools/contracts";
+import type { McpServerInventory, McpTool, McpTransport } from "@t3tools/contracts/mcpServers";
 import { useGT } from "gt-react-native";
 import { View } from "react-native";
 

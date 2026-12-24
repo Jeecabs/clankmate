@@ -1,12 +1,13 @@
 // /mcp/batchbox: Streamable HTTP MCP endpoint in front of each session's own batchbox process.
 // Takes 2026-07-28 requests as they are and answers the handshake that older clients open with.
-import { BATCHBOX_HTTP_PATH } from "@t3tools/contracts";
+import { BATCHBOX_HTTP_PATH } from "@t3tools/contracts/batchbox";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { HttpServerRequest, HttpServerResponse } from "effect/http";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import { eventStreamResponse } from "../eventStreamResponse.ts";
 import * as HostedMcp from "../mcp/hostedMcp.ts";

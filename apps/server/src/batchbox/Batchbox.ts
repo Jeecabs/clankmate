@@ -9,12 +9,14 @@ import {
   type BatchboxSavings,
   type BatchboxSavingsInput,
   type BatchboxStatus,
+} from "@t3tools/contracts/batchbox";
+import {
   type McpStdioTransport,
   mcpServerVariableRecord,
-  type ProviderInstanceId,
   type ResolvedMcpServer,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/agentTools";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
 import type { McpProviderSessionTools } from "@t3tools/provider-core/server/mcpSession";
 import { runtimePolicyEnvironment } from "@t3tools/provider-core/server/ProviderAdapter";

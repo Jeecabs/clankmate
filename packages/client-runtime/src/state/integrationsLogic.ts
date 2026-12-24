@@ -5,7 +5,7 @@ import type {
   IntegrationSummary,
   IntegrationTimelineEntry,
   IntegrationTone,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
 import * as DateTime from "effect/DateTime";
 
 /** Integrations count time in epoch milliseconds; the app's relative times read ISO strings. */

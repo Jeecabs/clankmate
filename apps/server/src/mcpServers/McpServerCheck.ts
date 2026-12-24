@@ -3,7 +3,7 @@
  * URL over streamable HTTP or the older SSE transport, then runs `initialize` and `tools/list`.
  * Everything it reports back has the definition's secrets scrubbed out.
  */
-import type { McpServerCheckResult, McpToolId } from "@t3tools/contracts";
+import type { McpServerCheckResult, McpToolId } from "@t3tools/contracts/mcpServers";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";

@@ -4,9 +4,8 @@ import {
   BatchboxError,
   type BatchboxOperation,
   type BatchboxStatus,
-  type McpServerTransport,
-  type McpStdioTransport,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/batchbox";
+import type { McpServerTransport, McpStdioTransport } from "@t3tools/contracts/agentTools";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { compareSemverVersions } from "@t3tools/shared/semver";
 import { CommandResolutionCache, resolveCommandPath } from "@t3tools/shared/shell";

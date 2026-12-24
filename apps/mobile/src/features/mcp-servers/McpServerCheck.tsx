@@ -1,9 +1,5 @@
-import type {
-  EnvironmentId,
-  McpServerCheckResult,
-  McpToolId,
-  McpTransport,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { McpServerCheckResult, McpToolId, McpTransport } from "@t3tools/contracts/mcpServers";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import { useGT, useMessages, plural, part } from "gt-react-native";
 import { useState } from "react";

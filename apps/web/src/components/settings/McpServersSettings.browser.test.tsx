@@ -1,12 +1,12 @@
-import {
-  EnvironmentId,
-  type McpServerApplyResult,
-  type McpServerCheckResult,
-  type McpServerInventory,
-  type McpServerPreview,
-} from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type {
+  McpServerApplyResult,
+  McpServerCheckResult,
+  McpServerInventory,
+  McpServerPreview,
+} from "@t3tools/contracts/mcpServers";
 import * as Effect from "effect/Effect";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

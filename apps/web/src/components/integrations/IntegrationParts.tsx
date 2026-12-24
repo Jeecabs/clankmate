@@ -1,4 +1,8 @@
-import type { IntegrationItem, IntegrationItemFact, IntegrationTone } from "@t3tools/contracts";
+import type {
+  IntegrationItem,
+  IntegrationItemFact,
+  IntegrationTone,
+} from "@t3tools/contracts/integration";
 import {
   BotIcon,
   BoxIcon,

@@ -1,4 +1,5 @@
-import type { EnvironmentId, IntegrationViewPage } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { IntegrationViewPage } from "@t3tools/contracts/integration";
 import {
   htmlRenderThemeMessage,
   injectHtmlRenderBootstrap,

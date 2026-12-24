@@ -1,4 +1,5 @@
-import { type McpServersError, OrchestratorMcpFailure } from "@t3tools/contracts";
+import type { McpServersError } from "@t3tools/contracts/mcpServers";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import * as McpServers from "../../../mcpServers/McpServers.ts";

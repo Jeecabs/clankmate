@@ -14,7 +14,7 @@ import {
   McpServersError,
   type McpServerUndoResult,
   McpToolId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/mcpServers";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { tildify } from "@t3tools/skills/providers";
 import * as Context from "effect/Context";

@@ -41,9 +41,9 @@ import {
   type DaBrowserSkillSyncStatus,
   type DaBrowserStatus,
   type DaBrowserSyncSkillsResult,
-  type ProviderDriverKind,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/daBrowser";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { McpProviderSessionTools } from "@t3tools/provider-core/server/mcpSession";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { CommandResolutionCache, resolveCommandPath } from "@t3tools/shared/shell";

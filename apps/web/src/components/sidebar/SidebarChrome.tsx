@@ -2,13 +2,12 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
-  BlocksIcon,
   SettingsIcon,
+  BlocksIcon,
 } from "lucide-react";
-import type { EnvironmentId } from "@t3tools/contracts";
 import type { ReactNode } from "react";
-import { T, useGT, plural, part } from "gt-react";
 import { memo } from "react";
+import { T, useGT, plural, part } from "gt-react";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 
 import { useAtomValue } from "@effect/atom-react";
@@ -24,12 +23,12 @@ import {
 import { hasMcpFailuresAtom } from "../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
-import { ClankmateWordmark } from "../T3Wordmark";
 import {
   useIssuesSupported,
-  usePrimaryEnvironmentId,
   usePullRequestsSupported,
+  usePrimaryEnvironmentId,
 } from "../../state/environments";
+import { ClankmateWordmark } from "../T3Wordmark";
 import { integrationEnvironment } from "../../state/integrations";
 import { useEnvironmentQuery } from "../../state/query";
 import {
@@ -59,6 +58,7 @@ import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUp
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { observeResize } from "~/lib/observeResize";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
   isElectron,
@@ -221,7 +221,8 @@ function SidebarUtilityItem({
   attention?: boolean;
 }) {
   return (
-    <SidebarMenuItem className="relative shrink-0">
+    // Shrinks only when the footer row runs out of room.
+    <SidebarMenuItem className="relative min-w-0 *:max-w-full">
       <SharedTooltipTrigger
         render={
           <SidebarMenuButton aria-label={label} onClick={onClick} size="icon">
@@ -383,8 +384,8 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </>
       )}
       <SidebarThreadUndoNotice />
-      <SidebarUpdatePill />
       <SidebarHostPressureWarning />
+      <SidebarUpdatePill />
     </SidebarMenu>
   );
 });

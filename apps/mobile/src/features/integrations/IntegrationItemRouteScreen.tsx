@@ -6,14 +6,14 @@ import {
   placeIntegrationActions,
   summarizeIntegrationEvents,
 } from "@t3tools/client-runtime/state/integrations-logic";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IntegrationAction,
   IntegrationItem,
   IntegrationItemDetail,
   IntegrationSummary,
   IntegrationTimelineEntry,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/integration";
 import { T, useGT, plural, part } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";

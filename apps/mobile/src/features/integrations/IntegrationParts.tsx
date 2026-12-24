@@ -1,5 +1,9 @@
 import { integrationTimestamp } from "@t3tools/client-runtime/state/integrations-logic";
-import type { IntegrationItem, IntegrationSummary, IntegrationTone } from "@t3tools/contracts";
+import type {
+  IntegrationItem,
+  IntegrationSummary,
+  IntegrationTone,
+} from "@t3tools/contracts/integration";
 import { msg, type Msg } from "gt-react-native";
 import { View } from "react-native";
 

@@ -1,4 +1,8 @@
-import { BatchboxError, type BatchboxSavings, type BatchboxStatus } from "@t3tools/contracts";
+import {
+  BatchboxError,
+  type BatchboxSavings,
+  type BatchboxStatus,
+} from "@t3tools/contracts/batchbox";
 import { formatCount, formatTokens } from "@t3tools/shared/usageFormat";
 import * as Schema from "effect/Schema";
 import { mSource, msg, type M } from "gt-i18n";

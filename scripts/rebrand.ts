@@ -46,6 +46,8 @@ const KEEP = [
   /legacy:\s*"T3 Code/,
   /Application Support\/T3 Code/,
   /T3 Code \\\(/,
+  // The server names a linked machine this way, and clients read the machine's own name out of it.
+  /T3 Code · /,
   // Paths in tests exercise quoting of spaces, which the fork name does not have.
   /\/T3 Code\//,
 ];
