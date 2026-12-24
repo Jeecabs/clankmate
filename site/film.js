@@ -26,6 +26,7 @@ const AGENTS = [
   "Kiro",
   "Pi",
   "fx",
+  "GitHub Copilot",
 ];
 
 // Matrices are column major, as WebGL reads them.
@@ -416,12 +417,15 @@ export async function startFilm({ canvas }) {
     pen.textBaseline = "alphabetic";
     const widths = AGENTS.map((name, row) => {
       const size = pen.measureText(name);
-      pen.fillText(name, 512, (row + 0.5) * 102.4 + 27);
+      pen.fillText(name, 512, middleOf(row) * 1024 + 27);
       return size.width;
     });
     return { canvas: sheet, widths, perUnit: 128 };
   }
 }
+
+/** How far down the sheet of names a row sits, from 0 to 1. */
+const middleOf = (row) => (row + 0.5) / AGENTS.length;
 
 const HALF = Math.SQRT1_2;
 const halves = (apart, model, options, draw) => {
@@ -575,7 +579,7 @@ const ACTS = {
     };
   },
 
-  /** Ten agents, ten steel blocks. They fall, they stack, and you can throw them. */
+  /** Each agent gets a steel block. They fall, they stack, and you can throw them. */
   agents(kit) {
     const { world, parts, stage, labels, lensAt, strike, phone, wake } = kit;
     const DISTANCE = 13;
@@ -616,7 +620,7 @@ const ACTS = {
         createBody({ x: -across / 2 - 1, y: 10, width: 2, height: 60, still: true }),
         createBody({ x: across / 2 + 1, y: 10, width: 2, height: 60, still: true }),
       ];
-      const order = [1, 0, 3, 7, 4, 5, 9, 2, 6, 8];
+      const order = [1, 0, 3, 7, 4, 10, 5, 9, 2, 6, 8];
       let row = 0;
       let used = -across / 2 + 0.5;
       blocks = order.map((name) => {
@@ -722,7 +726,11 @@ const ACTS = {
             lens: view.lens,
             stretch: body.halfWidth - wide / 2,
             mood: warm ? [1.15, 0.3, -0.3, 0.16] : [0.3, 1.15, 0.5, 0.16],
-            label: { row: body.name, scale: labels.perUnit / 1024, half: body.halfWidth },
+            label: {
+              middle: middleOf(body.name),
+              scale: labels.perUnit / 1024,
+              half: body.halfWidth,
+            },
           });
         }
       },

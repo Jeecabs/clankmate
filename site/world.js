@@ -45,7 +45,7 @@ flat in uvec2 surface;
 uniform mat4 model;
 uniform vec4 mood;      // electric gain, violet gain, light turn, position warp
 uniform float signals[16];
-uniform vec4 label;     // atlas row, atlas units per world unit, half width, on
+uniform vec4 label;     // middle of the atlas row, atlas units per world unit, half width, on
 uniform sampler2D labels;
 layout(location = 0) out vec4 light;
 layout(location = 1) out vec4 shape;
@@ -118,7 +118,7 @@ void main() {
   }
   if (kind == 8 && label.w > 0. && normal.z > .5) {
     vec2 uv = vec2(local.x, -local.y) * label.y;
-    float ink = texture(labels, vec2(.5 + uv.x, (label.x + .5) / 10. + uv.y)).r;
+    float ink = texture(labels, vec2(.5 + uv.x, label.x + uv.y)).r;
     burn = ink * .75;
     lit = mix(lit * .5, mood.x > mood.y ? vec2(1.02, 0.) : vec2(.02, 1.05), ink);
   }
@@ -471,7 +471,7 @@ export function createWorld(canvas, { manifest, bytes }) {
       gl.uniform4fv(parts.at("mood"), mood);
       gl.uniform1fv(parts.at("signals"), signals);
       if (label) {
-        gl.uniform4f(parts.at("label"), label.row, label.scale, label.half, 1);
+        gl.uniform4f(parts.at("label"), label.middle, label.scale, label.half, 1);
       } else {
         gl.uniform4f(parts.at("label"), 0, 0, 0, 0);
       }

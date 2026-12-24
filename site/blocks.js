@@ -1,5 +1,5 @@
 // Rigid boxes in a plane: sequential impulses with warm starting, after Erin Catto's Box2D Lite.
-// Small on purpose. It only has to stack ten steel blocks and let you throw them about.
+// Small on purpose. It only has to stack a few steel blocks and let you throw them about.
 
 const GRAVITY = -26;
 const STEP = 1 / 120;
