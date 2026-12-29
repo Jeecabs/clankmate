@@ -8,8 +8,10 @@ import {
   planDelete,
   planFix,
   planFixAll,
+  planFixMany,
   planNew,
   planSet,
+  planSetMany,
   planShare,
   planToggle,
   type Outcome,
@@ -26,7 +28,14 @@ export type SkillAction =
       readonly providers: readonly ProviderId[];
       readonly on: boolean;
     }
+  | {
+      readonly kind: "set-many";
+      readonly names: readonly string[];
+      readonly provider: ProviderId;
+      readonly on: boolean;
+    }
   | { readonly kind: "fix"; readonly name: string }
+  | { readonly kind: "fix-many"; readonly names: readonly string[] }
   | { readonly kind: "fix-all" }
   | { readonly kind: "share"; readonly name: string; readonly prefer?: ProviderId | "store" }
   | { readonly kind: "delete"; readonly name: string }
@@ -51,6 +60,11 @@ function rowNamed(inv: Inventory, name: string): Row {
   return row;
 }
 
+/** Rows for the names, each once, so a repeated name cannot plan the same change twice. */
+function rowsNamed(inv: Inventory, names: readonly string[]): Row[] {
+  return [...new Set(names)].map((name) => rowNamed(inv, name));
+}
+
 /** Turns a request from any interface into the same plan the CLI would make. */
 export async function planAction(ctx: Context, action: SkillAction, cwd: string): Promise<Planned> {
   const inv = scan(ctx);
@@ -62,6 +76,12 @@ export async function planAction(ctx: Context, action: SkillAction, cwd: string)
       return done(planSet(inv, rowNamed(inv, action.name), action.providers, action.on));
     case "fix":
       return done(planFix(inv, rowNamed(inv, action.name)));
+    case "set-many":
+      return done(
+        planSetMany(inv, rowsNamed(inv, action.names), { id: action.provider, on: action.on }),
+      );
+    case "fix-many":
+      return done(planFixMany(inv, rowsNamed(inv, action.names)));
     case "fix-all":
       return done(planFixAll(inv));
     case "share":

@@ -63,7 +63,7 @@ describe("Skills", () => {
         const stale = yield* skills.apply({ action, fingerprint: "stale" });
         assert.deepEqual(stale, { kind: "changed" });
         const applied = yield* skills.apply({ action, fingerprint: preview.fingerprint });
-        assert.deepEqual(applied, { kind: "applied", title: "Turn on review for agy" });
+        assert.deepEqual(applied, { kind: "applied", title: "Turn on review for Antigravity" });
         assert.isTrue(
           NodeFS.lstatSync(
             NodePath.join(home, ".gemini", "config", "skills", "review"),
@@ -71,7 +71,7 @@ describe("Skills", () => {
         );
 
         const undone = yield* skills.undo;
-        assert.deepEqual(undone, { title: "Turn on review for agy" });
+        assert.deepEqual(undone, { title: "Turn on review for Antigravity" });
         const after = yield* skills.list;
         assert.strictEqual(after.rows[0]?.cells.agy?.kind, "off");
       }),

@@ -68,8 +68,8 @@ export function makeContext(input: { home: string; env: Env; storeDir?: string }
       },
       {
         id: "agy",
-        label: "agy",
-        // agy ignores ~/.agents/skills; it only reads .agents/skills inside a project.
+        label: "Antigravity",
+        // The CLI ignores ~/.agents/skills; it only reads .agents/skills inside a project.
         dirs: [
           NodePath.join(gemini, "config", "skills"),
           NodePath.join(gemini, "antigravity-cli", "skills"),
@@ -94,7 +94,8 @@ export function makeContext(input: { home: string; env: Env; storeDir?: string }
       },
       {
         id: "antigravity",
-        label: "Antigravity",
+        // The desktop app keeps its own folder, which the CLI above never reads.
+        label: "Antigravity app",
         dirs: [NodePath.join(gemini, "antigravity", "skills")],
         readsStore: false,
         optional: true,

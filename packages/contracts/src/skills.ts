@@ -104,7 +104,14 @@ export const SkillAction = Schema.Union([
     providers: Schema.Array(SkillToolId),
     on: Schema.Boolean,
   }),
+  Schema.Struct({
+    kind: Schema.Literal("set-many"),
+    names: Schema.Array(SkillName),
+    provider: SkillToolId,
+    on: Schema.Boolean,
+  }),
   Schema.Struct({ kind: Schema.Literal("fix"), name: SkillName }),
+  Schema.Struct({ kind: Schema.Literal("fix-many"), names: Schema.Array(SkillName) }),
   Schema.Struct({ kind: Schema.Literal("fix-all") }),
   Schema.Struct({
     kind: Schema.Literal("share"),
@@ -148,6 +155,10 @@ export const SkillPreview = Schema.Union([
       Schema.Struct({
         id: Schema.Union([SkillToolId, Schema.Literal("store")]),
         label: Schema.String,
+        /** Where the version is, which tools load it, and when a file in it last changed (ISO). */
+        path: Schema.optionalKey(Schema.String),
+        tools: Schema.optionalKey(Schema.Array(SkillToolId)),
+        editedAt: Schema.optionalKey(Schema.String),
       }),
     ),
   }),

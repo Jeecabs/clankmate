@@ -1,34 +1,178 @@
 import type {
+  SkillCopyKind,
+  SkillDuplicateKind,
+  SkillProblem,
+} from "@t3tools/client-runtime/state/skills-logic";
+import type {
   SkillCell,
   SkillInventory,
   SkillIssue,
-  SkillRow,
   SkillStep,
   SkillToolId,
 } from "@t3tools/contracts/skills";
-import { msg } from "gt-react";
+import { msg, part, plural } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
 
-export type SkillsFilter = "all" | "attention";
-
-/** Skills matching every word of the search, in name or description, optionally only problems. */
-export function filterSkillRows(
-  rows: ReadonlyArray<SkillRow>,
-  search: string,
-  filter: SkillsFilter,
-): SkillRow[] {
-  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-  return rows.filter((row) => {
-    if (filter === "attention" && !row.attention) return false;
-    const haystack = `${row.name} ${row.description ?? ""}`.toLowerCase();
-    return words.every((word) => haystack.includes(word));
-  });
+/** One line of the clean-up notice, read after "55 skills need cleaning up". */
+export function problemText(
+  { kind, skills: count }: SkillProblem,
+  tools: string,
+  resolve: MessageResolver,
+): string {
+  switch (kind) {
+    case "broken-link":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} has a broken link in ${{ tools }}`, other: part`${{ count }} have broken links in ${{ tools }}` })}`,
+      );
+    case "unreadable":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} has a SKILL.md that some tools skip`, other: part`${{ count }} have a SKILL.md that some tools skip` })}`,
+      );
+    case "differs":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} has a different version in ${{ tools }}`, other: part`${{ count }} have a different version in ${{ tools }}` })}`,
+      );
+    case "separate":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} has separate copies in ${{ tools }}`, other: part`${{ count }} have separate copies in ${{ tools }}` })}`,
+      );
+    case "loaded-twice":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} loads twice in ${{ tools }}`, other: part`${{ count }} load twice in ${{ tools }}` })}`,
+      );
+    case "spare-copy":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} has a spare copy in ${{ tools }}`, other: part`${{ count }} have spare copies in ${{ tools }}` })}`,
+      );
+    case "naming":
+      return resolve(
+        msg`${plural({ count }, { one: part`${{ count }} has a name or description some tools may reject`, other: part`${{ count }} have a name or description some tools may reject` })}`,
+      );
+  }
 }
 
-/** A tool loads the skill unless the cell is off; a broken link alone loads nothing. */
-export function cellLoads(cell: SkillCell | undefined): boolean {
-  return cell !== undefined && cell.loadsFrom.length > 0;
+/** Names a group of duplicates: the skill when there is one, or how many share the pattern. */
+export function duplicateTitle(
+  {
+    kind,
+    skills,
+    tools,
+  }: {
+    readonly kind: SkillDuplicateKind;
+    readonly skills: ReadonlyArray<string>;
+    /** The tools with the extra copy, as one phrase. */
+    readonly tools: string;
+  },
+  resolve: MessageResolver,
+): string {
+  const count = skills.length;
+  const skill = skills.at(0) ?? "";
+  switch (kind) {
+    case "link":
+      return resolve(
+        msg`${plural({ count }, { "=1": part`${{ skill }} loads twice in ${{ tools }}`, other: part`${{ count }} skills load twice in ${{ tools }}` })}`,
+      );
+    case "spare":
+    case "outside":
+      return resolve(
+        msg`${plural({ count }, { "=1": part`${{ skill }} has a spare copy`, other: part`${{ count }} skills have a spare copy` })}`,
+      );
+    case "version":
+      return resolve(
+        msg`${plural({ count }, { "=1": part`${{ skill }} has versions that differ`, other: part`${{ count }} skills have versions that differ` })}`,
+      );
+    case "separate":
+      return resolve(
+        msg`${plural({ count }, { "=1": part`${{ skill }} has separate copies in ${{ tools }}`, other: part`${{ count }} skills have separate copies in ${{ tools }}` })}`,
+      );
+  }
+}
+
+/** Why a group of duplicates can go, or what the user has to decide first. */
+export function duplicateReason(
+  kind: SkillDuplicateKind,
+  tools: string,
+  resolve: MessageResolver,
+): string {
+  switch (kind) {
+    case "link":
+      return resolve(msg`The shared folder already covers ${{ tools }}, so the links can go.`);
+    case "spare":
+    case "outside":
+      return resolve(msg("The copies are identical."));
+    case "version":
+      return resolve(msg("Pick the version every tool should use."));
+    case "separate":
+      return resolve(msg("Share one copy and every tool can use it."));
+  }
+}
+
+const COPY_LABEL = {
+  shared: msg({ context: "the one copy of a skill that is kept" })`Stays`,
+  link: msg("Link removed"),
+  spare: msg("Moved to the trash"),
+  outside: msg("No longer used"),
+  version: msg("Different version"),
+  separate: msg({ context: "a tool's own copy of a skill" })`Own copy`,
+} as const;
+
+/** What cleaning up does with one copy, or what the copy is while the user still has to pick. */
+export function copyLabel(
+  kind: SkillCopyKind,
+  undecided: boolean,
+  resolve: MessageResolver,
+): string {
+  return kind === "shared" && undecided ? resolve(msg("Shared copy")) : resolve(COPY_LABEL[kind]);
+}
+
+/** What a plan does, in one line per kind of change; the full list of paths sits behind it. */
+export function stepSummary(
+  steps: ReadonlyArray<SkillStep>,
+  resolve: MessageResolver,
+): ReadonlyArray<string> {
+  const paths = (op: "link" | "unlink" | "trash") =>
+    steps.flatMap((step) => (step.op === op ? [step.path] : []));
+  const linked = new Set(paths("link"));
+  const cleared = new Set([...paths("unlink"), ...paths("trash")]);
+  const lines: string[] = [];
+  const trashed = paths("trash").length;
+  if (trashed > 0) {
+    lines.push(
+      resolve(
+        msg`${plural({ count: trashed }, { one: part`Moves ${{ count: trashed }} spare folder to the trash`, other: part`Moves ${{ count: trashed }} spare folders to the trash` })}`,
+      ),
+    );
+  }
+  // A link removed and made again at one path is the same link, now pointing somewhere else.
+  const removed = paths("unlink").filter((path) => !linked.has(path)).length;
+  if (removed > 0) {
+    lines.push(
+      resolve(
+        msg`${plural({ count: removed }, { one: part`Removes ${{ count: removed }} extra link`, other: part`Removes ${{ count: removed }} extra links` })}`,
+      ),
+    );
+  }
+  const repointed = [...linked].filter((path) => cleared.has(path)).length;
+  if (repointed > 0) {
+    lines.push(
+      resolve(
+        msg`${plural({ count: repointed }, { one: part`Points ${{ count: repointed }} link at the shared copy`, other: part`Points ${{ count: repointed }} links at the shared copy` })}`,
+      ),
+    );
+  }
+  const added = linked.size - repointed;
+  if (added > 0) {
+    lines.push(
+      resolve(
+        msg`${plural({ count: added }, { one: part`Adds ${{ count: added }} link to the shared copy`, other: part`Adds ${{ count: added }} links to the shared copies` })}`,
+      ),
+    );
+  }
+  const others = steps.filter(
+    (step) => step.op !== "link" && step.op !== "unlink" && step.op !== "trash",
+  );
+  return [...lines, ...others.map((step) => stepText(step, resolve))];
 }
 
 function toolLabel(inventory: SkillInventory, id: SkillToolId | undefined): string {
@@ -36,52 +180,36 @@ function toolLabel(inventory: SkillInventory, id: SkillToolId | undefined): stri
 }
 
 const CELL_COPY = {
-  on: msg("Uses the shared copy"),
-  own: msg("Uses its own copy"),
-  drift: msg("Uses its own copy, which differs from the shared one"),
-  twice: msg("Loads it twice"),
-  broken: msg("Has a broken link"),
-  off: msg("Off"),
-  denied: msg("Turned off in its config"),
+  on: msg({ context: "a skill is switched on for a tool" })`On`,
+  own: msg("On, from its own copy"),
+  drift: msg("On, from a different version"),
+  twice: msg("On, loaded twice"),
+  broken: msg("Off, its link is broken"),
+  off: msg({ context: "a skill is switched off for a tool" })`Off`,
+  denied: msg({ context: "a skill is switched off for a tool" })`Off`,
 } as const;
 
 export function cellText(cell: SkillCell | undefined, resolve: MessageResolver): string {
   return resolve(CELL_COPY[cell?.kind ?? "off"]);
 }
 
-/** The folder or file behind a cell, for the detail view. */
-export function cellPlace(cell: SkillCell | undefined): string | undefined {
-  if (!cell) return undefined;
-  if (cell.kind === "denied") return cell.configFile;
-  return cell.brokenAt ?? cell.linkedAt ?? cell.ownAt ?? cell.linksTo ?? cell.loadsFrom[0];
-}
-
+/** An issue in a sentence, or null for a duplicate, which the map of its copies shows instead. */
 export function issueText(
   issue: SkillIssue,
   inventory: SkillInventory,
   resolve: MessageResolver,
-): string {
+): string | null {
   const tool = toolLabel(inventory, issue.provider);
   const path = issue.values.path ?? "";
   switch (issue.code) {
     case "broken-link":
       return resolve(msg`${{ tool }} has a broken link at ${{ path }}`);
     case "loaded-twice":
-      return resolve(
-        msg`${{ tool }} already reads the shared folder, so the link at ${{ path }} loads it twice`,
-      );
     case "own-copy-matches":
-      return resolve(
-        msg`${{ tool }} keeps its own copy at ${{ path }}, identical to the shared one`,
-      );
     case "own-copy-differs":
-      return resolve(msg`${{ tool }} keeps its own copy at ${{ path }}, and it differs`);
     case "link-elsewhere-matches":
-      return resolve(msg`${{ tool }} links to ${{ path }}, a copy identical to the shared one`);
     case "link-elsewhere-differs":
-      return resolve(
-        msg`${{ tool }} links to ${{ path }}, a copy that differs from the shared one`,
-      );
+      return null;
     case "not-in-store":
       return resolve(
         msg`Not in the shared folder, so only ${{ tools: issue.values.tools ?? "" }} can use it`,

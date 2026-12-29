@@ -88,6 +88,7 @@ export function SettingsScopeSentence() {
   const pathname = useRenderedSettingsPathname();
   const { environments } = useEnvironments();
   if (pathname === "/settings/access") return <AccessScopeSentence />;
+  if (pathname === "/settings/skills") return <SkillsScopeSentence />;
   if (scope === null || SETTINGS_DEVICE_ONLY_PATHS.has(pathname)) return null;
   const props: SettingsScopeMenuProps = {
     value: scope.search,
@@ -177,6 +178,27 @@ function AccessScopeSentence() {
         groups={[]}
         environments={candidates}
         singleEnvironment={false}
+        onChange={(next) => selectScope({ ...search, machine: next.machine })}
+      />
+    </p>
+  );
+}
+
+/** Skill folders belong to a machine, so projects are left alone and there is no "all". */
+function SkillsScopeSentence() {
+  const { search, selectScope } = useSettingsScope();
+  const { environments } = useEnvironments();
+  if (environments.length < 2) return null;
+  return (
+    <p className="flex min-w-0 flex-wrap items-center gap-1.5 px-3 text-sm text-muted-foreground sm:px-4">
+      <span className="shrink-0">
+        <T>Showing skills on</T>
+      </span>
+      <EnvironmentScopeMenu
+        value={{ machine: search.machine }}
+        groups={[]}
+        environments={environments}
+        singleEnvironment
         onChange={(next) => selectScope({ ...search, machine: next.machine })}
       />
     </p>

@@ -1,23 +1,40 @@
 import { useAtomValue } from "@effect/atom-react";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import {
+  countFixableSkills,
+  countProblemSkills,
+  filterSkillRows,
+  isDuplicateProblem,
+  skillCopies,
+  skillDuplicateGroups,
+  skillLoadsIn,
+  skillProblems,
+  skillProblemTools,
+  type SkillProblem,
+  type SkillProblemKind,
+} from "@t3tools/client-runtime/state/skills-logic";
+import {
   SkillsError,
   type SkillAction,
   type SkillInventory,
   type SkillPreview,
   type SkillRow,
   type SkillSourceContents,
+  type SkillTool,
   type SkillToolId,
 } from "@t3tools/contracts/skills";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
-import { T, useGT, useMessages, Var } from "gt-react";
-import { AlertTriangleIcon, DownloadIcon, RotateCcwIcon, WrenchIcon } from "lucide-react";
+import { part, plural, T, useGT, useLocale, useMessages, Var } from "gt-react";
+import { ChevronRightIcon, DownloadIcon, RotateCcwIcon, SearchIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 
+import { useClientSettings } from "../../hooks/useSettings";
+import { cn } from "../../lib/utils";
 import { useEnvironmentQuery } from "../../state/query";
 import { skillsEnvironment } from "../../state/skills";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { formatDateTimeTimestamp } from "../../timestampFormat";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -28,8 +45,9 @@ import {
   AlertDialogTitle,
 } from "../ui/alert-dialog";
 import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
+import { Button, InlineButton } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import {
   Dialog,
   DialogDescription,
@@ -40,24 +58,30 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { Input } from "../ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Skeleton } from "../ui/skeleton";
 import { Switch } from "../ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 import { toastManager } from "../ui/toast";
+import { Toggle, ToggleGroup } from "../ui/toggle-group";
+import { SettingsGroup } from "./SettingsGroup";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
-import {
-  cellLoads,
-  cellPlace,
-  cellText,
-  filterSkillRows,
-  issueText,
-  stepText,
-  type SkillsFilter,
-} from "./SkillsSettings.logic";
+import { SkillCopyMap, SkillDuplicates, ToolNames } from "./SkillDuplicates";
+import { cellText, issueText, problemText, stepSummary, stepText } from "./SkillsSettings.logic";
+import { SkillToolIcon } from "./SkillToolIcon";
 
 const isSkillsError = Schema.is(SkillsError);
+
+/** A switch the user just flipped, shown before the folders have been read again. */
+interface Flip {
+  readonly on: boolean;
+  /** Null while the change runs; then the scan it was made against, which the next one replaces. */
+  readonly settledOn: SkillInventory | null;
+}
+
+const flipKey = (skill: string, tool: SkillToolId) => `${tool}:${skill}`;
 
 type Plan = Extract<SkillPreview, { kind: "plan" }>;
 type Choice = Extract<SkillPreview, { kind: "choose" }>;
@@ -88,7 +112,7 @@ export function SkillsSettingsPanel() {
   const { environment } = useSettingsScope();
   const connected = environment?.connection.phase === "connected";
   return (
-    <SettingsPageContainer>
+    <SettingsPageContainer width="wide">
       {connected ? (
         <EnvironmentSkills
           key={environment.environmentId}
@@ -107,6 +131,7 @@ export function SkillsSettingsPanel() {
 
 function EnvironmentSkills({ environmentId }: { readonly environmentId: EnvironmentId }) {
   const gt = useGT();
+  const locale = useLocale();
   const messages = useMessages();
   const setting = useSearchableSetting();
   const query = useEnvironmentQuery(skillsEnvironment.inventory({ environmentId, input: {} }));
@@ -124,7 +149,10 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     reportFailure: false,
   });
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<SkillsFilter>("all");
+  const [tool, setTool] = useState<SkillToolId | null>(null);
+  const [problem, setProblem] = useState<SkillProblemKind | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [flips, setFlips] = useState<ReadonlyMap<string, Flip>>(new Map());
   const [openSkill, setOpenSkill] = useState<string | null>(null);
   const [installing, setInstalling] = useState(false);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -135,7 +163,12 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
       ? error.detail
       : gt`The skill folders could not be changed.`;
 
-  const commit = async (action: SkillAction, plan: Plan, afterwards?: () => void) => {
+  /** Resolves to whether the folders changed. */
+  const commit = async (
+    action: SkillAction,
+    plan: Plan,
+    afterwards?: () => void,
+  ): Promise<boolean> => {
     setBusy(true);
     const result = await apply({ environmentId, input: { action, fingerprint: plan.fingerprint } });
     setBusy(false);
@@ -145,7 +178,7 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         title: gt`Skills not changed`,
         description: failureText(squashAtomCommandFailure(result)),
       });
-      return;
+      return false;
     }
     if (result.value.kind === "changed") {
       toastManager.add({
@@ -153,19 +186,26 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         title: gt`The skill folders changed`,
         description: gt`Nothing was changed. Review the new plan.`,
       });
-      await run(action, { afterwards });
-      return;
+      return run(action, { afterwards });
     }
-    if (result.value.kind === "applied") {
-      toastManager.add({ type: "success", title: result.value.title });
-      afterwards?.();
+    if (result.value.kind !== "applied") return false;
+    // A flipped switch already shows what happened.
+    if (action.kind !== "toggle") {
+      const cleanedUp =
+        action.kind === "fix" || action.kind === "fix-many" || action.kind === "fix-all";
+      toastManager.add({
+        type: "success",
+        title: cleanedUp ? gt`Skills cleaned up` : result.value.title,
+      });
     }
+    afterwards?.();
+    return true;
   };
 
   const run = async (
     action: SkillAction,
     options: { readonly confirm?: boolean; readonly afterwards?: (() => void) | undefined } = {},
-  ): Promise<void> => {
+  ): Promise<boolean> => {
     setBusy(true);
     const result = await preview({ environmentId, input: action });
     setBusy(false);
@@ -175,31 +215,31 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
         title: gt`Skills not changed`,
         description: failureText(squashAtomCommandFailure(result)),
       });
-      return;
+      return false;
     }
     const outcome = result.value;
     switch (outcome.kind) {
       case "noop":
         toastManager.add({ type: "info", title: outcome.message });
-        return;
+        return false;
       case "needs-share":
-        if (!("name" in action)) return;
+        if (!("name" in action)) return false;
         setPending({
           kind: "share-first",
           name: action.name,
           message: outcome.message,
           afterwards: () => void run(action, options),
         });
-        return;
+        return false;
       case "choose":
-        if (!("name" in action)) return;
+        if (!("name" in action)) return false;
         setPending({
           kind: "choose",
           name: action.name,
           choice: outcome,
           ...(options.afterwards ? { afterwards: options.afterwards } : {}),
         });
-        return;
+        return false;
       case "plan":
         if (outcome.confirm || options.confirm) {
           setPending({
@@ -208,10 +248,9 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
             plan: outcome,
             ...(options.afterwards ? { afterwards: options.afterwards } : {}),
           });
-          return;
+          return false;
         }
-        await commit(action, outcome, options.afterwards);
-        return;
+        return commit(action, outcome, options.afterwards);
     }
   };
 
@@ -260,18 +299,67 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
     );
   }
 
-  const rows = filterSkillRows(inventory.rows, search, filter);
-  const attention = inventory.rows.filter((row) => row.attention).length;
+  const problems = skillProblems(inventory);
+  const duplicates = reviewing ? skillDuplicateGroups(inventory) : [];
+  // A problem that was just cleaned up leaves its filter behind.
+  const shownProblem = problems.find(({ kind }) => kind === problem) ?? null;
+  const rows = filterSkillRows(inventory.rows, search, shownProblem?.kind ?? null);
   const hasSources = inventory.rows.some((row) => row.source !== undefined);
   const disabled = !canEdit || busy;
   const selected = inventory.rows.find((row) => row.name === openSkill) ?? null;
+
+  const isOn = (row: SkillRow, id: SkillToolId) => {
+    const flip = flips.get(flipKey(row.name, id));
+    return flip && (flip.settledOn === null || flip.settledOn === inventory)
+      ? flip.on
+      : skillLoadsIn(row, id);
+  };
+  const flip = async (row: SkillRow, id: SkillToolId) => {
+    const key = flipKey(row.name, id);
+    const on = !isOn(row, id);
+    setFlips((current) => new Map(current).set(key, { on, settledOn: null }));
+    const applied = await run({ kind: "toggle", name: row.name, provider: id });
+    setFlips((current) => {
+      const next = new Map(current);
+      if (applied) next.set(key, { on, settledOn: inventory });
+      else next.delete(key);
+      return next;
+    });
+  };
+
+  /** The tools a row has the picked problem in; nothing when the notice already names the only one. */
+  const problemPlace = (row: SkillRow, { kind, tools }: SkillProblem) => {
+    const affected = tools.length > 1 ? skillProblemTools(row, kind) : null;
+    if (!affected?.size) return null;
+    const labels = inventory.providers.flatMap(({ id, label }) =>
+      affected.has(id) ? [label] : [],
+    );
+    return new Intl.ListFormat(locale).format(labels);
+  };
 
   return (
     <>
       <SettingsSection
         {...setting("skills")}
+        variant="plain"
         headerAction={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {inventory.lastChange ? (
+              <SharedTooltipTrigger
+                render={
+                  <Button
+                    size="xs"
+                    variant="ghost-muted"
+                    disabled={disabled}
+                    onClick={() => void undoLast()}
+                  />
+                }
+                label={inventory.lastChange.title}
+              >
+                <RotateCcwIcon />
+                <T>Undo last change</T>
+              </SharedTooltipTrigger>
+            ) : null}
             {hasSources ? (
               <Button
                 size="xs"
@@ -282,110 +370,93 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
                 <T>Update from git</T>
               </Button>
             ) : null}
-            <Button size="xs" disabled={disabled} onClick={() => setInstalling(true)}>
+            <Button
+              size="xs"
+              variant="outline"
+              disabled={disabled}
+              onClick={() => setInstalling(true)}
+            >
               <DownloadIcon />
               <T>Install skills</T>
             </Button>
           </div>
         }
       >
-        <SettingsRow
-          title={gt`Shared skills folder`}
-          description={gt`${{ count: inventory.rows.length }} skills in ${{ folder: inventory.storeDir }}. Claude and agy get links to it; Codex and Pi read it themselves.`}
-          control={
-            inventory.lastChange ? (
-              <Button
-                size="xs"
-                variant="outline"
-                disabled={disabled}
-                onClick={() => void undoLast()}
-              >
-                <RotateCcwIcon />
-                <T>Undo last change</T>
-              </Button>
-            ) : null
-          }
-        />
-        {attention > 0 ? (
-          <SettingsRow
-            title={gt`${{ count: attention }} skills need attention`}
-            description={gt`Broken links, skills loaded twice, and copies that match or differ from the shared one.`}
-            control={
-              <div className="flex items-center gap-2">
-                <Button
-                  size="xs"
-                  variant="outline"
-                  onClick={() => setFilter(filter === "attention" ? "all" : "attention")}
-                >
-                  {filter === "attention" ? <T>Show all</T> : <T>Show them</T>}
-                </Button>
-                <Button size="xs" disabled={disabled} onClick={() => void run({ kind: "fix-all" })}>
-                  <WrenchIcon />
-                  <T>Fix automatically</T>
-                </Button>
-              </div>
-            }
-          />
-        ) : null}
-        {inventory.configErrors.map((error) => (
-          <SettingsRow
-            key={error}
-            title={gt`A config file could not be read`}
-            description={error}
-          />
-        ))}
-        {!canEdit ? (
-          <p className="px-4 py-3 text-sm text-muted-foreground">
-            <T>You can view these skills, but this connection is not allowed to change them.</T>
-          </p>
-        ) : null}
-      </SettingsSection>
-
-      <SettingsSection title={gt`Skills by tool`}>
-        <div className="px-4 py-3">
-          <Input
-            value={search}
-            onChange={(event) => setSearch(event.currentTarget.value)}
-            placeholder={gt`Search skills`}
-            aria-label={gt`Search skills`}
-          />
-        </div>
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>
-                  <T>Skill</T>
-                </TableHead>
-                {inventory.providers.map((tool) => (
-                  <TableHead key={tool.id} className="text-center">
-                    {tool.label}
-                  </TableHead>
-                ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((row) => (
-                <SkillTableRow
-                  key={row.name}
-                  row={row}
-                  inventory={inventory}
-                  disabled={disabled}
-                  onOpen={() => setOpenSkill(row.name)}
-                  onToggle={(tool) => void run({ kind: "toggle", name: row.name, provider: tool })}
-                />
-              ))}
-            </TableBody>
-          </Table>
-          {rows.length === 0 ? (
-            <p className="px-4 py-6 text-center text-sm text-muted-foreground">
-              {inventory.rows.length === 0 ? (
-                <T>No skills found on this machine.</T>
-              ) : (
-                <T>No skills match.</T>
-              )}
+        <div className="@container/skills grid grid-cols-1 gap-4">
+          {problems.length > 0 && duplicates.length === 0 ? (
+            <CleanUpNotice
+              inventory={inventory}
+              problems={problems}
+              shown={shownProblem?.kind ?? null}
+              disabled={disabled}
+              onShow={setProblem}
+              onReview={() => setReviewing(true)}
+              onCleanUp={() => void run({ kind: "fix-all" })}
+            />
+          ) : null}
+          {inventory.configErrors.map((error) => (
+            <p key={error} className="px-3 text-sm text-warning-foreground sm:px-4">
+              {gt`A config file could not be read`}: {error}
+            </p>
+          ))}
+          {!canEdit ? (
+            <p className="px-3 text-sm text-muted-foreground sm:px-4">
+              <T>You can view these skills, but this connection is not allowed to change them.</T>
             </p>
           ) : null}
+          {duplicates.length > 0 ? (
+            <SkillDuplicates
+              groups={duplicates}
+              tools={inventory.providers}
+              disabled={disabled}
+              onBack={() => setReviewing(false)}
+              onOpen={setOpenSkill}
+              onRun={(action) => void run(action)}
+            />
+          ) : (
+            <>
+              <div className="grid grid-cols-1 gap-2.5 px-3 sm:px-4">
+                <SkillSearch count={inventory.rows.length} value={search} onChange={setSearch} />
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">
+                  <ToolFilter inventory={inventory} isOn={isOn} value={tool} onChange={setTool} />
+                  {tool === null ? null : (
+                    <SetListedSkills
+                      rows={rows}
+                      tool={tool}
+                      disabled={disabled}
+                      isOn={isOn}
+                      onRun={(action) => void run(action)}
+                    />
+                  )}
+                </div>
+              </div>
+              {rows.length > 0 ? (
+                <ul>
+                  {rows.map((row) => (
+                    <SkillListRow
+                      key={row.name}
+                      row={row}
+                      tools={inventory.providers.filter(({ id }) => tool === null || id === tool)}
+                      single={tool !== null}
+                      where={shownProblem ? problemPlace(row, shownProblem) : null}
+                      disabled={!canEdit}
+                      isOn={isOn}
+                      onOpen={() => setOpenSkill(row.name)}
+                      onFlip={(id) => void flip(row, id)}
+                    />
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-4 py-6 text-center text-sm text-muted-foreground">
+                  {inventory.rows.length === 0 ? (
+                    <T>No skills found on this machine.</T>
+                  ) : (
+                    <T>No skills match.</T>
+                  )}
+                </p>
+              )}
+            </>
+          )}
         </div>
       </SettingsSection>
 
@@ -395,6 +466,8 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
           row={selected}
           inventory={inventory}
           disabled={disabled}
+          isOn={isOn}
+          onFlip={(id) => void flip(selected, id)}
           onClose={() => setOpenSkill(null)}
           onRun={(action) => void run(action)}
         />
@@ -414,6 +487,7 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
 
       <PendingDialog
         pending={pending}
+        tools={inventory.providers}
         busy={busy}
         resolve={messages}
         onClose={() => setPending(null)}
@@ -437,93 +511,326 @@ function EnvironmentSkills({ environmentId }: { readonly environmentId: Environm
   );
 }
 
-const CELL_BADGES = {
-  own: "info",
-  drift: "warning",
-  twice: "warning",
-  broken: "error",
-  denied: "outline",
-} as const;
-
-function SkillTableRow({
-  row,
+/** Why skills need cleaning up, by cause, since one habit usually explains dozens of warnings. */
+function CleanUpNotice({
   inventory,
+  problems,
+  shown,
   disabled,
-  onOpen,
-  onToggle,
+  onShow,
+  onReview,
+  onCleanUp,
 }: {
-  readonly row: SkillRow;
   readonly inventory: SkillInventory;
+  readonly problems: ReadonlyArray<SkillProblem>;
+  readonly shown: SkillProblemKind | null;
   readonly disabled: boolean;
-  readonly onOpen: () => void;
-  readonly onToggle: (tool: SkillToolId) => void;
+  readonly onShow: (problem: SkillProblemKind | null) => void;
+  readonly onReview: () => void;
+  readonly onCleanUp: () => void;
 }) {
   const gt = useGT();
+  const locale = useLocale();
   const messages = useMessages();
+  const count = countProblemSkills(inventory.rows);
   return (
-    <TableRow>
-      <TableCell className="max-w-80">
-        <Button
-          variant="ghost"
-          size="xs"
-          onClick={onOpen}
-          aria-label={gt`Open ${{ skill: row.name }}`}
-        >
-          {row.attention ? <AlertTriangleIcon className="text-warning" /> : null}
-          {row.name}
-        </Button>
-        {row.description ? (
-          <p className="truncate px-2 text-xs text-muted-foreground">{row.description}</p>
-        ) : null}
-      </TableCell>
-      {inventory.providers.map((tool) => {
-        const cell = row.cells[tool.id];
-        const badge =
-          cell && cell.kind in CELL_BADGES
-            ? CELL_BADGES[cell.kind as keyof typeof CELL_BADGES]
-            : null;
-        return (
-          <TableCell key={tool.id} className="text-center">
-            <div className="inline-flex flex-col items-center gap-1">
-              <Switch
-                size="sm"
-                checked={cellLoads(cell)}
-                disabled={disabled}
-                onCheckedChange={() => onToggle(tool.id)}
-                aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}: ${{ state: cellText(cell, messages) }}`}
-              />
-              {badge && cell ? <CellBadge kind={cell.kind} variant={badge} /> : null}
-            </div>
-          </TableCell>
-        );
-      })}
-    </TableRow>
+    <SettingsGroup divided={false}>
+      <div className="flex flex-wrap items-start gap-x-6 gap-y-3 px-3 py-3 sm:px-4">
+        <div className="min-w-0 flex-1 basis-72">
+          <h3 className="text-sm font-medium">
+            {gt`${plural({ count }, { one: part`${{ count }} skill needs cleaning up`, other: part`${{ count }} skills need cleaning up` })}`}
+          </h3>
+          <ul className="mt-1 grid gap-0.5">
+            {problems.map((problem) => {
+              const showing = shown === problem.kind;
+              const tools = inventory.providers.flatMap((tool) =>
+                problem.tools.includes(tool.id) ? [tool.label] : [],
+              );
+              return (
+                <li
+                  key={problem.kind}
+                  className={cn("text-sm", showing ? "text-foreground" : "text-muted-foreground")}
+                >
+                  {problemText(problem, new Intl.ListFormat(locale).format(tools), messages)}
+                  {isDuplicateProblem(problem.kind) ? null : (
+                    <>
+                      {" "}
+                      <InlineButton
+                        className="ms-1.5"
+                        aria-pressed={showing}
+                        onClick={() => onShow(showing ? null : problem.kind)}
+                      >
+                        {showing ? <T>Show all</T> : <T>Show them</T>}
+                      </InlineButton>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="flex gap-2">
+          {problems.some(({ kind }) => isDuplicateProblem(kind)) ? (
+            <Button size="xs" variant="outline" onClick={onReview}>
+              <T>Review duplicates</T>
+            </Button>
+          ) : null}
+          {countFixableSkills(inventory.rows) > 0 ? (
+            <Button size="xs" disabled={disabled} onClick={onCleanUp}>
+              <T>Clean up</T>
+            </Button>
+          ) : null}
+        </div>
+      </div>
+    </SettingsGroup>
   );
 }
 
-function CellBadge({
-  kind,
-  variant,
+function SkillSearch({
+  count,
+  value,
+  onChange,
 }: {
-  readonly kind: string;
-  readonly variant: (typeof CELL_BADGES)[keyof typeof CELL_BADGES];
+  readonly count: number;
+  readonly value: string;
+  readonly onChange: (value: string) => void;
 }) {
   const gt = useGT();
-  const label =
-    kind === "own"
-      ? gt`Own copy`
-      : kind === "drift"
-        ? gt`Differs`
-        : kind === "twice"
-          ? gt`Twice`
-          : kind === "broken"
-            ? gt`Broken`
-            : gt`Config`;
   return (
-    <Badge variant={variant} size="sm">
-      {label}
-    </Badge>
+    <InputGroup
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (event.nativeEvent.isComposing || value === "") return;
+        event.preventDefault();
+        event.stopPropagation();
+        onChange("");
+      }}
+    >
+      <InputGroupAddon>
+        <SearchIcon aria-hidden />
+      </InputGroupAddon>
+      <InputGroupInput
+        type="text"
+        role="searchbox"
+        enterKeyHint="search"
+        spellCheck={false}
+        autoComplete="off"
+        aria-label={gt`Search skills`}
+        placeholder={gt`${plural({ count }, { one: part`Search ${{ count }} skill`, other: part`Search ${{ count }} skills` })}`}
+        value={value}
+        onChange={(event) => onChange(event.currentTarget.value)}
+      />
+      {value === "" ? null : (
+        <InputGroupAddon align="inline-end">
+          <Button
+            size="icon-micro"
+            variant="ghost-muted"
+            aria-label={gt`Clear search`}
+            onClick={() => onChange("")}
+          >
+            <XIcon />
+          </Button>
+        </InputGroupAddon>
+      )}
+    </InputGroup>
   );
+}
+
+const ALL_TOOLS = "all";
+
+/** Names each logo the rows use, and narrows the list to one tool's switches. */
+function ToolFilter({
+  inventory,
+  isOn,
+  value,
+  onChange,
+}: {
+  readonly inventory: SkillInventory;
+  readonly isOn: (row: SkillRow, tool: SkillToolId) => boolean;
+  readonly value: SkillToolId | null;
+  readonly onChange: (tool: SkillToolId | null) => void;
+}) {
+  const gt = useGT();
+  return (
+    <div className="min-w-0 overflow-x-auto">
+      <ToggleGroup
+        aria-label={gt`Show skills for`}
+        value={[value ?? ALL_TOOLS]}
+        onValueChange={([next]) =>
+          onChange(inventory.providers.find((tool) => tool.id === next)?.id ?? null)
+        }
+      >
+        <Toggle value={ALL_TOOLS}>
+          <T context="every agent tool, such as Claude and Codex">All</T>
+        </Toggle>
+        {inventory.providers.map((tool) => (
+          <Toggle key={tool.id} value={tool.id}>
+            <SkillToolIcon tool={tool.id} label={tool.label} />
+            {tool.label}
+            <span className="font-normal text-muted-foreground tabular-nums">
+              {inventory.rows.filter((row) => isOn(row, tool.id)).length}
+            </span>
+          </Toggle>
+        ))}
+      </ToggleGroup>
+    </div>
+  );
+}
+
+/** Turns every listed skill on for the picked tool, or off once they all are. */
+function SetListedSkills({
+  rows,
+  tool,
+  disabled,
+  isOn,
+  onRun,
+}: {
+  readonly rows: ReadonlyArray<SkillRow>;
+  readonly tool: SkillToolId;
+  readonly disabled: boolean;
+  readonly isOn: (row: SkillRow, tool: SkillToolId) => boolean;
+  readonly onRun: (action: SkillAction) => void;
+}) {
+  const gt = useGT();
+  // A skill outside the shared folder has to be shared before another tool can use it.
+  const off = rows.filter((row) => !isOn(row, tool) && row.store !== undefined);
+  const on = off.length > 0;
+  const names = (on ? off : rows.filter((row) => isOn(row, tool))).map((row) => row.name);
+  const count = names.length;
+  if (count < 2) return null;
+  return (
+    <Button
+      size="xs"
+      variant="outline"
+      disabled={disabled}
+      onClick={() => onRun({ kind: "set-many", names, provider: tool, on })}
+    >
+      {on
+        ? gt`${plural({ count }, { one: part`Turn on ${{ count }} skill`, other: part`Turn on ${{ count }} skills` })}`
+        : gt`${plural({ count }, { one: part`Turn off ${{ count }} skill`, other: part`Turn off ${{ count }} skills` })}`}
+    </Button>
+  );
+}
+
+function SkillListRow({
+  row,
+  tools,
+  single,
+  where,
+  disabled,
+  isOn,
+  onOpen,
+  onFlip,
+}: {
+  readonly row: SkillRow;
+  readonly tools: ReadonlyArray<SkillTool>;
+  /** One tool is picked, so its switch stands in for the row of logos. */
+  readonly single: boolean;
+  /** Where the picked problem happens, when that differs from row to row. */
+  readonly where: string | null;
+  readonly disabled: boolean;
+  readonly isOn: (row: SkillRow, tool: SkillToolId) => boolean;
+  readonly onOpen: () => void;
+  readonly onFlip: (tool: SkillToolId) => void;
+}) {
+  const gt = useGT();
+  const messages = useMessages();
+  const on = tools.filter((tool) => isOn(row, tool.id)).map((tool) => tool.id);
+  return (
+    <li className="relative flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg px-3 py-1.5 hover:bg-accent/40 sm:px-4 @xl/skills:flex-nowrap">
+      <div className="min-w-0 flex-1 basis-full @xl/skills:basis-0">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpen}
+            className={cn(
+              "min-w-0 truncate rounded-sm text-left text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset",
+              on.length === 0 && "text-muted-foreground",
+            )}
+          >
+            {row.name}
+          </button>
+          {where === null ? (
+            <SkillTag row={row} />
+          ) : (
+            <Badge variant="outline" size="sm">
+              {where}
+            </Badge>
+          )}
+        </div>
+        {row.description ? (
+          <p dir="auto" className="truncate text-xs leading-5 text-muted-foreground">
+            {row.description}
+          </p>
+        ) : null}
+      </div>
+      {single ? (
+        tools.map((tool) => (
+          <div key={tool.id} className="relative flex">
+            <Switch
+              size="sm"
+              checked={on.includes(tool.id)}
+              disabled={disabled}
+              onCheckedChange={() => onFlip(tool.id)}
+              aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}`}
+            />
+          </div>
+        ))
+      ) : (
+        <ToggleGroup
+          multiple
+          variant="default"
+          size="xs"
+          value={on}
+          disabled={disabled}
+          className="relative"
+          aria-label={gt`Tools that use ${{ skill: row.name }}`}
+        >
+          {tools.map((tool) => (
+            <SharedTooltipTrigger
+              key={tool.id}
+              render={
+                <Toggle
+                  value={tool.id}
+                  onPressedChange={() => onFlip(tool.id)}
+                  aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}`}
+                />
+              }
+              label={`${tool.label}: ${cellText(row.cells[tool.id], messages)}`}
+            >
+              <SkillToolIcon
+                tool={tool.id}
+                label={tool.label}
+                className={cn(!on.includes(tool.id) && "opacity-40 grayscale dark:brightness-150")}
+              />
+            </SharedTooltipTrigger>
+          ))}
+        </ToggleGroup>
+      )}
+    </li>
+  );
+}
+
+/**
+ * Names what is unusual about a row. Extra copies are left to the clean-up notice, because a tag
+ * on nearly every row says nothing.
+ */
+function SkillTag({ row }: { readonly row: SkillRow }) {
+  const gt = useGT();
+  if (skillProblemTools(row, "broken-link") !== null) {
+    return <Badge variant="error" size="sm">{gt`Broken link`}</Badge>;
+  }
+  if (skillProblemTools(row, "unreadable") !== null) {
+    return <Badge variant="error" size="sm">{gt`Unreadable`}</Badge>;
+  }
+  if (skillProblemTools(row, "differs") !== null) {
+    return <Badge variant="warning" size="sm">{gt`Versions differ`}</Badge>;
+  }
+  const only = row.issues.find((issue) => issue.code === "not-in-store")?.values.tools;
+  if (only) {
+    return <Badge variant="outline" size="sm">{gt`Only in ${{ tools: only }}`}</Badge>;
+  }
+  return null;
 }
 
 function SkillDetailDialog({
@@ -531,6 +838,8 @@ function SkillDetailDialog({
   row,
   inventory,
   disabled,
+  isOn,
+  onFlip,
   onClose,
   onRun,
 }: {
@@ -538,6 +847,8 @@ function SkillDetailDialog({
   readonly row: SkillRow;
   readonly inventory: SkillInventory;
   readonly disabled: boolean;
+  readonly isOn: (row: SkillRow, tool: SkillToolId) => boolean;
+  readonly onFlip: (tool: SkillToolId) => void;
   readonly onClose: () => void;
   readonly onRun: (action: SkillAction) => void;
 }) {
@@ -548,6 +859,9 @@ function SkillDetailDialog({
   );
   const fixable = row.issues.some((issue) => issue.remedy === "fix");
   const shareable = row.issues.some((issue) => issue.remedy === "share");
+  const off = inventory.providers.filter((tool) => !tool.optional && !isOn(row, tool.id));
+  const copies = skillCopies(row, inventory.providers);
+  const notes = row.issues.flatMap((issue) => issueText(issue, inventory, messages) ?? []);
   return (
     <Dialog
       open
@@ -561,77 +875,76 @@ function SkillDetailDialog({
           <DialogDescription>{row.description ?? gt`No description`}</DialogDescription>
         </DialogHeader>
         <DialogPanel>
-          <div className="grid gap-4">
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt className="text-muted-foreground">
-                <T>Shared copy</T>
-              </dt>
-              <dd className="break-all">{row.store ?? gt`Not in the shared folder`}</dd>
-              {row.source ? (
-                <>
-                  <dt className="text-muted-foreground">
-                    <T>Installed from</T>
-                  </dt>
-                  <dd className="break-all">{row.source}</dd>
-                </>
-              ) : null}
-              {inventory.providers.map((tool) => {
-                const cell = row.cells[tool.id];
-                const place = cellPlace(cell);
-                return (
-                  <div key={tool.id} className="contents">
-                    <dt className="text-muted-foreground">{tool.label}</dt>
-                    <dd className="flex items-center gap-2">
-                      <Switch
-                        size="sm"
-                        checked={cellLoads(cell)}
-                        disabled={disabled}
-                        onCheckedChange={() =>
-                          onRun({ kind: "toggle", name: row.name, provider: tool.id })
-                        }
-                        aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}`}
-                      />
-                      <span>{cellText(cell, messages)}</span>
-                      {place ? (
-                        <span className="truncate text-muted-foreground">{place}</span>
-                      ) : null}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-            {row.issues.length > 0 ? (
-              <ul className="grid gap-1.5 text-sm">
-                {row.issues.map((issue) => (
-                  <li
-                    key={`${issue.code}-${issue.provider ?? ""}-${issue.text}`}
-                    className="flex gap-2"
-                  >
-                    <Badge
-                      variant={
-                        issue.level === "error"
-                          ? "error"
-                          : issue.level === "warn"
-                            ? "warning"
-                            : "info"
-                      }
+          <div className="@container/skills grid grid-cols-1 gap-5">
+            <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+              {inventory.providers.map((tool) => (
+                <li key={tool.id}>
+                  <label className="flex min-h-8 cursor-pointer items-center gap-2.5 text-sm">
+                    <SkillToolIcon tool={tool.id} label={tool.label} />
+                    <span className="min-w-0 flex-1 truncate">{tool.label}</span>
+                    <Switch
                       size="sm"
-                    >
-                      {issue.level === "error"
-                        ? gt`Error`
-                        : issue.level === "warn"
-                          ? gt`Warning`
-                          : gt`Note`}
-                    </Badge>
-                    <span>{issueText(issue, inventory, messages)}</span>
-                  </li>
-                ))}
-              </ul>
+                      checked={isOn(row, tool.id)}
+                      disabled={disabled}
+                      onCheckedChange={() => onFlip(tool.id)}
+                      aria-label={gt`${{ skill: row.name }} in ${{ tool: tool.label }}`}
+                    />
+                  </label>
+                </li>
+              ))}
+            </ul>
+            {row.issues.length > 0 ? (
+              <div className="grid gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                  <div className="grid min-w-0 flex-1 basis-64 gap-1 text-sm">
+                    {copies.length > 0 ? (
+                      <h3 className="font-medium">
+                        {gt`${plural({ count: copies.length }, { one: part`Found in ${{ count: copies.length }} folder`, other: part`Found in ${{ count: copies.length }} folders` })}`}
+                      </h3>
+                    ) : null}
+                    {notes.map((note) => (
+                      <p key={note} className="wrap-anywhere">
+                        {note}
+                      </p>
+                    ))}
+                  </div>
+                  <div className="flex gap-2">
+                    {shareable ? (
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        disabled={disabled}
+                        onClick={() => onRun({ kind: "share", name: row.name })}
+                      >
+                        {row.store === undefined ? <T>Share one copy</T> : <T>Choose version</T>}
+                      </Button>
+                    ) : null}
+                    {fixable ? (
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        disabled={disabled}
+                        onClick={() => onRun({ kind: "fix", name: row.name })}
+                      >
+                        <T>Clean up</T>
+                      </Button>
+                    ) : null}
+                  </div>
+                </div>
+                {copies.length > 0 ? (
+                  <SkillCopyMap copies={copies} tools={inventory.providers} />
+                ) : null}
+              </div>
+            ) : null}
+            {row.source ? (
+              <p className="text-sm wrap-anywhere">
+                {gt`Installed from ${{ source: row.source }}`}
+              </p>
             ) : null}
             {row.skillFile ? (
               <div className="grid gap-1.5">
-                <p className="text-xs text-muted-foreground">{row.skillFile}</p>
-                <pre className="max-h-72 overflow-auto rounded-lg border bg-muted/30 p-3 text-xs whitespace-pre-wrap">
+                <p className="font-mono text-xs text-muted-foreground">{row.skillFile}</p>
+                <pre className="max-h-80 overflow-auto rounded-lg bg-muted/40 p-3 text-xs leading-relaxed whitespace-pre-wrap">
                   {file.data?.text ?? (file.error ? file.error : gt`Loading SKILL.md`)}
                 </pre>
               </div>
@@ -640,53 +953,77 @@ function SkillDetailDialog({
         </DialogPanel>
         <DialogFooter variant="bare">
           <Button
-            variant="destructive"
+            variant="destructive-outline"
             disabled={disabled}
             onClick={() => onRun({ kind: "delete", name: row.name })}
           >
             <T>Delete everywhere</T>
           </Button>
           <div className="flex-1" />
-          {shareable ? (
+          {off.length > 0 ? (
             <Button
               variant="outline"
               disabled={disabled}
-              onClick={() => onRun({ kind: "share", name: row.name })}
+              onClick={() =>
+                onRun({
+                  kind: "set",
+                  name: row.name,
+                  providers: inventory.providers
+                    .filter((tool) => !tool.optional)
+                    .map((tool) => tool.id),
+                  on: true,
+                })
+              }
             >
-              <T>Share one copy</T>
+              <T>Turn on for all tools</T>
             </Button>
           ) : null}
-          {fixable ? (
-            <Button
-              variant="outline"
-              disabled={disabled}
-              onClick={() => onRun({ kind: "fix", name: row.name })}
-            >
-              <T>Fix</T>
-            </Button>
-          ) : null}
-          <Button
-            variant="outline"
-            disabled={disabled}
-            onClick={() =>
-              onRun({
-                kind: "set",
-                name: row.name,
-                providers: inventory.providers
-                  .filter((tool) => !tool.optional)
-                  .map((tool) => tool.id),
-                on: true,
-              })
-            }
-          >
-            <T>Turn on for all tools</T>
-          </Button>
           <Button onClick={onClose}>
             <T>Done</T>
           </Button>
         </DialogFooter>
       </DialogPopup>
     </Dialog>
+  );
+}
+
+/** Up to this many changes are listed; more are summed up, with the list a click away. */
+const LISTED_STEPS = 6;
+
+function PlanSteps({
+  steps,
+  resolve,
+}: {
+  readonly steps: Plan["steps"];
+  readonly resolve: ReturnType<typeof useMessages>;
+}) {
+  const list = (lines: ReadonlyArray<string>) => (
+    <ul className="grid list-disc gap-1 pl-5 text-muted-foreground">
+      {lines.map((line, index) => (
+        // oxlint-disable-next-line react/no-array-index-key -- steps repeat paths and are shown in order
+        <li key={index} className="wrap-anywhere">
+          {line}
+        </li>
+      ))}
+    </ul>
+  );
+  const every = steps.map((step) => stepText(step, resolve));
+  if (steps.length <= LISTED_STEPS) return list(every);
+  return (
+    <>
+      {list(stepSummary(steps, resolve))}
+      <Collapsible>
+        <CollapsibleTrigger
+          render={<Button size="xs" variant="ghost-muted" className="group/steps" />}
+        >
+          <ChevronRightIcon className="transition-transform group-data-panel-open/steps:rotate-90" />
+          <T>Every change</T>
+        </CollapsibleTrigger>
+        <CollapsiblePanel>
+          <div className="pt-1 text-xs">{list(every)}</div>
+        </CollapsiblePanel>
+      </Collapsible>
+    </>
   );
 }
 
@@ -860,8 +1197,50 @@ function InstallSkillsDialog({
   );
 }
 
+/** The versions of one skill, told apart by where they are, who uses them and when they changed. */
+function VersionChoices({
+  options,
+  tools,
+  onChoose,
+}: {
+  readonly options: Choice["options"];
+  readonly tools: ReadonlyArray<SkillTool>;
+  readonly onChoose: (id: Choice["options"][number]["id"]) => void;
+}) {
+  const gt = useGT();
+  const timestampFormat = useClientSettings((settings) => settings.timestampFormat);
+  const dates = options.flatMap(({ editedAt }) => editedAt ?? []);
+  const newest = new Set(dates).size > 1 ? dates.toSorted().at(-1) : undefined;
+  return (
+    <ul className="@container/skills grid gap-4 px-6 pb-4">
+      {options.map((option) => (
+        <li key={option.id} className="flex items-center justify-between gap-4">
+          <div className="grid min-w-0 gap-1 text-xs">
+            <span className="font-mono wrap-anywhere">{option.path ?? option.label}</span>
+            {option.tools ? <ToolNames ids={option.tools} tools={tools} /> : null}
+            {option.editedAt ? (
+              <span className="flex items-center gap-2 text-muted-foreground">
+                {gt`Edited ${{ date: formatDateTimeTimestamp(option.editedAt, timestampFormat) }}`}
+                {option.editedAt === newest ? (
+                  <Badge variant="outline" size="sm">
+                    <T context="the version of a skill edited last">Newest</T>
+                  </Badge>
+                ) : null}
+              </span>
+            ) : null}
+          </div>
+          <Button size="xs" variant="outline" onClick={() => onChoose(option.id)}>
+            <T>Use this one</T>
+          </Button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function PendingDialog({
   pending,
+  tools,
   busy,
   resolve,
   onClose,
@@ -870,6 +1249,7 @@ function PendingDialog({
   onShareFirst,
 }: {
   readonly pending: Pending | null;
+  readonly tools: ReadonlyArray<SkillTool>;
   readonly busy: boolean;
   readonly resolve: ReturnType<typeof useMessages>;
   readonly onClose: () => void;
@@ -881,6 +1261,21 @@ function PendingDialog({
   readonly onShareFirst: (pending: Extract<Pending, { kind: "share-first" }>) => void;
 }) {
   const gt = useGT();
+  const confirmTitle = ({ action, plan }: Extract<Pending, { kind: "confirm" }>) => {
+    if (action.kind === "fix-all") return gt`Clean up every skill?`;
+    if (action.kind === "fix-many") {
+      const count = action.names.length;
+      return gt`${plural({ count }, { one: part`Clean up ${{ count }} skill?`, other: part`Clean up ${{ count }} skills?` })}`;
+    }
+    if (action.kind === "set-many") {
+      const count = action.names.length;
+      const tool = tools.find(({ id }) => id === action.provider)?.label ?? action.provider;
+      return action.on
+        ? gt`${plural({ count }, { one: part`Turn on ${{ count }} skill for ${{ tool }}?`, other: part`Turn on ${{ count }} skills for ${{ tool }}?` })}`
+        : gt`${plural({ count }, { one: part`Turn off ${{ count }} skill for ${{ tool }}?`, other: part`Turn off ${{ count }} skills for ${{ tool }}?` })}`;
+    }
+    return plan.title;
+  };
   return (
     <AlertDialog
       open={pending !== null}
@@ -892,54 +1287,53 @@ function PendingDialog({
         {pending?.kind === "confirm" ? (
           <>
             <AlertDialogHeader>
-              <AlertDialogTitle>{pending.plan.title}</AlertDialogTitle>
+              <AlertDialogTitle>{confirmTitle(pending)}</AlertDialogTitle>
               <AlertDialogDescription>
-                <T>Folders that are removed go to the trash, and Undo reverses the whole change.</T>
+                {pending.plan.steps.some((step) => step.op === "trash") ? (
+                  <T>
+                    Folders that are removed go to the trash, and Undo reverses the whole change.
+                  </T>
+                ) : (
+                  <T>Undo reverses the whole change.</T>
+                )}
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <div className="grid max-h-72 gap-2 overflow-auto px-6 text-sm">
+            <div className="grid max-h-72 justify-items-start gap-2 overflow-auto px-6 pb-4 text-sm">
               {pending.plan.notes.map((note) => (
                 <p key={note} className="text-warning-foreground">
                   {note}
                 </p>
               ))}
-              <ul className="grid list-disc gap-1 pl-5 text-muted-foreground">
-                {pending.plan.steps.map((step, index) => (
-                  // oxlint-disable-next-line react/no-array-index-key -- steps repeat paths and are shown in order
-                  <li key={index} className="break-all">
-                    {stepText(step, resolve)}
-                  </li>
-                ))}
-              </ul>
+              <PlanSteps steps={pending.plan.steps} resolve={resolve} />
             </div>
             <AlertDialogFooter>
               <AlertDialogClose render={<Button variant="outline" />}>
                 <T>Cancel</T>
               </AlertDialogClose>
               <Button disabled={busy} onClick={() => onConfirm(pending)}>
-                <T>Apply</T>
+                {pending.action.kind === "fix-all" || pending.action.kind === "fix-many" ? (
+                  <T>Clean up</T>
+                ) : (
+                  <T>Apply</T>
+                )}
               </Button>
             </AlertDialogFooter>
           </>
         ) : pending?.kind === "choose" ? (
           <>
             <AlertDialogHeader>
-              <AlertDialogTitle>{pending.choice.title}</AlertDialogTitle>
+              <AlertDialogTitle>
+                {gt`Which version of ${{ skill: pending.name }} should every tool use?`}
+              </AlertDialogTitle>
               <AlertDialogDescription>
-                <T>Every tool will use the copy you pick. The others go to the trash.</T>
+                <T>The others go to the trash.</T>
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <div className="grid gap-2 px-6">
-              {pending.choice.options.map((option) => (
-                <Button
-                  key={option.id}
-                  variant="outline"
-                  onClick={() => onChoose(pending, option.id)}
-                >
-                  {option.label}
-                </Button>
-              ))}
-            </div>
+            <VersionChoices
+              options={pending.choice.options}
+              tools={tools}
+              onChoose={(id) => onChoose(pending, id)}
+            />
             <AlertDialogFooter>
               <AlertDialogClose render={<Button variant="outline" />}>
                 <T>Cancel</T>

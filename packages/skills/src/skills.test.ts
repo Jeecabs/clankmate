@@ -3,7 +3,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 
-import { applyAction, planAction } from "./actions.ts";
+import { applyAction, planAction, type SkillAction } from "./actions.ts";
 import { codexDeniedNames, piDeniedNames, withCodexDeny, withPiDeny } from "./configs.ts";
 import { parseSource } from "./install.ts";
 import { commit, undoLast } from "./journal.ts";
@@ -183,7 +183,13 @@ describe("toggle", () => {
     const inv = scan(ctx);
     expect(kinds(inv, "video")).toMatchObject({ claude: "drift", gemini: "drift" });
     const choice = planShare(inv, row(inv, "video"));
-    expect(choice.kind).toBe("choose");
+    expect(choice).toMatchObject({
+      kind: "choose",
+      options: [
+        { id: "store", path: "~/.agents/skills/video", tools: ["codex", "pi"] },
+        { id: "claude", path: "~/.claude/skills/video", tools: ["claude", "gemini"] },
+      ],
+    });
     applyOutcome(ctx, planShare(inv, row(inv, "video"), "claude"));
     expect(NodeFS.readFileSync(NodePath.join(ctx.storeDir, "video", "SKILL.md"), "utf8")).toContain(
       "edited",
@@ -271,7 +277,35 @@ describe("actions and views", () => {
       kind: "on",
       linkedAt: "~/.gemini/config/skills/video",
     });
-    expect(view.lastChange?.title).toBe("Turn on video for agy");
+    expect(view.lastChange?.title).toBe("Turn on video for Antigravity");
+  });
+
+  it("cleans up only the skills it is given, and turns many on for one tool", async () => {
+    const ctx = fixtureHome();
+    const before = treeOf(ctx.home);
+    const applyMany = async (action: SkillAction) => {
+      const preview = outcomeView((await planAction(ctx, action, ctx.home)).outcome, ctx.home);
+      if (preview.kind !== "plan") throw new Error(`expected a plan, got ${preview.kind}`);
+      expect(preview.confirm).toBe(true);
+      await applyAction(ctx, action, ctx.home, preview.fingerprint);
+      return preview;
+    };
+
+    await applyMany({ kind: "fix-many", names: ["shared", "shared"] });
+    expect(kinds(scan(ctx), "shared")).toMatchObject({ pi: "on" });
+    expect(kinds(scan(ctx), "video")).toMatchObject({ claude: "own" });
+
+    const names = ["shared", "video", "mine"];
+    const turnedOn = await applyMany({ kind: "set-many", names, provider: "agy", on: true });
+    expect(turnedOn.title).toBe("Turn on 2 skills for Antigravity");
+    expect(turnedOn.notes).toEqual(["mine is left out because it is not in the shared folder yet"]);
+    const after = scan(ctx);
+    expect(names.map((name) => kinds(after, name).agy)).toEqual(["on", "on", "off"]);
+
+    await applyMany({ kind: "set-many", names, provider: "agy", on: false });
+    expect(names.map((name) => kinds(scan(ctx), name).agy)).toEqual(["off", "off", "off"]);
+    for (let change = 0; change < 3; change += 1) undoLast(ctx.dataDir);
+    expect(treeOf(ctx.home).filter((line) => !line.startsWith(".gemini/config"))).toEqual(before);
   });
 
   it("describes problems with stable codes an interface can translate", () => {

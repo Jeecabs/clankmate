@@ -4,7 +4,7 @@ import * as NodePath from "node:path";
 import { withCodexDeny, withPiDeny } from "./configs.ts";
 import type { Op, Plan } from "./ops.ts";
 import { tildify, type Provider, type ProviderId } from "./providers.ts";
-import { hashDir, type Entry, type Inventory, type Row } from "./scan.ts";
+import { hashDir, lastEdited, type Entry, type Inventory, type Row } from "./scan.ts";
 import { readSources, serializeSources, sourcesFile } from "./sources.ts";
 
 export type Outcome =
@@ -17,6 +17,9 @@ export type Outcome =
       readonly options: ReadonlyArray<{
         readonly id: ProviderId | "store";
         readonly label: string;
+        readonly path: string;
+        readonly tools: readonly ProviderId[];
+        readonly editedAt?: string;
       }>;
     };
 
@@ -275,6 +278,38 @@ export function planSet(
   );
 }
 
+/** Turns many skills on or off for one tool, always asking first. */
+export function planSetMany(
+  inv: Inventory,
+  rows: readonly Row[],
+  { id, on }: { readonly id: ProviderId; readonly on: boolean },
+): Outcome {
+  const provider = providerOf(inv, id);
+  const b = builder(inv);
+  let changed = 0;
+  for (const row of rows) {
+    const cell = row.cells.get(id);
+    const loads = (cell?.loads.length ?? 0) > 0;
+    if (loads === on && cell?.kind !== "broken") continue;
+    if (!on) {
+      addDisable(b, row, id, new Set([id]));
+    } else if (addEnable(b, row, id) === "needs-share") {
+      b.note(`${row.name} is left out because it is not in the shared folder yet`);
+      continue;
+    }
+    changed += 1;
+  }
+  b.ask();
+  return b.build(
+    `Turn ${on ? "on" : "off"} ${skillCount(changed)} for ${provider.label}`,
+    on ? "Already on" : "Already off",
+  );
+}
+
+function skillCount(count: number): string {
+  return count === 1 ? "1 skill" : `${count} skills`;
+}
+
 /** Space on a row: turn it on everywhere unless that is already true, then off everywhere. */
 export function planToggleRow(inv: Inventory, row: Row): Outcome {
   const ids = inv.providers.map((provider) => provider.id);
@@ -316,7 +351,14 @@ export function addFix(b: Builder, row: Row): void {
 export function planFix(inv: Inventory, row: Row): Outcome {
   const b = builder(inv);
   addFix(b, row);
-  return b.build(`Fix ${row.name}`, "Nothing to fix automatically");
+  return b.build(`Clean up ${row.name}`, "Nothing to clean up automatically");
+}
+
+export function planFixMany(inv: Inventory, rows: readonly Row[]): Outcome {
+  const b = builder(inv);
+  for (const row of rows) addFix(b, row);
+  b.ask();
+  return b.build(`Clean up ${skillCount(rows.length)}`, "Nothing to clean up automatically");
 }
 
 export function planFixAll(inv: Inventory): Outcome {
@@ -325,7 +367,7 @@ export function planFixAll(inv: Inventory): Outcome {
   for (const stale of inv.staleDenies)
     b.setDeny(providerOf(inv, stale.provider), stale.name, false);
   b.ask();
-  return b.build("Fix every skill", "Nothing to fix automatically");
+  return b.build("Clean up every skill", "Nothing to clean up automatically");
 }
 
 interface Copy {
@@ -398,10 +440,19 @@ export function planShare(inv: Inventory, row: Row, prefer?: ProviderId | "store
   const b = builder(inv);
   b.ask();
   const copies = distinctCopies(inv, row);
-  const labels = (copy: Copy) =>
-    copy.providers.map((id) => providerOf(inv, id).label).join(" and ") +
-    ` (${tildify(copy.realPath, inv.ctx.home)})`;
+  const option = (copy: Copy) => {
+    const path = tildify(copy.realPath, inv.ctx.home);
+    const edited = lastEdited(copy.realPath);
+    return {
+      id: copy.providers[0] as ProviderId,
+      label: `${copy.providers.map((id) => providerOf(inv, id).label).join(" and ")} (${path})`,
+      path,
+      tools: copy.providers,
+      ...(edited ? { editedAt: edited.toISOString() } : {}),
+    };
+  };
   if (row.store) {
+    const store = row.store;
     const differing = copies.filter(
       (copy) => hashDir(copy.realPath) !== hashDir(row.store!.realPath),
     );
@@ -414,11 +465,18 @@ export function planShare(inv: Inventory, row: Row, prefer?: ProviderId | "store
         kind: "choose",
         title: `Copies of ${row.name} differ. Which one should every tool use?`,
         options: [
-          { id: "store", label: `The store copy (${tildify(row.store.path, inv.ctx.home)})` },
-          ...differing.map((copy) => ({
-            id: copy.providers[0] as ProviderId,
-            label: labels(copy),
-          })),
+          {
+            ...option({
+              realPath: store.realPath,
+              providers: inv.providers.flatMap(({ id }) =>
+                row.cells.get(id)?.loads.includes(store.realPath) ? [id] : [],
+              ),
+            }),
+            id: "store",
+            label: `The shared copy (${tildify(store.path, inv.ctx.home)})`,
+            path: tildify(store.path, inv.ctx.home),
+          },
+          ...differing.map(option),
         ],
       };
     }
@@ -454,10 +512,7 @@ export function planShare(inv: Inventory, row: Row, prefer?: ProviderId | "store
       return {
         kind: "choose",
         title: `Copies of ${row.name} differ. Which one goes into the store?`,
-        options: copies.map((copy) => ({
-          id: copy.providers[0] as ProviderId,
-          label: labels(copy),
-        })),
+        options: copies.map(option),
       };
     }
     chosen = match;

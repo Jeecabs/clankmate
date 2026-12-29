@@ -147,6 +147,25 @@ export function hashDir(dir: string): string {
   return digest;
 }
 
+/** When any file in a skill folder last changed, to tell versions that differ apart. */
+export function lastEdited(dir: string): Date | undefined {
+  let latest = 0;
+  const walk = (current: string, depth: number) => {
+    if (depth > 8) return;
+    try {
+      for (const name of NodeFS.readdirSync(current)) {
+        if (HASH_SKIP.has(name)) continue;
+        const full = NodePath.join(current, name);
+        const stat = NodeFS.lstatSync(full);
+        if (stat.isDirectory()) walk(full, depth + 1);
+        else latest = Math.max(latest, stat.mtimeMs);
+      }
+    } catch {}
+  };
+  walk(dir, 0);
+  return latest > 0 ? new Date(latest) : undefined;
+}
+
 export function clearHashCache(): void {
   hashCache.clear();
 }

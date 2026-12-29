@@ -147,14 +147,7 @@ function stepView(op: Op, home: string): StepView {
 export type OutcomeView =
   | { readonly kind: "noop"; readonly message: string }
   | { readonly kind: "needs-share"; readonly message: string }
-  | {
-      readonly kind: "choose";
-      readonly title: string;
-      readonly options: ReadonlyArray<{
-        readonly id: ProviderId | "store";
-        readonly label: string;
-      }>;
-    }
+  | Extract<Outcome, { readonly kind: "choose" }>
   | {
       readonly kind: "plan";
       readonly title: string;
