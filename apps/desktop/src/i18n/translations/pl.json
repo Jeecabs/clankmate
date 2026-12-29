@@ -190,5 +190,9 @@
   "d319a57c166b7658": "Nowa wersja Clankmate jest gotowa do instalacji.",
   "a37c6a7f3ef479eb": ["Clankmate ", ["version"], " jest gotowy do instalacji."],
   "2cce06ba83b64b93": "Clankmate uruchomi się ponownie, aby ją zainstalować. Wszystkie uruchomione zadania zostaną przerwane.",
-  "96295d681aafe1fd": "Clankmate wczyta ten interfejs przy uruchomieniu. W każdej chwili możesz wrócić do wbudowanego interfejsu w menu Widok."
+  "96295d681aafe1fd": "Clankmate wczyta ten interfejs przy uruchomieniu. W każdej chwili możesz wrócić do wbudowanego interfejsu w menu Widok.",
+  "98f22d2462790e6b": "Wyłączyć środowisko lokalne?",
+  "b38082f80d5150f8": "Usługa w tle już działa, więc Clankmate nie może uruchomić własnego serwera. Usługa będzie nadal działać i możesz się z nią połączyć w sekcji Ustawienia → Środowiska.",
+  "ef38662af2745542": "Wyłącz i otwórz",
+  "e7526290d42a763c": ["Otwórz ", ["appName"]]
 }

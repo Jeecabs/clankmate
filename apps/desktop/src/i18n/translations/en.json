@@ -190,5 +190,9 @@
   "d319a57c166b7658": "A new version of Clankmate is ready to install.",
   "a37c6a7f3ef479eb": ["Clankmate ", ["version"], " is ready to install."],
   "2cce06ba83b64b93": "Clankmate will restart to install it. Any running tasks will be interrupted.",
-  "96295d681aafe1fd": "Clankmate will load this frontend at startup. Switch back anytime from View."
+  "96295d681aafe1fd": "Clankmate will load this frontend at startup. Switch back anytime from View.",
+  "98f22d2462790e6b": "Turn off local environment?",
+  "b38082f80d5150f8": "The background service is already running, so Clankmate can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
+  "ef38662af2745542": "Turn off and open",
+  "e7526290d42a763c": ["Open ", ["appName"]]
 }

@@ -190,5 +190,9 @@
   "d319a57c166b7658": "Una nueva versión de Clankmate está lista para instalarse.",
   "a37c6a7f3ef479eb": ["Clankmate ", ["version"], " está listo para instalarse."],
   "2cce06ba83b64b93": "Clankmate se reiniciará para instalarla. Las tareas en ejecución se interrumpirán.",
-  "96295d681aafe1fd": "Clankmate cargará esta interfaz al iniciarse. Puedes volver a la anterior desde Ver."
+  "96295d681aafe1fd": "Clankmate cargará esta interfaz al iniciarse. Puedes volver a la anterior desde Ver.",
+  "98f22d2462790e6b": "¿Desactivar el entorno local?",
+  "b38082f80d5150f8": "El servicio en segundo plano ya está en ejecución, así que Clankmate no puede iniciar su propio servidor. El servicio seguirá en ejecución y puedes conectarte a él en Ajustes → Entornos.",
+  "ef38662af2745542": "Desactivar y abrir",
+  "e7526290d42a763c": ["Abrir ", ["appName"]]
 }

@@ -190,5 +190,9 @@
   "d319a57c166b7658": "Eine neue Version von Clankmate ist bereit zur Installation.",
   "a37c6a7f3ef479eb": ["Clankmate ", ["version"], " ist bereit zur Installation."],
   "2cce06ba83b64b93": "Clankmate startet zur Installation neu. Laufende Aufgaben werden unterbrochen.",
-  "96295d681aafe1fd": "Clankmate lädt dieses Frontend beim Start. Über „Ansicht“ kannst du jederzeit zurückwechseln."
+  "96295d681aafe1fd": "Clankmate lädt dieses Frontend beim Start. Über „Ansicht“ kannst du jederzeit zurückwechseln.",
+  "98f22d2462790e6b": "Lokale Umgebung ausschalten?",
+  "b38082f80d5150f8": "Der Hintergrunddienst läuft bereits, daher kann Clankmate keinen eigenen Server starten. Der Dienst läuft weiter, und du kannst dich unter Einstellungen → Umgebungen mit ihm verbinden.",
+  "ef38662af2745542": "Ausschalten und öffnen",
+  "e7526290d42a763c": [["appName"], " öffnen"]
 }

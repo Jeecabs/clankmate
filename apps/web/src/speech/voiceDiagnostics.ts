@@ -45,10 +45,6 @@ export function readLatestVoiceDiagnosticSnapshot(): Readonly<Record<string, unk
   return latestSnapshotReader?.();
 }
 
-export function getLastVoiceDiagnosticLogPath(): string | null {
-  return lastWrittenLogPath;
-}
-
 export async function copyVoiceDiagnosticDump(
   dump: VoiceInputDiagnosticDump | null = getLastVoiceInputDiagnosticDump(),
 ): Promise<boolean> {
