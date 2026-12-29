@@ -24,7 +24,7 @@ Two are built in: Intercom, for the agent sessions on one machine ([agent-interc
 
 <img src="./assets/readme/skills.png" alt="One skill. Every agent." />
 
-Every skill lives once in `~/.agents/skills` and all your agents load it from there. Settings has a Skills page for them, and `pnpm skills` opens a terminal UI that shows what each agent loads and fixes broken links, duplicates and drifted copies. It covers Claude Code, Codex, agy and Pi today, plus Gemini CLI and Antigravity when their folders exist. See [apps/skills](./apps/skills/README.md).
+Every skill lives once in `~/.agents/skills` and all your agents load it from there. Settings has a Skills page for them, and `pnpm skills` opens a terminal UI that shows what each agent loads and fixes broken links, duplicates and drifted copies. It covers Claude Code, Codex, Antigravity and Pi today, plus Gemini CLI and the Antigravity app when their folders exist. See [apps/skills](./apps/skills/README.md).
 
 ### da browser
 
